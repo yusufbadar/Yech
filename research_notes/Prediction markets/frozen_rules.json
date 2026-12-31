@@ -1,0 +1,5 @@
+{
+  "frozen_on": null,
+  "note": "No rule is frozen: the data source was blocked, so no test has been run. run_locked.py still prints every planned test for the range it is given.",
+  "rules": []
+}

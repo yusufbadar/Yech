@@ -167,4 +167,8 @@ the contracts that moved most. For the END snapshot of S2 only, a missing bid co
 with neither side is dropped and counted. The START snapshot keeps the strict two-sided rule.
 
 **A3, 2026-12-31, before any data was read (luck check detail).** In the redraw for mutually exclusive events the winner
-is drawn among the strikes that have a valid quote at that horizon, with chances mid / (sum of those mids).
+is drawn among the strikes that have a valid quote at that horizon, with chances mid / (sum of those mids). If those mids sum to less than 90 or more than 110 (for example when only one strike is
+quoted), each strike is drawn on its own with chance mid / 100 instead, as for events that are not mutually exclusive.
+
+**A4, 2026-12-31, before any data was read (one bar late for S2).** A snapshot at 5 hours before close is also kept, so
+that the 6 h -> 1 h drift window has a one-bar-late form (5 h -> 1 h). The 24 h -> 1 h window's late form is 23 h -> 1 h.

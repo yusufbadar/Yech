@@ -31,8 +31,8 @@ SERIES = {
     "sports": ["KXNFLGAME", "KXNBAGAME", "KXMLBGAME", "KXNHLGAME"],
 }
 CATS = list(SERIES)
-SNAP_HOURS = [1, 2, 6, 23, 24, 25, 167, 168]      # hours before close at which a quote snapshot is kept
-MAX_AGE_H = {1: 3, 2: 3, 6: 3}                    # oldest bar allowed for a snapshot; 24 h for the rest
+SNAP_HOURS = [1, 2, 5, 6, 23, 24, 25, 167, 168]     # hours before close at which a quote snapshot is kept
+MAX_AGE_H = {1: 3, 2: 3, 5: 3, 6: 3}                   # oldest bar allowed for a snapshot; 24 h for the rest
 EVENT_CAP = 200                                   # events per series per period (PLAN.md section 4)
 TRADE_EVENTS = 60                                 # events per category per period whose trades are read
 
