@@ -119,3 +119,27 @@ drift after an equally big move on an ordinary day?
 No price files and no SEC files in git.
 
 ## 7. Additions after this line are dated and made before the thing they describe is run
+
+### 2026-12-31, addition 1: the report-date rule, frozen before any signed return was computed
+
+Seen so far: only filing lists (forms, dates, times, item numbers). No return of any kind has been computed yet.
+What the filing lists showed: of about 9,300 quarters (10-Q / 10-K filed from April 2003), 83% have exactly one 8-K tagged
+2.02 / 12 between the period end and the 10-Q / 10-K, 11% have two or more, 6% have none (most of those in 2003, when the tag was new).
+Acceptance times cluster at 6-9am and just after 4pm New York time, as expected for results announcements.
+
+Frozen rule (`build_events.js`):
+1. Quarter = one 10-Q, 10-K or 10-K405 with a period end `P`, filed on day `F`. Amendments are ignored.
+2. Candidates = 8-Ks with item 2.02 or 12, filed after `P` and on or before `F`.
+3. One candidate: that is the report. No candidate: no event for that quarter (nothing is guessed).
+4. Several candidates: the full text of each is fetched from EDGAR and scored 0-3 for containing an income statement, a balance
+   sheet and a cash-flow statement (results announcements carry them; monthly sales and pre-announcements do not). Highest
+   score wins; ties go to the earliest accepted. If every score is 0: the earliest candidate filed at least 10 days after `P`,
+   else the earliest.
+5. Companies that changed SEC number (mergers, new holding companies): the older number is used until the first filing of
+   the newer one. MRK: the present number was Schering-Plough's before 2009-11-03, so it counts only from that day.
+6. Reaction day `R` as in section 1. Events with fewer than 80 bars before `R` are skipped (no volatility yet).
+7. Tickers dropped, known before any return: no price on Yahoo (EA, JNPR, BK, WBA, K, JWN, X from list B; SNAP, UBER, PLTR,
+   COIN, NIO, RIVN from list A: listed after 2016), foreign filers without 8-Ks (BABA, SHOP). BRK-B rarely files a tagged 8-K
+   and will have few events.
+
+Real dates are thin in 2003 because of the 6% gap above; the DISCOVER period keeps its planned start and simply has few 2003 events.
