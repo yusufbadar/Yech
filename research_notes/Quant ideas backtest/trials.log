@@ -7328,3 +7328,415 @@
 {"family":"sk_meanrev","name":"trend_or_dip 2010-2016","params":{"from":20100101,"to":20161231},"sharpe":0.843,"t":2.23,"n":1762}
 {"family":"sk_meanrev","name":"one_check 2010-2016","params":{"from":20100101,"to":20161231},"sharpe":0.916,"t":2.42,"n":1762}
 {"family":"sk_meanrev","name":"connors 2010-2016","params":{"from":20100101,"to":20161231},"sharpe":0.493,"t":1.3,"n":1762}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-19841231","params":{"a":19710201,"b":19841231},"sharpe":null,"t":null,"n":3517}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-19771231","params":{"a":19710201,"b":19771231},"sharpe":null,"t":null,"n":1747}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19780101-19841231","params":{"a":19780101,"b":19841231},"sharpe":null,"t":null,"n":1770}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19850101-19991231","params":{"a":19850101,"b":19991231},"sharpe":null,"t":null,"n":3791}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 20000101-20161231","params":{"a":20000101,"b":20161231},"sharpe":null,"t":null,"n":4277}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-20161231","params":{"a":19710201,"b":20161231},"sharpe":null,"t":null,"n":11585}
+{"family":"sk_xsec","name":"nb L126","params":{},"sharpe":0.919,"t":5.44,"n":8827}
+{"family":"sk_xsec","name":"nb L189","params":{},"sharpe":0.964,"t":5.71,"n":8827}
+{"family":"sk_xsec","name":"nb L220","params":{},"sharpe":0.926,"t":5.48,"n":8827}
+{"family":"sk_xsec","name":"nb L252","params":{},"sharpe":1.004,"t":5.94,"n":8827}
+{"family":"sk_xsec","name":"nb L280","params":{},"sharpe":0.952,"t":5.63,"n":8827}
+{"family":"sk_xsec","name":"nb L315","params":{},"sharpe":0.892,"t":5.28,"n":8827}
+{"family":"sk_xsec","name":"nb L378","params":{},"sharpe":0.808,"t":4.78,"n":8827}
+{"family":"sk_xsec","name":"nb skip0","params":{},"sharpe":0.977,"t":5.78,"n":8827}
+{"family":"sk_xsec","name":"nb skip5","params":{},"sharpe":1.033,"t":6.12,"n":8827}
+{"family":"sk_xsec","name":"nb skip10","params":{},"sharpe":1.025,"t":6.06,"n":8827}
+{"family":"sk_xsec","name":"nb skip21","params":{},"sharpe":1.004,"t":5.94,"n":8827}
+{"family":"sk_xsec","name":"nb skip42","params":{},"sharpe":1.006,"t":5.96,"n":8827}
+{"family":"sk_xsec","name":"nb skip63","params":{},"sharpe":0.99,"t":5.86,"n":8827}
+{"family":"sk_xsec","name":"nb N3","params":{},"sharpe":0.86,"t":5.09,"n":8827}
+{"family":"sk_xsec","name":"nb N5","params":{},"sharpe":0.991,"t":5.87,"n":8827}
+{"family":"sk_xsec","name":"nb N8","params":{},"sharpe":1.03,"t":6.1,"n":8827}
+{"family":"sk_xsec","name":"nb N10","params":{},"sharpe":1.004,"t":5.94,"n":8827}
+{"family":"sk_xsec","name":"nb N12","params":{},"sharpe":1.022,"t":6.05,"n":8827}
+{"family":"sk_xsec","name":"nb N15","params":{},"sharpe":1.036,"t":6.13,"n":8827}
+{"family":"sk_xsec","name":"nb N20","params":{},"sharpe":1.005,"t":5.95,"n":8827}
+{"family":"sk_xsec","name":"nb N25","params":{},"sharpe":0.853,"t":5.05,"n":8827}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-19841231","params":{"a":19710201,"b":19841231},"sharpe":0.236,"t":1.03,"n":3517}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-19771231","params":{"a":19710201,"b":19771231},"sharpe":-0.012,"t":0.11,"n":1747}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19780101-19841231","params":{"a":19780101,"b":19841231},"sharpe":0.427,"t":1.15,"n":1770}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19850101-19991231","params":{"a":19850101,"b":19991231},"sharpe":1.061,"t":2.22,"n":3791}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 20000101-20161231","params":{"a":20000101,"b":20161231},"sharpe":0.738,"t":2.69,"n":4277}
+{"family":"rotation_skeptic","name":"synthetic 2-canary gate 19710201-20161231","params":{"a":19710201,"b":20161231},"sharpe":0.717,"t":3.83,"n":11585}
+{"family":"sk_meanrev","name":"connors th5","params":{"th":5},"sharpe":0.383,"t":1.58,"n":4277}
+{"family":"sk_meanrev","name":"connors th10","params":{"th":10},"sharpe":0.506,"t":2.08,"n":4277}
+{"family":"sk_meanrev","name":"connors th15","params":{"th":15},"sharpe":0.499,"t":2.06,"n":4277}
+{"family":"sk_intermarket","name":"3vote","params":{"sym":"SPY","from":20010901},"sharpe":0.919,"t":3.6,"n":3856}
+{"family":"sk_intermarket","name":"any","params":{"sym":"SPY","from":20010901},"sharpe":0.808,"t":3.16,"n":3856}
+{"family":"sk_intermarket","name":"gold","params":{"sym":"GLD","from":20041119},"sharpe":0.734,"t":2.55,"n":3050}
+{"family":"sk_intermarket","name":"dbc","params":{"sym":"DBC","from":20060207},"sharpe":0.531,"t":1.75,"n":2745}
+{"family":"sk_xsec","name":"null 1 label shuffle x400 (C1)","params":{"beatRealFull":1,"beatReal0016":26},"sharpe":null,"t":null,"n":null}
+{"family":"sk_xsec","name":"null 2 random persistent top10 x400 (C1)","params":{"beatRealFull":0,"beatReal0016":15},"sharpe":null,"t":null,"n":null}
+{"family":"sk_xsec","name":"null 3 same names timing rolled x400 (C1)","params":{"beatRealFull":10,"beatReal0016":123},"sharpe":null,"t":null,"n":null}
+{"family":"sk_xsec","name":"one-chart C1 and C2 vs holding, 73 stocks each","params":{},"sharpe":null,"t":null,"n":null}
+{"family":"sk_xsec","name":"random 40-name sublists top 6 x80","params":{},"sharpe":null,"t":null,"n":null}
+{"family":"sk_xsec","name":"constant-tilt and high-vol controls, universe cuts (C1, C2)","params":{},"sharpe":null,"t":null,"n":null}
+{"family":"sk_intermarket","name":"3vote_futlag0","params":{},"sharpe":0.903,"t":3.53,"n":3856}
+{"family":"sk_intermarket","name":"3vote_futlag1","params":{},"sharpe":0.919,"t":3.6,"n":3856}
+{"family":"sk_intermarket","name":"3vote_futlag2","params":{},"sharpe":0.907,"t":3.55,"n":3856}
+{"family":"sk_intermarket","name":"3vote_futlag3","params":{},"sharpe":0.882,"t":3.45,"n":3856}
+{"family":"sk_meanrev","name":"trend_or_dip basket SPY+QQQ","params":{"S":["SPY","QQQ"]},"sharpe":0.631,"t":2.6,"n":4277}
+{"family":"sk_meanrev","name":"two_check basket SPY+QQQ","params":{"S":["SPY","QQQ"]},"sharpe":0.799,"t":3.29,"n":4277}
+{"family":"sk_meanrev","name":"trend_or_dip basket 5 US index ETFs","params":{"S":["SPY","QQQ","IWM","DIA","MDY"]},"sharpe":0.549,"t":2.26,"n":4277}
+{"family":"sk_meanrev","name":"two_check basket 5 US index ETFs","params":{"S":["SPY","QQQ","IWM","DIA","MDY"]},"sharpe":0.632,"t":2.6,"n":4277}
+{"family":"sk_meanrev","name":"trend_or_dip basket IWM+DIA+MDY (not picked)","params":{"S":["IWM","DIA","MDY"]},"sharpe":0.445,"t":1.83,"n":4277}
+{"family":"sk_meanrev","name":"two_check basket IWM+DIA+MDY (not picked)","params":{"S":["IWM","DIA","MDY"]},"sharpe":0.442,"t":1.82,"n":4277}
+{"family":"sk_meanrev","name":"trend_or_dip basket 9 SPDR sectors","params":{"S":["XLF","XLK","XLE","XLV","XLI","XLP","XLY","XLU","XLB"]},"sharpe":0.655,"t":2.7,"n":4277}
+{"family":"sk_meanrev","name":"two_check basket 9 SPDR sectors","params":{"S":["XLF","XLK","XLE","XLV","XLI","XLP","XLY","XLU","XLB"]},"sharpe":0.82,"t":3.38,"n":4277}
+{"family":"rotation_skeptic","name":"c1 signals all dividend-adjusted (the candidate)","params":{},"sharpe":0.852,"t":2.98,"n":3085}
+{"family":"rotation_skeptic","name":"c1 signals all five price-only (TradingView default)","params":{},"sharpe":0.944,"t":3.3,"n":3085}
+{"family":"rotation_skeptic","name":"c1 signals only the bonds price-only (AGG, IEF)","params":{},"sharpe":0.96,"t":3.36,"n":3085}
+{"family":"rotation_skeptic","name":"c1 signals only the stocks price-only","params":{},"sharpe":0.834,"t":2.92,"n":3085}
+{"family":"sk_intermarket","name":"3vote base","params":{"sym":"SPY","from":20010901},"sharpe":0.919,"t":3.6,"n":3856}
+{"family":"sk_intermarket","name":"3vote costs x2","params":{"sym":"SPY","from":20010901,"costMult":2},"sharpe":0.893,"t":3.49,"n":3856}
+{"family":"sk_intermarket","name":"3vote costs x3","params":{"sym":"SPY","from":20010901,"costMult":3},"sharpe":0.868,"t":3.39,"n":3856}
+{"family":"sk_intermarket","name":"3vote costs x5","params":{"sym":"SPY","from":20010901,"costMult":5},"sharpe":0.816,"t":3.19,"n":3856}
+{"family":"sk_intermarket","name":"3vote delay 1d","params":{"sym":"SPY","from":20010901},"sharpe":0.877,"t":3.43,"n":3856}
+{"family":"sk_intermarket","name":"3vote delay 2d","params":{"sym":"SPY","from":20010901},"sharpe":0.727,"t":2.84,"n":3856}
+{"family":"sk_intermarket","name":"3vote delay 5d","params":{"sym":"SPY","from":20010901},"sharpe":0.884,"t":3.46,"n":3856}
+{"family":"sk_intermarket","name":"3vote delay 10d","params":{"sym":"SPY","from":20010901},"sharpe":0.825,"t":3.23,"n":3856}
+{"family":"sk_intermarket","name":"3vote delay 20d","params":{"sym":"SPY","from":20010901},"sharpe":0.741,"t":2.9,"n":3856}
+{"family":"sk_intermarket","name":"3vote fill next close","params":{"sym":"SPY","from":20010901,"lag":"close"},"sharpe":0.925,"t":3.62,"n":3856}
+{"family":"sk_intermarket","name":"3vote 200109-200712","params":{"sym":"SPY","from":20010901,"to":20071231},"sharpe":0.743,"t":1.87,"n":1589}
+{"family":"sk_intermarket","name":"3vote 200801-201212","params":{"sym":"SPY","from":20080101,"to":20121231},"sharpe":0.867,"t":1.94,"n":1259}
+{"family":"sk_intermarket","name":"3vote 201301-201612","params":{"sym":"SPY","from":20130101,"to":20161231},"sharpe":1.277,"t":2.55,"n":1008}
+{"family":"sk_intermarket","name":"3vote 200109-200812","params":{"sym":"SPY","from":20010901,"to":20081231},"sharpe":0.733,"t":1.98,"n":1842}
+{"family":"sk_intermarket","name":"3vote 200901-201612","params":{"sym":"SPY","from":20090101,"to":20161231},"sharpe":1.064,"t":3.01,"n":2014}
+{"family":"sk_intermarket","name":"3vote 200304-200709","params":{"sym":"SPY","from":20030401,"to":20070930},"sharpe":1.112,"t":2.36,"n":1133}
+{"family":"sk_intermarket","name":"3vote 200904-201612","params":{"sym":"SPY","from":20090401,"to":20161231},"sharpe":1.118,"t":3.11,"n":1953}
+{"family":"sk_intermarket","name":"any base","params":{"sym":"SPY","from":20010901},"sharpe":0.808,"t":3.16,"n":3856}
+{"family":"sk_intermarket","name":"any costs x2","params":{"sym":"SPY","from":20010901,"costMult":2},"sharpe":0.799,"t":3.12,"n":3856}
+{"family":"sk_intermarket","name":"any costs x3","params":{"sym":"SPY","from":20010901,"costMult":3},"sharpe":0.79,"t":3.09,"n":3856}
+{"family":"sk_intermarket","name":"any costs x5","params":{"sym":"SPY","from":20010901,"costMult":5},"sharpe":0.772,"t":3.02,"n":3856}
+{"family":"sk_intermarket","name":"any delay 1d","params":{"sym":"SPY","from":20010901},"sharpe":0.827,"t":3.23,"n":3856}
+{"family":"sk_intermarket","name":"any delay 2d","params":{"sym":"SPY","from":20010901},"sharpe":0.667,"t":2.61,"n":3856}
+{"family":"sk_intermarket","name":"any delay 5d","params":{"sym":"SPY","from":20010901},"sharpe":0.829,"t":3.24,"n":3856}
+{"family":"sk_intermarket","name":"any delay 10d","params":{"sym":"SPY","from":20010901},"sharpe":0.781,"t":3.05,"n":3856}
+{"family":"sk_intermarket","name":"any delay 20d","params":{"sym":"SPY","from":20010901},"sharpe":0.691,"t":2.7,"n":3856}
+{"family":"sk_intermarket","name":"any fill next close","params":{"sym":"SPY","from":20010901,"lag":"close"},"sharpe":0.844,"t":3.3,"n":3856}
+{"family":"sk_intermarket","name":"any 200109-200712","params":{"sym":"SPY","from":20010901,"to":20071231},"sharpe":0.504,"t":1.27,"n":1589}
+{"family":"sk_intermarket","name":"any 200801-201212","params":{"sym":"SPY","from":20080101,"to":20121231},"sharpe":0.896,"t":2,"n":1259}
+{"family":"sk_intermarket","name":"any 201301-201612","params":{"sym":"SPY","from":20130101,"to":20161231},"sharpe":1.21,"t":2.42,"n":1008}
+{"family":"sk_intermarket","name":"any 200109-200812","params":{"sym":"SPY","from":20010901,"to":20081231},"sharpe":0.53,"t":1.43,"n":1842}
+{"family":"sk_intermarket","name":"any 200901-201612","params":{"sym":"SPY","from":20090101,"to":20161231},"sharpe":1.027,"t":2.9,"n":2014}
+{"family":"sk_intermarket","name":"any 200304-200709","params":{"sym":"SPY","from":20030401,"to":20070930},"sharpe":1.063,"t":2.25,"n":1133}
+{"family":"sk_intermarket","name":"any 200904-201612","params":{"sym":"SPY","from":20090401,"to":20161231},"sharpe":1.098,"t":3.06,"n":1953}
+{"family":"rotation_skeptic","name":"pick null ETF04","params":{},"sharpe":0.765,"t":2.68,"n":3085}
+{"family":"rotation_skeptic","name":"pick null FUND96","params":{},"sharpe":1.038,"t":4.7,"n":5162}
+{"family":"rotation_skeptic","name":"pick null LONG87","params":{},"sharpe":0.888,"t":4.83,"n":7460}
+{"family":"rotation_skeptic","name":"pick null LONG84","params":{},"sharpe":0.861,"t":4.91,"n":8216}
+{"family":"sk_intermarket_null","name":"best3_of_28_shifted","params":{"REP":400,"median":2.461797258616328,"p95":3.471096717291492},"sharpe":0.6634071498524369,"t":2.461797258616328,"n":3856}
+{"family":"rotation_skeptic","name":"other 2-factor QQQ","params":{"from":20041001},"sharpe":0.923,"t":3.23,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor IWM","params":{"from":20041001},"sharpe":0.694,"t":2.43,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor MDY","params":{"from":20041001},"sharpe":0.898,"t":3.14,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor DIA","params":{"from":20041001},"sharpe":0.898,"t":3.14,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor EFA","params":{"from":20041001},"sharpe":0.63,"t":2.2,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor EEM","params":{"from":20041001},"sharpe":0.627,"t":2.2,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor EWJ","params":{"from":20041001},"sharpe":0.623,"t":2.18,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor VGK","params":{"from":20050317},"sharpe":0.441,"t":1.51,"n":2970}
+{"family":"rotation_skeptic","name":"other 2-factor FXI","params":{"from":20041015},"sharpe":0.601,"t":2.1,"n":3075}
+{"family":"rotation_skeptic","name":"other 2-factor EWZ","params":{"from":20041001},"sharpe":0.717,"t":2.51,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor VNQ","params":{"from":20041006},"sharpe":0.549,"t":1.92,"n":3082}
+{"family":"rotation_skeptic","name":"other 2-factor HYG","params":{"from":20070418},"sharpe":1.091,"t":3.4,"n":2446}
+{"family":"rotation_skeptic","name":"other 2-factor LQD","params":{"from":20041001},"sharpe":0.603,"t":2.11,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor GLD","params":{"from":20041126},"sharpe":0.637,"t":2.21,"n":3046}
+{"family":"rotation_skeptic","name":"other 2-factor DBC","params":{"from":20060213},"sharpe":0.616,"t":2.03,"n":2741}
+{"family":"rotation_skeptic","name":"other 2-factor XLF","params":{"from":20041001},"sharpe":0.501,"t":1.75,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLK","params":{"from":20041001},"sharpe":0.858,"t":3,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLE","params":{"from":20041001},"sharpe":0.719,"t":2.52,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLV","params":{"from":20041001},"sharpe":0.918,"t":3.21,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLI","params":{"from":20041001},"sharpe":0.849,"t":2.97,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLP","params":{"from":20041001},"sharpe":0.95,"t":3.32,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLY","params":{"from":20041001},"sharpe":0.78,"t":2.73,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLU","params":{"from":20041001},"sharpe":0.773,"t":2.7,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XLB","params":{"from":20041001},"sharpe":0.696,"t":2.43,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor SMH","params":{"from":20041001},"sharpe":0.554,"t":1.94,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor IBB","params":{"from":20041001},"sharpe":0.718,"t":2.51,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor GDX","params":{"from":20060530},"sharpe":0.19,"t":0.62,"n":2668}
+{"family":"rotation_skeptic","name":"other 2-factor AAPL","params":{"from":20041001},"sharpe":1.284,"t":4.49,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor MSFT","params":{"from":20041001},"sharpe":0.871,"t":3.05,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor JPM","params":{"from":20041001},"sharpe":0.551,"t":1.93,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor XOM","params":{"from":20041001},"sharpe":0.537,"t":1.88,"n":3085}
+{"family":"rotation_skeptic","name":"other 2-factor WMT","params":{"from":20041001},"sharpe":0.251,"t":0.88,"n":3085}
+{"family":"mix_skeptic","name":"rebuild mix_rp3_1x","params":{"hold":"drift"},"sharpe":0.767,"t":2.42,"n":2518}
+{"family":"mix_skeptic","name":"rebuild const mix_rp3_1x","params":{"hold":"const"},"sharpe":0.775,"t":2.45,"n":2518}
+{"family":"mix_skeptic","name":"rebuild mix_rp3_tv10_cap2","params":{"hold":"drift"},"sharpe":0.706,"t":2.23,"n":2518}
+{"family":"mix_skeptic","name":"rebuild const mix_rp3_tv10_cap2","params":{"hold":"const"},"sharpe":0.713,"t":2.25,"n":2518}
+{"family":"mix_skeptic","name":"rebuild mix_spy_tlt_invvol","params":{"hold":"drift"},"sharpe":0.94,"t":2.97,"n":2518}
+{"family":"mix_skeptic","name":"rebuild const mix_spy_tlt_invvol","params":{"hold":"const"},"sharpe":0.955,"t":3.02,"n":2518}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":19810601,"b":19891231},"sharpe":0.459,"t":1.35,"n":2172}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":19810601,"b":19891231},"sharpe":-0.134,"t":-0.39,"n":2172}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":19900101,"b":19991231},"sharpe":0.677,"t":2.15,"n":2528}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":19900101,"b":19991231},"sharpe":0.683,"t":2.16,"n":2528}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":19810601,"b":20001231},"sharpe":0.508,"t":2.25,"n":4952}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":19810601,"b":20001231},"sharpe":0.085,"t":0.38,"n":4952}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":20010101,"b":20081231},"sharpe":0.348,"t":0.98,"n":2011}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":20010101,"b":20081231},"sharpe":0.434,"t":1.23,"n":2011}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":20090101,"b":20161231},"sharpe":0.768,"t":2.17,"n":2014}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":20090101,"b":20161231},"sharpe":0.566,"t":1.6,"n":2014}
+{"family":"sk_intermarket","name":"curve_flatter250","params":{"sym":"VFINX","a":19810601,"b":20161231},"sharpe":0.541,"t":3.23,"n":8977}
+{"family":"sk_intermarket","name":"  tbill_higher_than_250d_ago","params":{"sym":"VFINX","a":19810601,"b":20161231},"sharpe":0.23,"t":1.37,"n":8977}
+{"family":"sk_intermarket","name":"semis SMH/SPY (real vote)","params":{"sym":"SPY","a":20010901,"b":20161231},"sharpe":0.72,"t":2.82,"n":3856}
+{"family":"sk_intermarket","name":"semis proxy 4 chip stocks","params":{"sym":"SPY","a":20010901,"b":20161231},"sharpe":0.51,"t":2,"n":3856}
+{"family":"sk_intermarket","name":"semis proxy 4 chip stocks","params":{"sym":"VFINX","a":19860101,"b":19921231},"sharpe":0.355,"t":0.94,"n":1771}
+{"family":"sk_intermarket","name":"semis proxy 4 chip stocks","params":{"sym":"VFINX","a":19930101,"b":20001231},"sharpe":0.749,"t":2.12,"n":2020}
+{"family":"sk_intermarket","name":"semis proxy 4 chip stocks","params":{"sym":"VFINX","a":19860101,"b":20001231},"sharpe":0.551,"t":2.14,"n":3791}
+{"family":"sk_intermarket","name":"semis proxy 4 chip stocks","params":{"sym":"VFINX","a":19860101,"b":20161231},"sharpe":0.454,"t":2.53,"n":7816}
+{"family":"sk_intermarket","name":"NDX/SPX above 200d","params":{"sym":"VFINX","a":19870101,"b":20001231},"sharpe":0.519,"t":1.94,"n":3538}
+{"family":"sk_intermarket","name":"NDX/SPX above 200d","params":{"sym":"SPY","a":20010901,"b":20161231},"sharpe":0.453,"t":1.77,"n":3856}
+{"family":"sk_intermarket","name":"curve+chip proxy /2","params":{"sym":"VFINX","a":19860101,"b":19921231},"sharpe":0.531,"t":1.41,"n":1771}
+{"family":"sk_intermarket","name":"curve+chip proxy /2","params":{"sym":"VFINX","a":19930101,"b":20001231},"sharpe":0.843,"t":2.39,"n":2020}
+{"family":"sk_intermarket","name":"curve+chip proxy /2","params":{"sym":"VFINX","a":19860101,"b":20001231},"sharpe":0.709,"t":2.75,"n":3791}
+{"family":"sk_intermarket","name":"curve+chip proxy /2","params":{"sym":"SPY","a":20010901,"b":20161231},"sharpe":0.758,"t":2.97,"n":3856}
+{"family":"sk_intermarket","name":"curve+real semis /2","params":{"sym":"SPY","a":20010901,"b":20161231},"sharpe":0.863,"t":3.38,"n":3856}
+{"family":"rotation_skeptic","name":"FINAL sk_breadth_gate_SPY_IEF","params":{"from":20041001},"sharpe":0.852,"t":2.98,"n":3085}
+{"family":"rotation_skeptic","name":"FINAL static_SPY42_IEF37","params":{"from":20041001},"sharpe":0.651,"t":2.28,"n":3085}
+{"family":"rotation_skeptic","name":"FINAL static_60_40_SPY_IEF","params":{"from":20041001},"sharpe":0.598,"t":2.09,"n":3085}
+{"family":"rotation_skeptic","name":"FINAL sk_rebuild_top1","params":{"from":20041001},"sharpe":0.765,"t":2.68,"n":3085}
+{"family":"rotation_skeptic","name":"FINAL sk_rebuild_SPY_cash","params":{"from":20041001},"sharpe":0.54,"t":1.89,"n":3085}
+{"family":"mix_skeptic","name":"mix_rp3_1x costs","params":{"cm":1},"sharpe":0.767,"t":2.42,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_1x costs","params":{"cm":2},"sharpe":0.757,"t":2.39,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_1x costs","params":{"cm":3},"sharpe":0.748,"t":2.36,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_1x delay","params":{"k":1},"sharpe":0.795,"t":2.51,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_1x delay","params":{"k":2},"sharpe":0.808,"t":2.55,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_tv10_cap2 costs","params":{"cm":1},"sharpe":0.706,"t":2.23,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_tv10_cap2 costs","params":{"cm":2},"sharpe":0.694,"t":2.19,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_tv10_cap2 costs","params":{"cm":3},"sharpe":0.682,"t":2.16,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_tv10_cap2 delay","params":{"k":1},"sharpe":0.744,"t":2.35,"n":2518}
+{"family":"mix_skeptic","name":"mix_rp3_tv10_cap2 delay","params":{"k":2},"sharpe":0.735,"t":2.32,"n":2518}
+{"family":"mix_skeptic","name":"mix_allweather_fixed costs","params":{"cm":1},"sharpe":0.783,"t":2.47,"n":2518}
+{"family":"mix_skeptic","name":"mix_allweather_fixed costs","params":{"cm":2},"sharpe":0.776,"t":2.45,"n":2518}
+{"family":"mix_skeptic","name":"mix_allweather_fixed costs","params":{"cm":3},"sharpe":0.768,"t":2.43,"n":2518}
+{"family":"mix_skeptic","name":"mix_allweather_fixed delay","params":{"k":1},"sharpe":0.8,"t":2.53,"n":2518}
+{"family":"mix_skeptic","name":"mix_allweather_fixed delay","params":{"k":2},"sharpe":0.82,"t":2.59,"n":2518}
+{"family":"mix_skeptic","name":"mix_spy_tlt_invvol costs","params":{"cm":1},"sharpe":0.94,"t":2.97,"n":2518}
+{"family":"mix_skeptic","name":"mix_spy_tlt_invvol costs","params":{"cm":2},"sharpe":0.932,"t":2.95,"n":2518}
+{"family":"mix_skeptic","name":"mix_spy_tlt_invvol costs","params":{"cm":3},"sharpe":0.924,"t":2.92,"n":2518}
+{"family":"mix_skeptic","name":"mix_spy_tlt_invvol delay","params":{"k":1},"sharpe":0.957,"t":3.03,"n":2518}
+{"family":"mix_skeptic","name":"mix_spy_tlt_invvol delay","params":{"k":2},"sharpe":0.971,"t":3.07,"n":2518}
+{"family":"mix_skeptic","name":"long invvol VFINX+VUSTX (mine)","params":{"from":19870101},"sharpe":0.761,"t":4.17,"n":7563}
+{"family":"mix_skeptic","name":"long their rp3 long twin","params":{"from":19870101},"sharpe":0.715,"t":3.92,"n":7563}
+{"family":"mix_skeptic","name":"long their rp3 tv10 long twin","params":{"from":19870101},"sharpe":0.699,"t":3.83,"n":7563}
+{"family":"mix_skeptic","name":"long their allweather long twin","params":{"from":19870101},"sharpe":0.667,"t":3.65,"n":7563}
+{"family":"mix_skeptic","name":"long fixed at average invvol shares","params":{"from":19870101},"sharpe":0.672,"t":3.68,"n":7563}
+{"family":"sk_intermarket","name":"gold base","params":{"sym":"GLD","from":20041119},"sharpe":0.734,"t":2.55,"n":3050}
+{"family":"sk_intermarket","name":"gold costs x2","params":{"sym":"GLD","from":20041119,"costMult":2},"sharpe":0.71,"t":2.47,"n":3050}
+{"family":"sk_intermarket","name":"gold costs x3","params":{"sym":"GLD","from":20041119,"costMult":3},"sharpe":0.685,"t":2.38,"n":3050}
+{"family":"sk_intermarket","name":"gold delay 1","params":{"sym":"GLD","from":20041119},"sharpe":0.6,"t":2.09,"n":3050}
+{"family":"sk_intermarket","name":"gold delay 2","params":{"sym":"GLD","from":20041119},"sharpe":0.555,"t":1.93,"n":3050}
+{"family":"sk_intermarket","name":"gold delay 3","params":{"sym":"GLD","from":20041119},"sharpe":0.464,"t":1.61,"n":3050}
+{"family":"sk_intermarket","name":"gold delay 5","params":{"sym":"GLD","from":20041119},"sharpe":0.485,"t":1.69,"n":3050}
+{"family":"sk_intermarket","name":"gold delay 10","params":{"sym":"GLD","from":20041119},"sharpe":0.397,"t":1.38,"n":3050}
+{"family":"sk_intermarket","name":"gold fill next close","params":{"sym":"GLD","from":20041119,"lag":"close"},"sharpe":0.657,"t":2.29,"n":3050}
+{"family":"sk_intermarket","name":"gold period","params":{"sym":"GLD","from":20041119,"to":20081231},"sharpe":1.097,"t":2.22,"n":1036}
+{"family":"sk_intermarket","name":"gold period","params":{"sym":"GLD","from":20090101,"to":20121231},"sharpe":0.795,"t":1.59,"n":1006}
+{"family":"sk_intermarket","name":"gold period","params":{"sym":"GLD","from":20130101,"to":20161231},"sharpe":0.159,"t":0.32,"n":1008}
+{"family":"sk_intermarket","name":"gold period","params":{"sym":"GLD","from":20041119,"to":20101231},"sharpe":1.17,"t":2.89,"n":1540}
+{"family":"sk_intermarket","name":"gold period","params":{"sym":"GLD","from":20110101,"to":20161231},"sharpe":0.223,"t":0.55,"n":1510}
+{"family":"sk_intermarket","name":"gold nb 40/80/120","params":{"sym":"GLD","from":20041119},"sharpe":0.544,"t":1.89,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 40/100/160","params":{"sym":"GLD","from":20041119},"sharpe":0.516,"t":1.8,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 60/120/180","params":{"sym":"GLD","from":20041119},"sharpe":0.734,"t":2.55,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 80/140/200","params":{"sym":"GLD","from":20041119},"sharpe":0.482,"t":1.68,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 90/150/210","params":{"sym":"GLD","from":20041119},"sharpe":0.446,"t":1.55,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 60/120/250","params":{"sym":"GLD","from":20041119},"sharpe":0.623,"t":2.17,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 120/180/250","params":{"sym":"GLD","from":20041119},"sharpe":0.57,"t":1.98,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 20/60/120","params":{"sym":"GLD","from":20041119},"sharpe":0.617,"t":2.15,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 100/200/300","params":{"sym":"GLD","from":20041119},"sharpe":0.489,"t":1.7,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 60","params":{"sym":"GLD","from":20041119},"sharpe":0.669,"t":2.33,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 120","params":{"sym":"GLD","from":20041119},"sharpe":0.81,"t":2.82,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 180","params":{"sym":"GLD","from":20041119},"sharpe":0.554,"t":1.93,"n":3050}
+{"family":"sk_intermarket","name":"gold nb 250","params":{"sym":"GLD","from":20041119},"sharpe":0.274,"t":0.95,"n":3050}
+{"family":"sk_intermarket","name":"gold rule on FSAGX","params":{"sym":"FSAGX","from":19860601,"to":19991231},"sharpe":0.459,"t":1.7,"n":3435}
+{"family":"sk_intermarket","name":"gold rule on FSAGX","params":{"sym":"FSAGX","from":20000101,"to":20071231},"sharpe":0.672,"t":1.9,"n":2010}
+{"family":"sk_intermarket","name":"gold rule on FSAGX","params":{"sym":"FSAGX","from":20080101,"to":20161231},"sharpe":0.492,"t":1.48,"n":2267}
+{"family":"sk_intermarket","name":"gold rule on FSAGX","params":{"sym":"FSAGX","from":19860601,"to":20161231},"sharpe":0.501,"t":2.77,"n":7712}
+{"family":"sk_intermarket","name":"gold rule on FSAGX delay 1","params":{"sym":"FSAGX","from":19860601},"sharpe":0.466,"t":2.58,"n":7712}
+{"family":"sk_intermarket","name":"gold rule on FSAGX delay 2","params":{"sym":"FSAGX","from":19860601},"sharpe":0.44,"t":2.43,"n":7712}
+{"family":"sk_intermarket","name":"dbc base","params":{"sym":"DBC","from":20060207},"sharpe":0.531,"t":1.75,"n":2745}
+{"family":"sk_intermarket","name":"dbc costs x2","params":{"sym":"DBC","from":20060207,"costMult":2},"sharpe":0.52,"t":1.72,"n":2745}
+{"family":"sk_intermarket","name":"dbc costs x3","params":{"sym":"DBC","from":20060207,"costMult":3},"sharpe":0.509,"t":1.68,"n":2745}
+{"family":"sk_intermarket","name":"dbc delay 1","params":{"sym":"DBC","from":20060207},"sharpe":0.541,"t":1.79,"n":2745}
+{"family":"sk_intermarket","name":"dbc delay 2","params":{"sym":"DBC","from":20060207},"sharpe":0.524,"t":1.73,"n":2745}
+{"family":"sk_intermarket","name":"dbc delay 5","params":{"sym":"DBC","from":20060207},"sharpe":0.401,"t":1.32,"n":2745}
+{"family":"sk_intermarket","name":"dbc delay 10","params":{"sym":"DBC","from":20060207},"sharpe":0.486,"t":1.6,"n":2745}
+{"family":"sk_intermarket","name":"dbc period","params":{"sym":"DBC","from":20060207,"to":20091231},"sharpe":0.828,"t":1.64,"n":983}
+{"family":"sk_intermarket","name":"dbc period","params":{"sym":"DBC","from":20100101,"to":20131231},"sharpe":0.136,"t":0.27,"n":1006}
+{"family":"sk_intermarket","name":"dbc period","params":{"sym":"DBC","from":20140101,"to":20161231},"sharpe":0.548,"t":0.95,"n":756}
+{"family":"sk_intermarket","name":"dbc period","params":{"sym":"DBC","from":20060207,"to":20081231},"sharpe":0.836,"t":1.42,"n":731}
+{"family":"sk_intermarket","name":"dbc period","params":{"sym":"DBC","from":20090101,"to":20161231},"sharpe":0.377,"t":1.07,"n":2014}
+{"family":"sk_intermarket","name":"dbc nb 50","params":{"sym":"DBC","from":20060207},"sharpe":0.084,"t":0.28,"n":2745}
+{"family":"sk_intermarket","name":"dbc nb 100","params":{"sym":"DBC","from":20060207},"sharpe":0.459,"t":1.52,"n":2745}
+{"family":"sk_intermarket","name":"dbc nb 150","params":{"sym":"DBC","from":20060207},"sharpe":0.577,"t":1.9,"n":2745}
+{"family":"sk_intermarket","name":"dbc nb 200","params":{"sym":"DBC","from":20060207},"sharpe":0.531,"t":1.75,"n":2745}
+{"family":"sk_intermarket","name":"dbc nb 250","params":{"sym":"DBC","from":20060207},"sharpe":0.502,"t":1.66,"n":2745}
+{"family":"sk_intermarket","name":"dbc nb 300","params":{"sym":"DBC","from":20060207},"sharpe":0.409,"t":1.35,"n":2745}
+{"family":"sk_intermarket","name":"dollar rule on PCRIX","params":{"sym":"PCRIX","from":20020701,"to":20051231},"sharpe":0.902,"t":1.69,"n":884}
+{"family":"sk_intermarket","name":"dollar rule on PCRIX","params":{"sym":"PCRIX","from":20060101,"to":20161231},"sharpe":0.48,"t":1.59,"n":2769}
+{"family":"sk_intermarket","name":"dollar rule on PCRIX","params":{"sym":"PCRIX","from":20020701,"to":20161231},"sharpe":0.59,"t":2.25,"n":3653}
+{"family":"mix_skeptic_null","name":"month shuffle median","params":{"reps":400},"sharpe":0.619}
+{"family":"mix_skeptic_null","name":"random budgets median","params":{"reps":300},"sharpe":0.502}
+{"family":"sk_intermarket_null","name":"best3_of_3","params":{"REP":300,"p95":1.4754740299152969},"sharpe":0.2708242505733174,"t":-0.4008855323570584,"n":3856}
+{"family":"sk_intermarket_null","name":"best3_of_10","params":{"REP":300,"p95":2.9383473905850384},"sharpe":0.5325412241734019,"t":1.6647386091694663,"n":3856}
+{"family":"sk_intermarket_null","name":"best3_of_30","params":{"REP":200,"p95":3.5234163006942585},"sharpe":0.7051776999050777,"t":2.5694521539932733,"n":3856}
+{"family":"sk_intermarket_null","name":"best3_of_60","params":{"REP":200,"p95":3.8590142199630244},"sharpe":0.8019829356314035,"t":3.0739008358758007,"n":3856}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":100,"cgLb":120},"sharpe":0.654,"t":2.52,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":100,"cgLb":180},"sharpe":0.641,"t":2.47,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":100,"cgLb":250},"sharpe":0.71,"t":2.74,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":100,"cgLb":375},"sharpe":0.675,"t":2.6,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":150,"cgLb":120},"sharpe":0.744,"t":2.87,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":150,"cgLb":180},"sharpe":0.734,"t":2.83,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":150,"cgLb":250},"sharpe":0.811,"t":3.12,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":150,"cgLb":375},"sharpe":0.768,"t":2.96,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":200,"cgLb":120},"sharpe":0.77,"t":2.97,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":200,"cgLb":180},"sharpe":0.756,"t":2.91,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":200,"cgLb":250},"sharpe":0.839,"t":3.23,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":200,"cgLb":375},"sharpe":0.796,"t":3.07,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":250,"cgLb":120},"sharpe":0.787,"t":3.03,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":250,"cgLb":180},"sharpe":0.766,"t":2.95,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":250,"cgLb":250},"sharpe":0.844,"t":3.25,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":120,"semiAvg":250,"cgLb":375},"sharpe":0.809,"t":3.11,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":100,"cgLb":120},"sharpe":0.683,"t":2.63,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":100,"cgLb":180},"sharpe":0.689,"t":2.65,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":100,"cgLb":250},"sharpe":0.748,"t":2.88,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":100,"cgLb":375},"sharpe":0.706,"t":2.72,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":150,"cgLb":120},"sharpe":0.78,"t":3,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":150,"cgLb":180},"sharpe":0.793,"t":3.05,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":150,"cgLb":250},"sharpe":0.858,"t":3.3,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":150,"cgLb":375},"sharpe":0.806,"t":3.11,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":200,"cgLb":120},"sharpe":0.813,"t":3.13,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":200,"cgLb":180},"sharpe":0.823,"t":3.17,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":200,"cgLb":250},"sharpe":0.894,"t":3.44,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":200,"cgLb":375},"sharpe":0.842,"t":3.24,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":250,"cgLb":120},"sharpe":0.836,"t":3.22,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":250,"cgLb":180},"sharpe":0.839,"t":3.23,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":250,"cgLb":250},"sharpe":0.905,"t":3.48,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":180,"semiAvg":250,"cgLb":375},"sharpe":0.861,"t":3.32,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":100,"cgLb":120},"sharpe":0.753,"t":2.9,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":100,"cgLb":180},"sharpe":0.76,"t":2.93,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":100,"cgLb":250},"sharpe":0.826,"t":3.18,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":100,"cgLb":375},"sharpe":0.782,"t":3.01,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":150,"cgLb":120},"sharpe":0.844,"t":3.25,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":150,"cgLb":180},"sharpe":0.857,"t":3.3,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":150,"cgLb":250},"sharpe":0.931,"t":3.58,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":150,"cgLb":375},"sharpe":0.877,"t":3.38,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":200,"cgLb":120},"sharpe":0.874,"t":3.37,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":200,"cgLb":180},"sharpe":0.884,"t":3.41,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":200,"cgLb":250},"sharpe":0.965,"t":3.71,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":200,"cgLb":375},"sharpe":0.91,"t":3.5,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":250,"cgLb":120},"sharpe":0.899,"t":3.46,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":250,"cgLb":180},"sharpe":0.902,"t":3.47,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":250,"cgLb":250},"sharpe":0.977,"t":3.76,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":250,"semiAvg":250,"cgLb":375},"sharpe":0.93,"t":3.58,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":100,"cgLb":120},"sharpe":0.71,"t":2.73,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":100,"cgLb":180},"sharpe":0.711,"t":2.74,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":100,"cgLb":250},"sharpe":0.782,"t":3.01,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":100,"cgLb":375},"sharpe":0.744,"t":2.87,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":150,"cgLb":120},"sharpe":0.805,"t":3.1,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":150,"cgLb":180},"sharpe":0.812,"t":3.13,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":150,"cgLb":250},"sharpe":0.891,"t":3.43,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":150,"cgLb":375},"sharpe":0.844,"t":3.25,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":200,"cgLb":120},"sharpe":0.835,"t":3.22,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":200,"cgLb":180},"sharpe":0.839,"t":3.23,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":200,"cgLb":250},"sharpe":0.924,"t":3.56,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":200,"cgLb":375},"sharpe":0.878,"t":3.38,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":250,"cgLb":120},"sharpe":0.858,"t":3.3,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":250,"cgLb":180},"sharpe":0.854,"t":3.29,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":250,"cgLb":250},"sharpe":0.933,"t":3.59,"n":3737}
+{"family":"sk_intermarket","name":"3vote_nb","params":{"curveLb":375,"semiAvg":250,"cgLb":375},"sharpe":0.896,"t":3.45,"n":3737}
+{"family":"sk_intermarket","name":"3vote_rawratio","params":{},"sharpe":0.92,"t":3.6,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"SPY"},"sharpe":0.919,"t":3.6,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"QQQ"},"sharpe":0.761,"t":2.98,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"IWM"},"sharpe":0.881,"t":3.45,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"DIA"},"sharpe":0.971,"t":3.8,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"MDY"},"sharpe":1.001,"t":3.92,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"EFA"},"sharpe":0.741,"t":2.9,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"EEM"},"sharpe":0.804,"t":2.98,"n":3453}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"EWJ"},"sharpe":0.602,"t":2.36,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"VGK"},"sharpe":0.576,"t":1.98,"n":2973}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLK"},"sharpe":0.697,"t":2.73,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLF"},"sharpe":0.774,"t":3.03,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLI"},"sharpe":0.904,"t":3.54,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLY"},"sharpe":0.874,"t":3.42,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLP"},"sharpe":0.935,"t":3.66,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLV"},"sharpe":0.918,"t":3.59,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLE"},"sharpe":0.764,"t":2.99,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"XLU"},"sharpe":0.892,"t":3.49,"n":3856}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"VNQ"},"sharpe":0.868,"t":3.04,"n":3085}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"HYG"},"sharpe":1.017,"t":3.17,"n":2449}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"TLT"},"sharpe":0.154,"t":0.58,"n":3631}
+{"family":"sk_intermarket","name":"3vote_other","params":{"s":"GLD"},"sharpe":0.279,"t":0.97,"n":3049}
+{"family":"sk_calendar","name":"fomc costx1","params":{"cm":1},"sharpe":0.658,"t":3.15,"n":5792}
+{"family":"sk_calendar","name":"fomc costx2","params":{"cm":2},"sharpe":0.56,"t":2.68,"n":5792}
+{"family":"sk_calendar","name":"fomc costx3","params":{"cm":3},"sharpe":0.462,"t":2.21,"n":5792}
+{"family":"sk_calendar","name":"fomc costx5","params":{"cm":5},"sharpe":0.265,"t":1.27,"n":5792}
+{"family":"sk_calendar","name":"fomc delay -2","params":{"k":-2},"sharpe":-0.239,"t":-1.15,"n":5792}
+{"family":"sk_calendar","name":"fomc delay -1","params":{"k":-1},"sharpe":0.275,"t":1.32,"n":5792}
+{"family":"sk_calendar","name":"fomc delay 0","params":{"k":0},"sharpe":0.658,"t":3.15,"n":5792}
+{"family":"sk_calendar","name":"fomc delay 1","params":{"k":1},"sharpe":0.307,"t":1.47,"n":5792}
+{"family":"sk_calendar","name":"fomc delay 2","params":{"k":2},"sharpe":0.022,"t":0.11,"n":5792}
+{"family":"sk_calendar","name":"fomc delay 3","params":{"k":3},"sharpe":0.07,"t":0.34,"n":5792}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 40/80/120","params":{"sym":"FSAGX","from":19860601},"sharpe":0.427,"t":2.36,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 60/120/180","params":{"sym":"FSAGX","from":19860601},"sharpe":0.501,"t":2.77,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 80/140/200","params":{"sym":"FSAGX","from":19860601},"sharpe":0.432,"t":2.39,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 90/150/210","params":{"sym":"FSAGX","from":19860601},"sharpe":0.43,"t":2.38,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 120/180/250","params":{"sym":"FSAGX","from":19860601},"sharpe":0.411,"t":2.28,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 20","params":{"sym":"FSAGX","from":19860601},"sharpe":0.193,"t":1.07,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 60","params":{"sym":"FSAGX","from":19860601},"sharpe":0.466,"t":2.58,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 120","params":{"sym":"FSAGX","from":19860601},"sharpe":0.5,"t":2.76,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 180","params":{"sym":"FSAGX","from":19860601},"sharpe":0.424,"t":2.35,"n":7712}
+{"family":"sk_intermarket","name":"gold_fsagx_nb 250","params":{"sym":"FSAGX","from":19860601},"sharpe":0.252,"t":1.39,"n":7712}
+{"family":"sk_intermarket","name":"gold_gdx_nb 40/80/120","params":{"sym":"GDX","from":20060601},"sharpe":0.364,"t":1.18,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_nb 60/120/180","params":{"sym":"GDX","from":20060601},"sharpe":0.521,"t":1.69,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_nb 80/140/200","params":{"sym":"GDX","from":20060601},"sharpe":0.319,"t":1.04,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_nb 90/150/210","params":{"sym":"GDX","from":20060601},"sharpe":0.338,"t":1.1,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_nb 120/180/250","params":{"sym":"GDX","from":20060601},"sharpe":0.371,"t":1.21,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_delay1","params":{"sym":"GDX","from":20060601},"sharpe":0.49,"t":1.6,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_delay2","params":{"sym":"GDX","from":20060601},"sharpe":0.396,"t":1.29,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_delay5","params":{"sym":"GDX","from":20060601},"sharpe":0.304,"t":0.99,"n":2666}
+{"family":"sk_intermarket","name":"gold_gdx_delay10","params":{"sym":"GDX","from":20060601},"sharpe":0.228,"t":0.74,"n":2666}
+{"family":"sk_calendar_null","name":"random 8 Tue/Wed events a year, 2-session window, 600 draws","params":{"median":0.018,"p95":0.313,"max":0.557},"sharpe":0.018}
+{"family":"sk_calendar","name":"winter only","params":{},"sharpe":0.502,"t":2.41,"n":5792}
+{"family":"sk_calendar","name":"fomc only","params":{},"sharpe":0.658,"t":3.15,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc","params":{},"sharpe":0.596,"t":2.86,"n":5792}
+{"family":"sk_calendar","name":"fomc windows in May-Oct only","params":{},"sharpe":0.414,"t":1.98,"n":5792}
+{"family":"sk_calendar","name":"fomc windows in Nov-Apr only","params":{},"sharpe":0.518,"t":2.48,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc costx2","params":{},"sharpe":0.574,"t":2.75,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc costx3","params":{},"sharpe":0.552,"t":2.65,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc delay -1","params":{},"sharpe":0.506,"t":2.42,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc delay 1","params":{},"sharpe":0.527,"t":2.53,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc delay 2","params":{},"sharpe":0.449,"t":2.15,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc delay 5","params":{},"sharpe":0.324,"t":1.55,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc delay 10","params":{},"sharpe":0.405,"t":1.94,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 1","params":{"m0":1},"sharpe":0.282,"t":1.35,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 2","params":{"m0":2},"sharpe":0.354,"t":1.7,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 3","params":{"m0":3},"sharpe":0.277,"t":1.33,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 4","params":{"m0":4},"sharpe":0.123,"t":0.59,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 5","params":{"m0":5},"sharpe":0.107,"t":0.51,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 6","params":{"m0":6},"sharpe":0.196,"t":0.94,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 7","params":{"m0":7},"sharpe":0.307,"t":1.47,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 8","params":{"m0":8},"sharpe":0.249,"t":1.19,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 9","params":{"m0":9},"sharpe":0.312,"t":1.49,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 10","params":{"m0":10},"sharpe":0.448,"t":2.15,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 11","params":{"m0":11},"sharpe":0.502,"t":2.41,"n":5792}
+{"family":"sk_calendar","name":"6m window SPY start 12","params":{"m0":12},"sharpe":0.416,"t":1.99,"n":5792}
+{"family":"sk_calendar","name":"winter or fomc on QQQ","params":{},"sharpe":0.298,"t":1.26,"n":4482}
+{"family":"sk_calendar","name":"winter or fomc on IWM","params":{},"sharpe":0.54,"t":2.2,"n":4174}
+{"family":"sk_calendar","name":"winter or fomc on DIA","params":{},"sharpe":0.623,"t":2.71,"n":4768}
+{"family":"sk_calendar","name":"winter or fomc on MDY","params":{},"sharpe":0.726,"t":3.38,"n":5453}
+{"family":"sk_calendar","name":"winter or fomc on EFA","params":{},"sharpe":0.532,"t":2.08,"n":3859}
+{"family":"sk_calendar","name":"winter or fomc on EEM","params":{},"sharpe":0.514,"t":1.9,"n":3453}
+{"family":"sk_calendar","name":"winter or fomc on EWJ","params":{},"sharpe":0.301,"t":1.37,"n":5233}
+{"family":"sk_calendar","name":"winter or fomc on VGK","params":{},"sharpe":0.469,"t":1.61,"n":2973}
+{"family":"sk_calendar","name":"winter or fomc on XLF","params":{},"sharpe":0.291,"t":1.23,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLK","params":{},"sharpe":0.296,"t":1.25,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLE","params":{},"sharpe":0.607,"t":2.58,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLV","params":{},"sharpe":0.591,"t":2.51,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLP","params":{},"sharpe":0.278,"t":1.18,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLU","params":{},"sharpe":0.319,"t":1.35,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLY","params":{},"sharpe":0.643,"t":2.73,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLI","params":{},"sharpe":0.613,"t":2.6,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on XLB","params":{},"sharpe":0.66,"t":2.8,"n":4534}
+{"family":"sk_calendar","name":"winter or fomc on VNQ","params":{},"sharpe":0.44,"t":1.54,"n":3085}

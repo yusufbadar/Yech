@@ -4,9 +4,9 @@ There are three scripts:
 
 | Script | Use it on |
 |---|---|
-| `Yech_v3.pine` | Stocks and ETFs (NVDA, SPY, AAPL...), best on 1D |
-| `Yech_NQ.pine` | Nasdaq futures: NQ1! or MNQ1!, on 5m, 15m or 30m |
-| `Yech_Gann.pine` | Gann angles on any symbol, best on 1D |
+| `scripts/Yech_v3.pine` | Stocks and ETFs (NVDA, SPY, AAPL...), best on 1D |
+| `scripts/Yech_NQ.pine` | Nasdaq futures: NQ1! or MNQ1!, on 5m, 15m or 30m |
+| `scripts/Yech_Gann.pine` | Gann angles on any symbol, best on 1D |
 
 This page covers Yech v3 first. **Jump to "Yech NQ" further down for Nasdaq futures.** **"Yech Gann" is at the end.**
 
@@ -15,7 +15,7 @@ This page covers Yech v3 first. **Jump to "Yech NQ" further down for Nasdaq futu
 ## Put it on your chart (2 minutes)
 
 1. In TradingView, open **Pine Editor**, then choose **Create new > Strategy**.
-2. Select everything in the editor, delete it, and paste in all of `Yech_v3.pine`.
+2. Select everything in the editor, delete it, and paste in all of `scripts/Yech_v3.pine`.
 3. Click **Save**, give it a name, then click **Add to chart**.
 4. For a cleaner chart, double-click the name **Yech v3** at the top left of the chart, open **Style**, and untick **Quantity**.
 
@@ -137,7 +137,7 @@ You will get the symbol, price and stop when it buys, and a message when it sell
 ## Put it on your chart
 
 1. Open **NQ1!** (or **MNQ1!**, the version ten times smaller) on a **5m, 15m or 30m** chart.
-2. Pine Editor > **Create new > Strategy**, paste in all of `Yech_NQ.pine`, **Save**, **Add to chart**.
+2. Pine Editor > **Create new > Strategy**, paste in all of `scripts/Yech_NQ.pine`, **Save**, **Add to chart**.
 3. At the bottom right of the chart click **TRD** and turn on **Adjusted for contract changes**. It then says **B-ADJ**. Without this, the report counts fake price jumps every three months when the contract changes.
 4. For a cleaner chart, double-click the name **Yech NQ**, open **Style**, and untick **Quantity**.
 
@@ -241,7 +241,7 @@ This is a research tool, not financial advice, and past results do not promise f
 ## Put it on your chart
 
 1. Open any symbol on a **1D** chart with normal candles.
-2. Pine Editor > **Create new > Strategy**, paste in all of `Yech_Gann.pine`, **Save**, **Add to chart**.
+2. Pine Editor > **Create new > Strategy**, paste in all of `scripts/Yech_Gann.pine`, **Save**, **Add to chart**.
 3. For a cleaner chart, double-click the name **Yech Gann**, open **Style**, and untick **Quantity**.
 
 It finds the swing, sets the angle scale and draws the fan by itself. There is nothing to set up.
