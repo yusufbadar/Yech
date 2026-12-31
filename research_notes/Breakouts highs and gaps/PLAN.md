@@ -140,3 +140,23 @@ No look at any US price after 2016-12-31. No orders, no keys. No files outside t
   Before 1997 ticks were 1/8 dollar and exact ties are common for honest reasons (20-30% of days), so the day rule thins the
   1994-1996 sample; check S1 (closes only) covers those years.
 - Days needed before a signal can fire: 250 bars of history for every signal (so all signals have the same start per symbol).
+
+## Addition 2, 2026-12-31, after the first full run of `search.js` (planned cells and luck check only)
+
+Recorded honestly, in the order things happened:
+- One setting was in the code of the first run but missing from the plan text: a signal day counts only if at least 5 group
+  members have a valid return that day (so the basket yardstick exists). It mainly removes ETF signals before about 2000.
+- The first run produced no winner in Part A and 7 winner cells in Part B, in three clusters:
+  K1 stocks, small down-gaps (0.5 to 2 volatilities), bought at the open and sold at the close;
+  K2 stocks, down-gaps of 3 volatilities or more, the day after (from that close);
+  K3 ETFs, up-gaps of 3 volatilities or more, open to close.
+  For these three clusters only, the section S2 checks are run, plus these additions decided now, before running them:
+  a. Sub-periods: each half split in two (2000-2003, 2004-2007, 2008-2012, 2013-2016) to see whether the effect is fading.
+  b. How concentrated: share of the effect coming from the 10 biggest signal days, and from each calendar year.
+  c. A tradeable version with my own daily simulator (needed because K1 trades at the open of the signal day and K2 at the
+     close of the signal day, which `yq.run` cannot do). The simulator is checked against `yq.run` on a next-open version
+     of K2 (they must agree). Costs and T-bill cash as in `yq.run`.
+  d. For K1 the "one bar late" test cannot be run inside the day on daily bars. The nearest thing, buying at that day's close,
+     is cell B3 and is reported as the late version. If K1 depends on the opening print it will be reported as
+     "not shown to be tradeable", whatever its t.
+- No new signal ideas are added. Cells counted so far: 1,048. The S2 checks are counted separately in RESULTS.md.
