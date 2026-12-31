@@ -161,3 +161,16 @@ No look at any bar after 2016-12-31. No new idea without a dated line appended b
 `RESULTS.md` that `run_all.sh` does not print.
 
 ## Appended later
+
+2026-12-31, after the code was written and before any price file existed on disk (the price host was still blocked):
+
+- The stock list in `universe.js` has 83 names, not 85. Nothing else changes.
+- Combinations are also compared with each of their own parts (the part fired on a bar, the combination did not). These
+  rows are shown but only the plain twins count for pass mark 2. `PWB>IFVG` gets `UP3` as its plain twin (missing above).
+- A signal that fires while its position is still open extends the position; that day is counted as an ordinary
+  close-to-close day, not as a new entry. This matters for DISC and PREM, which are states and are true for days in a row.
+- The code was checked two ways that need no market data: `selftest.js` (hand-made bars where each definition must fire on
+  a known bar) and `null_check.sh` (the whole grid and the peek test on made-up random-walk bars, where a sound pipeline
+  must find about nothing). Neither is a result about markets.
+- "Net per trade" pass mark 3 uses the grid cell itself; the neighbour, peek and backtest parts of mark 3 are checked by
+  hand for any cell that gets that far.
