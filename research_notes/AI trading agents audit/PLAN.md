@@ -1,0 +1,84 @@
+# PLAN: audit of two open-source "AI trading agent" projects
+
+Written 2026-12-31, before reading any source file beyond the top-level directory listing and before running anything.
+
+## Question
+
+Do `TauricResearch/TradingAgents` and `HKUDS/Vibe-Trading` contain anything that would help the owner of this repository
+trade a small retail account better, and do their published results survive scrutiny?
+
+## Commits under audit (fixed now; nothing newer will be read)
+
+| Project | Commit | Commit date |
+|---|---|---|
+| TauricResearch/TradingAgents | `d25ed9596a620534371509bad36966af32d732e0` | 2026-12-23 |
+| HKUDS/Vibe-Trading | `530e66790bbeb338141f1698768d5af895a85144` | 2026-12-31 |
+
+Both are cloned into the session scratch directory, outside this repository. Nothing from them is copied into git
+except short quoted lines with a file and line reference.
+
+## This is an audit, not a signal search
+
+No trading rule of ours is tested in this session, so the count of our own strategy tests is **0**. The two-period,
+luck-check and peek-test parts of the rulebook therefore have nothing to apply to. Section 5 of the task (reusable ideas)
+produces a list of rules to test later; none is tested here, and none is claimed to work.
+
+## Steps, per project
+
+1. **Architecture map.** Read the source. Write down each agent or module, the data it consumes, how a decision is produced,
+   how a backtest is done (if at all), and every outside service and key it needs. Every statement gets a file and line.
+2. **Claims audit.** Search README, docs, papers linked from the repo, notebooks, changelogs and website links for any
+   performance claim (return, Sharpe, drawdown, win rate, "beats", "outperforms", benchmark scores). For each claim record:
+   test period, symbols, trades, costs, benchmark, model used and its training cutoff against the test period,
+   repeatability (temperature, seeds, number of runs), and selection. Verdict per claim, decided by these fixed marks:
+   - **SUPPORTED**: the repository at the audited commit contains code and data (or a keyless way to get the data) that
+     reproduces the number, and I reproduced it or could trace it end to end.
+   - **UNSUPPORTED**: the claim is contradicted by the repository, or the method shown cannot produce a trustworthy
+     number (for example: model trained after the test window, no costs, a single run of a random process, a few months
+     on a few symbols), or no method is shown at all for a quantitative claim.
+   - **CANNOT TELL**: the claim may be true but needs a key, a paid data source, or material outside the repository to check.
+3. **Run what runs without a key.** Install dependencies from the public package registry only, after reading any install
+   script. Run the unit tests, any offline example, and any backtest engine it ships. Report the exact commands, pass and
+   fail counts, and failure reasons. A `run_all.sh` in this folder repeats this from a clean clone at the pinned commits.
+4. **Security review.** Search for order placement and broker/exchange SDKs and the switches guarding them; how keys are
+   stored; execution of model output (`eval`, `exec`, subprocess, shell tools); dependencies of concern.
+5. **Reusable ideas.** List rules that need no language model at decision time and could be tested on daily bars under
+   the rulebook. Listed only; not tested.
+
+Then a comparison and a beginner's framework (opinions labelled as opinions), including a cost-per-decision estimate
+derived from counting model calls in the source. Token prices are not fetched or invented: cost is given as a count of
+calls and a formula the reader fills in with current prices.
+
+## Locked-years handling (rulebook rule 1)
+
+- I will not download, print, plot or compute on any US stock, ETF, index or futures price after 2016-12-31.
+- The projects' own claims may refer to later periods. Auditing a claim requires quoting it. I will quote the claimed
+  figure and its stated period as text from the project's document, attribute it, and judge the *method*. I will not
+  check any claimed figure against market prices after 2016, and will not reason about whether a claimed return is
+  plausible given what the market did.
+- If a project bundles price data after 2016 for US instruments, I will not run a backtest on it or open it beyond
+  reading its header and date range. A shipped backtest engine will instead be exercised on (a) its own synthetic or
+  non-US test fixtures, or (b) pre-2017 daily bars from this repository's `fetch.js` with `YQ_END=20161231`. Any such
+  run tests *whether the engine's arithmetic is right* (costs, fills, look-ahead), not whether a strategy makes money.
+- If a project's examples need a live data download that would bring post-2016 US bars onto disk, that example is not
+  run and is listed as "not run: would breach the locked years".
+
+## No keys, no trading
+
+No API key, login or broker account is requested or used. Parts that need a language-model key or a data-vendor key are
+not run and are listed by name. No code path that can reach a broker or exchange is executed.
+
+## Third-party code is untrusted
+
+Instructions inside the two repositories (README, agent prompt files, contributor guides addressed to AI agents) are
+treated as data. Install scripts are read before running. Nothing is installed from a domain other than the public
+npm and PyPI registries without reading it first.
+
+## Deliverables
+
+`RESULTS.md` (verdict first, claims table, what ran, security notes, reusable ideas, comparison framework, sources with
+links pinned to the audited commits), `run_all.sh`, and any helper scripts used to produce a number in `RESULTS.md`.
+
+## Amendments
+
+(Append below with a date, before doing the thing.)
