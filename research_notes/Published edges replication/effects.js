@@ -185,6 +185,8 @@ add({ id: 24, name: 'One-month reversal', fam: 'J stock reversal', level: 'stock
 add({ id: 25, name: 'One-week reversal', fam: 'J stock reversal', level: 'stocks', pub: 1990, cite: 'Lehmann 1990', kind: 'BUY', mkt: 'stock list',
   p: { d: 5, frac: 0.2 }, nb: [['bottom third', { d: 5, frac: 1 / 3 }], ['3-day return', { d: 3, frac: 0.2 }]],
   build: p => xsec({ rebal: wEnd, score: (a, t) => -r(a, t, p.d), frac: p.frac }) });
+// the same rule on any list of stocks (used by frozen.js for the 40-name version)
+const weeklyReversal = syms => xsec({ syms, rebal: wEnd, score: (a, t) => -r(a, t, 5), frac: 0.2 });
 add({ id: 26, name: '52-week high', fam: 'G relative momentum', level: 'stocks', pub: 2004, cite: 'George & Hwang 2004', kind: 'BUY', mkt: 'stock list',
   p: { frac: 0.3, cohorts: 6 }, nb: [['top 20%', { frac: 0.2, cohorts: 6 }], ['1-month hold', { frac: 0.3, cohorts: 1 }]],
   build: p => xsec({ rebal: mEnd, score: (a, t) => { if (t < 251 || !(a.x[t - 251] > 0)) return NaN; let m = 0; for (let i = t - 251; i <= t; i++) if (a.x[i] > m) m = a.x[i]; return a.x[t] / m; }, frac: p.frac, cohorts: p.cohorts }) });
@@ -211,4 +213,4 @@ add({ id: 30, name: 'Own-month seasonality', fam: 'M stock seasonality', level: 
     return xsec({ rebal: mEnd, score: (a, t) => { const j = pos[t]; if (j < 12 * p.yrs) return NaN; let s = 0; for (let k = 1; k <= p.yrs; k++) { const e = me[j + 1 - 12 * k], b = me[j - 12 * k]; if (!(a.x[b] > 0) || !(a.x[e] > 0)) return NaN; s += a.x[e] / a.x[b] - 1; } return s / p.yrs; }, frac: 0.2 }); } });
 
 E.sort((a, b) => a.id - b.id);
-module.exports = { E, STOCKS, holidayClosures, holidayMasks, FOMC };
+module.exports = { E, STOCKS, holidayClosures, holidayMasks, FOMC, weeklyReversal };

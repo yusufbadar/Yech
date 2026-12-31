@@ -22,11 +22,11 @@
 | 20 | Three down days | Connors & Sen 2004 (unverified) | index | 1993-2003: +7.43 (t 2.6) | 2005-2016: +2.03 (t 0.7) | +2.93 / +1.20 | 0 of 5 | 68% | FADED |
 | 21 | VIX stretch | Connors & Alvarez 2008 (unverified) | index | 1993-2007: +3.26 (t 2.3) | 2009-2016: +1.42 (t 0.7) | +0.74 / +2.12 | 0 of 5 | 50% | FADED |
 | 22 | Close position in the day's range | practitioner sources about 2012-13 (unverified) | index | 1993-2012: +5.46 (t 2.7) | 2014-2016: +2.49 (t 0.7) | -2.66 / +7.63 | 0 of 5 | 43% | TOO FEW YEARS |
-| 23 | Stock momentum 12-1 | Jegadeesh & Titman 1993 | stock list, survivors | 1973-1992: +8.11 (t 3.4) | 1994-2016: +5.08 (t 1.9) | +7.71 / +2.45 | 1 of 5 | 36% | FADED |
-| 24 | One-month reversal | Jegadeesh 1990 | stock list, survivors | 1972-1989: +4.43 (t 1.7) | 1991-2016: -0.04 (t -0.0) | +2.34 / -2.41 | 0 of 5 | 83% | DEAD |
-| 25 | One-week reversal | Lehmann 1990 | stock list, survivors | 1972-1989: +18.13 (t 7.0) | 1991-2016: +10.54 (t 4.2) | +16.39 / +4.69 | 0 of 5 | 35% | ALIVE strong |
-| 26 | 52-week high | George & Hwang 2004 | stock list, survivors | 1973-2003: -1.61 (t -1.5) | 2005-2016: -3.07 (t -1.7) | -4.79 / -1.35 | 0 of 5 | n/a | DEAD |
-| 27 | Low volatility (alpha) | Blitz & van Vliet 2007 | stock list, survivors | 1975-2006: -0.91 (t -0.6) | 2008-2016: +0.28 (t 0.1) | +1.23 / -2.59 | 0 of 5 | n/a | FADED |
-| 28 | Lottery stocks (stay out) (alpha) | Bali, Cakici & Whitelaw 2011 | stock list, survivors | 1972-2010: -1.09 (t -2.0) | 2012-2016: -1.87 (t -2.1) | -1.30 / -2.18 | 0 of 5 | n/a | TOO FEW YEARS |
-| 29 | High-volume return premium | Gervais, Kaniel & Mingelgrin 2001 | stock list, survivors | 1972-2000: +0.45 (t 0.5) | 2002-2016: -0.23 (t -0.2) | +2.59 / -3.05 | 0 of 5 | 34% | DEAD |
-| 30 | Own-month seasonality | Heston & Sadka 2008 | stock list, survivors | 1977-2007: +5.39 (t 2.9) | 2009-2016: +1.42 (t 0.5) | -0.64 / +3.47 | 0 of 5 | 62% | FADED |
+| 23 | Stock momentum 12-1 | Jegadeesh & Titman 1993 | stock list, survivors | 1973-1992: +8.34 (t 3.5) | 1994-2016: +5.18 (t 1.9) | +7.67 / +2.68 | 1 of 5 | 37% | FADED |
+| 24 | One-month reversal | Jegadeesh 1990 | stock list, survivors | 1972-1989: +3.51 (t 1.4) | 1991-2016: -0.26 (t -0.1) | +1.65 / -2.17 | 0 of 5 | 85% | DEAD |
+| 25 | One-week reversal | Lehmann 1990 | stock list, survivors | 1972-1989: +19.39 (t 7.6) | 1991-2016: +9.50 (t 3.8) | +16.39 / +2.61 | 0 of 5 | 43% | ALIVE strong |
+| 26 | 52-week high | George & Hwang 2004 | stock list, survivors | 1973-2003: -1.54 (t -1.5) | 2005-2016: -2.91 (t -1.6) | -4.38 / -1.45 | 0 of 5 | n/a | DEAD |
+| 27 | Low volatility (alpha) | Blitz & van Vliet 2007 | stock list, survivors | 1975-2006: -0.88 (t -0.6) | 2008-2016: +0.37 (t 0.1) | +1.37 / -2.57 | 0 of 5 | n/a | FADED |
+| 28 | Lottery stocks (stay out) (alpha) | Bali, Cakici & Whitelaw 2011 | stock list, survivors | 1972-2010: -1.03 (t -1.9) | 2012-2016: -2.08 (t -2.3) | -1.75 / -2.10 | 0 of 5 | n/a | TOO FEW YEARS |
+| 29 | High-volume return premium | Gervais, Kaniel & Mingelgrin 2001 | stock list, survivors | 1972-2000: +0.26 (t 0.3) | 2002-2016: -0.51 (t -0.5) | +2.19 / -3.22 | 0 of 5 | 44% | DEAD |
+| 30 | Own-month seasonality | Heston & Sadka 2008 | stock list, survivors | 1977-2007: +4.84 (t 2.6) | 2009-2016: +0.77 (t 0.3) | -1.55 / +3.09 | 0 of 5 | 70% | FADED |

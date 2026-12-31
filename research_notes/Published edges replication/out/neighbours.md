@@ -74,28 +74,36 @@
 | 22 | | neighbour: < 0.1 | +5.04 (3.0) | +0.92 (0.3) |
 | 22 | | neighbour: < 0.3 | +4.60 (2.2) | -0.73 (-0.2) |
 | 22 | | diagnostic: bought at the signal's own close (counts as a peek here) | +4.50 (2.3) | +1.08 (0.3) |
-| 23 | Stock momentum 12-1 | **as published** | +8.11 (3.4) | +5.08 (1.9) |
-| 23 | | neighbour: 126-21 days | +1.31 (0.6) | +3.16 (1.2) |
-| 23 | | neighbour: top third | +5.17 (3.3) | +2.81 (1.5) |
-| 24 | One-month reversal | **as published** | +4.43 (1.7) | -0.04 (-0.0) |
-| 24 | | neighbour: bottom third | +3.31 (2.0) | +0.10 (0.1) |
-| 24 | | neighbour: 10-day return | +5.03 (2.0) | +2.14 (0.9) |
-| 25 | One-week reversal | **as published** | +18.13 (7.0) | +10.54 (4.2) |
-| 25 | | neighbour: bottom third | +12.45 (7.3) | +7.43 (4.4) |
-| 25 | | neighbour: 3-day return | +15.68 (6.1) | +11.87 (4.7) |
-| 26 | 52-week high | **as published** | -1.61 (-1.5) | -3.07 (-1.7) |
-| 26 | | neighbour: top 20% | -1.73 (-1.4) | -3.36 (-1.7) |
-| 26 | | neighbour: 1-month hold | -2.73 (-1.9) | -3.49 (-1.5) |
-| 27 | Low volatility | **as published** | -0.91 (-0.6) | +0.28 (0.1) |
-| 27 | | neighbour: 252 daily returns | -2.20 (-1.6) | +1.70 (0.7) |
-| 27 | | neighbour: lowest third | -1.43 (-1.1) | +0.44 (0.2) |
-| 28 | Lottery stocks (stay out) | **as published** | -1.09 (-2.0) | -1.87 (-2.1) |
-| 28 | | neighbour: top tenth excluded | -1.13 (-2.9) | -1.57 (-2.4) |
-| 28 | | neighbour: average of the 5 largest gains | -1.27 (-2.2) | -2.21 (-2.3) |
-| 28 | | diagnostic: the excluded top quintile on its own | +3.17 (1.4) | +5.98 (1.7) |
-| 29 | High-volume return premium | **as published** | +0.45 (0.5) | -0.23 (-0.2) |
-| 29 | | neighbour: 10-session hold | -0.10 (-0.1) | -2.55 (-1.6) |
-| 29 | | neighbour: 50-session hold | +0.59 (1.2) | +0.11 (0.2) |
-| 30 | Own-month seasonality | **as published** | +5.39 (2.9) | +1.42 (0.5) |
-| 30 | | neighbour: previous 10 years | +9.91 (4.7) | +9.61 (3.5) |
-| 30 | | neighbour: last year only | +5.38 (2.9) | +0.00 (0.0) |
+| 23 | Stock momentum 12-1 | **as published** | +8.34 (3.5) | +5.18 (1.9) |
+| 23 | | neighbour: 126-21 days | +1.43 (0.6) | +2.47 (1.0) |
+| 23 | | neighbour: top third | +5.19 (3.3) | +2.87 (1.5) |
+| 23 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | +8.11 (3.4) | +5.08 (1.9) |
+| 24 | One-month reversal | **as published** | +3.51 (1.4) | -0.26 (-0.1) |
+| 24 | | neighbour: bottom third | +2.83 (1.7) | +0.70 (0.4) |
+| 24 | | neighbour: 10-day return | +4.26 (1.7) | +2.25 (0.9) |
+| 24 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | +4.43 (1.7) | -0.04 (-0.0) |
+| 25 | One-week reversal | **as published** | +19.39 (7.6) | +9.50 (3.8) |
+| 25 | | neighbour: bottom third | +12.91 (7.6) | +7.46 (4.5) |
+| 25 | | neighbour: 3-day return | +15.67 (6.2) | +10.68 (4.3) |
+| 25 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | +18.13 (7.0) | +10.54 (4.2) |
+| 26 | 52-week high | **as published** | -1.54 (-1.5) | -2.91 (-1.6) |
+| 26 | | neighbour: top 20% | -1.66 (-1.4) | -3.16 (-1.6) |
+| 26 | | neighbour: 1-month hold | -2.38 (-1.6) | -3.77 (-1.7) |
+| 26 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | -1.61 (-1.5) | -3.07 (-1.7) |
+| 27 | Low volatility | **as published** | -0.88 (-0.6) | +0.37 (0.1) |
+| 27 | | neighbour: 252 daily returns | -2.03 (-1.4) | +1.68 (0.7) |
+| 27 | | neighbour: lowest third | -1.36 (-1.1) | +0.58 (0.3) |
+| 27 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | -0.91 (-0.6) | +0.28 (0.1) |
+| 28 | Lottery stocks (stay out) | **as published** | -1.03 (-1.9) | -2.08 (-2.3) |
+| 28 | | neighbour: top tenth excluded | -1.06 (-2.7) | -1.56 (-2.4) |
+| 28 | | neighbour: average of the 5 largest gains | -1.23 (-2.1) | -2.21 (-2.3) |
+| 28 | | diagnostic: the excluded top quintile on its own | +2.97 (1.4) | +6.80 (1.9) |
+| 28 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | -1.09 (-2.0) | -1.87 (-2.1) |
+| 29 | High-volume return premium | **as published** | +0.26 (0.3) | -0.51 (-0.5) |
+| 29 | | neighbour: 10-session hold | -0.56 (-0.5) | -2.95 (-1.8) |
+| 29 | | neighbour: 50-session hold | +0.51 (1.1) | -0.04 (-0.1) |
+| 29 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | +0.45 (0.5) | -0.23 (-0.2) |
+| 30 | Own-month seasonality | **as published** | +4.84 (2.6) | +0.77 (0.3) |
+| 30 | | neighbour: previous 10 years | +9.30 (4.4) | +9.35 (3.4) |
+| 30 | | neighbour: last year only | +5.04 (2.7) | -0.34 (-0.1) |
+| 30 | | diagnostic: next open as first planned (flattered by false opens before about 2001) | +5.39 (2.9) | +1.42 (0.5) |

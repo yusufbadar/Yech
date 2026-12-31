@@ -236,3 +236,20 @@ already trade at the close.
 
 **Test count after this addition:** still 30 verdict tests and 62 neighbour settings; 8 extra diagnostic lines (next open for the
 stock rules).
+
+---
+
+## Addition 2, 2026-12-31, written after the second run and before the test it describes
+
+The second run gives one ALIVE verdict under the pass marks: #25 one-week reversal on the stock list (after publication,
+close-of-t+1 execution: +9.50% a year over the list average, t 3.8; but only +2.3% a year, t 0.6, in 2007-2016).
+By the plan it is the only rule that may be frozen. A frozen rule must be codable in TradingView Pine, and a Pine script can
+read at most 40 other symbols, while the list has about 75.
+
+**One extra reporting line, F1 (not a new verdict):** the identical rule on a 40-name list, namely the 40 stocks in
+`universe.js` with the earliest first bar in the data (ties broken by their order in `universe.js`). The choice is by date,
+never by performance. Same setting: bottom fifth by 5-day return at the last session of the week (8 names), bought at the
+close of the next session, held one week, against the equal-weighted 40.
+
+Also printed for the frozen rule, reporting only: its edge year by year. `run_locked.js` runs the frozen rule and F1 on any
+date range. Test count: 30 verdict tests, 62 neighbours, 7 ETF lines, 8 next-open diagnostics, 1 portability line (F1).

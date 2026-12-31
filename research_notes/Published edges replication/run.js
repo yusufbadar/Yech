@@ -105,6 +105,27 @@ const tot = judged.reduce((s, R) => s + R.luck.filter(x => x && x.alive).length,
 lk += `\nLuck average: ${n2(tot / SHIFTS.length)} ALIVE per run, against ${realAlive} real. Real t-values of 2 or more (AFTER window, net): ${judged.filter(R => metric(R.e, R.o.after.net).t >= 2).length}.\n`;
 fs.writeFileSync(path.join(OUT, 'luck.md'), lk);
 
+lk += '\nRules that came out ALIVE in a slid run: ' + (judged.flatMap(R => R.luck.filter(x => x && x.alive).map(x => `#${R.e.id} at slide ${x.K} (t ${n1(x.t)})`)).join('; ') || 'none') + '\n';
+fs.writeFileSync(path.join(OUT, 'luck.md'), lk);
+
+// ---------- frozen rule(s): windows, year by year
+{
+  const FR = require('./frozen.js'); let fz = '';
+  for (const r of FR.rules) {
+    const b = r.build(), win = [['before publication', L.START, 19891231], ['AFTER publication', 19910101, END], ['after, 1st half', 19910101, 20031231], ['after, 2nd half', 20040101, END], ['2007-2016', 20070101, END]];
+    fz += `### ${r.key}: ${r.name}\n\n| Window | Net edge over the list average, % a year (t) | Gross | At double cost | One bar late (t) | Alpha (t), beta | Rule: return, vol, Sharpe, worst drop | List average: return, vol, Sharpe, worst drop | Turnover a year |\n|---|---|---|---|---|---|---|---|---|\n`;
+    for (const [lab, a, z] of win) { const n = L.evaluate(b, a, z, { cm: 1 }), g = L.evaluate(b, a, z, { cm: 0 }), x2 = L.evaluate(b, a, z, { cm: 2 }), lt = L.evaluate(b, a, z, { cm: 1, late: 1 }), st = q => `${n1(q.cagr)}%, ${n1(q.vol)}, ${n2(q.sharpe)}, ${n1(q.maxdd)}%`;
+      fz += `| ${lab} ${Math.floor(n.from / 10000)}-${Math.floor(n.to / 10000)} | ${f2(n.edge)} (${n1(n.t)}) | ${f2(g.edge)} | ${f2(x2.edge)} | ${f2(lt.edge)} (${n1(lt.t)}) | ${f2(n.al.alphaYr)} (${n1(n.al.t)}), ${n2(n.al.beta)} | ${st(n.s)} | ${st(n.b)} | ${n1(n.turn)} |\n`; }
+    const lk5 = SHIFTS.map(K => { const n = L.evaluate(b, 19910101, END, { cm: 1, shift: K }); return `${K}: ${f2(n.edge)} (t ${n1(n.t)})`; }).join('; ');
+    fz += `\nSame rule with its picks slid later in time (luck check, AFTER window, net edge): ${lk5}\n`;
+    fz += `\nPeek test: ${JSON.stringify(L.leak(r.build))}\n\nNet edge by calendar year, in % (sum of the daily differences):\n\n`;
+    const st = L.run(b.W, { lag: 'close' }), be = L.run(b.B, { lag: 'close' }), by = {}; for (let t = L.iGE(19720101); t < C.length; t++) { const y = L.year(C[t]); by[y] = (by[y] || 0) + st.R[t] - be.R[t]; }
+    const ys = Object.keys(by); fz += '| ' + ys.join(' | ') + ' |\n|' + ys.map(() => '---').join('|') + '|\n| ' + ys.map(y => f1(by[y] * 100)).join(' | ') + ' |\n\n';
+  }
+  fz += `40-name list: ${FR.STOCKS40.join(' ')}\n`;
+  fs.writeFileSync(path.join(OUT, 'frozen.md'), fz); console.log(fz);
+}
+
 const lkBad = res.reduce((s, R) => s + R.leak.mismatches, 0), lkN = res.reduce((s, R) => s + R.leak.checked, 0);
 chk.push(`peek test: ${lkN} weight values rebuilt on shortened data across the 30 rules, mismatches = ${lkBad}`);
 chk.push(`tests run: ${nTests} verdict tests, ${nNb} neighbour settings, ${nRob} tradable-ETF lines, ${nLuck} luck-check slots (${SHIFTS.length} slides x 30 rules)`);
