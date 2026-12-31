@@ -130,3 +130,18 @@ Every statistic computed is written to `out/` and counted in `RESULTS.md`.
 
 At most 3 rules. A timing rule is frozen only if its key statistic passes the strict bar and beats every luck run.
 `run_locked.js <from> <to>` will print exactly the frozen statistics for any date range, with no settings to edit.
+
+## Amendment 1 (2026-12-31, after the part 4 / part 1 tables were first printed, before parts 2 and 3 were run)
+
+Seen so far: only `out/p1_split.txt`. Three data-quality diagnostics are added. None is a pass-or-fail test and none
+changes the cleaning rule or any setting above. They go in `p4_diag.js`.
+
+1. Residual stale opens in the years the rule KEPT. An honest open rarely equals the previous close on a morning when the
+   whole market gapped. For stock-years kept, by era (1993-1999, 2000-2001, 2002-2016): share of days with open = previous
+   close on all days, and on days when SPY's own overnight move was 1% or more either way. The second number is an
+   estimate of the share of stale opens that slipped through.
+2. Noisy opens. An error in the opening price adds to the night and subtracts the same amount from the day, so it shows up
+   as a negative correlation between a day's night and its own day. Average correlation per class and period.
+3. Ex-dividend days of the sector ETFs fall on the same few days (index expiry Fridays), so their "adjusted minus
+   ordinary" night is really a statement about a few dozen mornings. Control: on those same days, the excess night of the
+   STOCK panel members that did NOT go ex that day, and of GLD and TLT. If those are equally high the dividend adjustment is fine.
