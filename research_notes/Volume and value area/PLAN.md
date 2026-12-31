@@ -173,3 +173,22 @@ and one bar late. Discovery and confirmation separately.
 `run_all.sh` reruns everything. `run_locked.sh FROM TO` runs the frozen rules (and the full scoreboard) on a date range without edits.
 If nothing passes, no rule is frozen as a recommendation; the nearest misses are listed and `run_locked.sh` still runs them so the
 locked years can be used to confirm the "nothing" verdict.
+
+## Additions of 2026-12-31, written after the code was built and before any real price bar was downloaded
+
+The code was debugged on made-up random-walk bars only (the generator lives outside the repository; none of its output is a result).
+On those bars the 540 ADDS t-values had mean about 0 and spread 1.0, with no pass, as they should.
+
+1. Split guard, exact form: no entry is signalled (rule, twin or look-alike) for 250 bars after a split date, so no window
+   used for a signal contains bars from both sides of a split. (Stronger than blanking the volume, which the first text said.)
+2. Neighbour settings not listed above: G short window 20 -> 15, 30; G long window 250 -> 200, 300; G ratio 1.5 -> 1.25, 2;
+   climax wide-bar multiple 2x -> 1.5x, 2.5x; MFI length 14 -> 10, 20; AVWAP look-back 250 -> 200, 300 and "previous closes
+   above" 5 -> 3, 8.
+3. If nothing reaches SOFT, neighbours are still shown for the 3 nearest misses, ranked by (t discovery + t confirmation)/sqrt(2)
+   among tests with the same sign in both periods. They cannot become passes.
+4. "Luck" column per idea: share of the pass bar reached = min(|t discovery|/3.5, |t confirmation|/2.5), zero if the signs
+   differ, best over holds and panels. The column counts in how many of the 11 slid runs the same idea reached at least that share.
+5. Against-holding backtest (`trade.js`) sells at the next open after the last hold bar, as a TradingView strategy would
+   (the event study counts to that bar's close). SELL rules are run as "hold the market except for H bars after the signal".
+6. The twin is only allowed to signal on bars where the volume rule could be computed (volume present), so the two are compared
+   on the same days.

@@ -1,0 +1,1 @@
+# panel  rule id  hold  buy|avoid     (one line per rule; read by run_all.sh and run_locked.sh)
