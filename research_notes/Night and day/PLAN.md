@@ -145,3 +145,25 @@ changes the cleaning rule or any setting above. They go in `p4_diag.js`.
 3. Ex-dividend days of the sector ETFs fall on the same few days (index expiry Fridays), so their "adjusted minus
    ordinary" night is really a statement about a few dozen mornings. Control: on those same days, the excess night of the
    STOCK panel members that did NOT go ex that day, and of GLD and TLT. If those are equally high the dividend adjustment is fine.
+
+## Amendment 2 (2026-12-31, after parts 2, 3a/b and 3c were run once; nothing below had been run when this was written)
+
+Seen so far: `out/p2_states.txt`, `out/p3_timing.txt`, `out/p3c_overnight.txt`. What passed the strict bar: in part 2 the
+STOCK states "20-day laggard" and "laggard AND pop"; in part 3 the raw first night (N1) after D3 on SPY and on the EQETF
+panel, and raw D1, N2, N4, N6 after D3 on the STOCK panel. Additions, all in `p6_followup.js`:
+
+1. Stricter reading for stocks. The plan judged part 3 key statistics on RAW returns. Raw returns on a survivor list are
+   flattered (START_HERE, "survivors"), so STOCK-panel statistics are now judged on EXCESS over the stock's own normal
+   leg. This can only remove passes. ETF statistics stay on raw, with the excess printed beside them.
+2. The legs of part 2 as tests. The plan called the night leg and the day leg "description". Their t-values have been
+   SEEN (some are large, e.g. "close near low" -> next night). They are now counted as 138 more statistics with the same
+   bar (3.5 / 2.5) and the same ten-slide luck check, and labelled "declared after being seen" in the results.
+3. Neighbours of the D3 entry result (N1 and D1, raw and excess; SPY, QQQ, IWM, EQETF panel): 2, 3, 4 and 5 down days;
+   200-day average replaced by 150 and 250; no trend filter; BELOW the 200-day average; DISCOVER cut to 2000-2006.
+   20 settings x 4 cases. These are robustness checks of one result, not new ideas; none can become a frozen rule.
+4. Event-time profile (twelve half-days, excess) for the part 2 states that passed, to say when a buyer should act instead.
+5. Money terms for the D3 entry result on SPY, QQQ, IWM: the same k = 3 trade entered at the close and at the next open,
+   after 1x and 2x cost, per period, and the difference between them as a daily return series with its t-value.
+
+Count after this amendment: 195 + 138 = 333 pass-or-fail statistics, plus 80 neighbour settings that carry no pass mark.
+The bar stays at 3.5 / 2.5.
