@@ -1,0 +1,20 @@
+
+=== calendar: events (bitfinex) ===
+bp = average daily return above the coin's own normal day while in the position. t over days (one number per day). n = days with a position.
+traded = the same signal run as long-or-cash with 0.5% a side: t of alpha against holding (D/C).
+C1 Sunday against the other days               k1  D: t  -0.59   -11.6bp n351  | C: t  +0.03    +0.8bp n157  | x17  -0.56 x21  +0.17
+C1 Monday against the other days               k1  D: t  +0.54   +12.3bp n352  | C: t  -1.06   -45.3bp n156  | x17  -0.10 x21  -0.93
+C1 Tuesday against the other days              k1  D: t  +0.61   +15.2bp n352  | C: t  -0.04    -1.2bp n156  | x17  +0.03 x21  +0.50
+C1 Wednesday against the other days            k1  D: t  -1.35   -33.4bp n352  | C: t  +0.34   +15.8bp n156  | x17  -1.54 x21  -0.38
+C1 Thursday against the other days             k1  D: t  -0.98   -28.1bp n352  | C: t  -0.04    -1.4bp n156  | x17  -1.27 x21  -0.47
+C1 Friday against the other days               k1  D: t  +1.41   +34.3bp n351  | C: t  +0.22    +7.5bp n157  | x17  +2.03 x21  +0.78
+C1 Saturday against the other days             k1  D: t  +0.77   +15.9bp n351  | C: t  +0.90   +23.2bp n157  | x17  +0.81 x21  +1.00
+luck check (7 tests): clear the bar (|t|>=3.5 in D, same sign and |t|>=2 in C): real 0, slid 0 0 0 0 0 0 0 0 0 0 | soft bar (2 and 1): real 0, slid 0 0 0 0 0 0 0 0 0 0 | biggest |t| in D: real 1.41, slid 1.41 1.04 1.14 1.27 1.49 1.79 2.03 2.15 2.02 1.98
+
+=== calendar_traded: traded rules, panel of 19 coins (bitfinex) ===
+D = DISCOVER (to 2020), C = CONFIRM (2021-2023). t = t-value of alpha against holding the same coins, after 0.5% a side. a = alpha a year, b = beta.
+x17 / x21 = t without 2017 (D) and without 2021 (C). 1%: t at 1.0% a side (D/C). late: t when traded one day late (D/C).
+eqvol = rule return a year vs holding scaled to the same volatility. in = share of time invested (D). rt/y = round trips a year (D).
+C2 hold only Sat + Sun         D: t  -3.55 a  -44.2%/y b 0.20 | C: t  -2.05 a  -34.2%/y b 0.15 | x17  -3.37 x21  -2.72 | 1%:  -7.68/ -5.17 late:  -3.58/ -3.90 | eqvol D   -30.3% vs   +31.4% C   -26.5% vs   +19.1% | in 29% rt/y 52.1
+C2 hold only Mon to Fri        D: t  -4.84 a  -59.9%/y b 0.80 | C: t  -4.18 a  -70.2%/y b 0.85 | x17  -4.46 x21  -3.85 | 1%:  -9.01/ -7.23 late:  -4.31/ -1.39 | eqvol D   -24.9% vs   +47.8% C   -40.0% vs   +26.7% | in 71% rt/y 52.1
+luck check (2 settings): clear the bar (D t>=3.5, C t>=2): real 0, slid 0 0 0 0 0 0 0 0 0 0 | soft bar (D t>=2, C t>=1): real 0, slid 0 0 0 0 0 0 0 0 0 0 | biggest D t: real -3.55, slid -3.58 -1.09 -2.81 -4.66 -4.14 -3.30 -4.66 -3.72 -3.91 -4.50

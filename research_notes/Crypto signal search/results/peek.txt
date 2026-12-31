@@ -1,0 +1,2 @@
+hand-written signals: 82 builders, 3751664 values compared, 0 mismatches
+miner conditions: 2186464 values compared, 0 mismatches

@@ -144,4 +144,19 @@ years and venues are robustness checks, not new ideas. Every evaluated setting i
 Any idea added later is appended below with a date before it is run.
 
 ## 9. Appended notes
-(none yet)
+
+**2026-12-31, note 1: network.** The owner approved a new environment allowing four public market-data hosts. All four answered.
+Primary = Bitfinex as planned; no fallback was needed. 19 of the 24 candidates pass the universe rule
+(ADA, VET, XTZ listed too late; XEM, LSK not served).
+
+**2026-12-31, note 2: two defects found on the first full run, fixed before any result was used.**
+The first run of `run_all.sh` on real data failed the self-test line "always-in at zero cost equals holding" and printed
+impossible trend figures (alpha above +200% a year with t near 1). Cause, nothing to do with any rule:
+1. Engine bug. The day's return was computed as (old position x move to the fill) + (new position x move from the fill), added,
+   not compounded. With made-up prices the open always equals the previous close, so the self-test could not see it.
+   Fixed: the two legs are compounded. The self-test now runs on the real data, where opens differ from previous closes.
+2. Data splice. Bitfinex renamed the Bitcoin Cash ticker twice. My fetcher let the new ticker take over from its first bar, and
+   the first bar of the second ticker is a bogus print (open and high of 100000 on 2018-11-13). Fixed: the new ticker takes over
+   the day after the old ticker's last bar. BCH files were deleted and downloaded again (same end date, 2023-12-31).
+No idea, setting or pass mark was changed. Every number from the first run was discarded; `results/` holds only the rerun.
+What I saw of the invalid run: the trend and volatility tables. Nothing was chosen from them.

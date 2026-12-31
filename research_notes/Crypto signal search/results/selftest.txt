@@ -1,0 +1,22 @@
+panel bitfinex coins 19 BTC ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT days 3928 20130331 - 20231231
+PASS calendar is 7 days a week with no gaps
+PASS no bar after 2023-12-31 in the panel
+PASS loader refuses a file holding a 2024 bar
+PASS fetcher refuses an end date in 2024
+PASS always-in at zero cost equals holding  max gap 2.2e-16
+PASS daily flipping pays 0.5% a day in costs  0.500% a day
+PASS peek test T1(100)  {"checked":45752,"mismatches":0}
+PASS peek test T2(50)  {"checked":45752,"mismatches":0}
+PASS peek test T3(90)  {"checked":45752,"mismatches":0}
+PASS peek test V1(.6,20)  {"checked":45752,"mismatches":0}
+PASS peek test D4  {"checked":45752,"mismatches":0}
+PASS peek test L3  {"checked":45752,"mismatches":0}
+PASS peek test L4(100,own)  {"checked":45752,"mismatches":0}
+PASS peek test washout  {"checked":45752,"mismatches":0}
+PASS peek test catches a rule that looks one day ahead  {"checked":45752,"mismatches":42}
+PASS ...and that cheat would have looked brilliant  t 23.0
+PASS daily closes rebuilt from hourly bars match the daily file within 2%  3 of 48175 days differ
+PASS event test: random signal is not significant  t -0.61
+PASS event test: peeking signal is flagged  t 42.4
+
+all checks passed

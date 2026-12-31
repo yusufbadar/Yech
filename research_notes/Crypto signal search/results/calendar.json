@@ -1,0 +1,366 @@
+{
+ "weekday": {
+  "rows": [
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Sunday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": -0.59,
+    "tC": 0.03,
+    "bpD": -11.64,
+    "bpC": 0.83,
+    "nD": 351,
+    "nC": 157,
+    "x17": -0.56,
+    "x21": 0.17,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Monday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": 0.54,
+    "tC": -1.06,
+    "bpD": 12.32,
+    "bpC": -45.25,
+    "nD": 352,
+    "nC": 156,
+    "x17": -0.1,
+    "x21": -0.93,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Tuesday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": 0.61,
+    "tC": -0.04,
+    "bpD": 15.17,
+    "bpC": -1.15,
+    "nD": 352,
+    "nC": 156,
+    "x17": 0.03,
+    "x21": 0.5,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Wednesday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": -1.35,
+    "tC": 0.34,
+    "bpD": -33.45,
+    "bpC": 15.82,
+    "nD": 352,
+    "nC": 156,
+    "x17": -1.54,
+    "x21": -0.38,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Thursday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": -0.98,
+    "tC": -0.04,
+    "bpD": -28.11,
+    "bpC": -1.36,
+    "nD": 352,
+    "nC": 156,
+    "x17": -1.27,
+    "x21": -0.47,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Friday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": 1.41,
+    "tC": 0.22,
+    "bpD": 34.31,
+    "bpC": 7.5,
+    "nD": 351,
+    "nC": 157,
+    "x17": 2.03,
+    "x21": 0.78,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   },
+   {
+    "fam": "calendar",
+    "id": "C1",
+    "name": "Saturday against the other days",
+    "kind": "event",
+    "k": 1,
+    "tD": 0.77,
+    "tC": 0.9,
+    "bpD": 15.92,
+    "bpC": 23.19,
+    "nD": 351,
+    "nC": 157,
+    "x17": 0.81,
+    "x21": 1,
+    "trD": null,
+    "trC": null,
+    "traD": null,
+    "traC": null,
+    "trExpo": null
+   }
+  ],
+  "luck": {
+   "n": 7,
+   "real": {
+    "strict": 0,
+    "soft": 0,
+    "maxD": 1.41
+   },
+   "slid": [
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.4061221262226566
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.0445401017835985
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.1363781316402273
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.2690029677600356
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.4877011941845248
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.7910697214479425
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 2.0344307256121876
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 2.1483507360692395
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 2.0153799790767906
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": 1.979527134496514
+    }
+   ]
+  }
+ },
+ "weekend": {
+  "rows": [
+   {
+    "fam": "calendar_traded",
+    "id": "C2",
+    "name": "hold only Sat + Sun",
+    "kind": "traded",
+    "tD": -3.55,
+    "tC": -2.05,
+    "aD": -44.16,
+    "aC": -34.23,
+    "bD": 0.2,
+    "bC": 0.15,
+    "x17": -3.37,
+    "x21": -2.72,
+    "c0D": 0.64,
+    "c0C": 1.08,
+    "c25D": -1.46,
+    "c25C": -0.49,
+    "c100D": -7.68,
+    "c100C": -5.17,
+    "c100aD": -96.21,
+    "c100aC": -86.45,
+    "lateD": -3.58,
+    "lateC": -3.9,
+    "cagrD": -30.34,
+    "holdD": 48.61,
+    "holdEqD": 31.38,
+    "ddD": -93.51,
+    "ddHoldD": -91.65,
+    "ddHoldEqD": -61.71,
+    "volD": 38.87,
+    "shD": -0.73,
+    "shHoldD": 0.9,
+    "cagrC": -26.45,
+    "holdC": 25.61,
+    "holdEqC": 19.11,
+    "ddC": -77.04,
+    "ddHoldC": -84.21,
+    "ddHoldEqC": -41.61,
+    "volC": 32.46,
+    "shC": -0.78,
+    "shHoldC": 0.7,
+    "eqD": -61.73,
+    "eqC": -45.56,
+    "expoD": 0.29,
+    "expoC": 0.29,
+    "rtD": 52.13,
+    "rtC": 52.17
+   },
+   {
+    "fam": "calendar_traded",
+    "id": "C2",
+    "name": "hold only Mon to Fri",
+    "kind": "traded",
+    "tD": -4.84,
+    "tC": -4.18,
+    "aD": -59.9,
+    "aC": -70.17,
+    "bD": 0.8,
+    "bC": 0.85,
+    "x17": -4.46,
+    "x21": -3.85,
+    "c0D": -0.63,
+    "c0C": -1.08,
+    "c25D": -2.74,
+    "c25C": -2.63,
+    "c100D": -9.01,
+    "c100C": -7.23,
+    "c100aD": -111.95,
+    "c100aC": -122.39,
+    "lateD": -4.31,
+    "lateC": -1.39,
+    "cagrD": -24.89,
+    "holdD": 48.61,
+    "holdEqD": 47.75,
+    "ddD": -97.73,
+    "ddHoldD": -91.65,
+    "ddHoldEqD": -88,
+    "volD": 76.71,
+    "shD": 0.02,
+    "shHoldD": 0.9,
+    "cagrC": -39.96,
+    "holdC": 25.61,
+    "holdEqC": 26.73,
+    "ddC": -95.01,
+    "ddHoldC": -84.21,
+    "ddHoldEqC": -80.92,
+    "volC": 78.12,
+    "shC": -0.25,
+    "shHoldC": 0.7,
+    "eqD": -72.64,
+    "eqC": -66.69,
+    "expoD": 0.71,
+    "expoC": 0.71,
+    "rtD": 52.13,
+    "rtC": 52.17
+   }
+  ],
+  "luck": {
+   "n": 2,
+   "real": {
+    "strict": 0,
+    "soft": 0,
+    "maxD": -3.55
+   },
+   "slid": [
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -3.576201630773587
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -1.0887835295136308
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -2.8051343976166927
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -4.655474532913922
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -4.141233593859589
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -3.304500971514249
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -4.662948985272094
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -3.720705927151677
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -3.905387489382396
+    },
+    {
+     "strict": 0,
+     "soft": 0,
+     "maxD": -4.504881583902271
+    }
+   ]
+  }
+ }
+}

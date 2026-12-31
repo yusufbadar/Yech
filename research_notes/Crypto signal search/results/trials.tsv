@@ -1,0 +1,157 @@
+trend	T1 close > 20-day average	2.14	-0.07
+trend	T1 close > 35-day average	1.51	0.49
+trend	T1 close > 50-day average	2.02	0.52
+trend	T1 close > 70-day average	1.41	0.29
+trend	T1 close > 100-day average	1.52	0.06
+trend	T1 close > 140-day average	1.80	0.08
+trend	T1 close > 200-day average	1.37	-0.19
+trend	T1 close > 280-day average	1.12	0.17
+trend	T2 10-day breakout	2.68	0.20
+trend	T2 14-day breakout	2.30	0.55
+trend	T2 20-day breakout	3.10	0.56
+trend	T2 28-day breakout	2.70	0.71
+trend	T2 40-day breakout	2.47	0.49
+trend	T2 50-day breakout	2.44	0.23
+trend	T2 70-day breakout	2.50	0.58
+trend	T2 100-day breakout	1.80	0.18
+trend	T2 140-day breakout	0.84	0.51
+trend	T3 20-day momentum	1.62	-0.52
+trend	T3 30-day momentum	1.25	1.26
+trend	T3 45-day momentum	1.22	-0.11
+trend	T3 60-day momentum	1.05	0.05
+trend	T3 90-day momentum	0.98	-0.30
+trend	T3 135-day momentum	1.08	-0.29
+trend	T3 180-day momentum	1.24	0.25
+trend	T3 270-day momentum	1.02	1.05
+trend	T3 365-day momentum	0.25	1.00
+vol	V1 vol target 40% (20d)	-0.21	-0.30
+vol	V1 vol target 40% (60d)	0.37	0.41
+vol	V1 vol target 60% (20d)	-0.63	-0.30
+vol	V1 vol target 60% (60d)	-0.04	-0.01
+vol	V1 vol target 80% (20d)	-1.13	0.08
+vol	V1 vol target 80% (60d)	-0.39	0.06
+vol	V2 T1(100) x vol 60% (20d)	1.62	0.05
+trend_BTC	T1 close > 20-day average	1.32	-1.22
+trend_BTC	T1 close > 35-day average	1.19	1.16
+trend_BTC	T1 close > 50-day average	2.13	1.03
+trend_BTC	T1 close > 70-day average	1.26	0.87
+trend_BTC	T1 close > 100-day average	1.48	1.07
+trend_BTC	T1 close > 140-day average	2.65	1.28
+trend_BTC	T1 close > 200-day average	1.69	0.24
+trend_BTC	T1 close > 280-day average	1.54	-0.08
+trend_BTC	T2 10-day breakout	2.22	-0.55
+trend_BTC	T2 14-day breakout	1.74	-0.78
+trend_BTC	T2 20-day breakout	3.18	-0.32
+trend_BTC	T2 28-day breakout	2.32	0.92
+trend_BTC	T2 40-day breakout	2.54	1.10
+trend_BTC	T2 50-day breakout	1.51	0.43
+trend_BTC	T2 70-day breakout	1.66	1.06
+trend_BTC	T2 100-day breakout	1.79	1.03
+trend_BTC	T2 140-day breakout	0.95	0.65
+trend_BTC	T3 20-day momentum	1.76	-0.08
+trend_BTC	T3 30-day momentum	1.17	1.17
+trend_BTC	T3 45-day momentum	0.58	0.64
+trend_BTC	T3 60-day momentum	1.82	1.14
+trend_BTC	T3 90-day momentum	0.96	0.13
+trend_BTC	T3 135-day momentum	0.96	0.68
+trend_BTC	T3 180-day momentum	1.38	-0.06
+trend_BTC	T3 270-day momentum	1.86	1.12
+trend_BTC	T3 365-day momentum	0.46	0.99
+trend_ETH	T1 close > 20-day average	2.01	-0.10
+trend_ETH	T1 close > 35-day average	2.70	0.61
+trend_ETH	T1 close > 50-day average	1.78	0.28
+trend_ETH	T1 close > 70-day average	1.39	0.10
+trend_ETH	T1 close > 100-day average	1.34	-0.16
+trend_ETH	T1 close > 140-day average	1.41	0.98
+trend_ETH	T1 close > 200-day average	1.35	1.22
+trend_ETH	T1 close > 280-day average	1.49	0.97
+trend_ETH	T2 10-day breakout	1.83	-0.04
+trend_ETH	T2 14-day breakout	2.78	0.47
+trend_ETH	T2 20-day breakout	2.84	1.89
+trend_ETH	T2 28-day breakout	3.27	1.47
+trend_ETH	T2 40-day breakout	2.43	0.61
+trend_ETH	T2 50-day breakout	2.54	-0.05
+trend_ETH	T2 70-day breakout	2.20	0.10
+trend_ETH	T2 100-day breakout	0.80	0.65
+trend_ETH	T2 140-day breakout	1.47	0.47
+trend_ETH	T3 20-day momentum	2.72	-0.88
+trend_ETH	T3 30-day momentum	1.87	0.82
+trend_ETH	T3 45-day momentum	0.70	-0.03
+trend_ETH	T3 60-day momentum	1.20	0.74
+trend_ETH	T3 90-day momentum	1.08	-0.11
+trend_ETH	T3 135-day momentum	0.97	0.63
+trend_ETH	T3 180-day momentum	1.09	0.99
+trend_ETH	T3 270-day momentum	0.57	0.76
+trend_ETH	T3 365-day momentum	0.07	1.18
+dips	D1 close in bottom 20% of range k1	1.09	-1.12
+dips	D1 close in bottom 20% of range k3	0.06	-0.83
+dips	D1 close in bottom 20% of range k7	-0.19	-0.11
+dips	D1 close in bottom 20% of range + above 100d avg k1	2.20	0.52
+dips	D1 close in bottom 20% of range + above 100d avg k3	1.48	0.11
+dips	D1 close in bottom 20% of range + above 100d avg k7	0.48	-0.06
+dips	D2 RSI(2) < 10 k1	-0.94	0.67
+dips	D2 RSI(2) < 10 k3	-0.98	0.01
+dips	D2 RSI(2) < 10 k7	-0.85	0.67
+dips	D2 RSI(2) < 10 + above 100d avg k1	1.19	0.52
+dips	D2 RSI(2) < 10 + above 100d avg k3	0.03	-0.23
+dips	D2 RSI(2) < 10 + above 100d avg k7	-0.23	0.54
+dips	D3 3 lower closes in a row k1	-0.37	-0.66
+dips	D3 3 lower closes in a row k3	-1.31	-0.64
+dips	D3 3 lower closes in a row k7	-1.45	0.39
+dips	D3 3 lower closes in a row + above 100d avg k1	1.05	-0.28
+dips	D3 3 lower closes in a row + above 100d avg k3	-0.74	-0.62
+dips	D3 3 lower closes in a row + above 100d avg k7	-0.20	-0.06
+dips	D4 7-day return in own bottom 10% k1	-0.27	-0.43
+dips	D4 7-day return in own bottom 10% k3	-0.87	-0.57
+dips	D4 7-day return in own bottom 10% k7	-0.09	0.10
+dips	D4 7-day return in own bottom 10% + above 100d avg k1	0.19	0.01
+dips	D4 7-day return in own bottom 10% + above 100d avg k3	0.18	-0.41
+dips	D4 7-day return in own bottom 10% + above 100d avg k7	0.31	0.02
+dips	D5 1-day fall > 2 sd k1	1.22	1.49
+dips	D5 1-day fall > 2 sd k3	0.72	0.67
+dips	D5 1-day fall > 2 sd k7	-0.34	0.84
+dips	D5 1-day fall > 2 sd + above 100d avg k1	1.79	1.70
+dips	D5 1-day fall > 2 sd + above 100d avg k3	2.68	1.00
+dips	D5 1-day fall > 2 sd + above 100d avg k7	0.70	1.07
+calendar	C1 Sunday against the other days k1	-0.59	0.03
+calendar	C1 Monday against the other days k1	0.54	-1.06
+calendar	C1 Tuesday against the other days k1	0.61	-0.04
+calendar	C1 Wednesday against the other days k1	-1.35	0.34
+calendar	C1 Thursday against the other days k1	-0.98	-0.04
+calendar	C1 Friday against the other days k1	1.41	0.22
+calendar	C1 Saturday against the other days k1	0.77	0.90
+calendar_traded	C2 hold only Sat + Sun	-3.55	-2.05
+calendar_traded	C2 hold only Mon to Fri	-4.84	-4.18
+btc_lead	L1 BTC 1-day return in its top 20% k1	-0.16	0.16
+btc_lead	L1 BTC 1-day return in its bottom 20% k1	0.75	1.98
+btc_lead	L1 BTC 1-day return in its top 20% k3	0.59	0.85
+btc_lead	L1 BTC 1-day return in its bottom 20% k3	-0.36	0.84
+btc_lead	L2 BTC 7-day return in its top 20% k3	1.88	1.97
+btc_lead	L2 BTC 7-day return in its bottom 20% k3	-0.40	0.18
+btc_lead	L2 BTC 7-day return in its top 20% k7	1.87	1.08
+btc_lead	L2 BTC 7-day return in its bottom 20% k7	0.20	0.03
+btc_lead	L3 BTC up strongly, coin lagged it k1	-1.49	-1.42
+btc_lead	L3 BTC up strongly, coin lagged it k3	-0.21	0.47
+btc_filter	L4 hold coin while BTC > its 50d avg	1.64	2.20
+btc_filter	L4 hold coin while BTC > its 100d avg	1.19	1.78
+btc_filter	L4 hold coin while BTC > its 200d avg	1.34	0.63
+btc_filter	L4 BTC and coin both > 100d avg	1.26	1.13
+btc_filter_reference	ref coin > its own 50d avg	1.43	0.47
+btc_filter_reference	ref coin > its own 100d avg	1.23	0.00
+btc_filter_reference	ref coin > its own 200d avg	0.96	-0.22
+btc_hourly	L5 BTC 1h return > +2 sd k1	-0.20	3.68
+btc_hourly	L5 BTC 1h return > +2 sd k4	2.08	1.60
+btc_hourly	L5 BTC 1h return < -2 sd k1	1.52	0.44
+btc_hourly	L5 BTC 1h return < -2 sd k4	1.31	1.55
+washout	W washout 70%/20% -> BTC k1	0.72	0.68
+washout	W washout 70%/20% -> panel k1	0.75	1.38
+washout	W washout 70%/20% -> BTC k3	0.25	0.36
+washout	W washout 70%/20% -> panel k3	0.03	0.53
+washout	W washout 70%/20% -> BTC k7	-1.06	0.23
+washout	W washout 70%/20% -> panel k7	-1.09	0.44
+washout	W washout 60%/20% -> panel k3	0.61	0.46
+washout	W washout 80%/20% -> panel k3	0.72	1.37
+washout	W washout 70%/15% -> panel k3	1.23	0.68
+washout	W washout 70%/25% -> panel k3	0.95	0.55
+washout	W melt-up 70%/20% -> BTC k3	-0.36	-0.53
+washout	W melt-up 70%/20% -> panel k3	-0.70	0.60

@@ -1,0 +1,84 @@
+hourly-built panels: ends 00:00 UTC: 19 coins, 20130331-20231231 | ends 08:00 UTC: 19 coins, 20130331-20231230 | ends 16:00 UTC: 19 coins, 20130331-20231230
+coins whose hourly history starts later than their daily history: none
+
+=== A1. traded rules: t of alpha against holding after 0.5% a side, DISCOVER/CONFIRM ===
+rule                                   daily file     ends 00:00     ends 08:00     ends 16:00    1 hour late
+T1 close > 50-day average            +2.02/ +0.52   +2.01/ +0.52   +1.82/ +0.80   +2.41/ +1.00   +1.95/ +0.46
+T1 close > 100-day average           +1.52/ +0.06   +1.51/ +0.06   +1.20/ +0.27   +1.70/ +0.44   +1.45/ -0.05
+T1 close > 200-day average           +1.37/ -0.19   +1.37/ -0.19   +1.16/ +0.04   +1.60/ -0.15   +1.34/ -0.28
+T2 20-day breakout                   +3.10/ +0.56   +3.10/ +0.55   +2.17/ +0.37   +3.01/ +0.51   +2.85/ +0.42
+T2 50-day breakout                   +2.44/ +0.23   +2.43/ +0.24   +2.51/ +0.68   +2.45/ +0.68   +2.51/ +0.18
+T2 100-day breakout                  +1.80/ +0.18   +1.80/ +0.18   +2.04/ +0.22   +1.47/ +0.35   +1.79/ +0.14
+T3 30-day momentum                   +1.25/ +1.26   +1.24/ +1.27   +1.45/ +0.56   +1.79/ +1.30   +1.19/ +1.10
+T3 90-day momentum                   +0.98/ -0.30   +0.98/ -0.30   +1.05/ -0.10   +1.09/ -0.08   +0.95/ -0.34
+T3 180-day momentum                  +1.24/ +0.25   +1.24/ +0.26   +1.12/ +0.24   +1.31/ +0.30   +1.31/ +0.28
+T3 365-day momentum                  +0.25/ +1.00   +0.25/ +1.00   -0.07/ +0.91   +0.09/ +0.93   +0.19/ +0.96
+V2 T1(100) x vol 60% (20d)           +1.62/ +0.05   +1.61/ +0.05   +1.31/ +0.04   +2.01/ +0.12   +1.61/ -0.03
+L4 BTC and coin both > 100d avg      +1.62/ +1.15   +1.61/ +1.16   +1.43/ +1.42   +1.54/ +1.75   +1.65/ +1.24
+
+=== A2. events: t (one number per day), DISCOVER/CONFIRM ===
+event                                                    daily file     ends 00:00     ends 08:00     ends 16:00
+D1 close in bottom 20% of range k1                     +1.09/ -1.12   +1.20/ -1.12   -0.33/ +0.55   -0.77/ -0.83
+D1 close in bottom 20% of range k3                     +0.06/ -0.83   +0.07/ -0.83   -0.50/ -0.95   -1.08/ +0.62
+D1 close in bottom 20% of range + above 100d k1        +2.20/ +0.52   +2.20/ +0.52   -0.29/ +1.46   -0.61/ +0.05
+D1 close in bottom 20% of range + above 100d k3        +1.48/ +0.11   +1.48/ +0.11   +0.70/ -0.65   +0.03/ +0.61
+D2 RSI(2) < 10 k1                                      -0.94/ +0.67   -0.93/ +0.68   -1.08/ -0.22   -1.48/ -0.36
+D2 RSI(2) < 10 k3                                      -0.98/ +0.01   -0.95/ +0.00   -0.87/ -0.95   -0.86/ +0.05
+D2 RSI(2) < 10 + above 100d k1                         +1.19/ +0.52   +1.19/ +0.52   -0.27/ +0.10   +0.15/ +0.77
+D2 RSI(2) < 10 + above 100d k3                         +0.03/ -0.23   +0.03/ -0.24   -0.15/ -0.81   -0.09/ +0.61
+D3 3 lower closes in a row k1                          -0.37/ -0.66   -0.35/ -0.66   -0.74/ -0.19   -1.26/ -0.01
+D3 3 lower closes in a row k3                          -1.31/ -0.64   -1.24/ -0.61   -0.29/ -0.90   -1.74/ +0.34
+D3 3 lower closes in a row + above 100d k1             +1.05/ -0.28   +1.05/ -0.28   -0.20/ +0.84   +0.08/ +0.80
+D3 3 lower closes in a row + above 100d k3             -0.74/ -0.62   -0.73/ -0.53   -0.60/ +0.03   -0.74/ +1.31
+D4 7-day return in own bottom 10% k1                   -0.27/ -0.43   -0.30/ -0.43   -0.72/ +0.32   -0.89/ +0.22
+D4 7-day return in own bottom 10% k3                   -0.87/ -0.57   -0.87/ -0.55   -0.95/ -0.35   -0.90/ -0.09
+D4 7-day return in own bottom 10% + above 100d k1      +0.19/ +0.01   +0.17/ +0.01   -0.77/ +1.02   +0.02/ +0.93
+D4 7-day return in own bottom 10% + above 100d k3      +0.18/ -0.41   +0.18/ -0.37   +0.35/ +0.16   +0.34/ +0.81
+D5 1-day fall > 2 sd k1                                +1.22/ +1.49   +1.22/ +1.49   +1.55/ +1.84   +0.16/ -0.06
+D5 1-day fall > 2 sd k3                                +0.72/ +0.67   +0.72/ +0.66   +0.89/ +1.42   -0.38/ +0.30
+D5 1-day fall > 2 sd + above 100d k1                   +1.79/ +1.70   +1.79/ +1.70   +2.51/ +1.35   +0.24/ -0.68
+D5 1-day fall > 2 sd + above 100d k3                   +2.68/ +1.00   +2.68/ +1.00   +2.54/ +0.22   +1.02/ -0.06
+W washout 70%/20% -> panel k1                          +0.75/ +1.38   +0.75/ +1.38   +0.18/ +1.49   +0.09/ +1.51
+W washout 70%/20% -> panel k3                          +0.03/ +0.53   +0.03/ +0.53   -0.71/ +1.06   +0.07/ +0.15
+W washout 70%/20% -> BTC k3                            +0.25/ +0.36   +0.25/ +0.36   -0.84/ +0.74   -0.49/ -0.08
+C1 Sunday against the other days                       -0.59/ +0.03   -0.58/ +0.03   -0.28/ -0.68   +1.43/ -0.28
+C1 Monday against the other days                       +0.54/ -1.06   +0.54/ -1.06   +0.48/ -0.47   +0.46/ -0.46
+C1 Tuesday against the other days                      +0.61/ -0.04   +0.61/ -0.03   +0.25/ +0.24   +0.00/ +0.50
+C1 Wednesday against the other days                    -1.35/ +0.34   -1.35/ +0.34   -1.62/ +0.03   -1.60/ +0.32
+C1 Thursday against the other days                     -0.98/ -0.04   -0.98/ -0.04   -0.77/ -0.09   +0.34/ -0.47
+C1 Friday against the other days                       +1.41/ +0.22   +1.41/ +0.22   +2.30/ +0.59   +0.85/ +0.91
+C1 Saturday against the other days                     +0.77/ +0.90   +0.77/ +0.90   +0.15/ +0.43   -0.85/ -0.54
+
+=== B. second venue: Binance USDT pairs, daily, 19 coins (BTC ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT), 20170817-20231231 ===
+Same rules, same costs. DISCOVER here is only 2018-08 to 2020 (the venue opened in 2017-08 and a coin is scored after 365 days).
+D = DISCOVER (to 2020), C = CONFIRM (2021-2023). t = t-value of alpha against holding the same coins, after 0.5% a side. a = alpha a year, b = beta.
+x17 / x21 = t without 2017 (D) and without 2021 (C). 1%: t at 1.0% a side (D/C). late: t when traded one day late (D/C).
+eqvol = rule return a year vs holding scaled to the same volatility. in = share of time invested (D). rt/y = round trips a year (D).
+T1 close > 50-day average      D: t  +1.03 a  +24.0%/y b 0.42 | C: t  +0.49 a  +10.1%/y b 0.46 | x17  +1.03 x21  -0.60 | 1%:  +0.56/ -0.07 late:  +0.90/ +0.88 | eqvol D   +35.7% vs   +15.8% C   +25.4% vs   +24.2% | in 49% rt/y 10.8
+T1 close > 100-day average     D: t  +0.38 a   +8.5%/y b 0.40 | C: t  +0.08 a   +1.8%/y b 0.50 | x17  +0.38 x21  -0.79 | 1%:  +0.06/ -0.29 late:  +0.65/ +0.38 | eqvol D   +15.8% vs   +15.8% C   +16.0% vs   +24.7% | in 44% rt/y 7.1
+T1 close > 200-day average     D: t  -0.31 a   -6.7%/y b 0.38 | C: t  -0.26 a   -5.8%/y b 0.52 | x17  -0.31 x21  -0.91 | 1%:  -0.54/ -0.53 late:  -0.26/ +0.02 | eqvol D    -0.5% vs   +15.7% C    +8.3% vs   +24.8% | in 40% rt/y 5.1
+T2 20-day breakout             D: t  +1.29 a  +27.3%/y b 0.35 | C: t  +0.44 a   +8.4%/y b 0.32 | x17  +1.29 x21  -0.41 | 1%:  +0.91/ +0.02 late:  +1.01/ +0.11 | eqvol D   +39.5% vs   +15.6% C   +19.9% vs   +21.5% | in 35% rt/y 8.0
+T2 50-day breakout             D: t  +1.11 a  +22.1%/y b 0.34 | C: t  +0.11 a   +2.2%/y b 0.41 | x17  +1.11 x21  -0.25 | 1%:  +0.97/ -0.05 late:  +1.34/ +0.28 | eqvol D   +32.2% vs   +15.4% C   +15.1% vs   +23.3% | in 36% rt/y 2.6
+T2 100-day breakout            D: t  -0.11 a   -2.0%/y b 0.30 | C: t  +0.21 a   +4.7%/y b 0.41 | x17  -0.11 x21  -0.76 | 1%:  -0.18/ +0.15 late:  -0.32/ +0.51 | eqvol D    +3.8% vs   +14.9% C   +17.9% vs   +23.4% | in 30% rt/y 1.5
+T3 30-day momentum             D: t  +0.09 a   +2.1%/y b 0.45 | C: t  +1.13 a  +21.0%/y b 0.47 | x17  +0.09 x21  -0.76 | 1%:  -0.50/ +0.39 late:  +0.35/ +1.39 | eqvol D    +9.6% vs   +15.8% C   +41.2% vs   +24.2% | in 51% rt/y 14.4
+T3 90-day momentum             D: t  -0.99 a  -26.9%/y b 0.48 | C: t  -0.33 a   -7.3%/y b 0.56 | x17  -0.99 x21  -1.36 | 1%:  -1.30/ -0.69 late:  -0.44/ -0.26 | eqvol D   -18.6% vs   +15.8% C    +7.6% vs   +25.1% | in 47% rt/y 8.6
+T3 180-day momentum            D: t  -1.19 a  -24.5%/y b 0.38 | C: t  +0.20 a   +4.1%/y b 0.61 | x17  -1.19 x21  -0.67 | 1%:  -1.47/ -0.07 late:  -1.19/ +0.50 | eqvol D   -16.0% vs   +15.6% C   +21.4% vs   +25.4% | in 41% rt/y 5.9
+T3 365-day momentum            D: t  -1.04 a  -19.5%/y b 0.32 | C: t  +1.00 a  +21.1%/y b 0.65 | x17  -1.04 x21  +0.21 | 1%:  -1.29/ +0.89 late:  -0.52/ +1.09 | eqvol D   -11.9% vs   +14.9% C   +43.1% vs   +25.5% | in 32% rt/y 4.7
+V2 T1(100) x vol 60% (20d)     D: t  +0.81 a  +13.5%/y b 0.28 | C: t  +0.10 a   +1.2%/y b 0.27 | x17  +0.81 x21  -0.79 | 1%:  +0.42/ -0.50 late:  +1.15/ +0.37 | eqvol D   +22.6% vs   +14.0% C   +12.7% vs   +17.7% | in 32% rt/y 6.5
+L4 BTC and coin both > 100d avg D: t  +0.47 a  +11.4%/y b 0.37 | C: t  +1.20 a  +27.3%/y b 0.38 | x17  +0.47 x21  -0.09 | 1%:  +0.18/ +0.87 late:  +1.05/ +1.41 | eqvol D   +18.3% vs   +15.8% C   +44.1% vs   +23.7% | in 41% rt/y 6.9
+
+=== C. BTC alone on Bitstamp, daily, 20110818-20231231 (scored from 20120817) ===
+t of alpha against holding BTC after 0.5% a side; "ex" = that year removed; eqvol = rule return a year vs BTC scaled to the same volatility (worst drop in brackets)
+rule                           DISCOVER  ex 2013  ex 2017  ex both  CONFIRM  ex 2021   eqvol DISCOVER                    eqvol CONFIRM
+holding BTC: DISCOVER +150.0% a year, volatility 87%, worst drop -85% | CONFIRM +13.4% a year, volatility 65%, worst drop -77%
+T1 close > 50-day average         +1.58    +1.77    +1.65    +1.67    +0.95    +0.10    +126.9% (-74%) vs  +118.1% (-75%)     +27.8% (-63%) vs   +14.0% (-61%)
+T1 close > 100-day average        +1.78    +1.61    +1.66    +1.06    +1.08    +0.79    +147.3% (-70%) vs  +126.5% (-78%)     +30.4% (-41%) vs   +14.1% (-62%)
+T1 close > 200-day average        +1.53    +1.44    +1.19    +0.62    +0.23    +1.91    +145.4% (-72%) vs  +131.1% (-79%)     +11.6% (-67%) vs   +14.2% (-62%)
+T2 20-day breakout                +3.09    +2.32    +2.61    +1.51    -0.10    +0.38    +146.0% (-66%) vs   +98.1% (-67%)      +3.4% (-62%) vs   +13.8% (-58%)
+T2 50-day breakout                +1.76    +1.43    +2.02    +1.38    +0.44    +0.50    +119.8% (-70%) vs  +111.7% (-72%)     +12.9% (-48%) vs   +13.3% (-55%)
+T2 100-day breakout               +1.76    +1.64    +1.95    +1.49    +1.01    +0.48    +136.0% (-70%) vs  +122.0% (-76%)     +26.5% (-37%) vs   +13.5% (-56%)
+T3 30-day momentum                +1.00    +0.74    +1.02    +0.43    +1.09    +0.57    +107.8% (-83%) vs  +119.7% (-75%)     +27.9% (-55%) vs   +13.9% (-59%)
+T3 90-day momentum                +1.09    +0.98    +0.72    +0.15    +0.02    -0.28    +129.1% (-70%) vs  +130.6% (-79%)      +7.3% (-62%) vs   +14.2% (-63%)
+T3 180-day momentum               +1.57    +1.28    +1.29    +0.59    -0.09    +0.33    +153.6% (-71%) vs  +133.9% (-80%)      +5.8% (-69%) vs   +14.3% (-65%)
+T3 365-day momentum               +0.95    +0.67    +0.69    +0.04    +0.98    +1.01    +142.3% (-81%) vs  +139.7% (-82%)     +29.7% (-53%) vs   +14.4% (-67%)
+V2 T1(100) x vol 60% (20d)        +2.36    +1.54    +2.29    +1.26    +0.74    +0.78    +108.0% (-48%) vs   +83.6% (-60%)     +20.7% (-42%) vs   +13.5% (-56%)
