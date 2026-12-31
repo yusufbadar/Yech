@@ -210,3 +210,29 @@ Numbers 1-22 are index-level (22 effects). Numbers 23-30 are stock-list effects 
 3. The stock list is survivors and only about 70 names; the papers used thousands.
 4. I know the general reputation of these effects. The tests are fixed here so that knowledge cannot steer the settings,
    but the choice of which 30 to include was made by someone who has read about them.
+
+---
+
+## Addition 1, 2026-12-31, written after the first full run and before the second
+
+**What happened.** The first run (kept unchanged in `out_first_pass/`) used the plan above exactly. I then checked the raw bars
+and found a data fault that the plan did not foresee: in Yahoo's history the OPEN of a stock is very often just the previous
+day's close. Shares of sessions with open = previous close, examples: IBM 68-76% in the 1970s, 40% in 1980-84, 14-18% in
+1985-94, 1-5% after 2005; KO 71-81% from 1970 all the way to 1999. `run.js` now prints this share for the whole list by period.
+
+**Why it matters.** The engine buys at "the open of t+1". Where that open is really the close of t, the rule buys at the very
+close that produced the signal: the same peek the plan forbids as a headline. It flatters any rule that buys recent losers,
+above all #24 and #25. I had already seen the first-run numbers (#25 one-week reversal showed ALIVE strong, t 4.2 after
+publication) when I made this change. The change can only lower them.
+
+**The change (stock-list rules #23-#30 only).** The headline for these eight rules is now "decided at the close of day t,
+traded at the CLOSE of t+1", which uses closing prices only. The planned next-open figure is still printed, as a diagnostic
+labelled "next open as first planned (flattered by false opens before about 2001)". Nothing else about the eight rules
+changes: same rankings, same groups, same holding periods, same comparison, same pass marks.
+
+**Not changed.** Index, ETF and fund rules. SPY's opens are real (open = previous close on 1-3% of sessions after 1995, 12% in
+1993-94 when prices moved in 1/32 steps), sector SPDRs start in 1998, funds have one price a day, and the long index rules
+already trade at the close.
+
+**Test count after this addition:** still 30 verdict tests and 62 neighbour settings; 8 extra diagnostic lines (next open for the
+stock rules).

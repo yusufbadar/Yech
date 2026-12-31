@@ -1,0 +1,8 @@
+- engine check, SPY 200-day rule, next open: largest daily difference between my engine and yq.run from 1980 on = 0.0e+0 over 9327 days
+- engine check, SPY 200-day rule, next close, double cost: largest daily difference between my engine and yq.run from 1980 on = 0.0e+0 over 9327 days
+- engine check, 5-market changing mix (fund, stocks, ETF, future): largest daily difference between my engine and yq.run from 1980 on = 0.0e+0 over 9327 days
+- sanity, SPY held 2003-2016 on my engine: 8.95% a year, Sharpe 0.487 (START_HERE says about 8.95%, 0.49)
+- calendar: 19530102 to 20161230, 16111 sessions. Mode: dev. Last bar on disk must be <= 20161231 in dev mode: yes
+- pre-holiday rule: 497 holiday closures found 1953-2016, 7.77 a year (min 5, max 8); Ariel's list has 8 a year
+- peek test: 3154480 weight values rebuilt on shortened data across the 30 rules, mismatches = 0
+- tests run: 30 verdict tests, 62 neighbour settings, 7 tradable-ETF lines, 150 luck-check slots (5 slides x 30 rules)
