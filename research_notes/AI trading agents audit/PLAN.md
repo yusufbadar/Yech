@@ -98,3 +98,19 @@ The paper itself is read from arxiv.org (public, no login). Its figures are quot
 To keep the reading honest across a large code base (Vibe-Trading has about 4,300 tracked files), parts of the reading
 are done by parallel helper sessions that write notes with file and line references into the scratch directory; every
 reference that reaches `RESULTS.md` is re-opened and checked by the main session first.
+
+### 2026-12-31, amendment 2 (written after the fact for items a and b; before item c)
+
+a. Correction: tag `v0.7.1` of TradingAgents resolves to merge commit `c4544913a14ed3df5f1ed7b9e8483270ce20682a`.
+   `3e44faa`, named in amendment 1, is the release commit one step inside that merge. Same tree for our purposes.
+b. Three helper scripts were added that are not trading tests and use no market price: `paper_table_arith.py`
+   (checks the paper's printed table against the paper's own formulas), `ta104_compute_check.mjs` (checks
+   TradingAgents 1.0.4's risk and indicator arithmetic on a made-up series) and `cost_per_decision.py` (adds up
+   model-call limits read from the source). They were written and first run before this note; recorded here so
+   the count of things run is complete. Our own strategy-test count is still 0.
+c. Locked-years tightening: the first committed version of `paper_table_arith.py` contained the paper's
+   buy-and-hold row as quoted text. That row states what three US stocks did in 2024, so it is removed from the
+   script and is not reproduced in `RESULTS.md`. No price was downloaded at any point. Baseline and
+   TradingAgents rows stay, as the claims under audit.
+d. Vibe-Trading's backtest engine will be exercised only on made-up price series with answers known by hand
+   (`vibe_engine_check/`), to test its arithmetic and its handling of a signal that peeks at the future.

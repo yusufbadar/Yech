@@ -9,14 +9,16 @@ import math
 from datetime import date, timedelta
 
 # Table 1 as printed in https://arxiv.org/html/2412.20138v7 : (CR%, ARR%, SR, MDD%)
+# The paper's buy-and-hold row is left out on purpose: it states what three US stocks did in 2024,
+# which the rulebook locks. Only the strategy rows (the claims under audit) are entered.
 T = {
-    "AAPL": {"B&H": (-5.23, -5.09, -1.29, 11.90), "MACD": (-1.49, -1.48, -0.81, 4.53),
+    "AAPL": {"MACD": (-1.49, -1.48, -0.81, 4.53),
              "KDJ&RSI": (2.05, 2.07, 1.64, 1.09), "ZMR": (0.57, 0.57, 0.17, 0.86),
              "SMA": (-3.2, -2.97, -1.72, 3.67), "TradingAgents": (26.62, 30.5, 8.21, 0.91)},
-    "GOOGL": {"B&H": (7.78, 8.09, 1.35, 13.04), "MACD": (6.20, 6.26, 2.31, 1.22),
+    "GOOGL": {"MACD": (6.20, 6.26, 2.31, 1.22),
               "KDJ&RSI": (0.4, 0.4, 0.02, 1.58), "ZMR": (-0.58, 0.58, 2.12, 2.34),
               "SMA": (6.23, 6.43, 2.12, 2.34), "TradingAgents": (24.36, 27.58, 6.39, 1.69)},
-    "AMZN": {"B&H": (17.1, 17.6, 3.53, 3.80), "KDJ&RSI": (-0.77, -0.76, -2.25, 1.08),
+    "AMZN": {"KDJ&RSI": (-0.77, -0.76, -2.25, 1.08),
              "ZMR": (-0.77, -0.77, -2.45, 0.82), "SMA": (11.01, 11.6, 2.22, 3.97),
              "TradingAgents": (23.21, 24.90, 5.60, 2.11)},
 }
@@ -42,15 +44,15 @@ for sym, rows in T.items():
 print("   Reading: the printed ARR is close to the CR in every row (implied N near 1), so the 'annualized'")
 print("   column is not the 3-month return scaled to a year by the paper's own formula.\n")
 
-print("3. 'Improvement' row = TradingAgents minus the best baseline?")
-for sym, rows in T.items():
-    ta = rows["TradingAgents"]
-    best = [max(v[i] for k, v in rows.items() if k != "TradingAgents") for i in range(3)]
-    diff = [round(ta[i] - best[i], 2) for i in range(3)]
-    print(f"   {sym:5s} computed {diff}  printed {list(IMPROVEMENT[sym])}  match={all(abs(a-b)<0.011 for a,b in zip(diff, IMPROVEMENT[sym]))}")
+print("3. 'Improvement' row. The paper says it is the gain over the top-performing baseline.")
+print("   Checked only where the comparison does not need the buy-and-hold row (left out, see top of file).")
+ta, kdj = T["AAPL"]["TradingAgents"], T["AAPL"]["KDJ&RSI"]
+print(f"   AAPL: TradingAgents minus KDJ&RSI = {[round(ta[i]-kdj[i],2) for i in range(3)]}, printed {list(IMPROVEMENT['AAPL'])}.")
 print("   So 'Improvement(%)' is a difference in percentage points (and in Sharpe units), not a percent gain.")
-print("   GOOGL Sharpe: the best baseline printed is MACD at 2.31, giving 4.08; the printed 4.26 matches a")
-print("   subtraction of about 2.12-2.13 (the SMA/ZMR figure) instead.\n")
+g = T["GOOGL"]
+print(f"   GOOGL Sharpe: MACD prints {g['MACD'][2]}, so the gap to the best baseline is at most "
+      f"{g['TradingAgents'][2]-g['MACD'][2]:.2f}; the paper prints {IMPROVEMENT['GOOGL'][2]},")
+print(f"   which is what subtracting the SMA/ZMR figure {g['SMA'][2]} gives ({g['TradingAgents'][2]-g['SMA'][2]:.2f}).\n")
 
 print("4. Internal consistency of rows.")
 z, s = T["GOOGL"]["ZMR"], T["GOOGL"]["SMA"]
@@ -62,7 +64,7 @@ print("5. Text claim (6.1.3): maximum drawdown 'not exceeding 2' [%].")
 for sym, rows in T.items():
     mdd = rows["TradingAgents"][3]
     lower = [k for k, v in rows.items() if k != "TradingAgents" and v[3] < mdd]
-    print(f"   {sym:5s} TradingAgents MDD {mdd:.2f}  exceeds 2: {mdd > 2}   baselines with a smaller MDD: {lower or 'none'}")
+    print(f"   {sym:5s} TradingAgents MDD {mdd:.2f}  exceeds 2: {mdd > 2}   rule baselines with a smaller MDD: {lower or 'none'}")
 print()
 
 print("6. How uncertain is a Sharpe ratio measured on this few days? (Lo 2002, independent returns:")
