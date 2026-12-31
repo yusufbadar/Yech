@@ -138,3 +138,40 @@ TradingView indicator can still show (for example a "premium is rich / thin" lab
 
 If neither source is reachable, `RESULTS.md` says so in its first line, the code is handed in untested against real data and
 marked as such, and no number is reported.
+
+---
+
+## Amendment 1 (2026-12-31, written after the data arrived and BEFORE any test or statistic was run on it)
+
+What was seen so far: only the download log, the first and last date of each file, row counts per year, gaps, and the days on which the
+two sources disagree. No return, average, t or comparison has been computed on real data. (The code was smoke-tested on made-up
+random series in a scratch folder to find bugs; none of that is reported.)
+
+What the sources actually gave (to 2016-12-30):
+- Yahoo: `^SP500TR` from 1988-01-04, `^VIX` from 1990-01-02, `^IRX`, `^GSPC`, `^PUT` daily from 1996-08-02, `PBP` from 2007-12-27, the nine sector funds.
+  Yahoo returned nothing up to 2016 for `^BXM ^BXMD ^CLL ^PPUT`, and `^VXO` does not exist there.
+- Cboe history files (now served from `cdn-api.cboe.com`, which `cdn.cboe.com` redirects to): BXMD daily from 1986-06-20, PPUT daily from 1986-06-30,
+  **BXM only from 2002-03-22**, **PUT daily only from 2007-01-03** (plus 7 stray single days 1991-2004), **CLL only from 2008-08-26**, VIX from 1990-01-02.
+  The VXO file is refused (403). So: no VXO, no BXM before 2002, no PUT before 1996-08, no CLL before 2008-08. Nothing is filled from memory.
+- The two sources disagree on 19 PUT days (mostly roll days; on 2015-08-21 Yahoo shows a rise on a day the market fell 3%) and 8 VIX days.
+
+Changes forced by this, fixed now:
+1. SOURCE RULE. The publisher's value is used wherever the publisher has one; Yahoo fills only the dates the publisher's file lacks
+   (in practice: PUT 1996-08 to 2006-12). The 7 stray early PUT rows are isolated and unusable; the PUT history starts 1996-08-02.
+   A series counts as daily from the first date after its last gap of more than 10 trading days (was 5; CLL has two gaps of 6-7 days).
+2. PART A WINDOWS. A window common to all five indexes would start in 2008, so each index is compared with SPTR over ITS OWN overlap
+   with SPTR (BXMD and PPUT from 1988, PUT from 1996-09, BXM from 2002-04, CLL from 2008-09), every table saying which months it covers.
+   The period and decade tables show an index only where it has data. The volatility scale for "same volatility" comes from each index's own window.
+3. HALVES. Fixed split dates do not work for the short histories. Per START_HERE ("the first half of whatever history you have"),
+   every test, in Part A, B and C, is split at the MIDPOINT of its own usable sample (months or cycles in which everything it needs exists).
+   For the full-history series this lands close to the planned 2003/2004 split. Short-history tests (BXM, CLL, and the washout signal)
+   are flagged as weaker. Betas for the hedged targets come from the first half of the target's own sample.
+4. MODEL AS A STAND-IN, LABELLED. Because the at-the-money indexes (BXM, PUT) do not reach the 1990s here, the Part C model series
+   M1 (buy-write) and M3 (put-write) are also reported per period and per decade against SPTR, clearly marked MODEL, after showing how
+   closely they track BXM and PUT on the years where both exist. Model figures are never used for a pass mark on the indexes.
+   The model starts in 1990 (VIX); no VXO extension.
+5. ROLL-DAY PRINTS. Because Yahoo's roll-day values for PUT can be wrong, the 24 main timing tests are also shown with every return
+   measured one trading day later (same signals). This is a robustness column, not a new test.
+6. 1987 is covered only by BXMD and PPUT (daily) and the S&P 500 price index (no dividends); SPTR, BXM, PUT, CLL and VIX do not reach it.
+
+The list of signals, targets, settings, pass marks and the count of tests (186) are unchanged.
