@@ -186,3 +186,43 @@ dates before 2017 to show it works.
 Most of this to fail. The honest prior: unemployment-type rules are known in the literature (which is a selection effect in
 itself), the yield curve leads by so long that it is poor for timing, and the delay should remove a visible part of every
 "no delay" result.
+
+---
+
+## Appended 2026-12-31, after the data was downloaded and checked, still before any signal or rule was run
+
+Nothing in this section comes from a backtest. It records what the data check found and fixes the handling in advance.
+
+**A1. Sanity figure reproduced.** The shared engine (`yq.js`) on the prices downloaded here prints SPY held 2003-2016 at
+8.95% a year, Sharpe 0.487, as the rulebook says. The Python engine gives the same figures for `VFINX` (9.00%, 0.488) as `yq.js`.
+
+**A2. Yahoo's `VFINX` is wrong on 8 days in 1980-1986, and this would bias every timing test.** On one or two days late each
+December from 1980 to 1986 the "adjusted" fund price falls 1.2% to 6.6% while the S&P 500 index does not move: year-end
+capital-gain payouts that Yahoo's adjustment does not know about (its event list for the fund holds dividends only). Left alone,
+holding the fund loses about 27% that it did not really lose, and any rule that happens to be in cash on those days is credited
+with dodging a loss that never happened. Repair rule, fixed now: a day is repaired when the fund's return is more than 1 point
+below the index's return and the gap is not undone on the day before or the day after; on such a day the fund's return is
+replaced by the index's price return. That selects exactly these days: 1980-12-30, 1981-12-29, 1982-12-28, 1983-12-28,
+1984-12-28, 1985-12-27, 1986-12-09, 1986-12-30. All results use the repaired series; holding is also shown unrepaired once so
+the size of the problem is on record. This matters for every other session that uses `VFINX` before 1987.
+
+**A3. Bond funds, same illness, 3 days.** `VUSTX` falls 5.7% on 1992-12-11 and rises 6.8% on 1992-12-31 (a payout booked on the
+wrong day; it cancels inside one holding month), and `VFITX` falls 3.2% on 1993-12-31, each time with the other Treasury fund
+flat. Repair rule: when `VFITX` minus 0.45 times `VUSTX` differs from zero by more than 2 points on a day, with no reversal
+on the day before or after, the fund that moved more than 2% gets the other fund's return scaled by 0.45 (or by 1/0.45).
+
+**A4. Vintage data works, and covers the test window.** The St. Louis Fed's ALFRED download form gives, without a key, every
+value ever published with its publication day. First vintages: unemployment 1960, industrial production 1927, housing starts
+1960, retail sales 1966 (`RETAIL` to 2001, `RSAFS` after), CPI 1972, M2 1980-02, jobless claims 2009-05, NFCI 2011-05. So
+version V is real first-release data for the whole primary window (1980 on) for signals 6 to 13, and only from 2009 / 2011 for
+claims and the financial conditions index (proper-delay values before that). The "revised" data set is the ALFRED vintage of
+2016-12-31, so no revision made after that day is in any file. In that vintage the Moody's yields end in 2016-09 and the
+recession flag in 2014-08; missing months count as "no warning" / "no recession".
+
+**A5. Clarifications of the plan above (no change of substance).**
+- The "one bar late" test in pass mark 4 delays the whole position by one month (macro signal and price trend together). For
+  the plain SC and SB rules on monthly statistics this is the same thing as L2; for the +T rules it is stricter.
+- CREDIT has five neighbours (four averaging lengths and the Baa-minus-Treasury spread), FCI four. Pass mark 5 reads
+  "at least three quarters of the neighbours".
+- The weekly-data version L0 uses every week that ended on or before the decision day, published or not.
+- t-values are from plain least squares on monthly returns, as in `yq.js`; the luck check is the judge of whether they mean anything.
