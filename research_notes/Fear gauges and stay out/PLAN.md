@@ -176,3 +176,16 @@ coordinator can decide whether it deserves a clean test of its own.
 - Reading rule, fixed now: it is called a "ridge" only if (a) at h = 5 at least 6 of the 8 cells around (10, 2.0) have t >= 2 on SPY
   AND on QQQ, and (b) the count of grid cells with t >= 2 is above every one of the 10 slid runs. Otherwise it is called noise.
 - Whatever the grid shows, nothing from it is reported as passing; the most it can earn is "worth a clean test on the locked years".
+
+## Addendum 3 (2026-12-31, written after the Addendum 2 grid, before running what it describes)
+
+The grid was read as noise by the rule above, but the centre cell still looks strong on its own (t 3.3 with washout known, both
+periods). A best-of-many cell needs a luck check that knows it was picked. No new idea, only a luck check:
+
+- Part B: slide EVERY event series (main and neighbours, all 270 cells) by the same number of days, 30 times (137, 274, ... 4110
+  days, wrapped inside each series' own history; a series is skipped for a slide that lands within 60 days of its start). For each
+  slide keep the best "washout known" t of the whole search. Reading rule, fixed now: the real best cell is "above luck" only if at
+  most 1 of the 30 slid searches has a best cell at least as high.
+- Part A: the same table gets one more column: the most negative t among all scored alarms, real against each of the 10 slides.
+- This changes no verdict: nothing can pass on it. It decides only how the best cell is described and whether it is worth freezing
+  for one clean test on the locked years.
