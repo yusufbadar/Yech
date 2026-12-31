@@ -74,14 +74,14 @@ function build(D,cls,s,q=1){const n=D.n,O=D.o,H=D.h,L=D.l,C=D.x,V=D.v;
   bad[t]=(!(L[t]>0)||!(O[t]>0)||!(C[t]>0)||!(H[t]>0)||H[t]>1.5*L[t])?1:0;}
  // rolling sums: bad bars in the last 21, range over the previous 20, stale counts over the last 60
  const eq=(a,b)=>Math.abs(a-b)<=1e-9*Math.abs(b);
- const eOC=new Uint8Array(n),eHL=new Uint8Array(n),ePC=new Uint8Array(n);for(let t=0;t<n;t++){eOC[t]=eq(O[t],C[t])?1:0;eHL[t]=eq(H[t],L[t])?1:0;ePC[t]=t>0&&eq(O[t],C[t-1])?1:0;}
+ const eOC=new Uint8Array(n),eHL=new Uint8Array(n),ePC=new Uint8Array(n),eDJ=new Uint8Array(n);for(let t=0;t<n;t++){eDJ[t]=B[t]<=.05*R[t]?1:0;eOC[t]=eq(O[t],C[t])?1:0;eHL[t]=eq(H[t],L[t])?1:0;ePC[t]=t>0&&eq(O[t],C[t-1])?1:0;}
  const pre=a=>{const p=new Float64Array(n+1);for(let t=0;t<n;t++)p[t+1]=p[t]+a[t];return p;};
- const pR=pre(R),pBad=pre(bad),pOC=pre(eOC),pHL=pre(eHL),pPC=pre(ePC);
+ const pR=pre(R),pBad=pre(bad),pOC=pre(eOC),pHL=pre(eHL),pPC=pre(ePC),pDJ=pre(eDJ);
  const sess=isSession(cls,s),clean=new Uint8Array(n),stale=new Uint8Array(n);
  for(let t=60;t<n;t++){ // bars t-20..t-1 not bad -> AR; bars t-2..t not bad and with a range
   if(pBad[t+1]-pBad[t-20]===0)AR[t]=(pR[t]-pR[t-20])/20;
-  const sOC=(pOC[t+1]-pOC[t-59])/60,sHL=(pHL[t+1]-pHL[t-59])/60,sPC=(pPC[t+1]-pPC[t-59])/60;
-  stale[t]=(sOC>.20||sHL>.05||(sess&&sPC>.20))?1:0;
+  const sOC=(pOC[t+1]-pOC[t-59])/60,sHL=(pHL[t+1]-pHL[t-59])/60,sPC=(pPC[t+1]-pPC[t-59])/60,sDJ=(pDJ[t+1]-pDJ[t-59])/60; // sDJ: Addendum 1
+  stale[t]=(sOC>.20||sHL>.05||sDJ>.20||(sess&&sPC>.20))?1:0;
   clean[t]=(!stale[t]&&AR[t]>0&&R[t]>0&&R[t-1]>0&&R[t-2]>0)?1:0;}
  const X={O,H,L,C,R,B,Up,W,AR};const defs=patternDefs(X,q);
  const pat=defs.map(()=>new Uint8Array(n));

@@ -205,3 +205,16 @@ threerev_down adv5 -; soldiers none +; crows none -; gap_up none +; gap_down non
 ## 6. What would count as "nothing here"
 If no class beats luck on C-pass, the verdict is: candlestick patterns add nothing measurable on daily bars beyond
 the context they appear in. That is a valid result and will be reported as such, with the tables.
+
+## Addendum 1 (2026-12-31, after the first data audit, BEFORE any return was read or any test run)
+
+The audit (`audit.js`, which reads bar shapes only) showed a data fault the stale rules above do not catch:
+from mid-2010 Yahoo's forex bars have an open that is almost, but not exactly, equal to the same day's close.
+EURUSD: 3 to 6% of bars are dojis in every year 2003-2009, 40% in 2010, 89 to 95% in every year 2011-2016, and the
+day's move shows up as a "gap" between yesterday's close and today's open. Those are not candles, and an
+"open to close" return on them is close to nothing.
+
+Extra stale rule, applied to every class from now on: the market is also stale if more than 20% of the 60 bars
+ending today have a body of at most 5% of their range (B <= 0.05R). Real markets show about 5%.
+Consequence expected: forex loses most bars after mid-2010, so its confirmation period is short and its results
+are weak evidence either way. Nothing else in the plan changes.
