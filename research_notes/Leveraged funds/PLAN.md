@@ -165,3 +165,25 @@ forced these changes to section 1. No rule or fund result had been seen when the
 6. Sector SPDRs start 1998-12-22, so washout rules have DISCOVERY 1999-2006 and CONFIRMATION 2007-2016.
 7. `^GSPC` and `^IRX` come back from 1970 with this fetch method, so the Yahoo-based history starts in 1980 (first dividend data);
    everything earlier comes from the French file (MKT, 1926-07-01 on), which downloaded correctly.
+
+## Addendum 2 (2026-12-31, after the first run of 01-04, before any washout rule was run)
+
+Honest log of what differs from the text above, and what is added before it is run.
+
+1. Scoring starts 320 trading days into each series, not 272, so that the longest neighbour settings (300-day average, 60-day
+   volatility + 252-day median) are scored on exactly the same days as the primary. 320 was used from the very first run; 272 was never run.
+2. "Per year" figures use calendar time (the French file has six-day weeks before 1952), and the fund fee and financing spread
+   accrue by calendar time. T-bill per day stays `^IRX`/100/252 as in `yq.js`.
+3. KLAG switches at the close of the first trading day of a decade (one day later than written), so that it passes the peek test.
+4. Section 3 passed for all seven funds, so no bias correction is applied anywhere.
+5. First results of section 5 (already seen when this is written): no trend / volatility / ladder / Kelly rule is near the pass mark.
+   Nothing is being re-tuned in response. The additions below are descriptive or were already planned:
+   a. Table G (descriptive): for someone who would otherwise sit in the 2x or 3x fund all the time, return, worst drop and longest
+      time under water of H, T, V, B and STEP over all scored days of each series. No pass mark.
+   b. Washout rules W2/W3 (planned in section 5, not yet run), on SPY, QQQ, IWM, SOXX-built funds from 1998-12-23.
+      Extra detail fixed now: the luck check slides the washout-day series by the same 20 shifts; neighbours are hold 2/3/4/5 days
+      and 6/7/8 sectors; timings are next open (primary), same close, one bar later at the open, next close.
+      Like-with-like check: the 1x ETF's return from the open after a washout day to the close 3 days later, against the same
+      window on all days, separately for 1999-2006 and 2007-2016 (the earlier study's event definition).
+   c. `run_locked.js` will print, for each frozen rule: the synthetic funds and the real funds, each against holding 1x and
+      against the same-risk mix, exactly as in section 6.
