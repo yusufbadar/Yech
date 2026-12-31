@@ -163,3 +163,16 @@ cost). At most 3 frozen rules and `run_locked.js FROM TO`. If nothing passes, RE
   is ON half the time warns often by accident.
 - Data note: the CBOE put/call files reachable today start 2006-11-01, not 1995/2003 as the gauge table says. The put/call alarms
   therefore start in 2007 and are split at the middle of their own history.
+
+## Addendum 2 (2026-12-31, written after the first Part B run, before running what it describes)
+
+What the first run showed: no main cell passes. The single best cell in Part B is a NEIGHBOUR setting: "VIX stretch 2 deviations with
+a 10-day window", SPY, 5 days, washout known: t 3.3 (bar 3.5). The main setting (20-day window) has t 0.9 and the 50-day window -0.5.
+It was picked as the best of 190 neighbour cells, so it is not a result and cannot pass. I map its surroundings once, so the
+coordinator can decide whether it deserves a clean test of its own.
+
+- Grid: VIX above its n-day average by more than k of its n-day standard deviations, n in {5, 8, 10, 12, 15}, k in {1.5, 2.0, 2.5},
+  horizons 3, 5, 10, SPY and QQQ: **90 more cells**, measured exactly like the Part B events (washout known).
+- Reading rule, fixed now: it is called a "ridge" only if (a) at h = 5 at least 6 of the 8 cells around (10, 2.0) have t >= 2 on SPY
+  AND on QQQ, and (b) the count of grid cells with t >= 2 is above every one of the 10 slid runs. Otherwise it is called noise.
+- Whatever the grid shows, nothing from it is reported as passing; the most it can earn is "worth a clean test on the locked years".
