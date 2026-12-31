@@ -155,3 +155,11 @@ About 1,050 in total. Bars: 3.5 for singles and events, 4.0 for pairs, as set ab
 
 `run_all.sh` reruns everything and writes `out/`. `RESULTS.md` in the START_HERE order, with the table of alarms (hits, false alarms,
 cost). At most 3 frozen rules and `run_locked.js FROM TO`. If nothing passes, RESULTS says so.
+
+## Addendum 1 (2026-12-31, written after the first Part A run, before running what it describes)
+
+- Reporting only, no new idea: next to "episodes warned" I add the number expected by luck (the average over the same 199 slides of
+  the alarm) and the share of slides that warned at least as many. Without it "warned 15 of 32" cannot be read, because an alarm that
+  is ON half the time warns often by accident.
+- Data note: the CBOE put/call files reachable today start 2006-11-01, not 1995/2003 as the gauge table says. The put/call alarms
+  therefore start in 2007 and are split at the middle of their own history.
