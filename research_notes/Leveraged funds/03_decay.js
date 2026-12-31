@@ -12,6 +12,16 @@ console.log('## A. Buy and hold over the full history of each series (after fina
   console.log(table(['Series', 'Fund', 'From', 'Return/yr', 'Volatility', 'Sharpe', 'Worst drop', '$1 became'], rows));
 }
 
+// ---- A2. what the borrowing and the fee cost, decade by decade
+console.log('\n## A2. Financing and fee per year, by decade (T-bill + 0.5% on the borrowed part, plus 0.95%)\n');
+{
+  const rows = [];
+  for (const k of ['MKT', 'SPX']) { const S = L.series(k), dec = {}; for (let t = 1; t < S.n; t++) { const d = Math.floor(S.d[t] / 100000) * 10; dec[d] = dec[d] || { rf: 0, y: 0 }; dec[d].rf += S.rf[t]; dec[d].y += S.yf[t]; }
+    for (const d in dec) { const tb = dec[d].rf / dec[d].y; rows.push([k, d + 's', pct(tb, 2), pct(tb + L.SPREAD + L.FEE, 2), pct(2 * (tb + L.SPREAD) + L.FEE, 2)]); } }
+  console.log(table(['Rates from', 'Decade', 'Average T-bill rate', 'Cost of the 2x fund per year', 'Cost of the 3x fund per year'], rows));
+  console.log('\nThe cost is paid on the fund\'s own value every year, whatever the index does.');
+}
+
 // ---- B. decay by volatility regime
 const yrsBetween = (S, a, b) => { let y = 0; for (let t = a + 1; t <= b; t++) y += S.yf[t]; return y; };
 const BUCKETS = [[0, .10, 'under 10%'], [.10, .15, '10-15%'], [.15, .20, '15-20%'], [.20, .30, '20-30%'], [.30, .40, '30-40%'], [.40, 9, 'over 40%']];

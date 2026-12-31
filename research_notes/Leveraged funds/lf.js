@@ -64,14 +64,24 @@ function series(name) {
     from = dates[dates.length - 1];
   }
   const n = dates.length, S = { name, label: def.label, n, d: Int32Array.from(dates), r: Float64Array.from(rets), rf: new Float64Array(n), low: new Float64Array(n).fill(NaN) };
-  if (def.rf) { const s = src(def.rf); for (let t = 1; t < n; t++) { const v = retOn(s, S.d[t]); S.rf[t] = v === v ? v : 0; } }
-  else { const I = src('^IRX').D; let j = 0; for (let t = 0; t < n; t++) { while (j + 1 < I.n && I.d[j + 1] <= S.d[t]) j++; S.rf[t] = I.d[j] <= S.d[t] && I.x[j] > 0 ? I.x[j] / 100 / 252 : 0; } }
+  // T-bill per day: ^IRX/100/252 (the yq.js convention) wherever ^IRX has a bar. Before that (MKT only), French's daily T-bill return,
+  // which is rounded to 0.01% a day in his file: coarse (rates under about 1.3% a year show as zero), so pre-1970 financing is approximate.
+  { const I = src('^IRX').D, F = def.rf ? src(def.rf) : null; let j = 0;
+    for (let t = 0; t < n; t++) { while (j + 1 < I.n && I.d[j + 1] <= S.d[t]) j++;
+      if (I.d[j] <= S.d[t]) S.rf[t] = I.x[j] > 0 ? I.x[j] / 100 / 252 : 0; else if (F && t > 0) { const v = retOn(F, S.d[t]); S.rf[t] = v === v ? v : 0; } } }
   if (def.low) { const s = src(def.low), D = s.D; for (let t = 1; t < n; t++) { const i = s.ix.get(S.d[t]); if (i > 0 && D.l[i] > 0 && D.l[i] < D.x[i]) S.low[t] = D.l[i] / D.x[i - 1] - 1; } }
   // calendar time of each day in years (fee, financing spread and every "per year" figure use it, so the six-day weeks before 1952 are handled)
   S.yf = new Float64Array(n); const day = d => Date.UTC(Math.floor(d / 10000), Math.floor(d / 100) % 100 - 1, d % 100) / 864e5;
   for (let t = 1; t < n; t++) S.yf[t] = (day(S.d[t]) - day(S.d[t - 1])) / 365.25;
   S.lev = new Map();
   return SER[name] = S;
+}
+// a series from ready-made arrays (used for the ETF-built funds of the washout rules and for run_locked)
+function custom(name, label, d, r, rf) {
+  const n = d.length, S = { name, label, n, d: Int32Array.from(d), r: Float64Array.from(r), rf: Float64Array.from(rf), low: new Float64Array(n).fill(NaN), yf: new Float64Array(n), lev: new Map() };
+  const day = x => Date.UTC(Math.floor(x / 10000), Math.floor(x / 100) % 100 - 1, x % 100) / 864e5;
+  for (let t = 1; t < n; t++) S.yf[t] = (day(S.d[t]) - day(S.d[t - 1])) / 365.25;
+  return S;
 }
 // cut a series short (peek test): same object shape, first m days only
 function truncate(S, m) { return { name: S.name, label: S.label, n: m, d: S.d.subarray(0, m), r: S.r.subarray(0, m), rf: S.rf.subarray(0, m), low: S.low.subarray(0, m), yf: S.yf.subarray(0, m), lev: new Map() }; }
@@ -170,7 +180,7 @@ function slide(pos, k, a = WARM) { const n = pos.length, m = n - a, out = Float6
 
 // ---------------------------------------------------------------- periods and statistics
 // idx(S, from, to, holes): scored day indices with from <= date <= to, skipping any [a,b] date range in holes
-function idx(S, from, to, holes = []) { const o = []; for (let t = WARM; t < S.n; t++) { const d = S.d[t]; if (d < from || d > to) continue; if (holes.some(([a, b]) => d >= a && d <= b)) continue; o.push(t); } return o; }
+function idx(S, from, to, holes = [], warm = WARM) { const o = []; for (let t = warm; t < S.n; t++) { const d = S.d[t]; if (d < from || d > to) continue; if (holes.some(([a, b]) => d >= a && d <= b)) continue; o.push(t); } return o; }
 const HOLE00 = [20000301, 20021231], HOLE08 = [20071001, 20090331];
 function periods(S) {
   const P = S.name === 'MKT'
@@ -239,5 +249,5 @@ const ymd = d => { const s = String(d); return `${s.slice(0, 4)}-${s.slice(4, 6)
 function table(head, rows) { const all = [head, ...rows].map(r => r.map(String)), w = head.map((_, i) => Math.max(...all.map(r => (r[i] || '').length))); const line = r => '| ' + r.map((c, i) => c.padEnd(w[i])).join(' | ') + ' |'; return [line(all[0]), '|' + w.map(x => '-'.repeat(x + 2)).join('|') + '|', ...all.slice(1).map(line)].join('\n'); }
 const years = (S, a, b) => (b - a) / 252;
 
-module.exports = { Q, FEE, SPREAD, COST, WARM, SPLIT, DEF, YAHOO4, PRIMARY, RULES, HOLE00, HOLE08, src, retOn, dividends, series, truncate, levRet, level, sma, rollStd, rollQuantile, states, positions,
+module.exports = { Q, FEE, SPREAD, COST, WARM, SPLIT, DEF, YAHOO4, PRIMARY, RULES, HOLE00, HOLE08, src, retOn, dividends, series, custom, truncate, levRet, level, sma, rollStd, rollQuantile, states, positions,
   bestConstant, klagPositions, runRule, slide, idx, periods, stats, tOf, eqVol, paired, alpha, judge, pool, drawdowns, pct, num, ymd, table, years, tests: () => TESTS };

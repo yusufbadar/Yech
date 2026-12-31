@@ -187,3 +187,15 @@ Honest log of what differs from the text above, and what is added before it is r
       window on all days, separately for 1999-2006 and 2007-2016 (the earlier study's event definition).
    c. `run_locked.js` will print, for each frozen rule: the synthetic funds and the real funds, each against holding 1x and
       against the same-risk mix, exactly as in section 6.
+
+## Addendum 3 (2026-12-31, before RESULTS.md was written)
+
+1. Data repair on MKT only: French's daily T-bill column is rounded to 0.01% a day (rates under about 1.3% a year appear as
+   zero: all of the 1940s and 2010s). From 1970-01-02, where `^IRX` exists, MKT now uses `^IRX` for cash and financing like the
+   other series; before 1970 the coarse French column remains and is flagged. MKT numbers moved slightly; no conclusion changed
+   (the MKT scoreboard t-values before and after are both kept in git history: commit before this addendum versus after).
+2. Added table A2 in `03_decay.js` (financing and fee per decade) and a consolidated scoreboard at the end of `04_rules.js` and
+   `05_washout.js`; the luck check of file 05 now covers W2 as well as W3. No new rule.
+3. Frozen rules chosen (section 7): trend gate (T2c/T3c), ladder (STEP2/STEP3), washout add-on (W2/W3), each at its primary
+   settings. All three FAIL the pass mark of section 6; they are frozen so that the locked years can confirm or contradict the
+   "no edge at equal risk" finding and the weaker "smaller drops" finding.

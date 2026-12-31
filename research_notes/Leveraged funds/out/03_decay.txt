@@ -20,6 +20,27 @@
 | MKT    | 2x   | 1926-07-01 | 11.6%     | 34.6%      | 0.40   | -98.4%     | $19873    |
 | MKT    | 3x   | 1926-07-01 | 11.0%     | 51.9%      | 0.40   | -99.9%     | $12359    |
 
+## A2. Financing and fee per year, by decade (T-bill + 0.5% on the borrowed part, plus 0.95%)
+
+| Rates from | Decade | Average T-bill rate | Cost of the 2x fund per year | Cost of the 3x fund per year |
+|------------|--------|---------------------|------------------------------|------------------------------|
+| MKT        | 1920s  | 3.43%               | 4.88%                        | 8.80%                        |
+| MKT        | 1930s  | 0.37%               | 1.82%                        | 2.69%                        |
+| MKT        | 1940s  | 0.00%               | 1.45%                        | 1.95%                        |
+| MKT        | 1950s  | 1.70%               | 3.15%                        | 5.35%                        |
+| MKT        | 1960s  | 3.79%               | 5.24%                        | 9.53%                        |
+| MKT        | 1970s  | 6.11%               | 7.56%                        | 14.17%                       |
+| MKT        | 1980s  | 8.44%               | 9.89%                        | 18.82%                       |
+| MKT        | 1990s  | 4.72%               | 6.17%                        | 11.38%                       |
+| MKT        | 2000s  | 2.71%               | 4.16%                        | 7.38%                        |
+| MKT        | 2010s  | 0.00%               | 1.45%                        | 1.95%                        |
+| SPX        | 1980s  | 8.85%               | 10.30%                       | 19.65%                       |
+| SPX        | 1990s  | 4.86%               | 6.31%                        | 11.67%                       |
+| SPX        | 2000s  | 2.67%               | 4.12%                        | 7.30%                        |
+| SPX        | 2010s  | 0.09%               | 1.54%                        | 2.14%                        |
+
+The cost is paid on the fund's own value every year, whatever the index does.
+
 ## B. Decay by volatility regime, one-year (252-day) windows that do not overlap
 
 Gap = fund return minus L times the 1x return over the same window. It splits into a compounding part (daily reset, no costs) and a cost part (financing + fee).

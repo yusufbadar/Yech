@@ -10,7 +10,7 @@ const PER = {}; for (const k in SER) PER[k] = L.periods(SER[k]);
 const stCache = new Map();
 const statesOf = (k, p) => { const key = k + JSON.stringify(p); if (!stCache.has(key)) stCache.set(key, L.states(SER[k], p)); return stCache.get(key); };
 const posOf = (k, rule, p = L.PRIMARY) => rule === 'KLAG' ? L.klagPositions(SER[k]).pos : L.positions(SER[k], rule, p, statesOf(k, p));
-let VARIANTS = 0;
+let VARIANTS = 0; const TIMING = {}, LUCK = {};
 // evaluate one rule variant on every series and period; o: {p, lag, costMult, slide}
 function evaluate(rule, o = {}, keys = [...L.YAHOO4, 'MKT'], periods = null) {
   VARIANTS++; const out = {};
@@ -50,6 +50,7 @@ console.log('\n## B. Timing and costs: POOL t against the same-risk benchmark (D
   const V = [['primary (trade next close, cost x1)', {}], ['same close (optimistic)', { lag: 0 }], ['one bar later', { lag: 2 }], ['cost x2', { costMult: 2 }], ['cost x5', { costMult: 5 }], ['one bar later and cost x2', { lag: 2, costMult: 2 }]];
   const res = V.map(([, o]) => TESTED.map(r => Object.keys(o).length ? evaluate(r, o, L.YAHOO4, ['D', 'F']) : BASE[r]));
   console.log(table(['Rule', ...V.map(v => v[0])], TESTED.map((r, i) => [r, ...res.map(x => `${num(x[i].POOL_D.t, 1)} / ${num(x[i].POOL_F.t, 1)}`)])));
+  TESTED.forEach((r, i) => { TIMING[r] = { cost2: res[3][i], late: res[2][i], lateCost2: res[5][i] }; });
 }
 
 // ---------------------------------------------------------------- C. neighbours
@@ -80,6 +81,7 @@ console.log('\n## D. Luck check: every position series slid in time, whole score
   console.log(table(['Rule', 'Real DISC t', 'Slid DISC t: lowest / median / highest', 'Slid runs at or above real', 'Real CONF t', 'Slid CONF t: lowest / median / highest', 'Slid runs at or above real'],
     TESTED.map(r => { const q = a => { const s = [...a].sort((x, y) => x - y); return `${num(s[0], 1)} / ${num((s[9] + s[10]) / 2, 1)} / ${num(s[19], 1)}`; }; const b = BASE[r];
       return [r, num(b.POOL_D.t), q(best[r].d), best[r].d.filter(v => v >= b.POOL_D.t).length, num(b.POOL_F.t), q(best[r].f), best[r].f.filter(v => v >= b.POOL_F.t).length]; })));
+  for (const r of TESTED) LUCK[r] = [best[r].d.filter(v => v >= BASE[r].POOL_D.t).length, best[r].f.filter(v => v >= BASE[r].POOL_F.t).length];
 }
 
 // ---------------------------------------------------------------- E. peek test
@@ -106,4 +108,22 @@ console.log('Same-risk = 1x at the constant leverage that matches the rule\'s vo
   console.log(table(['Rule', 'Bear markets', 'Rule lost less than same-risk', 'Rule lost less than plain 1x'], SHOW.map(r => [r, tally[r][0], tally[r][1], tally[r][2]])));
   console.log('\nThe same bear market seen through four correlated indexes is not four events: 1987, 1990, 1998, 2000-02 and 2007-09 are five; MKT adds 1929-32, 1937-38 if listed, 1968-70 and 1973-74.');
 }
+// ---------------------------------------------------------------- G. for someone who would otherwise sit in the leveraged fund all the time (descriptive)
+console.log('\n## G. All scored days of each series: sitting in the fund against each rule (descriptive, no pass mark)\n');
+{
+  const SHOW = ['1x', 'H2', 'T2c', 'T2h', 'V2c', 'B2c', 'STEP2', 'H3', 'T3c', 'T3h', 'V3c', 'B3c', 'STEP3', 'KLAG'];
+  for (const k in SER) { const S = SER[k], I = L.idx(S, 0, 99999999), rows = [];
+    for (const r of SHOW) { const x = r === '1x' ? S.r : BASE[r][k].run.r, st = L.stats(S, x, I), dd = L.drawdowns(S, x, L.WARM, 0); let uw = 0, uwFrom = 0, open = false;
+      for (const e of dd) { let y = 0; for (let t = e.pkT + 1; t <= (e.recT ?? S.n - 1); t++) y += S.yf[t]; if (y > uw) { uw = y; uwFrom = e.peak; open = e.recT === null; } }
+      const held = r === '1x' ? null : BASE[r][k].run.held; let lev = 0; if (held) { for (const t of I) lev += held[t]; lev /= I.length; }
+      rows.push([r, r === '1x' ? 'hold the 1x fund' : TEXT[r], pct(st.cagr), pct(st.vol), num(st.sharpe), pct(st.maxdd), `${num(uw, 1)}${open ? '+' : ''} (from ${ymd(uwFrom)})`, '$' + (1 + st.total).toFixed(st.total < 10 ? 2 : 0), held ? num(lev, 2) : '1.00']); }
+    console.log(`### ${k}: ${ymd(S.d[I[0]])} to ${ymd(S.d[I[I.length - 1]])}\n`);
+    console.log(table(['Rule', 'What', 'Return/yr', 'Vol', 'Sharpe', 'Worst drop', 'Longest time under water, years', '$1 became', 'Average leverage'], rows) + '\n'); }
+  console.log('A "+" after the years means the fund was still under water on the last day.');
+}
+// ---------------------------------------------------------------- H. the scoreboard in the START_HERE format
+console.log('\n## H. Scoreboard (POOL against the same-risk benchmark; pass mark: DISCOVERY t at least 3.5 and CONFIRMATION t at least 2.0, plus marks 2-6 of PLAN section 6)\n');
+console.log(table(['Rule', 'What', 'Discovery t', 'Confirmation t', 'Confirmation t without 2008', '1927-79 t (MKT)', 'Luck: slid runs at or above real, of 20 (disc / conf)', 'After costs, minus same-risk per year (disc / conf)', 'Double cost t (disc / conf)', 'One bar late t (disc / conf)', 'Result'],
+  TESTED.map(r => { const b = BASE[r], x = TIMING[r], strict = b.POOL_D.t >= 3.5 && b.POOL_F.t >= 2, soft = b.POOL_D.t >= 2 && b.POOL_F.t >= 1;
+    return [r, TEXT[r], num(b.POOL_D.t), num(b.POOL_F.t), num(b.POOL_Fx.t), num(b.MKT.OLD.tEq), `${LUCK[r][0]} / ${LUCK[r][1]}`, `${pct(b.POOL_D.perYear)} / ${pct(b.POOL_F.perYear)}`, `${num(x.cost2.POOL_D.t, 1)} / ${num(x.cost2.POOL_F.t, 1)}`, `${num(x.late.POOL_D.t, 1)} / ${num(x.late.POOL_F.t, 1)}`, strict ? 'meets mark 1' : soft ? 'suggestive' : 'FAIL']; })));
 console.log(`\nRule variants evaluated in this file (rule x setting x timing x cost): ${VARIANTS}. t-values computed, luck runs included: ${L.tests()}.`);

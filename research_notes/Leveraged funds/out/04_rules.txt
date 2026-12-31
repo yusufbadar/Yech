@@ -456,4 +456,123 @@ Same-risk = 1x at the constant leverage that matches the rule's volatility over 
 
 The same bear market seen through four correlated indexes is not four events: 1987, 1990, 1998, 2000-02 and 2007-09 are five; MKT adds 1929-32, 1937-38 if listed, 1968-70 and 1973-74.
 
+## G. All scored days of each series: sitting in the fund against each rule (descriptive, no pass mark)
+
+### SPX: 1981-04-08 to 2016-12-30
+
+| Rule  | What                                 | Return/yr | Vol   | Sharpe | Worst drop | Longest time under water, years | $1 became | Average leverage |
+|-------|--------------------------------------|-----------|-------|--------|------------|---------------------------------|-----------|------------------|
+| 1x    | hold the 1x fund                     | 11.1%     | 17.7% | 0.45   | -55.3%     | 6.1 (from 2000-09-01)           | $43       | 1.00             |
+| H2    | always 2x (reference)                | 12.9%     | 35.5% | 0.41   | -88.1%     | 14.3 (from 2000-03-23)          | $77       | 2.00             |
+| T2c   | uptrend 2x, else cash                | 12.7%     | 24.5% | 0.44   | -60.3%     | 5.5 (from 1987-08-25)           | $71       | 1.53             |
+| T2h   | uptrend 2x, else 1x                  | 13.6%     | 27.7% | 0.45   | -64.4%     | 7.5 (from 1999-07-16)           | $96       | 1.76             |
+| V2c   | calm 2x, else cash                   | 8.8%      | 17.8% | 0.33   | -69.2%     | 10.7 (from 1999-12-31)          | $20       | 1.08             |
+| B2c   | uptrend+calm 2x, else cash           | 10.2%     | 15.9% | 0.43   | -35.7%     | 3.8 (from 1999-12-31)           | $32       | 0.96             |
+| STEP2 | ladder 2x/1x/1x/cash                 | 11.1%     | 18.9% | 0.43   | -54.4%     | 7.4 (from 1999-07-16)           | $43       | 1.30             |
+| H3    | always 3x (reference)                | 12.0%     | 53.2% | 0.41   | -98.1%     | 16.8+ (from 2000-03-23)         | $57       | 3.00             |
+| T3c   | uptrend 3x, else cash                | 14.5%     | 36.8% | 0.45   | -79.8%     | 8.2 (from 1987-08-25)           | $126      | 2.29             |
+| T3h   | uptrend 3x, else 1x                  | 15.4%     | 39.0% | 0.47   | -78.0%     | 7.8 (from 1999-07-16)           | $170      | 2.53             |
+| V3c   | calm 3x, else cash                   | 10.1%     | 26.7% | 0.34   | -84.3%     | 10.8 (from 1999-12-31)          | $31       | 1.63             |
+| B3c   | uptrend+calm 3x, else cash           | 12.5%     | 23.8% | 0.44   | -49.4%     | 3.9 (from 1999-12-31)           | $67       | 1.44             |
+| STEP3 | ladder 3x/2x/1x/cash                 | 13.9%     | 30.5% | 0.44   | -67.2%     | 7.8 (from 1999-07-16)           | $103      | 2.07             |
+| KLAG  | last decade's best constant leverage | 5.1%      | 40.8% | 0.23   | -98.1%     | 16.8+ (from 2000-03-23)         | $6.00     | 1.78             |
+
+### NDX: 1987-01-07 to 2016-12-30
+
+| Rule  | What                                 | Return/yr | Vol   | Sharpe | Worst drop | Longest time under water, years | $1 became | Average leverage |
+|-------|--------------------------------------|-----------|-------|--------|------------|---------------------------------|-----------|------------------|
+| 1x    | hold the 1x fund                     | 12.6%     | 26.7% | 0.46   | -83.0%     | 14.9 (from 2000-03-27)          | $35       | 1.00             |
+| H2    | always 2x (reference)                | 12.7%     | 53.4% | 0.43   | -98.8%     | 16.8+ (from 2000-03-27)         | $36       | 2.00             |
+| T2c   | uptrend 2x, else cash                | 13.8%     | 37.5% | 0.45   | -72.8%     | 13.6 (from 2000-03-27)          | $49       | 1.48             |
+| T2h   | uptrend 2x, else 1x                  | 15.1%     | 42.0% | 0.47   | -91.3%     | 16.8+ (from 2000-03-27)         | $69       | 1.74             |
+| V2c   | calm 2x, else cash                   | 9.9%      | 24.5% | 0.38   | -61.9%     | 3.3 (from 2000-09-01)           | $17       | 0.94             |
+| B2c   | uptrend+calm 2x, else cash           | 6.1%      | 20.3% | 0.24   | -44.5%     | 6.2 (from 2004-01-26)           | $5.90     | 0.79             |
+| STEP2 | ladder 2x/1x/1x/cash                 | 13.3%     | 26.6% | 0.48   | -59.6%     | 6.7 (from 2000-03-27)           | $42       | 1.21             |
+| H3    | always 3x (reference)                | 5.8%      | 80.1% | 0.43   | -100.0%    | 16.8+ (from 2000-03-27)         | $5.44     | 3.00             |
+| T3c   | uptrend 3x, else cash                | 13.5%     | 56.2% | 0.45   | -88.8%     | 14.6 (from 2000-03-27)          | $45       | 2.22             |
+| T3h   | uptrend 3x, else 1x                  | 14.8%     | 59.3% | 0.48   | -96.0%     | 16.8+ (from 2000-03-27)         | $63       | 2.48             |
+| V3c   | calm 3x, else cash                   | 11.2%     | 36.7% | 0.38   | -79.0%     | 5.3 (from 2000-09-01)           | $24       | 1.41             |
+| B3c   | uptrend+calm 3x, else cash           | 6.1%      | 30.4% | 0.24   | -59.6%     | 6.9 (from 2004-01-16)           | $5.95     | 1.18             |
+| STEP3 | ladder 3x/2x/1x/cash                 | 15.5%     | 44.3% | 0.48   | -80.2%     | 10.0 (from 2000-03-27)          | $76       | 1.95             |
+| KLAG  | last decade's best constant leverage | -9.4%     | 61.8% | 0.10   | -100.0%    | 16.8+ (from 2000-03-27)         | $0.05     | 1.43             |
+
+### R2K: 1988-12-14 to 2016-12-30
+
+| Rule  | What                                 | Return/yr | Vol   | Sharpe | Worst drop | Longest time under water, years | $1 became | Average leverage |
+|-------|--------------------------------------|-----------|-------|--------|------------|---------------------------------|-----------|------------------|
+| 1x    | hold the 1x fund                     | 10.0%     | 20.5% | 0.42   | -58.6%     | 3.8 (from 2000-03-09)           | $15       | 1.00             |
+| H2    | always 2x (reference)                | 11.0%     | 41.0% | 0.39   | -87.8%     | 6.4 (from 2007-06-04)           | $19       | 2.00             |
+| T2c   | uptrend 2x, else cash                | 7.7%      | 26.6% | 0.30   | -71.7%     | 16.8+ (from 2000-03-09)         | $8.03     | 1.42             |
+| T2h   | uptrend 2x, else 1x                  | 10.5%     | 30.9% | 0.38   | -73.2%     | 13.3 (from 2000-03-09)          | $16       | 1.71             |
+| V2c   | calm 2x, else cash                   | 4.8%      | 20.1% | 0.18   | -61.9%     | 4.7 (from 1989-06-02)           | $3.68     | 0.95             |
+| B2c   | uptrend+calm 2x, else cash           | 3.9%      | 18.6% | 0.14   | -52.9%     | 6.9 (from 2004-01-26)           | $2.90     | 0.85             |
+| STEP2 | ladder 2x/1x/1x/cash                 | 6.5%      | 21.2% | 0.26   | -47.0%     | 6.2 (from 2004-01-26)           | $5.86     | 1.19             |
+| H3    | always 3x (reference)                | 8.2%      | 61.5% | 0.39   | -98.1%     | 16.8+ (from 2000-03-09)         | $9.13     | 3.00             |
+| T3c   | uptrend 3x, else cash                | 7.5%      | 40.0% | 0.31   | -90.1%     | 16.8+ (from 2000-03-09)         | $7.54     | 2.14             |
+| T3h   | uptrend 3x, else 1x                  | 10.2%     | 42.9% | 0.37   | -89.6%     | 16.8+ (from 2000-03-09)         | $15       | 2.42             |
+| V3c   | calm 3x, else cash                   | 4.2%      | 30.1% | 0.19   | -77.8%     | 6.1 (from 1989-06-02)           | $3.21     | 1.43             |
+| B3c   | uptrend+calm 3x, else cash           | 3.2%      | 27.8% | 0.14   | -68.9%     | 7.2 (from 2004-01-26)           | $2.40     | 1.27             |
+| STEP3 | ladder 3x/2x/1x/cash                 | 7.0%      | 34.0% | 0.28   | -72.8%     | 13.8 (from 2000-03-09)          | $6.62     | 1.90             |
+| KLAG  | last decade's best constant leverage | 0.7%      | 48.9% | 0.20   | -98.1%     | 16.8+ (from 2000-03-09)         | $1.20     | 1.59             |
+
+### SOX: 1995-08-09 to 2016-12-30
+
+| Rule  | What                                 | Return/yr | Vol    | Sharpe | Worst drop | Longest time under water, years | $1 became | Average leverage |
+|-------|--------------------------------------|-----------|--------|--------|------------|---------------------------------|-----------|------------------|
+| 1x    | hold the 1x fund                     | 6.9%      | 38.8%  | 0.31   | -85.5%     | 16.8+ (from 2000-03-10)         | $4.17     | 1.00             |
+| H2    | always 2x (reference)                | -5.2%     | 77.7%  | 0.29   | -99.8%     | 16.8+ (from 2000-03-10)         | $0.32     | 2.00             |
+| T2c   | uptrend 2x, else cash                | 6.7%      | 47.9%  | 0.33   | -92.5%     | 16.8+ (from 2000-03-10)         | $4.00     | 1.16             |
+| T2h   | uptrend 2x, else 1x                  | 5.2%      | 56.8%  | 0.33   | -97.1%     | 16.8+ (from 2000-03-10)         | $2.97     | 1.58             |
+| V2c   | calm 2x, else cash                   | 0.8%      | 40.2%  | 0.16   | -80.6%     | 19.4+ (from 1997-08-20)         | $1.19     | 1.05             |
+| B2c   | uptrend+calm 2x, else cash           | 4.3%      | 30.1%  | 0.22   | -65.8%     | 10.4 (from 2004-01-20)          | $2.48     | 0.78             |
+| STEP2 | ladder 2x/1x/1x/cash                 | 6.2%      | 37.8%  | 0.29   | -74.4%     | 11.1 (from 2004-01-20)          | $3.65     | 1.11             |
+| H3    | always 3x (reference)                | -27.2%    | 116.5% | 0.29   | -100.0%    | 16.8+ (from 2000-03-10)         | $0.00     | 3.00             |
+| T3c   | uptrend 3x, else cash                | 0.1%      | 71.8%  | 0.33   | -99.3%     | 16.8+ (from 2000-03-10)         | $1.02     | 1.74             |
+| T3h   | uptrend 3x, else 1x                  | -1.3%     | 78.1%  | 0.35   | -99.6%     | 16.8+ (from 2000-03-10)         | $0.76     | 2.16             |
+| V3c   | calm 3x, else cash                   | -5.6%     | 60.4%  | 0.17   | -96.5%     | 19.4+ (from 1997-08-20)         | $0.29     | 1.58             |
+| B3c   | uptrend+calm 3x, else cash           | 2.0%      | 45.1%  | 0.22   | -86.4%     | 19.4+ (from 1997-08-20)         | $1.53     | 1.17             |
+| STEP3 | ladder 3x/2x/1x/cash                 | 3.1%      | 60.0%  | 0.31   | -95.1%     | 16.8+ (from 2000-03-10)         | $1.91     | 1.69             |
+| KLAG  | last decade's best constant leverage | -15.2%    | 72.5%  | 0.10   | -99.9%     | 16.8+ (from 2000-03-10)         | $0.03     | 1.26             |
+
+### MKT: 1927-07-27 to 2016-12-30
+
+| Rule  | What                                 | Return/yr | Vol   | Sharpe | Worst drop | Longest time under water, years | $1 became | Average leverage |
+|-------|--------------------------------------|-----------|-------|--------|------------|---------------------------------|-----------|------------------|
+| 1x    | hold the 1x fund                     | 9.6%      | 17.4% | 0.43   | -84.1%     | 15.4 (from 1929-09-03)          | $3589     | 1.00             |
+| H2    | always 2x (reference)                | 11.2%     | 34.8% | 0.39   | -98.4%     | 21.7 (from 1929-09-03)          | $12982    | 2.00             |
+| T2c   | uptrend 2x, else cash                | 15.1%     | 23.1% | 0.59   | -67.7%     | 4.7 (from 2000-03-24)           | $293142   | 1.43             |
+| T2h   | uptrend 2x, else 1x                  | 14.0%     | 26.5% | 0.51   | -87.9%     | 14.8 (from 1929-09-03)          | $125638   | 1.71             |
+| V2c   | calm 2x, else cash                   | 7.4%      | 16.4% | 0.32   | -73.4%     | 7.9 (from 1937-03-10)           | $580      | 1.00             |
+| B2c   | uptrend+calm 2x, else cash           | 7.8%      | 14.3% | 0.37   | -64.6%     | 9.1 (from 1971-04-28)           | $855      | 0.86             |
+| STEP2 | ladder 2x/1x/1x/cash                 | 11.5%     | 17.4% | 0.53   | -60.2%     | 6.3 (from 1937-03-10)           | $16528    | 1.21             |
+| H3    | always 3x (reference)                | 10.4%     | 52.2% | 0.39   | -99.9%     | 25.7 (from 1929-09-03)          | $6695     | 3.00             |
+| T3c   | uptrend 3x, else cash                | 19.3%     | 34.6% | 0.59   | -84.3%     | 6.4 (from 1987-08-25)           | $7273040  | 2.14             |
+| T3h   | uptrend 3x, else 1x                  | 18.2%     | 37.0% | 0.55   | -92.5%     | 15.3 (from 1929-09-03)          | $3117140  | 2.43             |
+| V3c   | calm 3x, else cash                   | 8.6%      | 24.6% | 0.33   | -87.5%     | 13.2 (from 1937-03-10)          | $1651     | 1.50             |
+| B3c   | uptrend+calm 3x, else cash           | 9.6%      | 21.5% | 0.39   | -80.3%     | 12.1 (from 1971-04-28)          | $3642     | 1.29             |
+| STEP3 | ladder 3x/2x/1x/cash                 | 16.2%     | 28.4% | 0.56   | -79.4%     | 6.2 (from 1937-03-10)           | $701870   | 1.93             |
+| KLAG  | last decade's best constant leverage | 9.0%      | 34.4% | 0.33   | -98.0%     | 19.9 (from 1968-11-29)          | $2210     | 1.86             |
+
+A "+" after the years means the fund was still under water on the last day.
+
+## H. Scoreboard (POOL against the same-risk benchmark; pass mark: DISCOVERY t at least 3.5 and CONFIRMATION t at least 2.0, plus marks 2-6 of PLAN section 6)
+
+| Rule  | What                                 | Discovery t | Confirmation t | Confirmation t without 2008 | 1927-79 t (MKT) | Luck: slid runs at or above real, of 20 (disc / conf) | After costs, minus same-risk per year (disc / conf) | Double cost t (disc / conf) | One bar late t (disc / conf) | Result |
+|-------|--------------------------------------|-------------|----------------|-----------------------------|-----------------|-------------------------------------------------------|-----------------------------------------------------|-----------------------------|------------------------------|--------|
+| T2c   | uptrend 2x, else cash                | -0.06       | -0.19          | -2.00                       | 2.46            | 3 / 5                                                 | -0.2% / -1.4%                                       | -0.1 / -0.2                 | 0.1 / -0.1                   | FAIL   |
+| T3c   | uptrend 3x, else cash                | 0.07        | -0.10          | -1.92                       | 2.70            | 3 / 5                                                 | 0.4% / -1.0%                                        | 0.0 / -0.1                  | 0.2 / -0.0                   | FAIL   |
+| T2h   | uptrend 2x, else 1x                  | 0.38        | 0.18           | -1.61                       | 3.31            | 2 / 5                                                 | 0.7% / 0.6%                                         | 0.2 / 0.0                   | 0.5 / 0.3                    | FAIL   |
+| T3h   | uptrend 3x, else 1x                  | 0.44        | 0.23           | -1.62                       | 3.44            | 2 / 5                                                 | 1.7% / 1.5%                                         | 0.3 / 0.2                   | 0.5 / 0.3                    | FAIL   |
+| V2c   | calm 2x, else cash                   | -0.82       | -0.70          | -2.32                       | -0.59           | 5 / 10                                                | -3.1% / -4.7%                                       | -0.9 / -0.7                 | -0.9 / -0.8                  | FAIL   |
+| V3c   | calm 3x, else cash                   | -0.66       | -0.62          | -2.21                       | -0.35           | 5 / 10                                                | -3.7% / -6.2%                                       | -0.7 / -0.6                 | -0.7 / -0.7                  | FAIL   |
+| V2h   | calm 2x, else 1x                     | -0.21       | -0.27          | -1.72                       | 0.19            | 4 / 10                                                | -0.3% / -0.8%                                       | -0.6 / -0.4                 | -0.3 / -0.4                  | FAIL   |
+| V3h   | calm 3x, else 1x                     | -0.07       | -0.23          | -1.75                       | 0.47            | 3 / 10                                                | -0.2% / -1.4%                                       | -0.3 / -0.3                 | -0.1 / -0.4                  | FAIL   |
+| B2c   | uptrend+calm 2x, else cash           | -0.90       | -0.75          | -2.51                       | -0.25           | 8 / 12                                                | -3.0% / -4.8%                                       | -1.0 / -0.8                 | -0.8 / -0.8                  | FAIL   |
+| B3c   | uptrend+calm 3x, else cash           | -0.77       | -0.67          | -2.40                       | -0.08           | 8 / 12                                                | -3.8% / -6.4%                                       | -0.8 / -0.7                 | -0.6 / -0.7                  | FAIL   |
+| B2h   | uptrend+calm 2x, else 1x             | -0.17       | -0.32          | -1.91                       | 0.66            | 7 / 11                                                | -0.2% / -0.9%                                       | -0.6 / -0.5                 | -0.0 / -0.4                  | FAIL   |
+| B3h   | uptrend+calm 3x, else 1x             | -0.02       | -0.27          | -1.92                       | 0.95            | 6 / 10                                                | -0.1% / -1.5%                                       | -0.2 / -0.4                 | 0.1 / -0.3                   | FAIL   |
+| STEP2 | ladder 2x/1x/1x/cash                 | -0.21       | -0.40          | -2.23                       | 1.55            | 4 / 9                                                 | -0.6% / -2.5%                                       | -0.5 / -0.5                 | -0.1 / -0.4                  | FAIL   |
+| STEP3 | ladder 3x/2x/1x/cash                 | 0.05        | -0.23          | -2.07                       | 2.28            | 3 / 9                                                 | 0.2% / -2.2%                                        | -0.1 / -0.3                 | 0.1 / -0.2                   | FAIL   |
+| KLAG  | last decade's best constant leverage | -2.30       | -1.96          | -0.64                       | 0.96            | 18 / 17                                               | -8.3% / -19.7%                                      | -2.3 / -2.0                 | -2.3 / -2.0                  | FAIL   |
+
 Rule variants evaluated in this file (rule x setting x timing x cost): 218. t-values computed, luck runs included: 14165.

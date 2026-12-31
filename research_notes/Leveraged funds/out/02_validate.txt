@@ -1,0 +1,33 @@
+# 02 Validation: synthetic funds against the real funds, from each fund's first day to 2016-12-30
+
+Model: L x index return - (L-1) x (T-bill + 0.5%) - 0.95% a year. Drift = real fund growth rate minus synthetic growth rate (log, per year).
+
+| Real fund | Synthetic | From       | Years | Daily correlation | Daily tracking error | 21-day tracking error | Real/yr | Synthetic/yr | Drift/yr | Spread that fits | Pass mark |
+|-----------|-----------|------------|-------|-------------------|----------------------|-----------------------|---------|--------------|----------|------------------|-----------|
+| SSO       | 2x SPX    | 2006-06-22 | 10.5  | 0.9929            | 0.31%                | 0.37%                 | 9.0%    | 9.2%         | -0.13%   | 0.63%            | PASS      |
+| UPRO      | 3x SPX    | 2009-06-26 | 7.5   | 0.9970            | 0.23%                | 0.30%                 | 38.3%   | 38.1%        | 0.15%    | 0.42%            | PASS      |
+| QLD       | 2x NDX    | 2006-06-22 | 10.5  | 0.9924            | 0.33%                | 0.24%                 | 17.4%   | 17.5%        | -0.14%   | 0.64%            | PASS      |
+| TQQQ      | 3x NDX    | 2010-02-12 | 6.9   | 0.9986            | 0.18%                | 0.14%                 | 43.9%   | 43.1%        | 0.57%    | 0.21%            | PASS      |
+| UWM       | 2x R2K    | 2007-01-26 | 9.9   | 0.9950            | 0.33%                | 0.32%                 | 5.1%    | 5.2%         | -0.11%   | 0.61%            | PASS      |
+| TNA       | 3x R2K    | 2008-11-20 | 8.1   | 0.9988            | 0.23%                | 0.53%                 | 32.4%   | 33.1%        | -0.49%   | 0.74%            | PASS      |
+| SOXL      | 3x SOX    | 2010-03-12 | 6.8   | 0.9962            | 0.39%                | 1.14%                 | 30.2%   | 29.6%        | 0.51%    | 0.24%            | PASS      |
+| SOXL      | 3x SOXP   | 2010-03-12 | 6.8   | 0.9983            | 0.27%                | 0.33%                 | 30.2%   | 24.1%        | 4.82%    | -1.91%           | FAIL      |
+
+Pass mark: correlation at least 0.99 and drift within 1.0% a year (2x) or 1.5% a year (3x).
+
+## Drift by calendar year (real fund return minus synthetic return, in that year)
+
+| Fund / base | 2006  | 2007  | 2008  | 2009  | 2010  | 2011  | 2012  | 2013  | 2014  | 2015  | 2016  |
+|-------------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|-------|
+| SSO / SPX   | -0.1% | -1.3% | -0.5% | 1.1%  | 0.7%  | -0.2% | 0.6%  | -0.0% | -0.2% | -0.1% | 0.2%  |
+| UPRO / SPX  |       |       |       | -0.1% | 1.2%  | -0.3% | 1.2%  | -0.5% | -0.5% | -0.2% | 0.9%  |
+| QLD / NDX   | 0.1%  | -0.4% | -1.0% | 0.6%  | 0.0%  | 0.4%  | 0.5%  | 1.0%  | 0.3%  | 0.5%  | 0.3%  |
+| TQQQ / NDX  |       |       |       |       | 0.6%  | 0.4%  | 1.8%  | 1.0%  | 0.5%  | 0.6%  | 0.8%  |
+| UWM / R2K   |       | -0.9% | -1.0% | -1.3% | 1.4%  | 0.6%  | 0.0%  | 1.5%  | 0.4%  | 0.3%  | 0.6%  |
+| TNA / R2K   |       |       |       | -2.4% | 3.2%  | -0.5% | -0.9% | 1.5%  | 0.1%  | -0.1% | 0.6%  |
+| SOXL / SOX  |       |       |       |       | -0.5% | -0.6% | 0.9%  | 3.4%  | 2.8%  | 0.3%  | 2.1%  |
+| SOXL / SOXP |       |       |       |       | 3.6%  | 1.8%  | 5.1%  | 15.4% | 9.4%  | 3.9%  | 11.5% |
+
+## The 1x series themselves against a real 1x fund
+
+SPY against the SPX series (1x), 1993-02-01 to 2016-12-30: correlation 0.9797, daily tracking error 0.24%, SPY 9.08% a year, series 9.21% a year.
