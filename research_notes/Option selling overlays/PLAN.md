@@ -175,3 +175,24 @@ Changes forced by this, fixed now:
 6. 1987 is covered only by BXMD and PPUT (daily) and the S&P 500 price index (no dividends); SPTR, BXM, PUT, CLL and VIX do not reach it.
 
 The list of signals, targets, settings, pass marks and the count of tests (186) are unchanged.
+
+---
+
+## Amendment 2 (2026-12-31, written AFTER the first full run; nothing here changes a test, a setting, a pass mark or the count)
+
+The first run of all four parts has been seen. No signal or index passed. These changes are repairs and presentation only, made
+after seeing results and therefore listed openly:
+
+1. DATA ERROR IN THE PUBLISHER'S CLL FILE. On 2009-10-16 the Cboe CLL file falls 19.8% in one day (592.60 to 475.17) while the S&P 500
+   fell 0.8%, and never comes back. A collar (index + bought put + sold call) cannot do that; it is a break in the file.
+   Repair: that single day's change is set to zero (all earlier CLL values rescaled by one constant). CLL is reported BOTH repaired and
+   as published, and is marked low-confidence. CLL fails either way.
+   (Also noted, not repaired: BXMD shows -9.4% then +10.9% on 1986-10-16/17, a one-day print before the SPTR window that affects no monthly figure.)
+2. TRADABLE TABLES (B-7). The first version only used cycles in which SPTR, BXM and PUT all exist (from 2002). Each rule is now run over
+   its own longest sample (put rules from 1996-08, call rules on BXM from 2002) and the call rules are also shown with BXMD (from 1992),
+   because BXM does not reach the 1990s. These are illustrations of the same 24 main tests, not new tests; none of the signals passed.
+3. MODEL BIAS COLUMN (C-4). The VIX-priced model tracks the indexes month to month but runs several percent a year too high.
+   C-4 gets a column that subtracts the overstatement measured on the years where model and index overlap, so the 1990s stand-in is not flattered.
+4. PART D WINDOWS. The rally and calendar-year tables used the window common to all five indexes (2008 on). They now use each index's own
+   history, with "n/a" where an index has no data.
+5. `run_locked.sh` and `locked.js` are written now, with the scale factors and betas from the development data frozen inside them.
