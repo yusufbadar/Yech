@@ -123,3 +123,22 @@ The 10-day stop: the exit is signalled at the close of day t+10, so a T1 trade l
 
 180 long-only pass/fail tests; 90 long-short descriptive; each repeated under 3 timings, 2 cost levels, 2 placebo families
 and 6 luck shifts, which are checks on the same 180, not new ideas. Anything added later is appended below with a date before it is run.
+
+## Appendix 1, added 2026-12-31 after the first full run of the 180 tests (before running what it describes)
+
+What I had seen when writing this: no long-only test passed (biggest discovery t 2.55), while the long-short version of
+the same trades had discovery t up to 6.8. Every long-only trade carries the whole market's ups and downs, so the
+long-only tests may simply be too noisy to see a small effect. To tell "no effect" from "small effect hidden by market
+noise", one extra measurement, on the same 180 rules, with no new settings:
+
+- **M, measured against the same list held equally.** Each piece of a trade's return, already net of its market's
+  own normal, also has subtracted the same-day average of that same quantity over all markets that can be bought in the
+  panel (panel G: the 129 markets of its universe). The P1 same-sized-drop control is rebuilt in the same relative terms.
+  One number per day, two periods, T1, as before.
+- This is a measurement, not a way to pass. A long-only trader cannot remove the market, so the pass marks above stay
+  as they are and are judged only on the original numbers. M can only change how sure the verdict is and whether the
+  partner's contribution is "nothing" or "something small".
+- Because it was added after looking, its bar is |t| >= 4 in discovery and >= 2.5 in confirmation, and its luck check
+  (the same six time slides) is reported next to it. Test count is now 360.
+- Also added as checks on the long-short comparison numbers (no pass/fail): its result one bar late (T2), and its own
+  time-slid luck runs.
