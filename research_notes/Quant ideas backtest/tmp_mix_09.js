@@ -1,0 +1,12 @@
+// other markets: swap each leg of the lead mix. 2007-2016, inverse vol 60d monthly, 3 risk classes, unlevered and tv10
+const {Q,go,S,line}=require('./tmp_mix_lib.js');
+const ro={from:20070101};
+console.log('stock leg swapped (bonds TLT, GLD, DBC kept): mix 1x | mix tv10 cap2 | hold the stock leg | 60/40 with IEF');
+for(const s of ['SPY','QQQ','IWM','MDY','EFA','EEM','VGK','EWJ','VNQ']){const sl=S([s,2],['TLT',2],['GLD',1],['DBC',1]);const a=go({slots:sl,mode:'invvol',volN:60},ro),b=go({slots:sl,mode:'invvol',volN:60,tv:.10,cap:2},ro),h=Q.hold(s,ro),m=go({slots:S([s,.6],['IEF',.4]),mode:'fixed'},ro);
+ const A=Q.stats(a),B=Q.stats(b),H=Q.stats(h),M=Q.stats(m),al=Q.alpha(b,h);console.log(s.padEnd(5),`1x ${A.cagr}% Sh ${A.sharpe} dd ${A.maxdd} | tv10 ${B.cagr}% vol ${B.vol} Sh ${B.sharpe} dd ${B.maxdd} | hold ${H.cagr}% vol ${H.vol} Sh ${H.sharpe} dd ${H.maxdd} | 60/40 Sh ${M.sharpe} | alpha ${al.alphaYr}% t ${al.t}`);Q.logTrial('mix','other stock leg '+s,{from:20070101},A);}
+console.log('bond leg swapped (SPY, GLD, DBC kept)');
+for(const s of ['TLT','IEF','LQD','TIP','AGG','SHY']){const sl=S(['SPY',2],[s,2],['GLD',1],['DBC',1]);const a=go({slots:sl,mode:'invvol',volN:60},ro),b=go({slots:sl,mode:'invvol',volN:60,tv:.10,cap:2},ro);const A=Q.stats(a),B=Q.stats(b);console.log(s.padEnd(5),`1x ${A.cagr}% vol ${A.vol} Sh ${A.sharpe} dd ${A.maxdd} | tv10 ${B.cagr}% vol ${B.vol} Sh ${B.sharpe} dd ${B.maxdd} lev ${b.exposure.toFixed(2)}`);Q.logTrial('mix','other bond leg '+s,{from:20070101},A);}
+console.log('real-asset legs swapped (SPY, TLT kept)');
+for(const [g,c] of [['GLD','DBC'],['SLV','DBC'],['GLD','USO'],['GLD','GLD'],['DBC','DBC'],['GDX','DBC'],['TIP','DBC'],['GLD','VNQ']]){const sl=g===c?S(['SPY',2],['TLT',2],[g,2]):S(['SPY',2],['TLT',2],[g,1],[c,1]);const a=go({slots:sl,mode:'invvol',volN:60},ro);const A=Q.stats(a);console.log((g+'+'+c).padEnd(9),`1x ${A.cagr}% vol ${A.vol} Sh ${A.sharpe} dd ${A.maxdd}`);Q.logTrial('mix','other real leg '+g+'+'+c,{from:20070101},A);}
+// long history, non-US stocks: international fund + long treasuries
+for(const [s,from] of [['VTRIX',19870101],['NAESX',19870101],['VGTSX',19970101],['VEIEX',19950601],['VGSIX',19970101]]){const r={from};const a=go({slots:S(s,'VUSTX'),mode:'invvol',volN:60},r),h=Q.hold(s,r),m=go({slots:S([s,.6],['VUSTX',.4]),mode:'fixed'},r);console.log('long',s.padEnd(6),from,'invvol+VUSTX',Q.fmt(Q.stats(a)),'| hold',Q.fmt(Q.stats(h)),'| 60/40 Sh',Q.stats(m).sharpe,'| alpha',JSON.stringify(Q.alpha(a,h)));Q.logTrial('mix','long other '+s,{from},Q.stats(a));}

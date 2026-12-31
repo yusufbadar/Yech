@@ -1,0 +1,2 @@
+const Q=require('./yq.js');const C=Q.cal();console.log(Q.SET,C[0],C[C.length-1],C.length);
+for(const s of 'SPY QQQ IWM EFA EEM TLT IEF SHY LQD HYG TIP AGG BIL GLD SLV DBC VNQ VFINX NAESX VUSTX VFITX VFISX VWESX VWEHX VGTSX VEIEX VGSIX VTRIX FSAGX PCRIX GC=F ^TNX ^IRX ^VIX'.split(' ')){const d=Q.load(s);if(!d){console.log(s,'missing');continue;}console.log(s.padEnd(7),d.c.padEnd(7),d.d[0],d.d[d.n-1],d.n);}

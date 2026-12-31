@@ -1,0 +1,3 @@
+const Q=require('./yq.js');const C=Q.cal();console.log(Q.SET,C[0],C[C.length-1],C.length);
+for(const s of ['SPY','QQQ','IWM','DIA','MDY','VFINX','NAESX','^GSPC','^NDX','^RUT','^VIX','^VIX3M','^VIX9D','^VVIX','^VXN','HYG','LQD','IEF','TLT','SHY','BIL','VWEHX','VFITX','VWESX','VUSTX','^TNX','^IRX','EFA','EEM','GLD']){const d=Q.load(s);if(!d){console.log(s,'missing');continue;}console.log(s.padEnd(8),d.c.padEnd(7),d.d[0],d.d[d.n-1],d.n);}
+for(const [s,f] of [['SPY',19940101],['QQQ',20000101],['IWM',20010101],['VFINX',19900101],['SPY',20080101]]){console.log('hold',s,f,Q.fmt(Q.stats(Q.hold(s,{from:f}))));}

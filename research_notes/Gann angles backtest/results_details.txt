@@ -1,0 +1,186 @@
+== exits, classes, years, weekly, textbook rules, 1995-2016
+entry slope 0.4
+   base                   n7506 win68 pf1.72 avg0.57% ex0.40% t6.0 bars2.9
+   stop none              n7405 win68 pf1.90 avg0.65% ex0.47% t7.5 bars3.1
+   stop 2                 n8098 win66 pf1.48 avg0.45% ex0.31% t5.0 bars2.5
+   stop 3                 n7643 win67 pf1.61 avg0.53% ex0.36% t5.4 bars2.8
+   stop 6                 n7421 win68 pf1.82 avg0.61% ex0.44% t6.7 bars3.0
+   max 5                  n7703 win66 pf1.60 avg0.51% ex0.35% t5.5 bars2.7
+   max 20                 n7503 win68 pf1.74 avg0.58% ex0.41% t6.1 bars3.0
+   exit prev high         n7328 win70 pf1.75 avg0.66% ex0.46% t6.5 bars3.4
+   exit 2x1 or lost 1x1   n6381 win61 pf1.45 avg0.59% ex0.31% t3.1 bars4.8
+   exit 2x1 or lost 1x2   n6160 win69 pf1.55 avg0.76% ex0.41% t3.4 bars6.0
+   exit 1x1 or lost 1x2   n6063 win62 pf1.47 avg0.77% ex0.33% t2.3 bars7.7
+   sma5 or lost 1x1       n7671 win63 pf1.50 avg0.43% ex0.28% t4.5 bars2.5
+   sma5 or lost 1x2       n7507 win67 pf1.70 avg0.56% ex0.39% t6.0 bars2.9
+   hold 5                 n6783 win57 pf1.47 avg0.59% ex0.31% t3.2 bars4.9
+   hold 20                n5021 win58 pf1.57 avg1.31% ex0.26% t1.0 bars18.4
+entry slope 0.8
+   base                   n777 win73 pf2.73 avg1.24% ex1.07% t4.6 bars3.0
+   stop none              n771 win73 pf3.13 avg1.33% ex1.15% t5.0 bars3.1
+   stop 2                 n818 win71 pf2.03 avg1.02% ex0.86% t4.5 bars2.5
+   stop 3                 n787 win73 pf2.52 avg1.22% ex1.05% t4.4 bars2.9
+   stop 6                 n771 win73 pf3.03 avg1.31% ex1.13% t4.9 bars3.1
+   max 5                  n782 win72 pf2.46 avg1.15% ex0.99% t4.3 bars2.8
+   max 20                 n777 win73 pf2.77 avg1.25% ex1.07% t4.7 bars3.0
+   exit prev high         n787 win75 pf2.92 avg1.40% ex1.20% t4.9 bars3.1
+   exit 2x1 or lost 1x1   n737 win55 pf1.50 avg0.92% ex0.49% t1.7 bars7.0
+   exit 2x1 or lost 1x2   n731 win60 pf1.64 avg1.16% ex0.66% t2.1 bars8.3
+   exit 1x1 or lost 1x2   n730 win58 pf1.57 avg1.08% ex0.53% t1.7 bars9.1
+   sma5 or lost 1x1       n781 win68 pf2.30 avg1.06% ex0.90% t4.0 bars2.6
+   sma5 or lost 1x2       n777 win73 pf2.79 avg1.26% ex1.08% t4.7 bars3.0
+   hold 5                 n750 win62 pf1.94 avg1.11% ex0.82% t3.1 bars5.0
+   hold 20                n705 win58 pf1.56 avg1.44% ex0.33% t0.6 bars18.4
+etf long  4x1 n1661 win67 pf1.74 avg0.45% ex0.37% t3.8 bars2.9
+etf long  8x1 n176 win72 pf1.61 avg0.48% ex0.41% t1.3 bars2.9
+etf short 4x1 n1573 win62 pf1.53 avg0.44% ex0.53% t2.6 bars3.3
+etf short 8x1 n199 win63 pf2.11 avg0.77% ex0.86% t2.1 bars3.3
+stock long  4x1 n4481 win68 pf1.75 avg0.69% ex0.47% t5.4 bars3.0
+stock long  8x1 n420 win73 pf3.42 avg1.80% ex1.54% t4.4 bars3.0
+stock short 4x1 n2777 win61 pf1.22 avg0.29% ex0.52% t3.0 bars3.4
+stock short 8x1 n236 win59 pf2.14 avg1.03% ex1.24% t3.0 bars3.1
+index long  4x1 n1364 win67 pf1.53 avg0.33% ex0.23% t2.9 bars2.8
+index long  8x1 n181 win72 pf2.17 avg0.69% ex0.59% t2.9 bars3.0
+index short 4x1 n1086 win63 pf1.46 avg0.35% ex0.47% t2.8 bars3.4
+index short 8x1 n140 win67 pf2.21 avg0.89% ex1.02% t2.0 bars3.5
+future long  4x1 n1275 win63 pf1.26 avg0.25% ex0.15% t1.2 bars3.1
+future long  8x1 n247 win66 pf1.70 avg0.68% ex0.56% t2.0 bars3.3
+future short 4x1 n822 win62 pf1.13 avg0.14% ex0.25% t1.9 bars3.4
+future short 8x1 n79 win58 pf0.85 avg-0.20% ex-0.05% t-0.1 bars4.2
+forex long  4x1 n290 win64 pf1.19 avg0.09% ex0.08% t0.8 bars3.1
+forex long  8x1 n36 win67 pf2.42 avg0.53% ex0.51% t2.1 bars2.6
+forex short 4x1 n267 win57 pf1.31 avg0.16% ex0.17% t1.2 bars3.7
+forex short 8x1 n13 win69 pf3.39 avg0.79% ex0.79% t1.4 bars2.4
+1995 n799 win70 pf2.05 avg0.64% ex0.48% t3.4 bars2.8
+1997 n857 win70 pf1.87 avg0.79% ex0.62% t2.6 bars2.9
+1999 n728 win66 pf1.91 avg1.06% ex0.87% t3.2 bars2.9
+2001 n330 win72 pf2.06 avg0.83% ex0.67% t2.3 bars3.0
+2003 n580 win70 pf1.93 avg0.59% ex0.41% t2.5 bars3.0
+2005 n775 win64 pf1.36 avg0.27% ex0.09% t0.4 bars3.2
+2007 n687 win67 pf1.32 avg0.32% ex0.17% t0.7 bars2.9
+2009 n482 win63 pf1.41 avg0.42% ex0.24% t0.7 bars3.1
+2011 n592 win65 pf1.24 avg0.21% ex0.04% t0.2 bars3.0
+2013 n949 win69 pf2.22 avg0.61% ex0.45% t3.6 bars2.8
+2015 n732 win67 pf1.80 avg0.52% ex0.35% t2.2 bars2.9
+1W etf long  4x1 n215 win71 pf1.45 avg0.79% ex0.42% t0.7 bars2.6
+1W etf long  8x1 n25 win88 pf7.62 avg2.87% ex2.50% t1.8 bars2.4
+1W etf short 4x1 n145 win46 pf0.56 avg-1.09% ex-0.61% t-0.7 bars3.9
+1W etf short 8x1 n3 win67 pf0.31 avg-1.96% ex-1.85% t-0.6 bars4.3
+1W stock long  4x1 n1102 win73 pf2.00 avg1.91% ex0.91% t2.1 bars2.8
+1W stock long  8x1 n154 win73 pf1.36 avg1.34% ex-0.11% t-0.1 bars3.5
+1W stock short 4x1 n339 win59 pf0.82 avg-0.65% ex0.51% t0.7 bars3.4
+1W stock short 8x1 n10 win50 pf0.33 avg-2.62% ex-1.16% t-0.6 bars4.2
+1W index long  4x1 n255 win69 pf1.52 avg0.78% ex0.27% t0.5 bars2.8
+1W index long  8x1 n42 win76 pf1.96 avg1.69% ex1.10% t0.7 bars3.2
+1W index short 4x1 n145 win48 pf0.57 avg-1.01% ex-0.30% t-0.5 bars4.1
+1W index short 8x1 n6 win50 pf0.37 avg-2.53% ex-1.57% t-0.4 bars4.2
+1W future long  4x1 n214 win64 pf0.81 avg-0.59% ex-1.06% t-1.1 bars2.9
+1W future long  8x1 n43 win60 pf0.96 avg-0.14% ex-0.78% t-0.4 bars3.5
+1W future short 4x1 n79 win61 pf1.00 avg0.01% ex0.59% t0.7 bars3.6
+1W future short 8x1 n2 win100 pfInfinity avg5.39% ex5.72% t12.4 bars1.5
+stock bounce off 1x1           n1815 win38 pf2.60 avg6.32% ex0.42% t0.4 bars76.5
+stock close over down 1x1      n6220 win46 pf1.44 avg0.47% ex0.01% t0.1 bars5.6
+stock stay above 1x1           n7426 win33 pf1.84 avg1.46% ex-0.06% t-0.3 bars20.2
+stock cross angle, next angle  n12992 win53 pf1.16 avg0.36% ex-0.31% t-1.9 bars9.7
+etf bounce off 1x1           n678 win38 pf1.84 avg2.27% ex0.12% t0.2 bars75.0
+etf close over down 1x1      n2195 win48 pf1.02 avg0.01% ex-0.16% t-2.0 bars6.1
+etf stay above 1x1           n2788 win37 pf1.30 avg0.36% ex-0.19% t-1.2 bars19.9
+etf cross angle, next angle  n4619 win53 pf0.98 avg-0.04% ex-0.28% t-1.6 bars9.7
+index bounce off 1x1           n349 win39 pf2.08 avg2.74% ex-0.32% t-0.5 bars80.0
+index close over down 1x1      n1230 win45 pf1.20 avg0.16% ex-0.17% t-1.6 bars8.9
+index stay above 1x1           n1407 win36 pf2.06 avg1.20% ex0.17% t0.7 bars27.7
+index cross angle, next angle  n2652 win56 pf1.14 avg0.21% ex-0.13% t-0.8 bars9.6
+future bounce off 1x1           n348 win35 pf1.90 avg2.91% ex0.53% t0.7 bars70.4
+future close over down 1x1      n1280 win46 pf0.94 avg-0.06% ex-0.27% t-2.4 bars6.2
+future stay above 1x1           n1431 win32 pf1.50 avg0.73% ex0.04% t0.2 bars20.7
+future cross angle, next angle  n2826 win54 pf1.19 avg0.35% ex0.03% t0.2 bars9.7
+forex bounce off 1x1           n209 win36 pf1.15 avg0.21% ex0.08% t0.2 bars55.6
+forex close over down 1x1      n772 win45 pf0.71 avg-0.11% ex-0.12% t-3.2 bars3.1
+forex stay above 1x1           n766 win31 pf0.83 avg-0.12% ex-0.17% t-1.8 bars14.1
+forex cross angle, next angle  n1478 win51 pf0.92 avg-0.07% ex-0.10% t-1.5 bars9.8
+== details 2017-2026
+4x1 2017 n544 win69 pf2.52 avg0.54% ex0.35% t2.5 bars2.8
+4x1 2018 n559 win55 pf0.73 avg-0.38% ex-0.56% t-1.6 bars2.9
+4x1 2019 n348 win66 pf1.60 avg0.37% ex0.22% t0.8 bars2.8
+4x1 2020 n520 win63 pf1.26 avg0.42% ex0.23% t0.3 bars2.7
+4x1 2021 n490 win61 pf1.95 avg0.93% ex0.73% t1.5 bars3.0
+4x1 2022 n342 win60 pf0.93 avg-0.08% ex-0.22% t-0.5 bars3.1
+4x1 2023 n276 win62 pf1.18 avg0.16% ex-0.07% t-0.3 bars3.3
+4x1 2024 n750 win66 pf1.62 avg0.49% ex0.30% t1.2 bars3.1
+4x1 2025 n497 win68 pf1.32 avg0.33% ex0.14% t0.8 bars2.8
+4x1 2026 n536 win61 pf1.22 avg0.26% ex0.08% t0.3 bars3.2
+8x1 2017 n71 win77 pf7.95 avg1.18% ex0.93% t2.0 bars3.0
+8x1 2018 n123 win59 pf0.81 avg-0.34% ex-0.55% t-1.4 bars3.2
+8x1 2019 n39 win74 pf2.61 avg0.94% ex0.81% t1.2 bars2.8
+8x1 2020 n90 win68 pf1.29 avg0.61% ex0.32% t0.2 bars2.9
+8x1 2021 n57 win65 pf3.94 avg5.13% ex4.85% t1.1 bars3.2
+8x1 2022 n31 win68 pf1.06 avg0.08% ex-0.09% t-0.1 bars3.7
+8x1 2023 n23 win43 pf0.41 avg-1.04% ex-1.51% t-1.3 bars4.1
+8x1 2024 n75 win63 pf2.63 avg1.45% ex1.18% t1.2 bars3.7
+8x1 2025 n66 win80 pf2.61 avg1.11% ex0.87% t2.2 bars2.8
+8x1 2026 n67 win70 pf1.58 avg0.89% ex0.70% t0.8 bars3.0
+1995-2016 above 1x1: n7264 ex 0.41% | below 1x1: n15942 ex 0.24% | same-month difference -0.00% t-0.0 over 258 months
+2017-2026 above 1x1: n4683 ex 0.12% | below 1x1: n10136 ex -0.07% | same-month difference -0.08% t-0.8 over 118 months
+strength 4x1 2017-now
+SPY       n40 win65 pf1.05 ret1% dd10% inmkt4% | hold 225% dd34%
+QQQ       n52 win73 pf1.58 ret22% dd19% inmkt5% | hold 467% dd36%
+IWM       n30 win83 pf4.21 ret36% dd5% inmkt3% | hold 97% dd42%
+DIA       n37 win57 pf1.24 ret5% dd6% inmkt4% | hold 151% dd37%
+AAPL      n54 win65 pf1.11 ret3% dd27% inmkt6% | hold 1078% dd39%
+MSFT      n36 win61 pf0.59 ret-24% dd33% inmkt5% | hold 633% dd38%
+NVDA      n66 win62 pf2.25 ret123% dd35% inmkt8% | hold 5446% dd66%
+AMZN      n37 win73 pf2.12 ret31% dd17% inmkt5% | hold 615% dd56%
+GOOGL     n36 win72 pf4.77 ret33% dd7% inmkt4% | hold 618% dd44%
+META      n42 win57 pf1.96 ret32% dd19% inmkt5% | hold 518% dd77%
+TSLA      n58 win45 pf0.64 ret-57% dd66% inmkt6% | hold 2607% dd74%
+AMD       n66 win73 pf1.84 ret116% dd33% inmkt7% | hold 4318% dd65%
+JPM       n36 win61 pf0.65 ret-16% dd25% inmkt4% | hold 251% dd44%
+GLD       n69 win68 pf1.72 ret28% dd13% inmkt8% | hold 200% dd35%
+SLV       n56 win48 pf1.30 ret14% dd12% inmkt7% | hold 145% dd65%
+TLT       n31 win55 pf0.84 ret-6% dd17% inmkt4% | hold -33% dd55%
+USO       n43 win65 pf1.60 ret33% dd22% inmkt5% | hold 51% dd87%
+ES=F      n22 win77 pf2.56 ret12% dd6% inmkt2% | hold 229% dd34%
+NQ=F      n34 win79 pf5.25 ret31% dd6% inmkt3% | hold 474% dd35%
+GC=F      n56 win71 pf2.54 ret39% dd6% inmkt7% | hold 213% dd34%
+CL=F      n27 win74 pf2.32 ret31% dd16% inmkt3% | hold 57% dd84%
+EURUSD=X  n6 win50 pf1.57 ret1% dd2% inmkt1% | hold 1% dd23%
+USDJPY=X  n10 win70 pf1.12 ret0% dd3% inmkt1% | hold 38% dd15%
+BTC-USD   n77 win65 pf1.26 ret20% dd41% inmkt6% | hold 4406% dd83%
+ETH-USD   n53 win72 pf1.28 ret7% dd54% inmkt5% | hold 363% dd94%
+SOL-USD   n37 win59 pf2.88 ret187% dd34% inmkt4% | hold 5999% dd96%
+strength 8x1 2017-now
+SPY       n7 win71 pf0.57 ret-4% dd10% inmkt1% | hold 225% dd34%
+QQQ       n8 win63 pf0.34 ret-17% dd22% inmkt1% | hold 467% dd36%
+IWM       n0 win0 pf0.00 ret0% dd0% inmkt0% | hold 97% dd42%
+DIA       n3 win67 pf1.30 ret1% dd4% inmkt0% | hold 151% dd37%
+AAPL      n8 win63 pf2.16 ret8% dd8% inmkt1% | hold 1078% dd39%
+MSFT      n7 win71 pf0.45 ret-9% dd14% inmkt1% | hold 633% dd38%
+NVDA      n12 win67 pf1.88 ret20% dd28% inmkt1% | hold 5446% dd66%
+AMZN      n6 win67 pf2.03 ret4% dd9% inmkt1% | hold 615% dd56%
+GOOGL     n6 win67 pf2.37 ret5% dd7% inmkt1% | hold 618% dd44%
+META      n2 win100 pfInfinity ret5% dd2% inmkt0% | hold 518% dd77%
+TSLA      n9 win56 pf0.75 ret-20% dd42% inmkt1% | hold 2607% dd74%
+AMD       n15 win73 pf2.53 ret30% dd22% inmkt2% | hold 4318% dd65%
+JPM       n3 win100 pfInfinity ret7% dd4% inmkt0% | hold 251% dd44%
+GLD       n13 win77 pf3.09 ret14% dd5% inmkt1% | hold 200% dd35%
+SLV       n10 win80 pf8.63 ret23% dd11% inmkt1% | hold 145% dd65%
+TLT       n6 win67 pf0.80 ret-4% dd14% inmkt1% | hold -33% dd55%
+USO       n6 win67 pf1.32 ret2% dd9% inmkt0% | hold 51% dd87%
+ES=F      n2 win100 pfInfinity ret3% dd1% inmkt0% | hold 229% dd34%
+NQ=F      n5 win60 pf2.66 ret3% dd5% inmkt1% | hold 474% dd35%
+GC=F      n7 win100 pfInfinity ret15% dd1% inmkt1% | hold 213% dd34%
+CL=F      n6 win100 pfInfinity ret12% dd7% inmkt1% | hold 57% dd84%
+EURUSD=X  n0 win0 pf0.00 ret0% dd0% inmkt0% | hold 1% dd23%
+USDJPY=X  n1 win100 pfInfinity ret1% dd0% inmkt0% | hold 38% dd15%
+BTC-USD   n19 win63 pf1.65 ret23% dd35% inmkt1% | hold 4406% dd83%
+ETH-USD   n10 win80 pf1.41 ret1% dd45% inmkt1% | hold 363% dd94%
+SOL-USD   n7 win100 pfInfinity ret114% dd7% inmkt1% | hold 5999% dd96%
+symbols with 10+ trades that made money 2017+: 93 of 130
+cost per side 0.05% n4843 win62 pf1.25 avg0.26% ex0.26% t2.2 bars3.0
+cost per side 0.1% n4843 win59 pf1.15 avg0.16% ex0.16% t1.4 bars3.0
+stock,etf,index 1 all n14773 ex-0.03% t-0.2
+major     [-99--0.05) n791 ex0.09% t0.1 | [-0.05-0) n2255 ex-0.03% t-0.1 | [0-0.025) n1703 ex-0.20% t-0.8 | [0.025-0.05) n2071 ex-0.20% t-1.0 | [0.05-0.1) n3871 ex-0.04% t-0.3 | [0.1-0.2) n3312 ex0.15% t1.2 | [0.2-99) n770 ex0.03% t0.1
+near      [0-0.15) n1670 ex-0.33% t-1.5 | [0.15-0.3) n1545 ex-0.04% t-0.2 | [0.3-0.6) n2416 ex0.00% t0.0 | [0.6-1) n2283 ex-0.08% t-0.6 | [1-99) n6859 ex0.06% t0.2
+nearFake  [0-0.15) n1794 ex-0.18% t-1.1 | [0.15-0.3) n1633 ex-0.14% t-0.8 | [0.3-0.6) n2563 ex-0.05% t-0.3 | [0.6-1) n2255 ex-0.01% t-0.1 | [1-99) n6528 ex0.05% t0.2
+tsq       [0-3) n1856 ex-0.32% t-1.1 | [3-8) n3500 ex-0.12% t-0.6 | [8-20) n7188 ex0.08% t0.4 | [20-999) n2229 ex0.01% t0.1
+tfake     [0-3) n1446 ex0.03% t0.2 | [3-8) n3058 ex0.28% t1.7 | [8-20) n8401 ex-0.04% t-0.2 | [20-999) n1868 ex-0.54% t-1.5

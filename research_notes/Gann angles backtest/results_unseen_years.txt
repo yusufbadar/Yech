@@ -1,0 +1,216 @@
+1d EQUITY long 4x1                    n4843 win63 pf1.31 avg0.32% ex0.13% t1.2 bars3.0
+1d EQUITY long 8x1                    n642 win67 pf1.77 avg1.01% ex0.77% t1.6 bars3.2
+1d EQUITY short 4x1                   n3252 win58 pf1.03 avg0.04% ex0.22% t1.0 bars3.7
+1d EQUITY short 8x1                   n271 win71 pf2.33 avg1.27% ex1.43% t1.7 bars3.4
+1d EQUITY BOOK bounce 1x1             n1576 win33 pf2.08 avg3.82% ex-0.27% t-0.2 bars64.5
+1d EQUITY BOOK break down 1x1         n5625 win47 pf1.34 avg0.35% ex-0.11% t-0.6 bars6.9
+1d EQUITY BOOK hold above 1x1         n6165 win33 pf2.12 avg1.91% ex0.50% t0.8 bars22.7
+1d EQUITY BOOK next angle             n11524 win53 pf1.21 avg0.44% ex-0.08% t-0.3 bars9.6
+1d EQUITY PLACEBO dip, no 1x1 filter  n14819 win62 pf1.13 avg0.16% ex-0.01% t-0.1 bars3.1
+1d EQUITY PLACEBO dip + 200-day       n7324 win63 pf1.19 avg0.20% ex0.02% t0.2 bars3.0
+1d EQUITY PLACEBO dip + momentum      n1835 win62 pf1.15 avg0.16% ex-0.03% t-0.2 bars2.9
+1d stock(79) long 4x1                 n2865 win61 pf1.28 avg0.34% ex0.11% t0.8 bars3.1
+1d stock(79) long 8x1                 n393 win65 pf1.87 avg1.32% ex0.99% t1.3 bars3.5
+1d stock(79) short 4x1                n1779 win60 pf1.13 avg0.20% ex0.42% t1.7 bars3.7
+1d stock(79) short 8x1                n133 win72 pf2.11 avg1.36% ex1.56% t1.6 bars3.2
+1d etf(36) long 4x1                   n1383 win64 pf1.30 avg0.25% ex0.13% t1.0 bars2.8
+1d etf(36) long 8x1                   n183 win67 pf1.49 avg0.51% ex0.40% t1.0 bars2.7
+1d etf(36) short 4x1                  n1017 win55 pf0.95 avg-0.05% ex0.07% t0.3 bars3.6
+1d etf(36) short 8x1                  n93 win74 pf4.29 avg1.65% ex1.76% t2.0 bars3.3
+1d index(15) long 4x1                 n595 win71 pf1.75 avg0.38% ex0.27% t2.8 bars2.6
+1d index(15) long 8x1                 n66 win79 pf1.65 avg0.55% ex0.44% t0.9 bars2.4
+1d index(15) short 4x1                n456 win54 pf0.66 avg-0.41% ex-0.25% t-0.9 bars4.0
+1d index(15) short 8x1                n45 win62 pf1.20 avg0.22% ex0.38% t0.5 bars4.4
+1d future(21) long 4x1                n774 win63 pf1.35 avg0.30% ex0.17% t1.2 bars3.0
+1d future(21) long 8x1                n120 win60 pf1.73 avg0.72% ex0.57% t1.3 bars3.3
+1d future(21) short 4x1               n499 win60 pf1.03 avg0.03% ex0.18% t0.8 bars3.6
+1d future(21) short 8x1               n43 win72 pf2.85 avg1.47% ex1.62% t1.6 bars3.4
+1d forex(12) long 4x1                 n128 win53 pf0.97 avg-0.01% ex-0.02% t-0.2 bars3.6
+1d forex(12) long 8x1                 n17 win71 pf1.91 avg0.25% ex0.23% t1.0 bars4.4
+1d forex(12) short 4x1                n120 win51 pf0.70 avg-0.14% ex-0.13% t-1.0 bars3.6
+1d forex(12) short 8x1                n10 win60 pf0.76 avg-0.18% ex-0.17% t-0.4 bars5.2
+1d crypto(10) long 4x1                n593 win65 pf1.49 avg1.15% ex0.45% t0.9 bars3.1
+1d crypto(10) long 8x1                n137 win74 pf2.30 avg3.18% ex2.49% t2.3 bars2.9
+1d crypto(10) short 4x1               n190 win67 pf1.18 avg0.46% ex1.13% t1.4 bars2.9
+1d crypto(10) short 8x1               n15 win100 pfInfinity avg4.62% ex5.10% t4.7 bars2.3
+
+1w EQUITY long 4x1                    n1328 win68 pf1.60 avg1.11% ex0.14% t0.3 bars2.8
+1w EQUITY long 8x1                    n233 win75 pf2.09 avg2.38% ex1.06% t1.3 bars3.0
+1w EQUITY short 4x1                   n459 win61 pf0.85 avg-0.42% ex0.38% t0.6 bars3.5
+1w EQUITY short 8x1                   n37 win35 pf0.38 avg-2.48% ex-1.39% t-0.7 bars4.4
+1w EQUITY BOOK bounce 1x1             n362 win35 pf4.42 avg24.46% ex-13.38% t-6.2 bars67.2
+1w EQUITY BOOK break down 1x1         n953 win47 pf2.15 avg2.33% ex-1.74% t-4.5 bars9.0
+1w EQUITY BOOK hold above 1x1         n1387 win35 pf2.97 avg6.02% ex-4.16% t-3.5 bars24.7
+1w EQUITY BOOK next angle             n2515 win57 pf1.76 avg2.64% ex0.16% t0.2 bars9.6
+1w EQUITY PLACEBO dip, no 1x1 filter  n2942 win69 pf1.87 avg1.65% ex0.89% t2.0 bars2.8
+1w EQUITY PLACEBO dip + 200-day       n1887 win68 pf1.65 avg1.15% ex0.27% t0.8 bars2.8
+1w EQUITY PLACEBO dip + momentum      n480 win67 pf1.76 avg1.45% ex0.41% t0.7 bars2.7
+1w stock(77) long 4x1                 n819 win67 pf1.57 avg1.24% ex0.06% t0.1 bars2.9
+1w stock(77) long 8x1                 n140 win67 pf1.69 avg2.07% ex0.28% t0.2 bars3.3
+1w stock(77) short 4x1                n252 win65 pf0.98 avg-0.07% ex0.88% t1.1 bars3.2
+1w stock(77) short 8x1                n14 win64 pf3.53 avg2.40% ex3.80% t2.3 bars3.1
+1w etf(36) long 4x1                   n354 win69 pf1.62 avg0.90% ex0.23% t0.5 bars2.7
+1w etf(36) long 8x1                   n59 win86 pf4.60 avg3.07% ex2.43% t3.2 bars2.6
+1w etf(36) short 4x1                  n154 win58 pf0.75 avg-0.49% ex0.06% t0.1 bars3.6
+1w etf(36) short 8x1                  n17 win18 pf0.09 avg-4.72% ex-3.86% t-1.4 bars4.4
+1w index(15) long 4x1                 n155 win74 pf1.77 avg0.87% ex0.33% t0.7 bars2.4
+1w index(15) long 8x1                 n34 win85 pf3.30 avg2.48% ex1.91% t1.5 bars2.4
+1w index(15) short 4x1                n53 win43 pf0.33 avg-1.88% ex-1.07% t-1.1 bars4.3
+1w index(15) short 8x1                n6 win17 pf0.04 avg-7.54% ex-6.52% t-4.4 bars7.0
+1w future(21) long 4x1                n216 win59 pf0.91 avg-0.26% ex-0.91% t-1.6 bars3.0
+1w future(21) long 8x1                n42 win57 pf1.33 avg0.92% ex0.24% t0.2 bars3.1
+1w future(21) short 4x1               n71 win61 pf0.60 avg-1.66% ex-0.89% t-0.6 bars3.9
+1w future(21) short 8x1               n5 win40 pf0.06 avg-7.36% ex-5.63% t-1.2 bars7.0
+1w forex(12) long 4x1                 n37 win65 pf1.81 avg0.43% ex0.36% t1.0 bars2.8
+1w forex(12) long 8x1                 n5 win20 pf0.27 avg-0.61% ex-0.82% t-1.2 bars3.0
+1w forex(12) short 4x1                n23 win48 pf1.40 avg0.18% ex0.23% t0.7 bars3.0
+1w forex(12) short 8x1                n1 win100 pfInfinity avg2.25% ex2.26% tNaN bars1.0
+1w crypto(10) long 4x1                n46 win59 pf1.02 avg0.13% ex-7.15% t-1.9 bars4.2
+1w crypto(10) long 8x1                n12 win50 pf0.63 avg-2.67% ex-12.76% t-1.5 bars5.1
+1w crypto(10) short 4x1               n9 win78 pf1.47 avg3.55% ex7.94% t1.2 bars2.4
+1w crypto(10) short 8x1               none
+
+4h EQUITY long 4x1                    n2690 win61 pf1.18 avg0.13% ex0.03% t0.4 bars3.2
+4h EQUITY long 8x1                    n331 win59 pf1.20 avg0.18% ex0.05% t0.2 bars3.4
+4h EQUITY short 4x1                   n2102 win59 pf0.88 avg-0.11% ex-0.00% t-0.0 bars3.7
+4h EQUITY short 8x1                   n246 win61 pf1.16 avg0.14% ex0.29% t0.6 bars4.4
+4h EQUITY BOOK bounce 1x1             n815 win34 pf1.80 avg1.97% ex-0.37% t-0.5 bars60.0
+4h EQUITY BOOK break down 1x1         n2748 win46 pf1.41 avg0.34% ex-0.02% t-0.1 bars9.3
+4h EQUITY BOOK hold above 1x1         n2838 win31 pf1.42 avg0.60% ex-0.27% t-1.0 bars24.3
+4h EQUITY BOOK next angle             n5586 win51 pf1.09 avg0.15% ex-0.14% t-0.9 bars9.5
+4h EQUITY PLACEBO dip, no 1x1 filter  n8293 win61 pf1.12 avg0.10% ex0.00% t0.1 bars3.3
+4h EQUITY PLACEBO dip + 200-day       n3867 win61 pf1.10 avg0.08% ex-0.03% t-0.5 bars3.3
+4h EQUITY PLACEBO dip + momentum      n1045 win63 pf1.35 avg0.24% ex0.13% t1.3 bars3.0
+4h stock(79) long 4x1                 n1546 win60 pf1.17 avg0.15% ex0.03% t0.3 bars3.3
+4h stock(79) long 8x1                 n186 win58 pf1.12 avg0.13% ex-0.03% t-0.1 bars3.5
+4h stock(79) short 4x1                n1148 win60 pf0.90 avg-0.11% ex0.00% t0.0 bars3.6
+4h stock(79) short 8x1                n100 win69 pf1.68 avg0.63% ex0.80% t1.0 bars3.8
+4h etf(36) long 4x1                   n750 win60 pf1.14 avg0.08% ex-0.01% t-0.1 bars3.2
+4h etf(36) long 8x1                   n93 win63 pf1.45 avg0.34% ex0.23% t1.1 bars3.3
+4h etf(36) short 4x1                  n642 win58 pf0.89 avg-0.08% ex0.02% t0.1 bars3.7
+4h etf(36) short 8x1                  n96 win53 pf0.66 avg-0.33% ex-0.20% t-0.7 bars4.9
+4h index(15) long 4x1                 n394 win65 pf1.47 avg0.17% ex0.09% t1.1 bars3.0
+4h index(15) long 8x1                 n52 win58 pf1.17 avg0.11% ex0.01% t0.0 bars3.1
+4h index(15) short 4x1                n312 win55 pf0.74 avg-0.16% ex-0.06% t-0.4 bars3.9
+4h index(15) short 8x1                n50 win58 pf1.11 avg0.06% ex0.18% t0.4 bars4.4
+4h future(22) long 4x1                n693 win62 pf1.24 avg0.13% ex0.10% t1.0 bars3.2
+4h future(22) long 8x1                n116 win71 pf1.70 avg0.49% ex0.44% t1.6 bars3.5
+4h future(22) short 4x1               n590 win61 pf1.21 avg0.09% ex0.13% t1.6 bars3.4
+4h future(22) short 8x1               n63 win68 pf3.63 avg0.46% ex0.50% t1.6 bars3.4
+4h forex(12) long 4x1                 n371 win63 pf1.07 avg0.01% ex0.01% t0.3 bars3.3
+4h forex(12) long 8x1                 n32 win59 pf1.35 avg0.06% ex0.06% t0.6 bars3.3
+4h forex(12) short 4x1                n478 win63 pf1.06 avg0.01% ex0.01% t0.6 bars3.3
+4h forex(12) short 8x1                n40 win75 pf1.03 avg0.01% ex0.01% t0.0 bars3.5
+4h crypto(10) long 4x1                n462 win60 pf1.01 avg0.01% ex0.05% t0.3 bars3.1
+4h crypto(10) long 8x1                n50 win70 pf1.63 avg0.49% ex0.54% t0.9 bars3.4
+4h crypto(10) short 4x1               n519 win59 pf1.00 avg-0.00% ex-0.05% t-0.2 bars3.2
+4h crypto(10) short 8x1               n75 win69 pf1.57 avg0.70% ex0.65% t0.5 bars3.5
+
+1h EQUITY long 4x1                    n10632 win59 pf1.03 avg0.01% ex-0.02% t-0.6 bars3.3
+1h EQUITY long 8x1                    n1360 win58 pf1.14 avg0.09% ex0.05% t0.4 bars3.7
+1h EQUITY short 4x1                   n9755 win55 pf0.90 avg-0.05% ex-0.02% t-0.4 bars3.5
+1h EQUITY short 8x1                   n1126 win64 pf1.66 avg0.31% ex0.34% t1.0 bars3.7
+1h EQUITY BOOK bounce 1x1             n3075 win28 pf1.16 avg0.24% ex-0.32% t-1.5 bars61.4
+1h EQUITY BOOK break down 1x1         n10273 win42 pf1.06 avg0.03% ex-0.07% t-1.8 bars9.6
+1h EQUITY BOOK hold above 1x1         n10008 win28 pf1.19 avg0.16% ex-0.09% t-0.8 bars26.2
+1h EQUITY BOOK next angle             n21336 win51 pf1.03 avg0.03% ex-0.06% t-1.4 bars9.5
+1h EQUITY PLACEBO dip, no 1x1 filter  n34768 win59 pf1.02 avg0.01% ex-0.02% t-1.1 bars3.4
+1h EQUITY PLACEBO dip + 200-day       n14556 win58 pf0.98 avg-0.01% ex-0.04% t-1.8 bars3.4
+1h EQUITY PLACEBO dip + momentum      n4279 win59 pf1.08 avg0.04% ex0.01% t0.2 bars3.3
+1h stock(79) long 4x1                 n6152 win59 pf1.02 avg0.01% ex-0.03% t-0.6 bars3.3
+1h stock(79) long 8x1                 n742 win57 pf1.15 avg0.12% ex0.08% t0.3 bars3.8
+1h stock(79) short 4x1                n5351 win58 pf0.95 avg-0.03% ex-0.00% t-0.0 bars3.4
+1h stock(79) short 8x1                n521 win65 pf1.67 avg0.42% ex0.45% t0.9 bars3.4
+1h etf(36) long 4x1                   n3102 win58 pf1.13 avg0.04% ex0.01% t0.5 bars3.3
+1h etf(36) long 8x1                   n443 win57 pf1.15 avg0.06% ex0.03% t0.5 bars3.6
+1h etf(36) short 4x1                  n2972 win52 pf0.78 avg-0.10% ex-0.07% t-1.8 bars3.7
+1h etf(36) short 8x1                  n392 win62 pf1.44 avg0.19% ex0.22% t0.8 bars4.0
+1h index(15) long 4x1                 n1378 win58 pf0.87 avg-0.03% ex-0.06% t-2.1 bars3.2
+1h index(15) long 8x1                 n175 win65 pf1.07 avg0.02% ex-0.01% t-0.1 bars3.4
+1h index(15) short 4x1                n1432 win54 pf0.89 avg-0.03% ex-0.01% t-0.2 bars3.6
+1h index(15) short 8x1                n213 win64 pf2.44 avg0.28% ex0.31% t2.0 bars3.7
+1h future(22) long 4x1                n2288 win57 pf1.00 avg-0.00% ex-0.01% t-0.4 bars3.1
+1h future(22) long 8x1                n315 win58 pf1.26 avg0.11% ex0.09% t0.8 bars3.6
+1h future(22) short 4x1               n2346 win55 pf0.91 avg-0.02% ex-0.01% t-0.8 bars3.3
+1h future(22) short 8x1               n260 win60 pf1.13 avg0.04% ex0.05% t0.4 bars3.4
+1h forex(12) long 4x1                 n1519 win54 pf0.71 avg-0.02% ex-0.02% t-3.4 bars3.2
+1h forex(12) long 8x1                 n155 win64 pf0.89 avg-0.01% ex-0.01% t-0.6 bars3.5
+1h forex(12) short 4x1                n1831 win54 pf0.87 avg-0.01% ex-0.01% t-1.2 bars3.3
+1h forex(12) short 8x1                n162 win59 pf0.65 avg-0.03% ex-0.03% t-1.2 bars3.8
+1h crypto(10) long 4x1                n2334 win49 pf0.57 avg-0.24% ex-0.23% t-4.0 bars3.3
+1h crypto(10) long 8x1                n322 win51 pf0.59 avg-0.28% ex-0.26% t-2.1 bars3.8
+1h crypto(10) short 4x1               n2568 win49 pf0.58 avg-0.24% ex-0.25% t-3.4 bars3.3
+1h crypto(10) short 8x1               n398 win52 pf0.82 avg-0.11% ex-0.12% t-1.1 bars3.8
+
+15m EQUITY long 4x1                    n2547 win52 pf0.65 avg-0.08% ex-0.08% t-3.7 bars3.3
+15m EQUITY long 8x1                    n466 win48 pf0.50 avg-0.14% ex-0.14% t-1.9 bars3.8
+15m EQUITY short 4x1                   n3043 win52 pf0.75 avg-0.05% ex-0.06% t-1.7 bars3.3
+15m EQUITY short 8x1                   n619 win53 pf0.92 avg-0.02% ex-0.03% t-0.7 bars3.6
+15m EQUITY BOOK bounce 1x1             n766 win29 pf0.71 avg-0.31% ex-0.31% t-1.9 bars55.6
+15m EQUITY BOOK break down 1x1         n2390 win37 pf0.75 avg-0.09% ex-0.09% t-1.9 bars11.7
+15m EQUITY BOOK hold above 1x1         n2268 win28 pf0.86 avg-0.09% ex-0.09% t-1.6 bars29.0
+15m EQUITY BOOK next angle             n4978 win47 pf0.83 avg-0.08% ex-0.07% t-2.6 bars9.3
+15m EQUITY PLACEBO dip, no 1x1 filter  n9208 win53 pf0.82 avg-0.04% ex-0.04% t-14.9 bars3.4
+15m EQUITY PLACEBO dip + 200-day       n3238 win52 pf0.69 avg-0.07% ex-0.07% t-2.9 bars3.2
+15m EQUITY PLACEBO dip + momentum      n1030 win53 pf0.56 avg-0.10% ex-0.10% t-2.8 bars3.4
+15m stock(79) long 4x1                 n1500 win54 pf0.68 avg-0.08% ex-0.08% t-3.7 bars3.2
+15m stock(79) long 8x1                 n274 win49 pf0.52 avg-0.15% ex-0.15% t-1.5 bars3.7
+15m stock(79) short 4x1                n1698 win54 pf0.82 avg-0.05% ex-0.05% t-1.2 bars3.2
+15m stock(79) short 8x1                n311 win60 pf1.14 avg0.03% ex0.02% t0.3 bars3.5
+15m etf(36) long 4x1                   n718 win48 pf0.61 avg-0.07% ex-0.06% t-2.0 bars3.3
+15m etf(36) long 8x1                   n138 win48 pf0.53 avg-0.11% ex-0.10% t-2.4 bars3.8
+15m etf(36) short 4x1                  n891 win50 pf0.62 avg-0.07% ex-0.08% t-2.2 bars3.4
+15m etf(36) short 8x1                  n204 win48 pf0.64 avg-0.06% ex-0.07% t-4.8 bars3.6
+15m index(15) long 4x1                 n329 win52 pf0.48 avg-0.09% ex-0.08% t-4.4 bars3.4
+15m index(15) long 8x1                 n54 win44 pf0.32 avg-0.22% ex-0.20% t-2.9 bars4.1
+15m index(15) short 4x1                n454 win50 pf0.60 avg-0.06% ex-0.07% t-4.5 bars3.3
+15m index(15) short 8x1                n104 win42 pf0.52 avg-0.08% ex-0.09% t-2.3 bars4.3
+15m future(22) long 4x1                n590 win55 pf1.22 avg0.03% ex0.03% t1.2 bars3.1
+15m future(22) long 8x1                n66 win59 pf1.20 avg0.04% ex0.04% t0.8 bars3.5
+15m future(22) short 4x1               n750 win53 pf0.79 avg-0.03% ex-0.04% t-2.1 bars3.5
+15m future(22) short 8x1               n107 win63 pf1.21 avg0.03% ex0.02% t1.5 bars3.4
+15m forex(12) long 4x1                 n474 win49 pf0.50 avg-0.02% ex-0.02% t-2.5 bars3.2
+15m forex(12) long 8x1                 n49 win45 pf0.41 avg-0.03% ex-0.02% t-0.8 bars3.9
+15m forex(12) short 4x1                n678 win41 pf0.42 avg-0.02% ex-0.03% t-4.7 bars3.4
+15m forex(12) short 8x1                n87 win47 pf0.59 avg-0.02% ex-0.02% t-2.7 bars3.7
+15m crypto(10) long 4x1                n445 win33 pf0.21 avg-0.35% ex-0.33% t-1.9 bars3.7
+15m crypto(10) long 8x1                n35 win23 pf0.08 avg-0.74% ex-0.70% t-1.2 bars5.0
+15m crypto(10) short 4x1               n748 win43 pf0.49 avg-0.18% ex-0.21% t-6.0 bars3.1
+15m crypto(10) short 8x1               n104 win53 pf0.50 avg-0.27% ex-0.30% t-1.7 bars3.4
+
+5m EQUITY long 4x1                    n6591 win50 pf0.61 avg-0.06% ex-0.06% t-2.3 bars3.2
+5m EQUITY long 8x1                    n1161 win52 pf0.55 avg-0.10% ex-0.10% t-1.7 bars3.5
+5m EQUITY short 4x1                   n7643 win53 pf0.81 avg-0.03% ex-0.03% t-1.5 bars3.1
+5m EQUITY short 8x1                   n1466 win58 pf0.92 avg-0.01% ex-0.02% t-0.7 bars3.3
+5m EQUITY BOOK bounce 1x1             n2571 win25 pf0.81 avg-0.11% ex-0.10% t-1.5 bars59.7
+5m EQUITY BOOK break down 1x1         n8505 win32 pf0.76 avg-0.04% ex-0.04% t-2.4 bars11.0
+5m EQUITY BOOK hold above 1x1         n7755 win24 pf0.96 avg-0.01% ex-0.01% t-0.2 bars29.5
+5m EQUITY BOOK next angle             n18093 win43 pf0.76 avg-0.06% ex-0.06% t-2.6 bars9.4
+5m EQUITY PLACEBO dip, no 1x1 filter  n27359 win50 pf0.72 avg-0.04% ex-0.04% t-2.9 bars3.2
+5m EQUITY PLACEBO dip + 200-day       n9334 win51 pf0.63 avg-0.05% ex-0.05% t-2.7 bars3.1
+5m EQUITY PLACEBO dip + momentum      n2700 win51 pf0.70 avg-0.04% ex-0.03% t-1.6 bars3.2
+5m stock(79) long 4x1                 n3719 win54 pf0.67 avg-0.06% ex-0.06% t-3.7 bars3.2
+5m stock(79) long 8x1                 n659 win54 pf0.60 avg-0.10% ex-0.10% t-1.7 bars3.4
+5m stock(79) short 4x1                n4124 win57 pf0.86 avg-0.02% ex-0.02% t-1.4 bars3.1
+5m stock(79) short 8x1                n791 win60 pf0.91 avg-0.02% ex-0.02% t-0.7 bars3.2
+5m etf(36) long 4x1                   n1760 win46 pf0.48 avg-0.07% ex-0.06% t-2.8 bars3.4
+5m etf(36) long 8x1                   n302 win48 pf0.45 avg-0.10% ex-0.10% t-2.0 bars3.6
+5m etf(36) short 4x1                  n2272 win49 pf0.77 avg-0.02% ex-0.03% t-1.3 bars3.1
+5m etf(36) short 8x1                  n433 win59 pf1.31 avg0.03% ex0.02% t1.4 bars3.3
+5m index(15) long 4x1                 n1112 win45 pf0.48 avg-0.05% ex-0.04% t-2.3 bars3.2
+5m index(15) long 8x1                 n200 win48 pf0.45 avg-0.07% ex-0.07% t-1.6 bars3.5
+5m index(15) short 4x1                n1247 win47 pf0.61 avg-0.04% ex-0.04% t-2.2 bars3.2
+5m index(15) short 8x1                n242 win49 pf0.51 avg-0.07% ex-0.07% t-1.4 bars3.9
+5m future(22) long 4x1                n2235 win47 pf0.59 avg-0.04% ex-0.04% t-9.1 bars3.2
+5m future(22) long 8x1                n263 win48 pf0.49 avg-0.07% ex-0.07% t-3.0 bars3.3
+5m future(22) short 4x1               n2505 win49 pf0.59 avg-0.04% ex-0.05% t-7.3 bars3.2
+5m future(22) short 8x1               n309 win52 pf0.75 avg-0.03% ex-0.03% t-3.8 bars3.5
+5m forex(12) long 4x1                 n2003 win33 pf0.32 avg-0.02% ex-0.02% t-3.1 bars3.3
+5m forex(12) long 8x1                 n288 win34 pf0.34 avg-0.02% ex-0.02% t-2.5 bars3.8
+5m forex(12) short 4x1                n2580 win37 pf0.34 avg-0.02% ex-0.02% t-2.9 bars3.1
+5m forex(12) short 8x1                n447 win43 pf0.46 avg-0.02% ex-0.02% t-2.6 bars3.3
+5m crypto(10) long 4x1                n1689 win24 pf0.19 avg-0.17% ex-0.17% t-3.1 bars3.1
+5m crypto(10) long 8x1                n171 win38 pf0.54 avg-0.08% ex-0.07% t-2.2 bars3.3
+5m crypto(10) short 4x1               n2287 win26 pf0.19 avg-0.22% ex-0.23% t-2.7 bars3.1
+5m crypto(10) short 8x1               n339 win32 pf0.21 avg-0.28% ex-0.28% t-1.6 bars3.8
+

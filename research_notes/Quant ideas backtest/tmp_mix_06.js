@@ -1,0 +1,21 @@
+// plateau around the lead: 3 risk classes (stocks 1/3, bonds 1/3, gold 1/6, commodities 1/6), inverse vol, monthly, optional vol target
+const {Q,go,S,line}=require('./tmp_mix_lib.js');
+const E=S(['SPY',2],['TLT',2],['GLD',1],['DBC',1]),Lg=S(['SPY|VFINX',2],['TLT|VUSTX',2],['GLD',1],['DBC|PCRIX',1]);
+const spyE=Q.hold('SPY',{from:20070101}),stkL=Q.hold('VFINX',{from:19870101});
+const row=(n,o,ro={})=>{const a=go({...o,slots:E},{from:20070101,...ro}),b=go({...o,slots:Lg},{from:19870101,...ro});const sa=Q.stats(a),sb=Q.stats(b);
+ console.log(n.padEnd(34),`ETF07-16: ${sa.cagr}% vol ${sa.vol} Sh ${sa.sharpe} dd ${sa.maxdd} to ${a.turnover.toFixed(2)} ex ${a.exposure.toFixed(2)} | long87-16: ${sb.cagr}% vol ${sb.vol} Sh ${sb.sharpe} dd ${sb.maxdd} to ${b.turnover.toFixed(2)}`);
+ Q.logTrial('mix','rp3 '+n,{...o,slots:undefined,...ro,win:'etf07'},sa);Q.logTrial('mix','rp3 '+n,{...o,slots:undefined,...ro,win:'long87'},sb);};
+console.log('hold: SPY 07-16',Q.fmt(Q.stats(spyE)),'| VFINX 87-16',Q.fmt(Q.stats(stkL)));
+console.log('-- unlevered: lookback');for(const volN of [20,40,60,120,250])row('1x volN '+volN,{mode:'invvol',volN});
+row('1x fixed budget as capital 2:2:1:1',{mode:'fixed'});
+console.log('-- unlevered: rebalance');for(const rebal of ['daily','month',63,126])row('1x rebal '+rebal,{mode:'invvol',volN:60,rebal});
+row('1x month + drift between',{mode:'invvol',volN:60,drift:true});
+console.log('-- vol target (cap 2): target');for(const tv of [.08,.10,.12,.15])row('tv '+tv,{mode:'invvol',volN:60,tv,cap:2});
+console.log('-- vol target 10%: cap');for(const cap of [1,1.5,2,2.5,3])row('tv .10 cap '+cap,{mode:'invvol',volN:60,tv:.10,cap});
+console.log('-- vol target 10% cap 2: lookbacks (asset vol / portfolio vol)');for(const [volN,pvN] of [[20,20],[60,20],[60,60],[60,120],[120,120],[250,250],[250,60]])row(`tv .10 volN ${volN} pvN ${pvN}`,{mode:'invvol',volN,pvN,tv:.10,cap:2});
+console.log('-- constant leverage');for(const lev of [1.25,1.5,2])row('const lev '+lev,{mode:'invvol',volN:60,lev});
+console.log('-- tv10 cap2: drift, delay, costs');row('tv10 drift',{mode:'invvol',volN:60,tv:.10,cap:2,drift:true});
+for(const delay of [1,5,21])row('tv10 delay '+delay,{mode:'invvol',volN:60,tv:.10,cap:2,delay});
+for(const cm of [2,5])row('tv10 costs x'+cm,{mode:'invvol',volN:60,tv:.10,cap:2},{costMult:cm});
+row('tv10 daily rebalance',{mode:'invvol',volN:60,tv:.10,cap:2,rebal:'daily'});row('tv10 daily costs x2',{mode:'invvol',volN:60,tv:.10,cap:2,rebal:'daily'},{costMult:2});
+row('1x costs x2',{mode:'invvol',volN:60},{costMult:2});row('1x delay 1',{mode:'invvol',volN:60,delay:1});

@@ -1,0 +1,1302 @@
+// Yech v3: IV walls + liquidity sweeps + IFVG, one strategy for every stock and timeframe.
+//   SWING engine (default, every timeframe): buys a stretched sweep inside an uptrend, held a few days.
+//   SCALP engine (opt-in, intraday only): key level sweep -> inverted fair value gap, flat by the close.
+//   Turn on "Mark scalp setups" to see those setups in Swing mode without trading them.
+// Costs: 0.02% per side covers commission and slippage together. A fixed tick slippage would wreck old split-adjusted prices.
+// Everything that can open or close a trade uses confirmed data only. Orders fill at the next bar's open.
+// Option walls, option flow and the order map are live context. They never trigger trades and are not in the backtest.
+//@version=6
+strategy("Yech v3 | IV Walls + Liquidity", "Yech v3", overlay = true, dynamic_requests = true,
+     currency = currency.USD, initial_capital = 100000, default_qty_type = strategy.percent_of_equity, default_qty_value = 100, pyramiding = 0,
+     commission_type = strategy.commission.percent, commission_value = 0.02, slippage = 0,
+     margin_long = 5, margin_short = 5, calc_on_every_tick = false, process_orders_on_close = false, fill_orders_on_standard_ohlc = true, behind_chart = false,
+     max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+// ───────────────────────────── Inputs ─────────────────────────────
+const string G1 = "Start here"
+const string G2 = "What to draw"
+const string G3 = "Advanced: swing rules (tested, leave as is)"
+const string G4 = "Advanced: scalp rules"
+const string G5 = "Advanced: position size"
+const string G6 = "Colors"
+string inMode   = input.string("Auto", "Trading style", options = ["Auto", "Swing", "Scalp"], group = G1, display = display.none, tooltip = "Leave this on Auto. It uses the Swing rules on every timeframe, because they held up on years they had never seen. Scalp lost a little after costs in testing (2023 to 2026).")
+string inPer    = input.string("All history", "Test period", options = ["All history", "Last 30 days", "Last 90 days", "Last 6 months", "Last year", "Last 3 years", "Last 5 years", "My dates"], group = G1, display = display.none, tooltip = "Backtest only this period. Use this instead of the date menu in TradingView's report: that menu cuts off the older history the strategy needs, so short ranges there show no trades.")
+int    inFrom   = input.time(timestamp("2025-01-01T00:00:00"), "My dates: from", group = G1, display = display.none, active = inPer == "My dates")
+int    inTo     = input.time(timestamp("2030-01-01T00:00:00"), "My dates: to", group = G1, display = display.none, active = inPer == "My dates")
+bool   inDash   = input.bool(true, "Show the dashboard", group = G1, display = display.none)
+string inPos    = input.string("Top right", "Dashboard position", options = ["Top right", "Bottom right", "Top left", "Middle left", "Bottom left"], group = G1, display = display.none, tooltip = "If the box covers the newest candles, pick a spot on the left.")
+string inTxt    = input.string("Small", "Dashboard text", options = ["Tiny", "Small", "Normal"], group = G1, display = display.none)
+string inMine   = input.string("", "My own price levels", group = G1, display = display.none, tooltip = "Optional. Prices separated by commas, for example 350, 335. Handy for walls you read on TradingView's options page.")
+int    inShow   = input.int(40, "Past trades", minval = 0, maxval = 120, group = G2, display = display.none)
+bool   inWalls  = input.bool(true, "IV walls (expected high and low)", group = G2, display = display.none)
+bool   inOpt    = input.bool(true, "Option walls (call wall, put wall)", group = G2, display = display.none, tooltip = "US stocks and ETFs, plus the main index futures. TradingView gives scripts option price and volume but not open interest, so walls are weighted by gamma x 5-day volume.")
+bool   inLv     = input.bool(true, "Key levels (charts under 1h)", group = G2, display = display.none)
+bool   inDiag   = input.bool(true, "Trendlines", group = G2, display = display.none)
+bool   inMap    = input.bool(true, "Order map (volume by price)", group = G2, display = display.none)
+int    inMapN   = input.int(200, "Order map bars", minval = 20, maxval = 450, group = G2, display = display.none)
+bool   inSetup  = input.bool(false, "Mark scalp setups (charts under 1h, not traded)", group = G2, display = display.none)
+bool   inIdx    = input.bool(true, "Only trade with the market (SPY)", group = G3, display = display.none, tooltip = "Swing: SPY above its 200-day average. Scalp: SPY on the right side of its VWAP. Ignored for crypto, forex and commodities.")
+int    inScore  = input.int(0, "Minimum score (0 = auto)", minval = 0, maxval = 7, group = G3, display = display.none, tooltip = "Auto: 4 on daily and below, 3 on weekly, 2 on monthly.")
+float  inSwStop = input.float(4.0, "Stop, ATRs", minval = 0.5, step = 0.5, group = G3, display = display.none, tooltip = "Tighter stops made results worse in testing: this setup buys while price is still falling.")
+int    inSwBars = input.int(10, "Time stop, days (or bars on 1D and up)", minval = 1, group = G3, display = display.none)
+bool   inPre    = input.bool(true, "Intraday charts: enter just before the close", group = G3, display = display.none, tooltip = "Most of the bounce happens overnight, so entering in the last minutes of the day beat waiting for the next open. On 1D and higher charts entries are always at the next open.")
+bool   inSwShort= input.bool(false, "Allow shorts below the long-term average", group = G3, display = display.none, tooltip = "Mirrors the long rules. Off by default.")
+int    inT0     = input.int(30, "Start, minutes after the open", minval = 0, group = G4, display = display.none)
+int    inT1     = input.int(330, "Last entry, minutes after the open", minval = 5, group = G4, display = display.none)
+string inTp     = input.string("R multiple", "Target", options = ["R multiple", "Next liquidity", "Close of day"], group = G4, display = display.none)
+float  inR      = input.float(3.0, "Target, R", minval = 0.5, step = 0.5, group = G4, display = display.none)
+float  inBe     = input.float(1.0, "Move stop to entry at, R (0 = never)", minval = 0, step = 0.25, group = G4, display = display.none)
+float  inFloor  = input.float(0.25, "Smallest stop, share of daily ATR", minval = 0, step = 0.05, group = G4, display = display.none)
+bool   inCvd    = input.bool(false, "Require order flow (session delta) with the trade", group = G4, display = display.none)
+string inSize   = input.string("% of equity", "Size by", options = ["% of equity", "Risk per trade"], group = G5, display = display.none)
+float  inPct    = input.float(100, "% of equity per trade", minval = 1, maxval = 100, group = G5, display = display.none)
+float  inRisk   = input.float(1.0, "Risk per trade, %", minval = 0.05, step = 0.05, group = G5, display = display.none, tooltip = "Used when sizing by risk. Stock positions are still capped at 100% of equity, and futures use at least 1 contract.")
+color  cUp      = input.color(#089981, "Long / profit", group = G6, display = display.none)
+color  cDn      = input.color(#F23645, "Short / loss", group = G6, display = display.none)
+color  cAc      = input.color(#FF9800, "Accent", group = G6, display = display.none)
+
+// ───────────────────────────── Context ─────────────────────────────
+const string NY = "America/New_York"
+// A strategy skips the bar that is still forming, so the newest bar it sees is the last closed one.
+// After the close a late trade can reopen the final bar. Then neither barstate flag is ever true, so count from the end as well.
+bool   newest  = barstate.islast or barstate.islastconfirmedhistory or bar_index >= last_bar_index - 1
+bool   isIntra = timeframe.isintraday
+// Test period. Everything is still calculated on the full history, only the trading is limited to the period.
+int    perDays = switch inPer
+    "Last 30 days"  => 30
+    "Last 90 days"  => 90
+    "Last 6 months" => 183
+    "Last year"     => 365
+    "Last 3 years"  => 1096
+    "Last 5 years"  => 1826
+    => 0
+var int loadT  = timenow
+int    perFrom = inPer == "My dates" ? inFrom : perDays > 0 ? loadT - perDays * 86400000 : 0
+bool   inPeriod = time_close >= perFrom and (inPer != "My dates" or time_close < inTo)
+int    tfSec   = timeframe.in_seconds()
+bool   scalp   = isIntra and inMode == "Scalp"
+bool   scan    = scalp or (isIntra and (inSetup or inLv) and tfSec < 3600)
+string typ     = syminfo.type
+bool   isFut   = typ == "futures"
+bool   is24    = isFut or typ == "crypto" or typ == "forex" or typ == "cfd" or typ == "spot" or typ == "swap" or typ == "commodity"
+string root    = isFut ? syminfo.root : syminfo.ticker
+bool   idxFut  = isFut and (root == "ES" or root == "MES" or root == "NQ" or root == "MNQ" or root == "RTY" or root == "M2K" or root == "YM" or root == "MYM")
+bool   eqLike  = typ == "stock" or typ == "fund" or typ == "dr" or typ == "index" or idxFut
+bool   useIdx  = inIdx and eqLike
+int    mult    = timeframe.multiplier
+float  bpy     = timeframe.ismonthly ? 12.0 / mult : timeframe.isweekly ? 52.0 / mult : timeframe.isdaily ? 252.0 / mult : 252.0
+int    trendN  = math.max(6, math.round((timeframe.ismonthly ? 10.0 : timeframe.isweekly ? 40.0 : 200.0) / (isIntra ? 1 : mult)))
+int    fastN   = math.max(3, math.round(trendN / 4.0))
+int    needSc  = inScore > 0 ? inScore : timeframe.ismonthly ? 2 : timeframe.isweekly ? 3 : 4
+string swTf    = isIntra ? "1D" : timeframe.period
+float  tfMin   = tfSec / 60.0
+
+// Futures roots and stock tickers can collide (CL is crude oil and Colgate), so the market type is part of the key.
+bool   usSym   = (typ == "stock" or typ == "fund" or typ == "dr") and syminfo.currency == "USD"
+string key     = isFut ? "F:" + root : typ == "index" ? "I:" + root : usSym ? root : ""
+f_own(string t) =>
+    switch t
+        "SPY"    => "CBOE:VIX"
+        "DIA"    => "CBOE:VIX"
+        "I:SPX"  => "CBOE:VIX"
+        "F:ES"   => "CBOE:VIX"
+        "F:MES"  => "CBOE:VIX"
+        "QQQ"    => "CBOE:VXN"
+        "I:NDX"  => "CBOE:VXN"
+        "F:NQ"   => "CBOE:VXN"
+        "F:MNQ"  => "CBOE:VXN"
+        "IWM"    => "CBOEFTSE:RVX"
+        "I:RUT"  => "CBOEFTSE:RVX"
+        "F:RTY"  => "CBOEFTSE:RVX"
+        "F:M2K"  => "CBOEFTSE:RVX"
+        "AAPL"   => "CBOE:VXAPL"
+        "AMZN"   => "CBOE:VXAZN"
+        "GOOGL"  => "CBOE:VXGOG"
+        "GOOG"   => "CBOE:VXGOG"
+        "GS"     => "CBOE:VXGS"
+        "IBM"    => "CBOE:VXIBM"
+        "GLD"    => "CBOE:GVZ"
+        "F:GC"   => "CBOE:GVZ"
+        "F:MGC"  => "CBOE:GVZ"
+        "USO"    => "CBOE:OVX"
+        "F:CL"   => "CBOE:OVX"
+        "F:MCL"  => "CBOE:OVX"
+        => ""
+string ownIv = f_own(key)
+
+// Nothing here can repaint. Charts up to 1D read daily values offset by one closed day.
+// Charts above 1D read the value at the close of each bar, and only the previous bar's value is used below.
+bool big  = tfSec > 86400
+int  off1 = big ? 0 : 1
+int  off5 = big ? 0 : 5
+f_rv(int n) => math.sqrt(math.sum(math.pow(math.log(close / close[1]), 2), n) / n * 252) * 100
+f_day() =>
+    float r20 = f_rv(20)
+    float r60 = nz(f_rv(60), r20)
+    float a = ta.sma(ta.tr(true), 14)
+    [high[off1], low[off1], close[off1], r20[off1], r60[off1], r20[off5], r60[off5], a[off1]]
+f_ctx(simple int tl, simple int fl) =>
+    float ch = close - close[1]
+    float ru = ta.rma(math.max(ch, 0), 2)
+    float rd = ta.rma(math.max(-ch, 0), 2)
+    float lo = ta.lowest(low, 10)
+    float hi = ta.highest(high, 10)
+    float st = math.sum(close, tl - 1)
+    float sf = math.sum(close, fl - 1)
+    float s4 = math.sum(close, 4)
+    float at = ta.atr(14)
+    [close[1], close[5], lo[1], hi[1], st[1], sf[1], s4[1], ru[1], rd[1], at[1]]
+f_idx() =>
+    var float dl = na
+    var float dh = na
+    var float pv = 0.0
+    var float vv = 0.0
+    if session.isfirstbar_regular or not timeframe.isintraday
+        dl := low
+        dh := high
+        pv := 0
+        vv := 0
+    else
+        dl := math.min(dl, low)
+        dh := math.max(dh, high)
+    pv += hlc3 * volume
+    vv += volume
+    [close, dl, dh, vv > 0 ? pv / vv : close]
+
+const string SPY = "AMEX:SPY"
+const string VIX = "CBOE:VIX"
+[pdh, pdl, pdc, r20a, r60a, r20b, r60b, atrD] = request.security(syminfo.tickerid, "1D", f_day(), lookahead = big ? barmerge.lookahead_off : barmerge.lookahead_on)
+[c1, c5, ll10, hh10, sumT, sumF, sum4, rsU, rsD, atr1] = request.security(syminfo.tickerid, swTf, f_ctx(trendN, fastN), lookahead = barmerge.lookahead_on)
+[x1, x2, x3, sr20a, x5, sr20b, x7, x8] = request.security(SPY, "1D", f_day(), lookahead = big ? barmerge.lookahead_off : barmerge.lookahead_on)
+[y1, y2, sLL, sHH, sSumT, y6, y7, y8, y9, y10] = request.security(SPY, swTf, f_ctx(trendN, fastN), lookahead = barmerge.lookahead_on)
+[sC, sL, sH, sVw] = request.security(SPY, timeframe.period, f_idx())
+[vx1, vx5] = request.security(VIX, "1D", [close[off1], close[off5]], lookahead = big ? barmerge.lookahead_off : barmerge.lookahead_on)
+[ow1, ow5] = request.security(ownIv == "" ? VIX : ownIv, "1D", [close[off1], close[off5]], lookahead = big ? barmerge.lookahead_off : barmerge.lookahead_on, ignore_invalid_symbol = true)
+
+// ───────────────────────────── Implied volatility and walls ─────────────────────────────
+f_iv(float own, float a, float b, float vx, float sr) =>
+    float mix = math.sqrt(0.5 * a * a + 0.5 * b * b)
+    ownIv != "" and nz(own) > 0 ? own : eqLike and nz(vx) > 0 and nz(sr) > 0 ? mix * math.sqrt(vx / sr) : mix
+float ivN   = f_iv(ow1, r20a, r60a, vx1, sr20a)
+float iv1   = big ? ivN[1] : ivN
+float iv5d  = f_iv(ow5, r20b, r60b, vx5, sr20b)
+float iv5   = isIntra ? iv5d : big ? ivN[5] : ivN[4]
+float day1s = pdc * iv1 / 100 / math.sqrt(252)
+// On 1D and up these are the walls the next bar will be measured against.
+float ivNx  = nz(big ? ivN[4] : ivN[3], ivN) / 100 * math.sqrt(5 / bpy)
+float wUp   = isIntra ? pdc + day1s : close[4] * (1 + ivNx)
+float wDn   = isIntra ? pdc - day1s : close[4] * (1 - ivNx)
+
+// ───────────────────────────── Session bookkeeping ─────────────────────────────
+bool inNy    = isIntra and not na(time(timeframe.period, "0930-1600:23456", NY))
+bool rth     = isIntra and (is24 ? inNy : session.ismarket)
+bool newD    = timeframe.change("1D")
+bool rthNew  = rth and (is24 ? not inNy[1] or newD : session.isfirstbar_regular)
+bool dayNew  = not isIntra or (is24 ? session.isfirstbar : session.isfirstbar_regular)
+bool dayBar  = not isIntra or is24 or session.ismarket
+bool dayEnd  = not isIntra or (is24 ? session.islastbar : session.islastbar_regular)
+var int openT = na
+if rthNew
+    openT := time
+float minsIn = rth and not na(openT) ? (time_close - openT) / 60000.0 : na
+bool rthEnd  = rth and (is24 ? hour(time_close, NY) * 60 + minute(time_close, NY) >= 960 or session.islastbar : session.islastbar_regular)
+// Swing decision time: a few minutes before the close when possible, otherwise at the close.
+float remMin = isIntra ? (time_close("1D") - time_close) / 60000.0 : na
+bool  nearEnd = isIntra and dayBar and inPre and remMin > 0 and remMin <= math.min(60, math.max(tfMin, 5))
+bool  preEnd = nearEnd and not nearEnd[1]
+var bool didEval = false
+var bool didEnd = true
+bool missedEnd = isIntra and dayNew and not didEnd
+if dayNew
+    didEval := false
+    didEnd := false
+if dayEnd
+    didEnd := true
+bool swEval = preEnd or (dayEnd and not didEval)
+if preEnd
+    didEval := true
+var float dH = na
+var float dL = na
+if dayNew
+    dH := high
+    dL := low
+else if dayBar
+    dH := math.max(nz(dH, high), high)
+    dL := math.min(nz(dL, low), low)
+
+// Order flow: buy and sell volume rebuilt from lower-timeframe candles.
+string ltf = tfSec <= 60 ? timeframe.period : tfSec <= 1800 ? "1" : tfSec <= 14400 ? "5" : timeframe.isdaily ? "15" : "60"
+f_ud() =>
+    float u = close > open ? volume : close < open ? 0.0 : volume / 2
+    [u, volume - u]
+[aU, aD] = request.security_lower_tf(syminfo.tickerid, ltf, f_ud(), calc_bars_count = 100000)
+float bV = aU.size() > 0 ? aU.sum() : close >= open ? nz(volume) : 0.0
+float sV = aD.size() > 0 ? aD.sum() : close >= open ? 0.0 : nz(volume)
+var float cvd = 0.0
+var float vwP = 0.0
+var float vwV = 0.0
+if rthNew
+    cvd := 0
+    vwP := 0
+    vwV := 0
+if rth
+    cvd += bV - sV
+    vwP += hlc3 * nz(volume)
+    vwV += nz(volume)
+float vwap = vwV > 0 ? vwP / vwV : na
+
+// ───────────────────────────── Swing engine ─────────────────────────────
+float sT    = (sumT + close) / trendN
+float sF    = (sumF + close) / fastN
+float s5    = (sum4 + close) / 5
+float chg   = close - c1
+// 2-bar RSI: smoothed on daily data, plain on charts above 1D (the versions that were backtested).
+float chgP  = nz(chg[1])
+float ru    = big ? math.max(chg, 0) + math.max(chgP, 0) : rsU + (math.max(chg, 0) - rsU) / 2
+float rd    = big ? math.max(-chg, 0) + math.max(-chgP, 0) : rsD + (math.max(-chg, 0) - rsD) / 2
+float rsi2  = ru + rd > 0 ? 100 * ru / (ru + rd) : 50
+float rng   = math.max(dH - dL, syminfo.mintick)
+float loc   = (close - dL) / rng
+float atrN  = atr1 + (math.max(dH, c1) - math.min(dL, c1) - atr1) / 14
+float sTidx = (sSumT + sC) / trendN
+bool  sSwL  = sL < sLL
+bool  sSwH  = sH > sHH
+float day1  = iv1 / 100 * math.sqrt(1 / bpy)
+float day5  = iv5 / 100 * math.sqrt(5 / bpy)
+bool  L1 = dL < ll10
+bool  L2 = close < c5 * (1 - day5)
+bool  L3 = close < c1 * (1 - day1)
+bool  L4 = rsi2 < 10
+bool  L5 = loc < 0.25
+bool  L6 = useIdx and sSwL
+bool  L7 = close > sF
+bool  S1 = dH > hh10
+bool  S2 = close > c5 * (1 + day5)
+bool  S3 = close > c1 * (1 + day1)
+bool  S4 = rsi2 > 90
+bool  S5 = loc > 0.75
+bool  S6 = useIdx and sSwH
+bool  S7 = close < sF
+int   scL = (L1 ? 1 : 0) + (L2 ? 1 : 0) + (L3 ? 1 : 0) + (L4 ? 1 : 0) + (L5 ? 1 : 0) + (L6 ? 1 : 0) + (L7 ? 1 : 0)
+int   scS = (S1 ? 1 : 0) + (S2 ? 1 : 0) + (S3 ? 1 : 0) + (S4 ? 1 : 0) + (S5 ? 1 : 0) + (S6 ? 1 : 0) + (S7 ? 1 : 0)
+bool  ready = not na(sT) and not na(iv1) and not na(iv5) and not na(atrN) and not na(ll10)
+bool  mktUp = not useIdx or sC > sTidx
+bool  mktDn = not useIdx or sC < sTidx
+bool  upTr  = ready and close > sT
+bool  dnTr  = ready and close < sT
+// A stock that sweeps its low while SPY holds is weak on its own, and that hurt results, so it is skipped.
+bool swL = not scalp and swEval and upTr and mktUp and scL >= needSc and not (useIdx and L1 and not sSwL)
+bool swS = not scalp and swEval and dnTr and mktDn and scS >= needSc and not (useIdx and S1 and not sSwH) and inSwShort
+
+// ───────────────────────────── Scalp engine: sweep -> inverted FVG ─────────────────────────────
+type Lvl
+    string k
+    bool hi
+    float p
+    int r
+    bool sw
+type Gap
+    float top
+    float bot
+    int i
+    bool t
+type Setup
+    float e
+    int eb
+    int r
+    string why
+type Imp
+    bool up
+    float tip
+    float base
+    int tb
+    bool ret
+    float e
+    int eb
+type Bar5
+    float h
+    float l
+    float c
+    int i
+
+int   revWin  = math.max(6, math.min(20, math.round(100 / tfMin)))
+int   contExp = math.max(8, math.min(45, math.round(225 / tfMin)))
+int   hBars   = math.max(1, math.round(60 / tfMin))
+int   h4Bars  = math.max(1, math.round(240 / tfMin))
+
+// Premarket range, read from extended-hours data even when the chart hides it.
+f_pm() =>
+    var float h = na
+    var float l = na
+    var int t = na
+    bool pm = session.ispremarket
+    bool pm1 = pm[1]
+    if pm
+        h := pm1 ? math.max(h, high) : high
+        l := pm1 ? math.min(l, low) : low
+        t := time
+    [h, l, t]
+[pmH0, pmL0, pmT] = request.security(ticker.modify(syminfo.tickerid, session.extended), scan and not is24 ? (19800 % tfSec == 0 ? timeframe.period : "30") : "1D", f_pm(), ignore_invalid_symbol = true)
+f_sess(string s) =>
+    var float h = na
+    var float l = na
+    bool on = isIntra and is24 and not na(time(timeframe.period, s, NY))
+    if on
+        h := on[1] ? math.max(h, high) : high
+        l := on[1] ? math.min(l, low) : low
+    [h, l]
+[asH, asL] = f_sess("2000-0000:1234567")
+[loH, loL] = f_sess("0200-0500:1234567")
+
+var array<Lvl> lv = array.new<Lvl>()
+var array<Gap> gB = array.new<Gap>()
+var array<Gap> gS = array.new<Gap>()
+var array<Gap> hB = array.new<Gap>()
+var array<Gap> hS = array.new<Gap>()
+var array<Bar5> b5 = array.new<Bar5>()
+var array<float> un = array.new<float>()
+var array<float> ul = array.new<float>()
+var Setup bull = na
+var Setup bear = na
+var Imp imp = na
+var int n = 0
+var int k = 0
+var float atr = na
+var float hH = na
+var float hL = na
+var float qH = na
+var float qL = na
+
+setLvl(string nm, bool hi, float p, int r) =>
+    if lv.size() > 0
+        for i = lv.size() - 1 to 0
+            Lvl z = lv.get(i)
+            if z.k == nm and z.hi == hi
+                lv.remove(i)
+    if not na(p)
+        lv.push(Lvl.new(nm, hi, p, r, false))
+
+int    sgDir  = 0
+float  sgStop = na
+float  sgLiq  = na
+string sgWhy  = ""
+float  sgGapT = na
+float  sgGapB = na
+if scan and rth
+    n += 1
+    k := rthNew ? 0 : k + 1
+    float tr = k == 0 ? high - low : math.max(high, close[1]) - math.min(low, close[1])
+    atr := na(atr) ? tr : atr + (tr - atr) / 14
+    float mg = 0.1 * atr
+    if rthNew
+        if is24
+            setLvl("Asia", true, asH, 1)
+            setLvl("Asia", false, asL, 1)
+            setLvl("London", true, loH, 1)
+            setLvl("London", false, loL, 1)
+        else
+            bool pmOk = time - pmT < 86400000 / 2
+            setLvl("Premarket", true, pmOk ? pmH0 : na, 1)
+            setLvl("Premarket", false, pmOk ? pmL0 : na, 1)
+        setLvl("Prev day", true, pdh, 3)
+        setLvl("Prev day", false, pdl, 3)
+        for z in lv
+            if not z.sw and (z.hi ? open > z.p : open < z.p)
+                z.sw := true
+        bull := na
+        bear := na
+        imp := na
+        hH := na
+        hL := na
+        qH := na
+        qL := na
+    if k > 0 and k % hBars == 0
+        setLvl("1h", true, hH, 5)
+        setLvl("1h", false, hL, 5)
+        hH := na
+        hL := na
+    if k > 0 and k % h4Bars == 0
+        setLvl("4h", true, qH, 4)
+        setLvl("4h", false, qL, 4)
+        qH := na
+        qL := na
+    hH := math.max(nz(hH, high), high)
+    hL := math.min(nz(hL, low), low)
+    qH := math.max(nz(qH, high), high)
+    qL := math.min(nz(qL, low), low)
+
+    // Candles five times the chart timeframe: gaps and untouched highs/lows
+    if k % 5 == 0
+        int m = b5.size()
+        if m > 0
+            Bar5 f = b5.last()
+            if hB.size() > 0
+                for i = hB.size() - 1 to 0
+                    if f.c < hB.get(i).bot
+                        hB.remove(i)
+            if hS.size() > 0
+                for i = hS.size() - 1 to 0
+                    if f.c > hS.get(i).top
+                        hS.remove(i)
+            if m >= 3
+                Bar5 a = b5.get(m - 3)
+                if f.l > a.h and f.l - a.h >= mg
+                    hB.push(Gap.new(f.l, a.h, f.i, false))
+                if f.h < a.l and a.l - f.h >= mg
+                    hS.push(Gap.new(a.l, f.h, f.i, false))
+                if hB.size() > 8
+                    hB.shift()
+                if hS.size() > 8
+                    hS.shift()
+            while un.size() > 0
+                if un.last() > f.h
+                    break
+                un.pop()
+            un.push(f.h)
+            while ul.size() > 0
+                if ul.last() < f.l
+                    break
+                ul.pop()
+            ul.push(f.l)
+            if un.size() > 300
+                un.shift()
+            if ul.size() > 300
+                ul.shift()
+        b5.push(Bar5.new(high, low, close, n))
+        if b5.size() > 4
+            b5.shift()
+    else if b5.size() > 0
+        Bar5 f = b5.last()
+        f.h := math.max(f.h, high)
+        f.l := math.min(f.l, low)
+        f.c := close
+    while un.size() > 0
+        if un.last() > high
+            break
+        un.pop()
+    while ul.size() > 0
+        if ul.last() < low
+            break
+        ul.pop()
+    bool tapB = false
+    bool tapS = false
+    for g in hB
+        if not g.t and low <= g.top
+            g.t := true
+            tapB := true
+    for g in hS
+        if not g.t and high >= g.bot
+            g.t := true
+            tapS := true
+
+    // Sweeps of key levels
+    Lvl zL = na
+    Lvl zH = na
+    for z in lv
+        if not z.sw and (z.hi ? high > z.p : low < z.p)
+            z.sw := true
+            if z.hi
+                zH := na(zH) ? z : z.r < zH.r ? z : zH
+            else
+                zL := na(zL) ? z : z.r < zL.r ? z : zL
+    if na(bull) and (not na(zL) or tapB)
+        bull := Setup.new(low, n, 99, "gap tap")
+    if not na(bull)
+        if not na(zL)
+            if zL.r < bull.r
+                bull.r := zL.r
+                bull.why := zL.k + " low swept"
+        if low < bull.e
+            bull.e := low
+            bull.eb := n
+        if n - bull.eb > revWin
+            bull := na
+    if na(bear) and (not na(zH) or tapS)
+        bear := Setup.new(high, n, 99, "gap tap")
+    if not na(bear)
+        if not na(zH)
+            if zH.r < bear.r
+                bear.r := zH.r
+                bear.why := zH.k + " high swept"
+        if high > bear.e
+            bear.e := high
+            bear.eb := n
+        if n - bear.eb > revWin
+            bear := na
+
+    // Continuation: strong push, then a retrace to half or into a gap
+    if k >= 3
+        float hh = -1e10
+        float ll = 1e10
+        int hi = 0
+        int li = 0
+        for j = math.min(k, 14) to 0
+            if high[j] >= hh
+                hh := high[j]
+                hi := n - j
+            if low[j] <= ll
+                ll := low[j]
+                li := n - j
+        bool push = hh - ll >= 3 * atr
+        bool mkU = push and hi == n and li < n
+        bool mkD = push and not mkU and li == n and hi < n
+        if mkU
+            mkU := na(imp) ? true : imp.up and high > imp.tip
+        if mkD
+            mkD := na(imp) ? true : not imp.up and low < imp.tip
+        if mkU
+            imp := Imp.new(true, high, ll, n, false, na, n)
+        else if mkD
+            imp := Imp.new(false, low, hh, n, false, na, n)
+        else if not na(imp)
+            float mid = (imp.tip + imp.base) / 2
+            float ex = imp.up ? low : high
+            if not imp.ret
+                if (imp.up ? low <= mid : high >= mid) or (imp.up ? tapB : tapS)
+                    imp.ret := true
+                    imp.e := ex
+                    imp.eb := n
+            else if imp.up ? low < imp.e : high > imp.e
+                imp.e := ex
+                imp.eb := n
+            if (imp.up ? low < imp.base : high > imp.base) or n - imp.tb > contExp
+                imp := na
+
+    // A gap that price closes through is inverted, and that close is the trigger
+    float sgE = na
+    bool isRev = false
+    if gS.size() > 0
+        for i = gS.size() - 1 to 0
+            Gap g = gS.get(i)
+            if close > g.top
+                if sgDir == 0 and not na(bull)
+                    if g.i >= bull.eb - 30
+                        sgDir := 1
+                        sgE := bull.e
+                        sgWhy := bull.why
+                        isRev := true
+                if sgDir == 0 and not na(imp)
+                    if imp.up and imp.ret and g.i - 2 >= imp.tb
+                        sgDir := 1
+                        sgE := imp.e
+                        sgWhy := "trend pullback"
+                if sgDir == 1 and na(sgGapT)
+                    sgGapT := g.top
+                    sgGapB := g.bot
+                gS.remove(i)
+            else if n - g.i > 55
+                gS.remove(i)
+    if gB.size() > 0
+        for i = gB.size() - 1 to 0
+            Gap g = gB.get(i)
+            if close < g.bot
+                if sgDir == 0 and not na(bear)
+                    if g.i >= bear.eb - 30
+                        sgDir := -1
+                        sgE := bear.e
+                        sgWhy := bear.why
+                        isRev := true
+                if sgDir == 0 and not na(imp)
+                    if not imp.up and imp.ret and g.i - 2 >= imp.tb
+                        sgDir := -1
+                        sgE := imp.e
+                        sgWhy := "trend pullback"
+                if sgDir == -1 and na(sgGapT)
+                    sgGapT := g.top
+                    sgGapB := g.bot
+                gB.remove(i)
+            else if n - g.i > 55
+                gB.remove(i)
+    if k >= 2
+        if low > high[2] and low - high[2] >= mg
+            gB.push(Gap.new(low, high[2], n, false))
+        if high < low[2] and low[2] - high >= mg
+            gS.push(Gap.new(low[2], high, n, false))
+
+    if sgDir != 0
+        if sgDir * (close - sgE) <= 0
+            sgDir := 0
+        else
+            sgStop := sgE - sgDir * 0.02 * atr
+            if isRev and sgDir == 1
+                bull := na
+            else if isRev
+                bear := na
+            else
+                imp := na
+            // Next liquidity in the user's order: untouched higher-timeframe highs/lows, then the nearest key level
+            float need = close + sgDir * math.abs(close - sgStop)
+            array<float> st = sgDir > 0 ? un : ul
+            if st.size() > 0
+                for i = st.size() - 1 to 0
+                    if sgDir * (st.get(i) - need) >= 0
+                        sgLiq := st.get(i)
+                        break
+            if na(sgLiq)
+                for z in lv
+                    if z.hi == (sgDir > 0) and not z.sw and sgDir * (z.p - need) >= 0
+                        if na(sgLiq) or sgDir * (z.p - sgLiq) < 0
+                            sgLiq := z.p
+            if na(sgLiq)
+                sgLiq := need
+
+bool scOk = scan and sgDir != 0 and minsIn >= inT0 and minsIn <= inT1 and not rthEnd and not na(atrD) and (na(vwap) or sgDir * (close - vwap) > 0) and (not useIdx or sgDir * (sC - sVw) > 0) and (not inCvd or sgDir * cvd > 0) and math.abs(close - sgStop) / close > 0.0004
+int  scDir = scOk ? sgDir : 0
+
+// ───────────────────────────── Orders ─────────────────────────────
+// The account is in US dollars. Grains are quoted in cents, London in pence and Tokyo in yen, so equity is converted first.
+float eqSym = nz(strategy.convert_to_symbol(strategy.equity), strategy.equity)
+f_qty(float dist) =>
+    float pv = syminfo.pointvalue
+    float full = eqSym / (close * pv)
+    float raw = inSize == "% of equity" ? full * inPct / 100 : eqSym * inRisk / 100 / (dist * pv)
+    float q = isFut ? raw : math.min(raw, full)
+    float s = nz(syminfo.mincontract, 1)
+    s := s > 0 ? s : 1
+    q := math.floor(q / s) * s
+    isFut ? math.max(s, q) : q
+
+var int    tDir   = 0
+var float  tStop  = na
+var float  tTp    = na
+var float  tRisk  = na
+var bool   tBe    = false
+var int    tHeld  = -1
+var string tWhy   = ""
+var float  tDist  = na
+var float  tMult  = na
+bool flat = strategy.position_size == 0
+bool opened = not flat and strategy.position_size[1] == 0
+int  ncl = strategy.closedtrades
+bool closedNow = ncl > nz(ncl[1])
+
+// Manage the open trade first
+if not flat
+    float ep = strategy.position_avg_price
+    int d = strategy.position_size > 0 ? 1 : -1
+    if opened
+        if scalp
+            tRisk := math.max(d * (ep - tStop), syminfo.mintick)
+            if inTp == "R multiple"
+                tTp := ep + d * tRisk * inR
+        else
+            tStop := ep - d * tDist
+            tRisk := tDist
+    if scalp
+        if inBe > 0 and not tBe and d * ((d > 0 ? high : low) - ep) >= tRisk * inBe
+            tBe := true
+            tStop := ep
+        strategy.exit("Exit", d > 0 ? "+YB" : "-YB", stop = tStop, limit = tTp, comment_loss = tBe ? "BE" : "SL", comment_profit = "TP", alert_message = "Yech exit " + syminfo.ticker)
+        if rthEnd or rthNew or not rth
+            strategy.close_all(comment = "Close", alert_message = "Yech flat " + syminfo.ticker, immediately = true)
+    else
+        tTp := s5
+        strategy.exit("Exit", d > 0 ? "+YB" : "-YB", stop = tStop, comment_loss = "SL", alert_message = "Yech stop " + syminfo.ticker)
+        // Yesterday's exit check, for thin symbols whose last bar of the day never printed
+        if missedEnd
+            tHeld += 1
+            if tHeld >= 0 and (d * (c1 - (sum4 + c5) / 5) > 0 or tHeld >= inSwBars)
+                strategy.close_all(comment = d > 0 ? "SELL" : "COVER", alert_message = "Yech target " + syminfo.ticker)
+        if dayEnd
+            tHeld += 1
+            if tHeld < 0
+                tHeld := tHeld
+            else if d * (close - s5) > 0
+                strategy.close_all(comment = d > 0 ? "SELL" : "COVER", alert_message = "Yech target " + syminfo.ticker)
+            else if tHeld >= inSwBars
+                strategy.close_all(comment = d > 0 ? "SELL" : "COVER", alert_message = "Yech time exit " + syminfo.ticker)
+
+if not flat and inPer == "My dates" and time_close >= inTo
+    strategy.close_all(comment = "End", alert_message = "Yech flat " + syminfo.ticker)
+bool justOut = closedNow and strategy.closedtrades.exit_bar_index(ncl - 1) == bar_index
+int go = flat and inPeriod and barstate.isconfirmed ? scalp ? (justOut ? 0 : scDir) : swL ? 1 : swS ? -1 : 0 : 0
+float goQty = go == 0 ? 0.0 : f_qty(scalp ? math.max(math.abs(close - sgStop), inFloor * atrD) : inSwStop * atrN)
+if go != 0 and goQty > 0
+    tDir := go
+    tBe := false
+    tHeld := preEnd ? -2 : -1
+    if scalp
+        float lo = inFloor * atrD
+        tStop := math.abs(close - sgStop) >= lo ? sgStop : close - go * lo
+        tDist := math.abs(close - tStop)
+        tTp := inTp == "R multiple" ? close + go * tDist * inR : inTp == "Next liquidity" ? sgLiq : na
+        tWhy := sgWhy + ", gap inverted"
+    else
+        tDist := inSwStop * atrN
+        tStop := close - go * tDist
+        tTp := s5
+        tWhy := "Score " + str.tostring(go > 0 ? scL : scS) + " of 7"
+    string id = go > 0 ? "+YB" : "-YB"
+    string msg = "Yech " + (go > 0 ? "long " : "short ") + syminfo.ticker + " near " + str.tostring(close, format.mintick) + ", stop " + str.tostring(tStop, format.mintick)
+    strategy.entry(id, go > 0 ? strategy.long : strategy.short, qty = goQty, comment = go > 0 ? "BUY" : "SHORT", alert_message = msg)
+    string xmsg = "Yech exit " + syminfo.ticker
+    if scalp
+        strategy.exit("Exit", id, stop = tStop, limit = tTp, comment_loss = "SL", comment_profit = "TP", alert_message = xmsg)
+    else
+        // Distance in ticks, so the stop is measured from the real fill even when the price gaps
+        strategy.exit("Exit", id, loss = tDist / syminfo.mintick, comment_loss = "SL", alert_message = xmsg)
+
+// ───────────────────────────── Drawing: trades ─────────────────────────────
+color fg  = chart.fg_color
+color bgc = chart.bg_color
+color mut = color.new(fg, 45)
+type Viz
+    box tp
+    box sl
+    line en
+    label b
+var array<Viz> viz = array.new<Viz>()
+var Viz cur = na
+f_viz(int x, float ep, float tp, float sl, int d) =>
+    box b1 = box.new(x, math.max(ep, nz(tp, ep)), x + 1, math.min(ep, nz(tp, ep)), border_color = color.new(cUp, 70), bgcolor = color.new(cUp, 84), text_size = size.small, text_color = cUp, text_halign = text.align_left, text_valign = text.align_top)
+    box b2 = box.new(x, math.max(ep, sl), x + 1, math.min(ep, sl), border_color = color.new(cDn, 75), bgcolor = color.new(cDn, 90), text_size = size.small, text_color = cDn, text_halign = text.align_left, text_valign = text.align_bottom)
+    line l = line.new(x, ep, x + 1, ep, color = color.new(fg, 30), width = 1)
+    Viz.new(b1, b2, l, na)
+if inShow > 0
+    if opened
+        cur := f_viz(bar_index, strategy.position_avg_price, tTp, tStop, strategy.position_size > 0 ? 1 : -1)
+        viz.push(cur)
+    if closedNow
+        int j = ncl - 1
+        float ep = strategy.closedtrades.entry_price(j)
+        float xp = strategy.closedtrades.exit_price(j)
+        int d = strategy.closedtrades.size(j) > 0 ? 1 : -1
+        if na(cur) and not opened
+            cur := f_viz(strategy.closedtrades.entry_bar_index(j), ep, tTp[1], tStop[1], d)
+            viz.push(cur)
+        if not na(cur)
+            int xb = math.max(strategy.closedtrades.exit_bar_index(j), strategy.closedtrades.entry_bar_index(j) + 1)
+            cur.tp.set_right(xb)
+            cur.sl.set_right(xb)
+            cur.en.set_x2(xb)
+            cur.tp.set_text("")
+            cur.sl.set_text("")
+            float pc = strategy.closedtrades.profit_percent(j)
+            if not scalp
+                cur.tp.set_top(d > 0 ? math.max(xp, ep) : ep)
+                cur.tp.set_bottom(d > 0 ? ep : math.min(xp, ep))
+            cur.b := label.new(xb, xp, (pc > 0 ? "TP +" : strategy.closedtrades.exit_comment(j) == "SL" ? "SL " : "") + str.tostring(pc, "0.0") + "%", style = label.style_label_left, color = color.new(bgc, 100), textcolor = pc > 0 ? cUp : cDn, size = size.small, tooltip = tWhy[1] + "\nEntry " + str.tostring(ep, format.mintick) + "\nExit " + str.tostring(xp, format.mintick) + " (" + strategy.closedtrades.exit_comment(j) + ")")
+            if not opened
+                cur := na
+    if not na(cur) and not flat
+        cur.tp.set_right(bar_index + 1)
+        cur.sl.set_right(bar_index + 1)
+        cur.en.set_x2(bar_index + 1)
+        if not scalp and not na(tTp)
+            float ep = strategy.position_avg_price
+            cur.tp.set_top(math.max(ep, tTp))
+            cur.tp.set_bottom(math.min(ep, tTp))
+    while viz.size() > inShow
+        Viz o = viz.shift()
+        box.delete(o.tp)
+        box.delete(o.sl)
+        line.delete(o.en)
+        label.delete(o.b)
+
+// Scalp setups that are shown but not traded
+if inSetup and not scalp and scDir != 0 and barstate.isconfirmed
+    label.new(bar_index, na, scDir > 0 ? "▲" : "▼", yloc = scDir > 0 ? yloc.belowbar : yloc.abovebar, style = label.style_none, textcolor = color.new(scDir > 0 ? cUp : cDn, 15), size = size.small, tooltip = "Scalp setup, not traded\n" + sgWhy + ", gap inverted\nStop " + str.tostring(sgStop, format.mintick) + "\nNext liquidity " + str.tostring(sgLiq, format.mintick))
+
+// ───────────────────────────── Drawing: walls and levels ─────────────────────────────
+// Everything is a straight line. Horizontal levels that sit too close together share one line and one label,
+// but never across price: a ceiling and a floor always stay two separate lines. Tags sit on the side away from price.
+f_p(float x) => str.tostring(x, format.mintick)
+f_s(float x) => math.abs(x) >= 1000 ? str.tostring(x, "#") : f_p(x)
+type Hz
+    float p
+    string t
+    color c
+    string st
+    string tip
+var array<Hz> hz = array.new<Hz>()
+var array<line> tmpL = array.new<line>()
+var array<label> tmpT = array.new<label>()
+var array<box> tmpB = array.new<box>()
+float rHi  = ta.highest(high, 100)
+float rLo  = ta.lowest(low, 100)
+float rGap = nz(rHi - rLo) * 0.065
+float atrC = ta.atr(14)
+f_add(float p, string t, color c, string st, string tip) =>
+    if not na(p) and p > 0
+        bool done = false
+        for h in hz
+            if not done and math.abs(h.p - p) <= rGap and (h.p < close) == (p < close)
+                h.t := h.t + " + " + t
+                h.tip := h.tip + "\n" + tip
+                done := true
+        if not done
+            hz.push(Hz.new(p, t, c, st, tip))
+// Finds the spot along a level where the fewest candles cover its name. Prefers the side away from price.
+f_free(float p, int from, bool dn) =>
+    int bestX = from
+    bool bestD = dn
+    int best = 1000
+    for s0 = 0 to 1
+        bool dd = s0 == 0 ? dn : not dn
+        float zl = p - rGap * (dd ? 0.8 : 0.15)
+        float zh = p + rGap * (dd ? 0.15 : 0.8)
+        int pen = s0 * 4
+        if s0 == 1
+            for h in hz
+                if h.p != p and h.p > p - rGap * (dd ? 1.7 : 0.1) and h.p < p + rGap * (dd ? 0.1 : 1.7)
+                    pen += 20
+        for k0 = 0 to 6
+            int x0 = from + k0 * 8
+            if x0 + 16 <= bar_index
+                int cover = pen
+                for i = x0 to x0 + 16
+                    int j = bar_index - i
+                    if j >= 0 and j < 400
+                        if high[j] > zl and low[j] < zh
+                            cover += 1
+                if cover < best
+                    best := cover
+                    bestX := x0
+                    bestD := dd
+    [bestX, bestD]
+// Far-away lines would squash the candles, so they are left out. The dashboard still shows the walls.
+f_near(float p, float k) => p > rLo - k * rGap and p < rHi + k * rGap
+
+// Trendlines: the straight line through two swing points that price has respected ever since.
+var array<int> phX = array.new<int>()
+var array<float> phY = array.new<float>()
+var array<int> plX = array.new<int>()
+var array<float> plY = array.new<float>()
+float pvH = ta.pivothigh(6, 6)
+float pvL = ta.pivotlow(6, 6)
+if not na(pvH)
+    phX.push(bar_index - 6)
+    phY.push(pvH)
+    if phX.size() > 14
+        phX.shift()
+        phY.shift()
+if not na(pvL)
+    plX.push(bar_index - 6)
+    plY.push(pvL)
+    if plX.size() > 14
+        plX.shift()
+        plY.shift()
+// Slide a trendline tag along its line until it is clear of the horizontal levels and their tags
+f_tagX(int x0, float y0, float m, bool top) =>
+    int first = math.max(x0 + 6, bar_index - 30)
+    int out = first
+    bool found = false
+    for go1 = 0 to 12
+        int x = bar_index - 30 + (go1 <= 5 ? go1 * 4 : -(go1 - 5) * 4)
+        if not found and x >= x0 + 6 and x >= 0
+            float y = y0 + m * (x - x0)
+            bool ok = true
+            for h in hz
+                float hLo = h.p < close ? h.p - rGap * 0.8 : h.p
+                float hHi = h.p < close ? h.p : h.p + rGap * 0.8
+                if hLo < y + (top ? rGap : 0.0) and hHi > y - (top ? 0.0 : rGap)
+                    ok := false
+                    break
+            if ok
+                out := x
+                found := true
+    out
+f_diag(array<int> X, array<float> Y, bool top) =>
+    float tol = 0.25 * atrC
+    int bA = na
+    int bB = na
+    float best = -1e9
+    int cnt = X.size()
+    if cnt >= 2
+        for a = 0 to cnt - 2
+            if bar_index - X.get(a) <= 280
+                for b = a + 1 to cnt - 1
+                    int dx = X.get(b) - X.get(a)
+                    if dx >= 12
+                        float m = (Y.get(b) - Y.get(a)) / dx
+                        float now = Y.get(b) + m * (bar_index - X.get(b))
+                        bool ok = (top ? now > close : now < close) and math.abs(now - close) < 4 * atrC
+                        if ok
+                            for j = 0 to bar_index - X.get(a)
+                                float y = now - m * j
+                                if top ? close[j] > y + tol : close[j] < y - tol
+                                    ok := false
+                                    break
+                        if ok
+                            int hit = 0
+                            for q = a to cnt - 1
+                                if math.abs(Y.get(q) - (Y.get(a) + m * (X.get(q) - X.get(a)))) <= tol
+                                    hit += 1
+                            float sc = 40 * hit + dx - 12 * math.abs(now - close) / atrC
+                            if sc > best
+                                best := sc
+                                bA := a
+                                bB := b
+    [bA, bB]
+
+// ───────────────────────────── Live options: IV, walls, flow ─────────────────────────────
+type Opt
+    float k
+    bool call
+    string sym
+    float px
+    float vol
+    float vol5
+var array<Opt> opts = array.new<Opt>()
+var int expT = na
+var float optMul = 1.0
+string etf = switch key
+    "F:ES"  => "SPY"
+    "F:MES" => "SPY"
+    "F:NQ"  => "QQQ"
+    "F:MNQ" => "QQQ"
+    "F:RTY" => "IWM"
+    "F:M2K" => "IWM"
+    "F:YM"  => "DIA"
+    "F:MYM" => "DIA"
+    "F:GC"  => "GLD"
+    "F:MGC" => "GLD"
+    "F:CL"  => "USO"
+    "F:MCL" => "USO"
+    "I:SPX" => "SPY"
+    "I:NDX" => "QQQ"
+    "I:RUT" => "IWM"
+    => ""
+bool viaEtf = etf != ""
+string oRoot = viaEtf ? etf : str.replace_all(root, ".", "")
+bool optOk = inOpt and (viaEtf or (usSym and syminfo.prefix != "OTC" and syminfo.prefix != "OTC_DLY"))
+[under, underT] = request.security(viaEtf ? etf : syminfo.tickerid, timeframe.period, [close, time], ignore_invalid_symbol = true)
+// Scale ETF strikes to the future or index using prices from the same moment, not an overnight price against yesterday's ETF close.
+var float etfMul = na
+if not na(under) and (not isIntra or na(etfMul) or underT != underT[1])
+    etfMul := close / under
+f_occ(int t, bool call, float kk) => "OPRA:" + oRoot + str.format_time(t, "yyMMdd", NY) + (call ? "C" : "P") + str.format("{0,number,0.0##}", kk)
+f_opt(string s) => request.security(s, "1D", [close, volume, math.sum(nz(volume), 5)], lookahead = big ? barmerge.lookahead_off : barmerge.lookahead_on, ignore_invalid_symbol = true)
+f_step(float raw) =>
+    float r = 100.0
+    for s in array.from(0.5, 1.0, 2.5, 5.0, 10.0, 20.0, 25.0, 50.0)
+        if s >= raw
+            r := s
+            break
+    r
+f_cdf(float x) =>
+    float a = math.abs(x)
+    float t = 1.0 / (1.0 + 0.2316419 * a)
+    float p = 0.3989422804 * math.exp(-0.5 * a * a) * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))))
+    x >= 0 ? 1.0 - p : p
+f_d1(float s, float kk, float t, float v) => (math.log(s / kk) + (0.04 + 0.5 * v * v) * t) / (v * math.sqrt(t))
+f_bs(float s, float kk, float t, float v, bool call) =>
+    float d1 = f_d1(s, kk, t, v)
+    float d2 = d1 - v * math.sqrt(t)
+    float df = kk * math.exp(-0.04 * t)
+    call ? s * f_cdf(d1) - df * f_cdf(d2) : df * f_cdf(-d2) - s * f_cdf(-d1)
+f_solve(float px, float s, float kk, float t, bool call) =>
+    float lo = 0.01
+    float hi = 5.0
+    for i = 1 to 30
+        float m = (lo + hi) / 2
+        if f_bs(s, kk, t, m, call) > px
+            hi := m
+        else
+            lo := m
+    float r = (lo + hi) / 2
+    r > 0.02 and r < 4.9 ? r : na
+if optOk and newest and opts.size() == 0 and not barstate.isrealtime and not na(under)
+    // Strike spacing differs by stock and expiry, so try the tight spacing first, then a rounder one
+    float st = f_step(under * 0.012)
+    float atm = math.round(under / st) * st
+    float st2 = f_step(st * 1.5)
+    float atm2 = math.round(under / st2) * st2
+    // A strike that is only listed when the tight spacing really is
+    float fine = math.abs(math.round(atm / st2) * st2 - atm) > 1e-6 ? atm : atm + st
+    int dow = dayofweek(timenow, NY)
+    int toFri = (6 - dow + 7) % 7
+    toFri := toFri < 2 ? toFri + 7 : toFri
+    int base = timestamp(NY, year(timenow, NY), month(timenow, NY), dayofmonth(timenow, NY), 16, 0)
+    for c in array.from(toFri, toFri - 1, toFri + 7, toFri + 14, toFri + 21, toFri + 28)
+        int t = base + c * 86400000
+        [p, v, v5] = f_opt(f_occ(t, true, fine))
+        if not na(p)
+            expT := t
+            break
+        [p2, w2, w5] = f_opt(f_occ(t, true, atm2))
+        if not na(p2)
+            expT := t
+            st := st2
+            atm := atm2
+            break
+    if not na(expT)
+        for i = -4 to 4
+            float kk = atm + i * st
+            if kk > 0
+                opts.push(Opt.new(kk, true, f_occ(expT, true, kk)))
+                opts.push(Opt.new(kk, false, f_occ(expT, false, kk)))
+float oIv = na
+float oCall = na
+float oPut = na
+float oPc = na
+float oNet = na
+float oHot = na
+if opts.size() > 0 and (newest or barstate.isrealtime)
+    for o in opts
+        [p, v, v5] = f_opt(o.sym)
+        o.px := p
+        o.vol := v
+        o.vol5 := v5
+    if newest
+        float T = math.max(expT - math.min(timenow, time_close), 3600000) / (365.0 * 86400000)
+        optMul := viaEtf ? etfMul : 1.0
+        float best = 1e10
+        for o in opts
+            if o.call and nz(o.px) > 0 and math.abs(o.k - under) < best
+                best := math.abs(o.k - under)
+        float ivS = 0.0
+        int ivC = 0
+        for o in opts
+            if math.abs(math.abs(o.k - under) - best) < 1e-6 and nz(o.px) > 0
+                float s = f_solve(o.px, under, o.k, T, o.call)
+                if not na(s)
+                    ivS += s
+                    ivC += 1
+        oIv := ivC > 0 ? ivS / ivC : iv1 / 100
+        float mC = 0.0
+        float mP = 0.0
+        float vC = 0.0
+        float vP = 0.0
+        float nP = 0.0
+        float v5s = 0.0
+        for o in opts
+            float d1 = f_d1(under, o.k, T, oIv)
+            float w = math.exp(-0.5 * d1 * d1) * nz(o.vol5)
+            if o.call
+                vC += nz(o.vol)
+                nP += nz(o.vol) * nz(o.px) * 100
+                if o.k >= under and w > mC
+                    mC := w
+                    oCall := o.k * optMul
+            else
+                vP += nz(o.vol)
+                nP -= nz(o.vol) * nz(o.px) * 100
+                if o.k <= under and w > mP
+                    mP := w
+                    oPut := o.k * optMul
+            v5s += nz(o.vol5)
+        oPc := vC > 0 ? vP / vC : na
+        oNet := nP
+        oHot := v5s > 0 ? (vC + vP) / (v5s / 5) : na
+
+// ───────────────────────────── Last-bar drawings ─────────────────────────────
+if newest
+    for l in tmpL
+        line.delete(l)
+    for t in tmpT
+        label.delete(t)
+    for b in tmpB
+        box.delete(b)
+    tmpL.clear()
+    tmpT.clear()
+    tmpB.clear()
+    hz.clear()
+    float mostP = na
+    // TradingView leaves 10 empty bars on the right, so everything here fits inside them
+    int xe = bar_index + 10
+    // Order map
+    if inMap and bar_index > 30
+        int nb = math.min(inMapN, bar_index)
+        float top = high
+        float bot = low
+        for j = 0 to nb - 1
+            top := math.max(top, high[j])
+            bot := math.min(bot, low[j])
+        int rows = 28
+        float h = (top - bot) / rows
+        if h > 0
+            array<float> ab = array.new<float>(rows, 0.0)
+            array<float> az = array.new<float>(rows, 0.0)
+            for j = 0 to nb - 1
+                int r0 = math.max(0, math.min(rows - 1, int((low[j] - bot) / h)))
+                int r1 = math.max(0, math.min(rows - 1, int((high[j] - bot) / h)))
+                float sh = 1.0 / (r1 - r0 + 1)
+                for r = r0 to r1
+                    ab.set(r, ab.get(r) + nz(bV[j]) * sh)
+                    az.set(r, az.get(r) + nz(sV[j]) * sh)
+            float mx = 0.0
+            int pr = 0
+            for r = 0 to rows - 1
+                if ab.get(r) + az.get(r) > mx
+                    mx := ab.get(r) + az.get(r)
+                    pr := r
+            if mx > 0
+                for r = 0 to rows - 1
+                    float tot = ab.get(r) + az.get(r)
+                    int w = math.round(9 * tot / mx)
+                    float y = bot + r * h
+                    int tr = r == pr ? 35 : 65
+                    if w > 0
+                        color c = color.from_gradient(ab.get(r) / tot, 0.4, 0.6, color.new(cDn, tr), color.new(cUp, tr))
+                        tmpB.push(box.new(xe - w, y + h * 0.92, xe, y + h * 0.08, border_color = na, bgcolor = c))
+                mostP := bot + (pr + 0.5) * h
+    // Horizontal levels, most important first
+    if not na(oCall) and f_near(oCall, 20)
+        f_add(oCall, "Call wall", cDn, line.style_solid, "Call wall: the strike above price with the heaviest call trading. Price often slows down near it.")
+    if not na(oPut) and f_near(oPut, 20)
+        f_add(oPut, "Put wall", cUp, line.style_solid, "Put wall: the strike below price with the heaviest put trading. Price often slows down near it.")
+    if inMine != ""
+        for s in str.split(inMine, ",")
+            float p = str.tonumber(str.trim(s))
+            f_add(p, "My level", cAc, line.style_dashed, "Typed in the settings.")
+    if inWalls
+        string tw = isIntra ? "today" : "over 5 bars"
+        if f_near(wUp, 20)
+            f_add(wUp, "IV high", cDn, line.style_dashed, "IV wall: the highest price options expect " + tw + " (about 2 times out of 3).")
+        if f_near(wDn, 20)
+            f_add(wDn, "IV low", cUp, line.style_dashed, "IV wall: the lowest price options expect " + tw + " (about 2 times out of 3).")
+    if inLv and scan
+        // Only levels price has not reached yet, the two closest on each side
+        for side = 0 to 1
+            float last = close
+            for q = 0 to 1
+                Lvl pick = na
+                for z in lv
+                    if z.r <= 3 and not z.sw and (side == 0 ? z.p > last : z.p < last) and (na(pick) ? true : math.abs(z.p - close) < math.abs(pick.p - close))
+                        pick := z
+                if not na(pick)
+                    last := pick.p
+                    if f_near(pick.p, 8)
+                        f_add(pick.p, pick.k + (pick.hi ? " high" : " low"), color.new(fg, 25), line.style_solid, "A price many traders watch. It has not been reached yet today.")
+    if inMap and not na(mostP)
+        f_add(mostP, "Most traded", mut, line.style_dotted, "Where the most volume traded recently.")
+    if not scalp and ready and f_near(sT, 8)
+        f_add(sT, timeframe.ismonthly ? "10-month avg" : timeframe.isweekly ? "40-week avg" : "200-day avg", cAc, line.style_solid, "Above this line is an uptrend. The strategy only buys above it.")
+    int xs = math.max(0, bar_index - 70)
+    for h in hz
+        tmpL.push(line.new(xs, h.p, xe, h.p, color = h.c, width = 1, style = h.st))
+        [tagX, tagD] = f_free(h.p, xs, h.p < close)
+        tmpT.push(label.new(tagX, h.p, h.t + (str.contains(h.t, " + ") ? " ~" : " ") + f_s(h.p), style = tagD ? label.style_label_upper_left : label.style_label_lower_left, color = color.new(bgc, 100), textcolor = h.c, size = size.small, tooltip = h.tip))
+    // Diagonals
+    if inDiag
+        [a1, b1] = f_diag(plX, plY, false)
+        if not na(a1)
+            float m = (plY.get(b1) - plY.get(a1)) / (plX.get(b1) - plX.get(a1))
+            tmpL.push(line.new(plX.get(a1), plY.get(a1), xe, plY.get(a1) + m * (xe - plX.get(a1)), color = cUp, width = 1))
+            int tx = f_tagX(plX.get(a1), plY.get(a1), m, false)
+            tmpT.push(label.new(tx, plY.get(a1) + m * (tx - plX.get(a1)), "Support", style = label.style_label_up, color = color.new(bgc, 100), textcolor = cUp, size = size.small, tooltip = "A rising or falling floor that price has bounced from. A close below it is a warning sign."))
+        [a2, b2] = f_diag(phX, phY, true)
+        if not na(a2)
+            float m = (phY.get(b2) - phY.get(a2)) / (phX.get(b2) - phX.get(a2))
+            tmpL.push(line.new(phX.get(a2), phY.get(a2), xe, phY.get(a2) + m * (xe - phX.get(a2)), color = cDn, width = 1))
+            int tx = f_tagX(phX.get(a2), phY.get(a2), m, true)
+            tmpT.push(label.new(tx, phY.get(a2) + m * (tx - phX.get(a2)), "Resistance", style = label.style_label_down, color = color.new(bgc, 100), textcolor = cDn, size = size.small, tooltip = "A rising or falling ceiling that price has turned down from. A close above it is a sign of strength."))
+    // The open trade: name the zones
+    if not na(cur) and not flat
+        cur.tp.set_right(xe)
+        cur.sl.set_right(xe)
+        cur.en.set_x2(xe)
+        bool isL = strategy.position_size > 0
+        cur.tp.set_text(na(tTp) ? "" : "TP " + str.tostring(tTp, format.mintick))
+        cur.sl.set_text("SL " + str.tostring(tStop, format.mintick))
+        cur.tp.set_text_valign(isL ? text.align_top : text.align_bottom)
+        cur.sl.set_text_valign(isL ? text.align_bottom : text.align_top)
+
+// ───────────────────────────── Dashboard ─────────────────────────────
+var float bh0 = na
+var int t0 = na
+var int inBars = 0
+var int allBars = 0
+var float sR = 0.0
+var float sR2 = 0.0
+bool live = (scalp ? not na(atrD) and not na(iv1) : ready) and (not useIdx or not na(sTidx))
+if live and inPeriod and na(bh0)
+    bh0 := close
+    t0 := time
+var float bh1 = na
+if inPeriod
+    bh1 := close
+if not na(bh0) and inPeriod
+    allBars += 1
+    inBars += flat ? 0 : 1
+if closedNow
+    for j = nz(ncl[1]) to ncl - 1
+        float r = strategy.closedtrades.profit_percent(j)
+        sR += nz(r)
+        sR2 += nz(r) * nz(r)
+
+string txt = inTxt == "Tiny" ? size.tiny : inTxt == "Normal" ? size.normal : size.small
+var table tb = table.new(inPos == "Top right" ? position.top_right : inPos == "Bottom right" ? position.bottom_right : inPos == "Bottom left" ? position.bottom_left : inPos == "Top left" ? position.top_left : position.middle_left, 2, 26, bgcolor = chart.bg_color, frame_color = color.new(chart.fg_color, 80), frame_width = 1)
+f_row(int r, string a, string b, color c, string tip) =>
+    table.cell(tb, 0, r, a, text_color = mut, text_halign = text.align_left, text_size = txt, tooltip = tip)
+    table.cell(tb, 1, r, b, text_color = c, text_halign = text.align_right, text_size = txt, tooltip = tip)
+f_head(int r, string a, string b, color c) =>
+    table.cell(tb, 0, r, a, text_color = fg, text_halign = text.align_left, text_size = txt, bgcolor = color.new(chart.fg_color, 90), text_formatting = text.format_bold)
+    table.cell(tb, 1, r, b, text_color = c, text_halign = text.align_right, text_size = txt, bgcolor = color.new(chart.fg_color, 90), text_formatting = text.format_bold)
+f_k(float x) => math.abs(x) >= 1e9 ? str.tostring(x / 1e9, "0.0") + "B" : math.abs(x) >= 1e6 ? str.tostring(x / 1e6, "0.0") + "M" : str.tostring(x / 1e3, "0") + "K"
+if newest and inDash
+    table.clear(tb, 0, 0, 1, 25)
+    table.merge_cells(tb, 0, 1, 1, 1)
+    table.merge_cells(tb, 0, 2, 1, 2)
+    int nT = strategy.closedtrades
+    string avgN = timeframe.ismonthly ? "10-month" : timeframe.isweekly ? "40-week" : timeframe.isdaily and timeframe.multiplier > 1 ? "long-term" : "200-day"
+    bool sig = flat and go != 0 and goQty > 0
+    bool okL = scalp or (upTr and mktUp) or (inSwShort and dnTr and mktDn)
+    // 1. What to do, in one word
+    string act = not live ? "NO DATA" : not flat ? "IN A TRADE" : sig ? go > 0 ? "BUY" : "SHORT" : okL ? "WAIT" : "STAY OUT"
+    color  acC = not live ? mut : not flat or sig ? (not flat ? strategy.position_size > 0 : go > 0) ? cUp : cDn : okL ? cAc : cDn
+    string why = not live ? "Needs more price history" : not flat ? "Hold until take profit or stop loss" : sig ? "Setup complete: fills at the next bar" : scalp ? "Waiting for a sweep and reversal" : okL ? "Uptrend. Waiting for a sharp dip" : not upTr ? "Price is below its " + avgN + " average" : "SPY is below its " + avgN + " average"
+    f_head(0, "Yech v3", scalp ? "Scalp" : "Swing", cAc)
+    table.cell(tb, 0, 1, act, text_color = color.white, bgcolor = acC, text_size = inTxt == "Tiny" ? size.normal : size.large, text_formatting = text.format_bold)
+    table.cell(tb, 0, 2, why, text_color = fg, text_size = txt)
+    int r = 3
+    if not chart.is_standard
+        f_row(r, "Chart type", "Use normal candles", cDn, "Heikin Ashi, Renko and similar charts show prices that never traded.")
+        r += 1
+    if isFut and (syminfo.root == "NQ" or syminfo.root == "MNQ")
+        f_row(r, "Nasdaq futures", "Use Yech NQ", cAc, "The separate Yech NQ script was built for this market and tested far better here.")
+        r += 1
+    if not flat or sig
+        float ep = flat ? close : strategy.position_avg_price
+        int d = flat ? go : strategy.position_size > 0 ? 1 : -1
+        f_row(r, flat ? "Entry (about)" : "Entry", f_p(ep), fg, "")
+        r += 1
+        f_row(r, "Take profit", na(tTp) ? "at the close" : f_p(tTp), cUp, scalp ? "" : "Sells when a day (or bar on 1D and up) closes past this 5-bar average, so it moves a little each day.")
+        r += 1
+        f_row(r, "Stop loss", f_p(tStop), cDn, "Sells if price touches this.")
+        r += 1
+        if not flat
+            float pl = 100 * d * (close / ep - 1)
+            f_row(r, "Profit now", (pl > 0 ? "+" : "") + str.tostring(pl, "0.0") + "%", pl > 0 ? cUp : cDn, "")
+            r += 1
+    if scalp
+        f_row(r, "Warning", "Lost in testing", cDn, "On 60 US stocks and ETFs, July 2024 to March 2026, this mode won $0.94 for every $1 it lost on 5m bars. Swing was profitable over the same period.")
+        r += 1
+        f_row(r, "Order flow", cvd > 0 ? "Buyers lead" : "Sellers lead", cvd > 0 ? cUp : cDn, "Buy volume minus sell volume since the open, estimated from smaller candles: " + (vwV > 0 ? str.tostring(100 * cvd / vwV, "0") + "%" : "n/a"))
+        r += 1
+    else
+        f_row(r, "Dip score", str.tostring(scL) + " of 7 (buys at " + str.tostring(needSc) + ")", scL >= needSc ? cUp : fg, (L1 ? "[x]" : "[ ]") + " Broke its 10-bar low\n" + (L2 ? "[x]" : "[ ]") + " Fell below the 5-bar IV wall\n" + (L3 ? "[x]" : "[ ]") + " Fell below the 1-bar IV wall\n" + (L4 ? "[x]" : "[ ]") + " Oversold (2-bar RSI under 10)\n" + (L5 ? "[x]" : "[ ]") + " Closed near its low\n" + (L6 ? "[x]" : "[ ]") + " SPY broke its 10-bar low too\n" + (L7 ? "[x]" : "[ ]") + " Above its medium-term average")
+        r += 1
+    f_row(r, isIntra ? "IV walls today" : "IV walls", f_s(wDn) + " - " + f_s(wUp), fg, (isIntra ? "The range options expect for today, about 2 times out of 3." : "The range options expect over 5 bars, about 2 times out of 3.") + "\nImplied volatility " + str.tostring(iv1, "0.0") + "%, " + (ownIv != "" and nz(ow1) > 0 ? "from " + ownIv + "." : "estimated from this symbol's own moves and VIX."))
+    r += 1
+    if not na(oIv)
+        f_row(r, "Put / call wall", (na(oPut) ? "-" : str.tostring(oPut, "#.##")) + " / " + (na(oCall) ? "-" : str.tostring(oCall, "#.##")), fg, "Strikes with the heaviest option trading for " + str.format_time(expT, "d MMM", NY) + ", " + (isIntra ? "live" : "at the last close") + ". Based on volume, not open interest, and not part of the backtest.")
+        r += 1
+        f_row(r, "Options mood", na(oPc) ? "-" : oPc < 0.7 ? "Bullish" : oPc > 1.1 ? "Bearish" : "Neutral", nz(oPc, 1) < 0.7 ? cUp : nz(oPc, 1) > 1.1 ? cDn : fg, "Put/call volume " + (na(oPc) ? "n/a" : str.tostring(oPc, "0.00")) + " (under 0.7 leans bullish, over 1.1 bearish)\nCalls minus puts traded: $" + f_k(oNet) + "\nVolume against normal: " + (na(oHot) ? "n/a" : str.tostring(oHot, "0.0") + "x") + "\nOption IV " + str.tostring(oIv * 100, "0.0") + "%\nFor information only. It never triggers a trade.")
+        r += 1
+    float unitX = close * syminfo.pointvalue * nz(syminfo.mincontract, 1) / eqSym
+    if isFut and unitX > 1.5
+        f_row(r, "Leverage", "1 contract = " + str.tostring(unitX, "0.0") + "x account", cAc, "One contract is worth this many times the account, so gains and losses are multiplied. Use the micro contract or raise Initial capital.")
+        r += 1
+    if not isFut and unitX > 1
+        f_row(r, "Account size", "Too small to trade", cDn, "One share costs more than the account, so no trades are taken. Raise Initial capital in the strategy properties.")
+        r += 1
+    // 2. How it did on this chart
+    f_head(r, "Track record", inPer == "My dates" and not na(t0) ? str.format_time(t0, "MMM yy", NY) + " - " + str.format_time(math.min(inTo, time), "MMM yy", NY) : perDays > 0 and not na(t0) and t0 - perFrom < 10 * 86400000 ? str.lower(inPer) : na(t0) ? "" : "since " + str.format_time(t0, "MMM yyyy", NY), mut)
+    r += 1
+    float pf = strategy.grossloss > 0 ? strategy.grossprofit / strategy.grossloss : na
+    f_row(r, "Winning trades", nT > 0 ? str.tostring(100.0 * strategy.wintrades / nT, "0") + "% of " + str.tostring(nT) : inPer == "All history" ? "none yet" : "No trades then", fg, "Closed trades on this chart, after costs. No trades means the rules said stay out for that whole period.")
+    r += 1
+    f_row(r, "Won per $1 lost", na(pf) ? "-" : pf > 99 ? "over $99" : "$" + str.tostring(pf, "0.00"), nz(pf) > 1 ? cUp : cDn, "Profit factor. Above $1 means it made money.")
+    r += 1
+    f_row(r, "Total return", (strategy.netprofit > 0 ? "+" : "") + str.tostring(strategy.netprofit_percent, "0") + "%", nT == 0 ? fg : strategy.netprofit > 0 ? cUp : cDn, "After costs, over the whole period.")
+    r += 1
+    f_row(r, "Worst drop", "-" + str.tostring(strategy.max_drawdown_percent, "0") + "%", cDn, "Largest fall from a peak, counting open trades.")
+    r += 1
+    f_row(r, "Just holding", na(bh0) ? "-" : bh1 / bh0 > 10 ? str.tostring(bh1 / bh0, "#") + "x" : (bh1 > bh0 ? "+" : "") + str.tostring(100 * (bh1 / bh0 - 1), "0") + "%", fg, "Buying once and holding over the same period. This strategy was in the market only " + (allBars > 0 ? str.tostring(100.0 * inBars / allBars, "0") : "0") + "% of the time.")
+    r += 1
+    float mR = nT > 1 ? sR / nT : na
+    float vR = nT > 1 ? (sR2 - nT * mR * mR) / (nT - 1) : na
+    float tS = nz(vR) > 0 ? mR / math.sqrt(vR / nT) : na
+    f_row(r, "Could it be luck?", nT < 30 ? "Too few trades" : tS >= 2 ? "Unlikely" : tS >= 1 ? "Maybe" : "Yes", nT < 30 ? fg : tS >= 2 ? cUp : tS >= 1 ? cAc : cDn, "t-score " + (na(tS) ? "n/a" : str.tostring(tS, "0.0")) + ". Above 2 is hard to get by chance. Below 1 is what luck looks like.")

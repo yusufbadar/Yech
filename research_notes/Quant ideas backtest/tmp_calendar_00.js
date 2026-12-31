@@ -1,0 +1,3 @@
+const Q=require('./yq.js');const C=Q.cal();console.log(Q.SET,C[0],C[C.length-1],C.length);
+for(const s of ['SPY','QQQ','IWM','DIA','MDY','EFA','EEM','TLT','IEF','SHY','GLD','VFINX','NAESX','VUSTX','VFITX','^GSPC','^NDX','^RUT','^DJI','^VIX','^IRX','XLF','XLK']){const d=Q.load(s);if(!d){console.log(s,'none');continue;}let same=0;for(let i=0;i<Math.min(d.n,2000);i++)if(d.o[i]===d.x[i])same++;console.log(s.padEnd(7),d.c.padEnd(7),d.d[0],d.d[d.n-1],d.n,'open==close in first 2000:',same);}
+const g=Q.load('^GSPC');for(const y of [1980,1983,1985,1990,1993]){let i=0;while(g.d[i]<y*10000+601)i++;console.log(g.d[i],g.o[i],g.h[i],g.l[i],g.x[i],'prevclose',g.x[i-1]);}

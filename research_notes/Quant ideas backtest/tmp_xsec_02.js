@@ -1,0 +1,5 @@
+const L=require('./tmp_xsec_lib.js'),Q=L.Q;
+const syms=L.STOCKS,B=L.ew(syms);console.log('STOCKS',syms.length,'from 1982, tranche 21, benchmark = equal weight of the same list');
+{const T=Q.cal().length,C=Q.cal();for(const y of [1982,1990,2000,2008,2016]){let t=0;while(C[t]<y*10000+105)t++;let k=0;for(const s of syms)if(B[s][t]>0)k++;console.log(y,'eligible',k);}}
+const kinds=[['mom12-1',[{kind:'mom',L:252,skip:21}]],['mom12-0',[{kind:'mom',L:252,skip:0}]],['mom6-1',[{kind:'mom',L:126,skip:21}]],['mom6-0',[{kind:'mom',L:126,skip:0}]],['rev1m',[{kind:'rev',L:21}]],['rev1w',[{kind:'rev',L:5}]],['lowvol252',[{kind:'lowvol',L:252}]],['lowvol63',[{kind:'lowvol',L:63}]],['hi52',[{kind:'hi52',L:252}]],['momvol',[{kind:'momvol',L:252,skip:21}]]];
+for(const [nm,sc] of kinds)for(const fr of [0.1,0.2,0.33]){const p={syms,scores:sc,frac:fr};const o=L.rep(`${nm} top${fr}`,L.build(p),B,{from:19820101});console.log(o.line);console.log('     ',L.perLine(o.r,o.b));Q.logTrial('xsec',`stocks ${nm} top${fr} tranche`,{fr,sc},o.st);}

@@ -1,0 +1,19 @@
+// Composite: split-sample honesty checks. (1) each vote and the composite in 2001-2008 vs 2009-2016; (2) yearly table; (3) how would the 2001-2008 ranking of ALL scanned stock signals have done in 2009-2016?
+const L=require('./tmp_intermarket_lib.js');const {Q,X,ratio,diff,above,below,up,down,not,ev,bin,delay,T,C,per,z0}=L;
+const lagx=s=>delay(X(s),1);const slope=diff('^TNX','^IRX');const hg=lagx('HG=F'),gc=lagx('GC=F'),cl=lagx('CL=F'),dxy=lagx('DX-Y.NYB');const hggc=new Float64Array(T);for(let t=0;t<T;t++)hggc[t]=hg[t]/gc[t];
+const tnx=X('^TNX'),irx=X('^IRX');
+const vote=(arr)=>{const w=new Float64Array(T).fill(NaN);for(let t=0;t<T;t++){let s=0,ok=true;for(const a of arr){if(!(a[t]===a[t])){ok=false;break;}s+=a[t];}if(ok)w[t]=s/arr.length;}return w;};
+const S={curve_flatter250:down(slope,250),semis_lead200:above(ratio('SMH','SPY'),200),cugold_up250:up(hggc,250),
+ curve_pos:bin(t=>slope[t]===slope[t]?slope[t]>0:NaN),tbill_down250:down(irx,250),tnx_below250:below(tnx,250),tnx_down60:down(tnx,60),dxy_below200:below(dxy,200),
+ hyfund_above200:delay(above(X('VWEHX'),200),1),hy_vs_corp200:delay(above(ratio('VWEHX','VWESX'),200),1),hy_vs_tsy200:delay(above(ratio('VWEHX','VFITX'),200),1),small_lead200:above(ratio('IWM','SPY'),200),ltbond_above200:above(X('TLT'),200),ltbond_down250:down(X('VUSTX'),250),
+ intl_above200:above(X('EFA'),200),n225_above200:above(X('^N225'),200),ftse_above200:above(X('^FTSE'),200),dax_above200:above(X('^GDAXI'),200),hsi_above200:above(X('^HSI'),200),
+ copper_up60:up(hg,60),copper_up250:up(hg,250),oil_down20:down(cl,20),oil_up250:up(cl,250),gold_down250:down(gc,250),xlu_lag20:down(ratio('XLU','SPY'),20),xly_xlp200:above(ratio('XLY','XLP'),200),tech_lead200:above(ratio('XLK','SPY'),200),banks_lead200:above(ratio('XLF','SPY'),200),own200:above(X('SPY'),200)};
+const A=[20010901,20081231],B=[20090101,20161231];
+const rows=[];for(const k in S){const W={SPY:z0(S[k])};const a=Q.run(W,{from:A[0],to:A[1]}),b=Q.run(W,{from:B[0],to:B[1]});const ha=Q.hold('SPY',{from:A[0],to:A[1]}),hb=Q.hold('SPY',{from:B[0],to:B[1]});rows.push({k,ta:Q.alpha(a,ha).t,tb:Q.alpha(b,hb).t,sa:Q.stats(a).sharpe,sb:Q.stats(b).sharpe});}
+rows.sort((x,y)=>y.ta-x.ta);console.log('signal'.padEnd(20),'2001-08 alpha t / Sharpe   2009-16 alpha t / Sharpe   (hold Sharpe 2001-08',Q.stats(Q.hold('SPY',{from:A[0],to:A[1]})).sharpe,', 2009-16',Q.stats(Q.hold('SPY',{from:B[0],to:B[1]})).sharpe,')');
+for(const r of rows)console.log(r.k.padEnd(20),String(r.ta).padStart(6),String(r.sa).padStart(7),'   ',String(r.tb).padStart(6),String(r.sb).padStart(7));
+// rank correlation between the two halves
+{const n=rows.length;const rb=[...rows].sort((x,y)=>y.tb-x.tb).map(r=>r.k);let d2=0;rows.forEach((r,i)=>{d2+=(i-rb.indexOf(r.k))**2;});console.log('rank correlation of alpha t between halves:',(1-6*d2/(n*(n*n-1))).toFixed(2));
+ const top3=rows.filter(r=>r.k!=='own200').slice(0,3).map(r=>r.k);console.log('top 3 picked on 2001-2008 only:',top3.join(', '));const w=vote(top3.map(k=>S[k]));const W={SPY:z0(w)};const b=Q.run(W,{from:B[0],to:B[1]}),hb=Q.hold('SPY',{from:B[0],to:B[1]});console.log('  their votes/3 in 2009-2016:',Q.fmt(Q.stats(b)),'| hold',Q.fmt(Q.stats(hb)),'| alpha',JSON.stringify(Q.alpha(b,hb)));}
+const base=vote([S.curve_flatter250,S.semis_lead200,S.cugold_up250]);for(const [n,p] of [['2001-2008',A],['2009-2016',B]]){const r=Q.run({SPY:z0(base)},{from:p[0],to:p[1]}),h=Q.hold('SPY',{from:p[0],to:p[1]});console.log('composite',n,Q.fmt(Q.stats(r)),'| hold',Q.fmt(Q.stats(h)),'| alpha',JSON.stringify(Q.alpha(r,h)));}
+const r=Q.run({SPY:z0(base)},{from:20010901}),h=Q.hold('SPY',{from:20010901});const yr={};for(let i=0;i<r.r.length;i++){const y=Math.floor(r.d[i]/10000);yr[y]=yr[y]||[1,1];yr[y][0]*=1+r.r[i];yr[y][1]*=1+h.r[i];}let o='';for(const y in yr)o+=`${y}:${((yr[y][0]-1)*100).toFixed(0)}/${((yr[y][1]-1)*100).toFixed(0)} `;console.log('year composite/hold % : '+o);
