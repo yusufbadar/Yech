@@ -1,0 +1,8 @@
+{
+  "verified": false,
+  "taker_k": 0.07,
+  "order_size": 100,
+  "note": "NOT VERIFIED. The published fee schedule could not be read (host blocked on 2026-12-31). taker_k and the formula shape are the researcher's recollection and must be replaced by the published figure, with its URL and date, before any after-fee number counts. Set verified to true only then.",
+  "source_url": null,
+  "source_date": null
+}

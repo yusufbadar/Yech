@@ -1,0 +1,14 @@
+{
+  "terms_read": false,
+  "terms_note": "NOT READ. kalshi.com and docs.kalshi.com were refused by the session's network settings on 2026-12-31. fetch.py will not start until a person or a later session has read the terms for automated reading, written what they say here, and set terms_read to true.",
+  "terms_url": null,
+  "rate_limit_read": false,
+  "rate_limit_per_second": null,
+  "rate_limit_url": null,
+  "pages_to_read": [
+    "https://kalshi.com/docs/kalshi-fee-schedule.pdf",
+    "https://kalshi.com/developer-agreement",
+    "https://docs.kalshi.com/getting_started/rate_limits",
+    "https://docs.kalshi.com/llms.txt"
+  ]
+}

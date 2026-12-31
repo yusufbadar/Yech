@@ -151,4 +151,20 @@ If the data source stays blocked, the first line of `RESULTS.md` says so and not
 
 ## Amendments
 
-(none yet)
+**A1, 2026-12-31, before any data was read (test S1).** Section 6 asked for "valid quotes" on every strike of an event.
+Far strikes usually have no bid, so that rule would keep only the few events where every strike is bid, which is not the
+typical event. Changed to: every strike must have a bar at the horizon that is not stale. For selling the set, a strike
+with no bid is simply not sold; the worst case is still sum of bids - 100 - fees on the strikes sold, and that is the number.
+For buying the set every strike needs an ask of 99 or less. Because the S1 number is locked in when the quotes are taken
+and does not depend on how the event settles, a t-value and a luck check say nothing about it. Its pass mark is instead:
+the number is above zero after fee in at least 5% of eligible events in DISCOVER and in CONFIRM, also at double fee, also
+one bar late. The S1 scoreboard shows the share of events above zero and the mean of the number; the luck check of
+section 8 therefore covers the 42 C tests (redrawn results) and the 21 S2 and S3 tests (sign flips).
+
+**A2, 2026-12-31, before any data was read (test S2).** A favourite that has already gone to nearly 100 (or collapsed to
+nearly 0) one hour before close has a one-sided quote and would be dropped by the two-sided rule, which removes exactly
+the contracts that moved most. For the END snapshot of S2 only, a missing bid counts as 0 and a missing ask as 100; a bar
+with neither side is dropped and counted. The START snapshot keeps the strict two-sided rule.
+
+**A3, 2026-12-31, before any data was read (luck check detail).** In the redraw for mutually exclusive events the winner
+is drawn among the strikes that have a valid quote at that horizon, with chances mid / (sum of those mids).
