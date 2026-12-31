@@ -1,0 +1,191 @@
+[
+ {
+  "sid": "topstep",
+  "list_cost": 198,
+  "min_days": 1,
+  "P": 0.26836,
+  "cost_pass": 634.4973170368162,
+  "cost_first_payout": 876.0508056896133,
+  "p_pay": 0.72427
+ },
+ {
+  "sid": "apex_intraday",
+  "list_cost": 890,
+  "min_days": 1,
+  "P": 0.0197,
+  "cost_pass": 45177.66497461929,
+  "cost_first_payout": 162124.6859061914,
+  "p_pay": 0.27866
+ },
+ {
+  "sid": "mffu_rapid",
+  "list_cost": 209,
+  "min_days": 1,
+  "P": 0.26579,
+  "cost_pass": 786.3350765642048,
+  "cost_first_payout": 3058.241585890653,
+  "p_pay": 0.25712
+ },
+ {
+  "sid": "mffu_builder",
+  "list_cost": 153,
+  "min_days": 1,
+  "P": 0.26812,
+  "cost_pass": 570.6400119349545,
+  "cost_first_payout": 1981.113775638642,
+  "p_pay": 0.28804
+ },
+ {
+  "sid": "tpt_intraday",
+  "list_cost": 280,
+  "min_days": 1,
+  "P": 0.24545,
+  "cost_pass": 1435.6689753513954,
+  "cost_first_payout": 4701.869965780426,
+  "p_pay": 0.30534
+ },
+ {
+  "sid": "tpt_eod",
+  "list_cost": 339,
+  "min_days": 1,
+  "P": 0.27009,
+  "cost_pass": 1920.5569624939835,
+  "cost_first_payout": 5722.244622036122,
+  "p_pay": 0.33563
+ },
+ {
+  "sid": "tradeify_flex",
+  "list_cost": 174,
+  "min_days": 1,
+  "P": 0.26541,
+  "cost_pass": 503.3629102143853,
+  "cost_first_payout": 624.9849890916132,
+  "p_pay": 0.8054
+ },
+ {
+  "sid": "tradeify_daily",
+  "list_cost": 174,
+  "min_days": 1,
+  "P": 0.26201,
+  "cost_pass": 509.18113812449906,
+  "cost_first_payout": 1527.8795478740294,
+  "p_pay": 0.33326
+ },
+ {
+  "sid": "tradeify_gauntlet",
+  "list_cost": 95,
+  "min_days": 1,
+  "P": 0.26731,
+  "cost_pass": 355.39261531555127,
+  "cost_first_payout": 1424.990438314159,
+  "p_pay": 0.2494
+ },
+ {
+  "sid": "bulenox",
+  "list_cost": 323,
+  "min_days": 1,
+  "P": 0.06638,
+  "cost_pass": 1420.0527267249172,
+  "cost_first_payout": 6218.210477404726,
+  "p_pay": 0.22837
+ },
+ {
+  "sid": "e2t_gauntlet",
+  "list_cost": 309,
+  "min_days": 1,
+  "P": 0.09975,
+  "cost_pass": 1798.1353383458645,
+  "cost_first_payout": 5844.743501855565,
+  "p_pay": 0.30765
+ },
+ {
+  "sid": "etf_1step",
+  "list_cost": 384,
+  "min_days": 1,
+  "P": 0.24258,
+  "cost_pass": 1748.5160359469041,
+  "cost_first_payout": 5838.896800730996,
+  "p_pay": 0.29946
+ },
+ {
+  "sid": "tradeday_qp",
+  "list_cost": 124,
+  "min_days": 1,
+  "P": 0.24505,
+  "cost_pass": 506.0191797592328,
+  "cost_first_payout": 618.4692607485307,
+  "p_pay": 0.81818
+ },
+ {
+  "sid": "tradeday_fastpass",
+  "list_cost": 248,
+  "min_days": 1,
+  "P": 0.26643,
+  "cost_pass": 930.8261081710018,
+  "cost_first_payout": 1402.2900437954802,
+  "p_pay": 0.66379
+ },
+ {
+  "sid": "alpha_zero",
+  "list_cost": 169,
+  "min_days": 1,
+  "P": 0.26673,
+  "cost_pass": 1626.185430960147,
+  "cost_first_payout": 2447.4158039884824,
+  "p_pay": 0.66445
+ },
+ {
+  "sid": "alpha_standard",
+  "list_cost": 149,
+  "min_days": 1,
+  "P": 0.2659,
+  "cost_pass": 1431.5504701015416,
+  "cost_first_payout": 2279.4300751581,
+  "p_pay": 0.62803
+ },
+ {
+  "sid": "lucid_pro",
+  "list_cost": 181.43,
+  "min_days": 1,
+  "P": 0.26851,
+  "cost_pass": 527.4105221407024,
+  "cost_first_payout": 1837.8594352744271,
+  "p_pay": 0.28697
+ },
+ {
+  "sid": "lucid_flex",
+  "list_cost": 130,
+  "min_days": 1,
+  "P": 0.26656,
+  "cost_pass": 352.1836734693877,
+  "cost_first_payout": 436.265033346201,
+  "p_pay": 0.80727
+ },
+ {
+  "sid": "fn_flex",
+  "list_cost": 141.99,
+  "min_days": 1,
+  "P": 0.23667,
+  "cost_pass": 409.65703299953526,
+  "cost_first_payout": 661.8687320249704,
+  "p_pay": 0.61894
+ },
+ {
+  "sid": "fn_rapidpro",
+  "list_cost": 299.99,
+  "min_days": 1,
+  "P": 0.26457,
+  "cost_pass": 780.8534225346789,
+  "cost_first_payout": 1353.7211305687717,
+  "p_pay": 0.57682
+ },
+ {
+  "sid": "topone_access",
+  "list_cost": 228,
+  "min_days": 1,
+  "P": 0.02001,
+  "cost_pass": 1942.1254372813594,
+  "cost_first_payout": 7479.494097209271,
+  "p_pay": 0.25966
+ }
+]

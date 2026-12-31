@@ -11,7 +11,7 @@
 | V3 intraday trailing, no edge, T=3000 L=2000 lock=None r=0.02 | 0.2185 | 0.2231 | 0.0100 | PASS | exp(-T/L), or exp(-1) x L/T with a lock at the start |
 | V3 intraday trailing, no edge, T=3000 L=2000 lock=0 r=0.02 | 0.2476 | 0.2453 | 0.0100 | PASS | exp(-T/L), or exp(-1) x L/T with a lock at the start |
 | V3 intraday trailing, no edge, T=1500 L=2000 lock=None r=0.02 | 0.4700 | 0.4724 | 0.0100 | PASS | exp(-T/L), or exp(-1) x L/T with a lock at the start |
-| V4 funded, no edge, static, keep=1.0: mean(withdrawn + final balance - start) | 7.8860 | 0.0000 | 17.6476 | PASS | dollars; must be 0 |
-| V4 funded, no edge, eod, keep=1.0: mean(withdrawn + final balance - start) | 2.4520 | 0.0000 | 16.6411 | PASS | dollars; must be 0 |
-| V4 funded, no edge, intraday, keep=0.0: mean(withdrawn + final balance - start) | -0.3745 | 0.0000 | 10.8500 | PASS | dollars; must be 0 |
-| V4 funded, no edge, eod, keep=0.0: mean(withdrawn + final balance - start) | 3.4600 | 0.0000 | 12.3607 | PASS | dollars; must be 0 |
+| V4 funded, no edge, static, keep=1.0: mean(withdrawn + final balance - start) | 9.0980 | 0.0000 | 17.6742 | PASS | dollars; must be 0 |
+| V4 funded, no edge, eod, keep=1.0: mean(withdrawn + final balance - start) | 2.0780 | 0.0000 | 16.5926 | PASS | dollars; must be 0 |
+| V4 funded, no edge, intraday, keep=0.0: mean(withdrawn + final balance - start) | -3.0278 | 0.0000 | 10.8385 | PASS | dollars; must be 0 |
+| V4 funded, no edge, eod, keep=0.0: mean(withdrawn + final balance - start) | 3.2300 | 0.0000 | 12.3617 | PASS | dollars; must be 0 |

@@ -14,7 +14,11 @@ Phase rule keys (all dollars):
   target        (eval) profit target
   consistency   (eval) c: best day may be at most c x target. The trader obeys it with a daily profit cap.
   min_days      (eval) minimum trading days
-  payout        (funded) dict, see request_payout()
+  payout        (funded) dict: split; min_days / win_days / win_day_min (days needed since the last payout);
+                min_balance (profit needed before a request); min_cycle_profit (profit since last payout);
+                keep (profit that must stay in the account); frac (largest share of the balance per request);
+                min, cap (number or list per payout number); consistency (best day <= c x profit since last
+                payout); max_payouts; floor_after (level the loss limit jumps to after a payout)
 
 Trade models:
   Binary(edge, b, streak)   lose 1 risk unit or win b units; win rate p = (1 + edge) / (1 + b)
@@ -48,6 +52,8 @@ class Dist:
 def _cap_at(seq_or_val, k):
     """payout cap for payout number k (0-based); accepts a number, None, or a list (last value repeats)"""
     if seq_or_val is None:
+        return np.full(k.shape, np.inf)
+    if isinstance(seq_or_val, (list, tuple)) and len(seq_or_val) == 0:
         return np.full(k.shape, np.inf)
     if np.isscalar(seq_or_val):
         return np.full(k.shape, float(seq_or_val))
@@ -85,13 +91,18 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
     peak = np.zeros(n)
     floor = np.full(n, -L)
     reg = (rng.random(n) < 0.5) if (binary and model.streak) else None
+    if mode == "eval":
+        best_day = np.zeros(n)
+        T_eff = np.full(n, T)       # a best day above c x target raises the target (fixed-size models only)
     if mode == "funded":
         cyc_days = np.zeros(n, dtype=np.int32)
         cyc_win = np.zeros(n, dtype=np.int32)
         cyc_best = np.zeros(n)
         cyc_start = np.zeros(n)
         npay_s = np.zeros(n, dtype=np.int32)
+        cum = np.zeros(n)           # gross amount withdrawn so far
         lockv = np.full(n, np.inf if lock is None else float(lock))
+        stop_win = binary and bool(np.max(po.get("win_days", 0))) and po.get("win_day_min", 0) > 0
     # results
     res = {}
     if mode == "eval":
@@ -105,6 +116,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
         res["first_pay_day"] = np.full(n, -1, dtype=np.int32)
         res["life"] = np.full(n, horizon, dtype=np.int32)
         res["alive_end"] = np.zeros(n, dtype=bool)
+        res["concluded"] = np.zeros(n, dtype=bool)   # closed by the firm's payout limit (or moved to a live account)
         res["final_eq"] = np.zeros(n)
 
     if binary:
@@ -127,6 +139,8 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             if j >= k_whole:
                 has &= rng.random(m) < k_frac
             day_pnl = eq - day_start
+            if mode == "funded" and stop_win:
+                has &= ~((cyc_win < _cap_at(po["win_days"], npay_s)) & (day_pnl >= po["win_day_min"] - EPS))
             if binary:
                 risk = np.minimum(base_risk, eq - floor)
                 if dll:
@@ -154,7 +168,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             else:
                 act = has.copy()
                 if mode == "eval":
-                    act &= eq < T - EPS
+                    act &= eq < T_eff - EPS
                 pnl = model.sampler(rng, m)
                 if dll:
                     room = dll + day_pnl
@@ -188,7 +202,10 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             floor = np.where(dead, floor, np.maximum(floor, newf))
 
         if mode == "eval":
-            done = ~dead & (eq >= T - EPS) & (day >= min_days)
+            if c:
+                best_day = np.maximum(best_day, day_pnl)
+                T_eff = np.maximum(T, best_day / c)
+            done = ~dead & (eq >= T_eff - EPS) & (day >= min_days)
             fin = dead | done
             if day == horizon:
                 res["timeout"][orig[~fin]] = True
@@ -200,8 +217,9 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             cyc_win += day_pnl >= po.get("win_day_min", 0.01)
             cyc_best = np.maximum(cyc_best, day_pnl)
             # payout request
-            ok = ~dead & (cyc_days >= po.get("min_days", 0)) & (cyc_win >= po.get("win_days", 0))
+            ok = ~dead & (cyc_days >= po.get("min_days", 0)) & (cyc_win >= _cap_at(po.get("win_days", 0), npay_s))
             ok &= eq >= po.get("min_balance", 0.0)
+            ok &= (eq - cyc_start) >= po.get("min_cycle_profit", 0.0) - EPS
             cons = po.get("consistency", None)
             if cons:
                 ok &= cyc_best <= cons * (eq - cyc_start) + EPS
@@ -210,16 +228,28 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             if po.get("frac", None):
                 avail = np.minimum(avail, po["frac"] * (eq - po.get("frac_base", 0.0)))
             amt = np.minimum(avail, _cap_at(po.get("cap", None), npay_s))
+            tc = po.get("total_cap", None)
+            if tc is not None:
+                amt = np.minimum(amt, tc - cum)
             ok &= amt >= max(po.get("min", 0.0), 1.0)
             mp = po.get("max_payouts", None)
             if mp is not None:
                 ok &= npay_s < mp
             if ok.any():
                 a = np.where(ok, amt, 0.0)
-                split = po.get("split", 1.0)
                 o = orig[ok]
                 res["gross"][o] += a[ok]
-                res["paid"][o] += a[ok] * split
+                sm = po.get("split_marginal", None)   # [[upper bound of cumulative gross, share], ...]
+                if sm:
+                    share, lo_b = np.zeros(m), 0.0
+                    for hi_b, rate in sm:
+                        hi_b = np.inf if hi_b is None else hi_b
+                        share += rate * np.clip(np.minimum(cum + a, hi_b) - np.maximum(cum, lo_b), 0.0, None)
+                        lo_b = hi_b
+                    res["paid"][o] += share[ok]
+                else:
+                    res["paid"][o] += a[ok] * po.get("split", 1.0)
+                cum = cum + a
                 first = res["first_pay_day"][o] < 0
                 res["first_pay_day"][o[first]] = day
                 res["npay"][o] += 1
@@ -237,21 +267,30 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 if po.get("peak_reset", False) and dd != "static":
                     # trailing level is recomputed from the balance left after the withdrawal
                     peak = np.where(ok, np.maximum(eq, 0.0), peak)
-            fin = dead.copy()
-            res["life"][orig[dead]] = day
+            dead |= eq <= floor + EPS          # withdrew down to the limit: the account is finished
+            conc = np.zeros(m, dtype=bool)
+            if mp is not None:
+                conc |= ~dead & (npay_s >= mp)
+            if tc is not None:
+                conc |= ~dead & (cum >= tc - EPS)
+            res["concluded"][orig[conc]] = True
+            fin = dead | conc
+            res["life"][orig[fin]] = day
             if day == horizon:
-                res["alive_end"][orig[~dead]] = True
+                res["alive_end"][orig[~fin]] = True
                 fin = np.ones(m, dtype=bool)
             res["final_eq"][orig[fin]] = eq[fin]
 
         if fin.any():
             keep = ~fin
             orig, eq, peak, floor = orig[keep], eq[keep], peak[keep], floor[keep]
+            if mode == "eval":
+                best_day, T_eff = best_day[keep], T_eff[keep]
             if reg is not None:
                 reg = reg[keep]
             if mode == "funded":
                 cyc_days, cyc_win, cyc_best, cyc_start = cyc_days[keep], cyc_win[keep], cyc_best[keep], cyc_start[keep]
-                npay_s, lockv = npay_s[keep], lockv[keep]
+                npay_s, lockv, cum = npay_s[keep], lockv[keep], cum[keep]
     return res
 
 
@@ -302,6 +341,8 @@ def funded_summary(fu, fees, horizon):
         "life_median": float(np.median(life)),
         "alive_1m": alive_at(21), "alive_3m": alive_at(63), "alive_6m": alive_at(126), "alive_12m": alive_at(252),
         "funded_fees": float(months_alive.mean()) * monthly,
+        "p_concluded": float(fu["concluded"].mean()),
+        "p_breached": float((~fu["concluded"] & ~fu["alive_end"]).mean()),
         "pay_median": float(np.median(paid)),
         "pay_p90": float(np.quantile(paid, 0.9)),
     }

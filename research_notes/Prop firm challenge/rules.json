@@ -1,0 +1,1087 @@
+{
+ "comment": "Rule sets used by the simulator. typical=true sets are ILLUSTRATIVE round numbers chosen in this study, not any firm's rules. Firm sets were built on 2026-12-31 from the digests in sources/ (web-search summaries of the firms' own pages unless a note says third-party). Dollar levels are relative to the starting balance. See propsim.py for the meaning of each key.",
+ "sets": [
+  {
+   "id": "typ_static",
+   "label": "TYPICAL static limit",
+   "typical": true,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "static",
+    "min_days": 2
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 100,
+    "reset": 100,
+    "activation": 100
+   },
+   "funded": {
+    "max_loss": 2000,
+    "dd": "static",
+    "payout": {
+     "split": 0.9,
+     "min_days": 5,
+     "min": 500,
+     "cap": 2000
+    }
+   }
+  },
+  {
+   "id": "typ_eod",
+   "label": "TYPICAL end-of-day trailing",
+   "typical": true,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "min_days": 2
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 100,
+    "reset": 100,
+    "activation": 100
+   },
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "payout": {
+     "split": 0.9,
+     "min_days": 5,
+     "min": 500,
+     "cap": 2000
+    }
+   }
+  },
+  {
+   "id": "typ_intraday",
+   "label": "TYPICAL intraday trailing",
+   "typical": true,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "min_days": 2
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 100,
+    "reset": 100,
+    "activation": 100
+   },
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "payout": {
+     "split": 0.9,
+     "min_days": 5,
+     "min": 500,
+     "cap": 2000
+    }
+   }
+  },
+  {
+   "id": "topstep",
+   "firm": "Topstep",
+   "label": "Topstep Trading Combine 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "consistency": 0.55,
+    "min_days": 2
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 49,
+    "reset": 49,
+    "activation": 149
+   },
+   "fees_alt": [
+    {
+     "label": "No Activation Fee path",
+     "type": "monthly",
+     "price": 95,
+     "reset": 95,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 150,
+     "min": 125,
+     "cap": 2000,
+     "frac": 0.5,
+     "floor_after": 0
+    }
+   },
+   "assumptions": [
+    "Optional $1,000 daily loss limit not modelled (it is optional at checkout).",
+    "Funded contract scaling plan not modelled (current 50K table not found)."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group1.md"
+  },
+  {
+   "id": "apex_intraday",
+   "firm": "Apex Trader Funding",
+   "label": "Apex Intraday Trail 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": null,
+    "min_days": 1,
+    "max_days": 21
+   },
+   "fees": {
+    "type": "once",
+    "price": 890,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "coupon price shown on the same page",
+     "type": "once",
+     "price": 89,
+     "reset": null,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 100,
+    "payout": {
+     "split": 1.0,
+     "win_days": 5,
+     "win_day_min": 200,
+     "consistency": 0.5,
+     "min_balance": 2600,
+     "keep": 2100,
+     "min": 500,
+     "cap": [
+      1500,
+      2000
+     ],
+     "max_payouts": 6
+    }
+   },
+   "assumptions": [
+    "PRICE UNCERTAIN: the only 50K figure found is '$890.00 / $89.00 (with Coupon Code), One Pack' on the firm's selector page.",
+    "Payout caps 3 to 6 not found; the $2,000 cap of payout 2 is reused (assumption).",
+    "30 calendar days of access taken as 21 trading days. Funded daily loss limit amount not found for this plan, not modelled."
+   ],
+   "bots": "full automation prohibited on funded accounts",
+   "source": "sources/digest_group1.md"
+  },
+  {
+   "id": "mffu_rapid",
+   "firm": "My Funded Futures",
+   "label": "MFFU Rapid 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "consistency": 0.5,
+    "min_days": 2
+   },
+   "fees": {
+    "type": "once",
+    "price": 209,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "promotional price on the homepage",
+     "type": "once",
+     "price": 125,
+     "reset": null,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "min_days": 1,
+     "min_balance": 2600,
+     "keep": 2100,
+     "min": 500
+    }
+   },
+   "assumptions": [
+    "Reset fee not found: a failed attempt is priced as a new purchase.",
+    "No per-request payout cap found: none modelled."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group1.md"
+  },
+  {
+   "id": "mffu_builder",
+   "firm": "My Funded Futures",
+   "label": "MFFU Builder 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "dll": 1000,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 153,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "30% off price on the plan page",
+     "type": "once",
+     "price": 107,
+     "reset": null,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "dll": 1000,
+    "payout": {
+     "split": 0.8,
+     "min_days": 2,
+     "min_balance": 2600,
+     "keep": 2100,
+     "min_cycle_profit": 500,
+     "min": 500,
+     "consistency": 0.5,
+     "cap": 2000,
+     "max_payouts": 5
+    }
+   },
+   "assumptions": [
+    "Reset fee not found: a failed attempt is priced as a new purchase.",
+    "Evaluation consistency rule not found: none modelled.",
+    "Lock level of the funded loss limit taken as start + $100 (the buffer is defined as loss limit + $100)."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group1.md"
+  },
+  {
+   "id": "tpt_intraday",
+   "firm": "Take Profit Trader",
+   "label": "Take Profit Trader Intraday 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "consistency": 0.5,
+    "min_days": 3
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 150,
+    "reset": 89,
+    "activation": 130
+   },
+   "fees_alt": [
+    {
+     "label": "code NOFEE40",
+     "type": "monthly",
+     "price": 90,
+     "reset": 89,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "payout": {
+     "split": 0.8,
+     "min_days": 1,
+     "min_balance": 2250,
+     "keep": 2000,
+     "min": 250
+    }
+   },
+   "assumptions": [
+    "No minimum payout is stated; $250 is used because a firm blog post mentions a $50 fee on smaller withdrawals."
+   ],
+   "bots": "not allowed",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "tpt_eod",
+   "firm": "Take Profit Trader",
+   "label": "Take Profit Trader EOD 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1000,
+    "consistency": 0.5,
+    "min_days": 3
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 209,
+    "reset": 109,
+    "activation": 130
+   },
+   "fees_alt": [
+    {
+     "label": "code NOFEE40",
+     "type": "monthly",
+     "price": 125.4,
+     "reset": 109,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1000,
+    "payout": {
+     "split": 0.8,
+     "min_days": 1,
+     "min_balance": 2250,
+     "keep": 2000,
+     "min": 250
+    }
+   },
+   "assumptions": [
+    "Whether the $1,000 daily loss limit applies in the Test stage is unclear; it is applied in both stages here.",
+    "The daily loss limit fails the account when hit below the starting balance; treated as a pause for the binary trader, who never bets past it."
+   ],
+   "bots": "not allowed",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "tradeify_flex",
+   "firm": "Tradeify",
+   "label": "Tradeify Select 50K, Flex payouts",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "consistency": 0.4,
+    "min_days": 3
+   },
+   "fees": {
+    "type": "once",
+    "price": 174,
+    "reset": 119,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 150,
+     "frac": 0.5,
+     "cap": 2500,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [
+    "Minimum payout not found: none modelled.",
+    "Price conflicts across the firm's own pages ($174 used, from the pricing reference)."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "tradeify_daily",
+   "firm": "Tradeify",
+   "label": "Tradeify Select 50K, Daily payouts",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "consistency": 0.4,
+    "min_days": 3
+   },
+   "fees": {
+    "type": "once",
+    "price": 174,
+    "reset": 119,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "dll": 1000,
+    "payout": {
+     "split": 0.9,
+     "min_days": 1,
+     "min_balance": 2350,
+     "keep": 2100,
+     "min": 250,
+     "cap": 1250,
+     "min_cycle_profit": 1,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [
+    "The 'up to 2x the profit since the last payout' limit is not modelled."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "tradeify_gauntlet",
+   "firm": "Tradeify",
+   "label": "Tradeify Growth Gauntlet 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "dll": 1250,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 95,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "dll": 1250,
+    "payout": {
+     "split": 0.9,
+     "min_days": 3,
+     "min_balance": 3000,
+     "min": 500,
+     "cap": 1500,
+     "consistency": 0.4,
+     "max_payouts": 5,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [
+    "Whether the $53,000 balance must remain after a payout is not found: not required here."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "bulenox",
+   "firm": "Bulenox",
+   "label": "Bulenox Qualification 50K, trailing (funded rules third-party)",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2500,
+    "dd": "intraday",
+    "lock": null,
+    "min_days": 1,
+    "max_days": 21
+   },
+   "fees": {
+    "type": "once",
+    "price": 175,
+    "reset": 78,
+    "activation": 148
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2500,
+    "dd": "intraday",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "min_days": 10,
+     "min_balance": 3600,
+     "keep": 2600,
+     "min": 1000,
+     "consistency": 0.4,
+     "cap": [
+      1500,
+      1500,
+      1500,
+      null
+     ]
+    }
+   },
+   "assumptions": [
+    "WEAK SOURCES: activation fee and every funded-stage number (10 days, $1,000 minimum, 40% best day, $2,600 reserve, $1,500 caps) come from third-party pages only.",
+    "Funded loss limit taken as $2,500 intraday trailing locking at start + $100 (not confirmed on the firm's English pages)."
+   ],
+   "bots": "own-built allowed per FAQ; Terms require approval for third-party algorithms",
+   "source": "sources/digest_group2.md"
+  },
+  {
+   "id": "e2t_gauntlet",
+   "firm": "Earn2Trade",
+   "label": "Earn2Trade Gauntlet Mini 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1100,
+    "dll_mode": "fail",
+    "consistency": 0.3,
+    "min_days": 1,
+    "max_days": 42
+   },
+   "fees": {
+    "type": "once",
+    "price": 170,
+    "reset": 165,
+    "activation": 139
+   },
+   "fees_alt": [
+    {
+     "label": "'No Activation Fee - Through Dec 31' banner",
+     "type": "once",
+     "price": 170,
+     "reset": 165,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1100,
+    "dll_mode": "fail",
+    "payout": {
+     "split": 0.8,
+     "win_days": 5,
+     "win_day_min": 150,
+     "min": 2250,
+     "total_cap": 5000
+    }
+   },
+   "assumptions": [
+    "Withdrawals under $2,250 pay 50%, from $2,250 they pay 80%: the simulated trader waits for $2,250.",
+    "The simulated account ends when $5,000 has been withdrawn (the firm then moves it to a live account).",
+    "60 calendar days of access taken as 42 trading days. The $139 activation is charged in every funded account here; the firm deducts it from the first withdrawal."
+   ],
+   "bots": "not found",
+   "source": "sources/digest_group3.md"
+  },
+  {
+   "id": "etf_1step",
+   "firm": "Elite Trader Funding",
+   "label": "Elite Trader Funding 1 Step 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 100,
+    "min_days": 5
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 207,
+    "reset": 47,
+    "activation": 177
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 100,
+    "payout": {
+     "split": 1.0,
+     "win_days": [
+      8,
+      10
+     ],
+     "win_day_min": 250,
+     "min_balance": 2350,
+     "keep": 2100,
+     "min": 250,
+     "cap": [
+      1250,
+      2000
+     ],
+     "total_cap": 25000
+    }
+   },
+   "assumptions": [
+    "Payout cap is '$1,250 in the first cycle, rising toward $2,000': the steps are not found, $2,000 is used from the second cycle.",
+    "Split is 'up to 100%': 100% is used. 90% promo codes appear on the firm's pages but no discounted dollar price is stated.",
+    "Rule that an active day must also be at least 30% of the best day is not modelled."
+   ],
+   "bots": "prohibited unless authorised in writing",
+   "source": "sources/digest_group3.md"
+  },
+  {
+   "id": "tradeday_qp",
+   "firm": "TradeDay",
+   "label": "TradeDay Quick Pay intraday 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "consistency": 0.3,
+    "min_days": 5
+   },
+   "fees": {
+    "type": "once",
+    "price": 124,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "sale price, code SALE60",
+     "type": "once",
+     "price": 49,
+     "reset": null,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 0,
+    "payout": {
+     "min_days": 1,
+     "min": 250,
+     "keep": 0,
+     "split_marginal": [
+      [
+       4000,
+       0.5
+      ],
+      [
+       null,
+       0.8
+      ]
+     ],
+     "total_cap": 10000
+    }
+   },
+   "assumptions": [
+    "Split: the first $4,000 withdrawn pays 50%, the rest 80% (the firm's rule is worded on gross profit; this is the closest simple form).",
+    "The simulated account ends at $10,000 withdrawn (the firm reviews it for a live account)."
+   ],
+   "bots": "third-party bots prohibited; self-built not found",
+   "source": "sources/digest_group3.md"
+  },
+  {
+   "id": "tradeday_fastpass",
+   "firm": "TradeDay",
+   "label": "TradeDay Fast Pass 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "consistency": 0.45,
+    "min_days": 3
+   },
+   "fees": {
+    "type": "once",
+    "price": 248,
+    "reset": null,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "sale price, code SALE60",
+     "type": "once",
+     "price": 99,
+     "reset": null,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "payout": {
+     "split": 0.8,
+     "win_days": 5,
+     "win_day_min": 150,
+     "min": 250,
+     "cap": 1500,
+     "frac": 0.5,
+     "consistency": 0.45,
+     "max_payouts": 4,
+     "floor_after": 0
+    }
+   },
+   "assumptions": [
+    "Evaluation contract scaling (starts at 2 minis) not modelled.",
+    "'50% of the account balance' read as 50% of the profit balance."
+   ],
+   "bots": "third-party bots prohibited; self-built not found",
+   "source": "sources/digest_group3.md"
+  },
+  {
+   "id": "alpha_zero",
+   "firm": "Alpha Futures",
+   "label": "Alpha Futures Zero 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1000,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 169,
+    "reset": 149,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1000,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 200,
+     "consistency": 0.4,
+     "min": 200,
+     "cap": 1500,
+     "frac": 0.5
+    }
+   },
+   "assumptions": [
+    "Price conflict on own pages ($169 used; $139 on an October snapshot).",
+    "What a payout does to the loss limit is not found: nothing modelled."
+   ],
+   "bots": "not allowed",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "alpha_standard",
+   "firm": "Alpha Futures",
+   "label": "Alpha Futures Standard 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "consistency": 0.5,
+    "min_days": 2
+   },
+   "fees": {
+    "type": "monthly",
+    "price": 149,
+    "reset": 129,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 0,
+    "dll": 1000,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 200,
+     "consistency": 0.4,
+     "min": 500,
+     "cap": 3000,
+     "frac": 0.5
+    }
+   },
+   "assumptions": [
+    "What a payout does to the loss limit is not found: nothing modelled."
+   ],
+   "bots": "not allowed",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "lucid_pro",
+   "firm": "Lucid Trading",
+   "label": "LucidPro 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 181.43,
+    "reset": 127,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "coupon price on the homepage",
+     "type": "once",
+     "price": 127,
+     "reset": 127,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "consistency": 0.4,
+     "min_cycle_profit": 500,
+     "min_balance": 2600,
+     "keep": 2100,
+     "min": 500,
+     "cap": [
+      2000,
+      2500
+     ],
+     "max_payouts": 5
+    }
+   },
+   "assumptions": [
+    "Funded loss limit ($2,000, lock at start + $100) is inferred from the payout buffer, not stated.",
+    "Optional $1,200 daily loss limit not modelled."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "lucid_flex",
+   "firm": "Lucid Trading",
+   "label": "LucidFlex 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "consistency": 0.4,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 130,
+    "reset": 80.75,
+    "activation": 0
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 150,
+     "frac": 0.5,
+     "cap": 2000,
+     "max_payouts": 5,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [
+    "Price ($130) and reset ($80.75) come from a category listing only.",
+    "Minimum payout not found: none modelled."
+   ],
+   "bots": "allowed with conditions",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "fn_flex",
+   "firm": "FundedNext Futures",
+   "label": "FundedNext Futures Flex 50K",
+   "typical": false,
+   "eval": {
+    "target": 2500,
+    "max_loss": 1500,
+    "dd": "eod",
+    "lock": 100,
+    "consistency": 0.4,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 141.99,
+    "reset": 82.99,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "first-purchase price in the firm's table",
+     "type": "once",
+     "price": 74.99,
+     "reset": 82.99,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 1500,
+    "dd": "eod",
+    "lock": 100,
+    "payout": {
+     "split": 0.95,
+     "win_days": 5,
+     "win_day_min": 200,
+     "min_cycle_profit": 500,
+     "min": 250,
+     "frac": 0.5,
+     "cap": 1500,
+     "max_payouts": 5,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [],
+   "bots": "allowed on the Futures help pages; general Terms forbid unauthorised automation",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "fn_rapidpro",
+   "firm": "FundedNext Futures",
+   "label": "FundedNext Futures Rapid Pro 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "min_days": 1
+   },
+   "fees": {
+    "type": "once",
+    "price": 299.99,
+    "reset": 172.99,
+    "activation": 0
+   },
+   "fees_alt": [
+    {
+     "label": "first-purchase price in the firm's table",
+     "type": "once",
+     "price": 149.99,
+     "reset": 172.99,
+     "activation": 0
+    }
+   ],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "payout": {
+     "split": 0.9,
+     "consistency": 0.4,
+     "min_cycle_profit": 500,
+     "min_days": 3,
+     "min": 250,
+     "cap": [
+      1000,
+      1000,
+      1000,
+      1250,
+      1250
+     ],
+     "max_payouts": 5,
+     "floor_after": 100
+    }
+   },
+   "assumptions": [],
+   "bots": "allowed on the Futures help pages; general Terms forbid unauthorised automation",
+   "source": "sources/digest_group4.md"
+  },
+  {
+   "id": "topone_access",
+   "firm": "Top One Futures",
+   "label": "Top One Futures Elite ACCESS Intraday 50K",
+   "typical": false,
+   "eval": {
+    "target": 3000,
+    "max_loss": 2000,
+    "dd": "eod",
+    "lock": 100,
+    "min_days": 1,
+    "max_days": 21
+   },
+   "fees": {
+    "type": "once",
+    "price": 39,
+    "reset": 35,
+    "activation": 189
+   },
+   "fees_alt": [],
+   "funded": {
+    "max_loss": 2000,
+    "dd": "intraday",
+    "lock": 100,
+    "dll": 1000,
+    "payout": {
+     "split": 0.9,
+     "win_days": 5,
+     "win_day_min": 250,
+     "consistency": 0.4,
+     "min_balance": 2500,
+     "keep": 2000,
+     "min": 500,
+     "cap": 1500,
+     "max_payouts": 3
+    }
+   },
+   "assumptions": [
+    "PRICE UNCERTAIN: it is not clear that $39 is the 50K price. Activation $189 is from the homepage only.",
+    "Funded loss limit amount and lock level are not stated: $2,000 intraday trailing locking at start + $100 assumed."
+   ],
+   "bots": "not allowed",
+   "source": "sources/digest_group4.md"
+  }
+ ]
+}
