@@ -141,3 +141,27 @@ IWM/UWM/TNA, SOXX/SOXL) through `yq.run` (decide at the close, trade at the next
 ## 8. Not doing
 
 No single stocks, no options, no shorting, no inverse funds, no intraday data, no parameter search beyond the neighbour lists above.
+
+## Addendum 1 (2026-12-31, after the download and the bad-tick check, before any synthetic fund was built or any rule run)
+
+The price source was reachable after the session was moved to the "Yech" network environment. `check.js` prints SPY 2003-2016
+8.95% a year, Sharpe 0.487, as expected. Raw-data checks (ranges, repeated prices, moves over 20%, fund against index by year)
+forced these changes to section 1. No rule or fund result had been seen when they were made.
+
+1. `VFINX` cannot be used as a daily series before 1988. Yahoo's adjusted close misses its year-end capital-gain payouts
+   (fake drops against `^GSPC` of -6.6% on 1985-12-27, -6.2% on 1986-12-09, -3.5% on 1981-12-29 and others) and has pairs of
+   misdated days. Tripled, those would be fake -20% days. NEW SPX before 1988-01-05: `^GSPC` price return plus VFINX's recorded
+   income dividends (read from the ratio of adjusted to unadjusted close; 3.0% to 5.2% a year in 1980-87), each dividend spread
+   evenly over the trading days since the previous one. From 1988-01-05: `^SP500TR` as planned (its first bar is 1988-01-04).
+   The same construction is run on 1988-1995 and compared with `^SP500TR` as a check.
+2. `NAESX` is a stale series before 1985 (the same price repeated on about 240 of 250 days a year) and broken in October 1987
+   (one price for five days). Its correlation with `^RUT` is 0.77 in 1987, 0.83 in 1988, 0.43 in 1989 and 0.97-1.00 from 1990.
+   By the rule already in section 1, `^RUT` replaces it for 1988 and 1989; the same evidence removes 1980-1987.
+   NEW R2K: `^RUT` price only from 1987-09-10 to 1989-12-29 (dividends missing), `NAESX` 1990-01-02 to 2000-05-26, then `IWM`.
+   Small caps therefore start in September 1987, not 1980.
+3. `^XNDX` has no bars before 2017 on Yahoo, so there is no cross-check for NDX dividends.
+4. Splices switch on the first day the later series has a return, so SOX uses `^SOX` to 2001-07-13.
+5. KLAG detail: the best leverage of the previous decade is used only if the index has at least 1260 days in that decade; otherwise 1x.
+6. Sector SPDRs start 1998-12-22, so washout rules have DISCOVERY 1999-2006 and CONFIRMATION 2007-2016.
+7. `^GSPC` and `^IRX` come back from 1970 with this fetch method, so the Yahoo-based history starts in 1980 (first dividend data);
+   everything earlier comes from the French file (MKT, 1926-07-01 on), which downloaded correctly.
