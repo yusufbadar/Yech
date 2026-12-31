@@ -5,7 +5,10 @@
 strategy("Yech Quant", shorttitle = "Yech Quant", overlay = true, initial_capital = 10000,
      default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
      commission_type = strategy.commission.percent, commission_value = 0.03, slippage = 1,
-     process_orders_on_close = false, calc_on_every_tick = false, max_lines_count = 500, max_labels_count = 500)
+     process_orders_on_close = false, calc_on_every_tick = false, margin_long = 50, margin_short = 50,
+     max_lines_count = 500, max_labels_count = 500)
+// margin_long = 50 is NOT leverage here: orders are still sized at 100% of the account. Without it TradingView silently drops a buy
+// whenever the next open is above the signal day's close, which throws away the best trades and makes the backtest wrong.
 
 // ───────── Settings
 string G1 = "Test period"
@@ -53,7 +56,6 @@ int s9 = f_low("AMEX:XLB")
 int cnt = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9
 bool wash = cnt >= needN
 plot(cnt, "Sectors near low (of 9)", display = display.data_window)
-plot(s1 + 2 * s2 + 4 * s3 + 8 * s4 + 16 * s5 + 32 * s6 + 64 * s7 + 128 * s8 + 256 * s9, "debug mask", display = display.data_window)
 
 bool newDay = isD ? true : timeframe.change("D")
 var int dayCount = 0
