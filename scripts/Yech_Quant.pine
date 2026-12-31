@@ -41,8 +41,19 @@ f_low(string sym) =>
     float r = h - l
     na(c) ? 0 : (r > 0 and (c - l) / r < nearPct / 100.0) ? 1 : 0
 
-int cnt = f_low("AMEX:XLF") + f_low("AMEX:XLK") + f_low("AMEX:XLE") + f_low("AMEX:XLV") + f_low("AMEX:XLI") + f_low("AMEX:XLP") + f_low("AMEX:XLY") + f_low("AMEX:XLU") + f_low("AMEX:XLB")
+int s1 = f_low("AMEX:XLF")
+int s2 = f_low("AMEX:XLK")
+int s3 = f_low("AMEX:XLE")
+int s4 = f_low("AMEX:XLV")
+int s5 = f_low("AMEX:XLI")
+int s6 = f_low("AMEX:XLP")
+int s7 = f_low("AMEX:XLY")
+int s8 = f_low("AMEX:XLU")
+int s9 = f_low("AMEX:XLB")
+int cnt = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9
 bool wash = cnt >= needN
+plot(cnt, "Sectors near low (of 9)", display = display.data_window)
+plot(s1 + 2 * s2 + 4 * s3 + 8 * s4 + 16 * s5 + 32 * s6 + 64 * s7 + 128 * s8 + 256 * s9, "debug mask", display = display.data_window)
 
 bool newDay = isD ? true : timeframe.change("D")
 var int dayCount = 0
