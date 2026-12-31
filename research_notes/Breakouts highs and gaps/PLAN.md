@@ -121,3 +121,22 @@ and the return at the same risk as holding. At most 3 rules are frozen. If nothi
 ## 6. What will not be done
 
 No look at any US price after 2016-12-31. No orders, no keys. No files outside this folder. No price files in git.
+
+## Addition 1, 2026-12-31, after downloading and running `quality.js` (counts only), before any return was computed
+
+- Group correction. The shared `universe.js` is not the list I assumed above. The stock group is its `stock` list (84 names,
+  79 with bars before 2017). The ETF group is its `etf` list plus its `sector` list (43 funds: index, country, bond,
+  commodity, currency and sector ETFs). Test counts per group are unchanged.
+- Bad opens, final rule.
+  1. Symbol-year rule kept as written: a symbol-year is "open unreliable" if open = close on more than 20% of days,
+     or open = previous close on more than 30%, or high = low on more than 20%, or zero volume on more than 20%.
+     (This removes the obvious placeholders: for example KO, DIS, BA, CAT with open = previous close on 62-71% of days in 2000,
+     and BIL, which barely moves.)
+  2. New day rule. The counts show open = previous close on 10-17% of days for NYSE-listed names in 2001-2006, against 0-3%
+     for Nasdaq names in the same years and about 2% for everybody from 2008. Many of those opens are therefore placeholders.
+     So any day whose raw open equals the raw previous close exactly is treated as "open not observed": it cannot be a gap,
+     a trade that would be bought at that open is dropped, and the day's open-to-close piece is left out of the stock's
+     normal and out of the basket. This uses only what is visible at the open, so it cannot peek.
+  Before 1997 ticks were 1/8 dollar and exact ties are common for honest reasons (20-30% of days), so the day rule thins the
+  1994-1996 sample; check S1 (closes only) covers those years.
+- Days needed before a signal can fire: 250 bars of history for every signal (so all signals have the same start per symbol).
