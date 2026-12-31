@@ -167,3 +167,18 @@ panel, and raw D1, N2, N4, N6 after D3 on the STOCK panel. Additions, all in `p6
 
 Count after this amendment: 195 + 138 = 333 pass-or-fail statistics, plus 80 neighbour settings that carry no pass mark.
 The bar stays at 3.5 / 2.5.
+
+## Amendment 3 (2026-12-31, after `out/p6_followup.txt` was first printed; nothing below had been run when this was written)
+
+Two stability checks on the two results that will be frozen (first night after D3 on index ETFs; STOCK "laggard AND pop").
+No pass marks, no new ideas. Appended to `p6_followup.js` as follow-ups 6 and 7.
+
+6. Can the D3 signal be known before the bell? A close-entry needs the order in a few minutes before the close, when
+   "today is lower than yesterday" may still flip. Split D3 days by the size of the third day's fall: clear (0.25% or
+   more) against marginal (under 0.25%), N1 raw and excess, SPY QQQ IWM and the EQETF panel. If the edge lives only in
+   the marginal days it cannot be traded.
+7. Four blocks: 1994-1999, 2000-2006, 2007-2011, 2012-2016 for (a) N1 after D3 on SPY, QQQ, IWM, EQETF panel and
+   (b) the gap, night and day legs of STOCK "laggard AND pop". Normal legs are taken inside each block.
+
+Frozen rules decided now, before follow-ups 6 and 7 are run: (1) D3 on index ETFs: enter at the close; (2) STOCK
+"laggard AND pop": stay out of the next open. Everything else is reported but not frozen.
