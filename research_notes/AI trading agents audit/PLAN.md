@@ -82,3 +82,19 @@ links pinned to the audited commits), `run_all.sh`, and any helper scripts used 
 ## Amendments
 
 (Append below with a date, before doing the thing.)
+
+### 2026-12-31, amendment 1 (before reading any TradingAgents source file other than README, CHANGELOG, package.json)
+
+The pinned TradingAgents commit turns out to be release 1.0.4 of a TypeScript rewrite published 2026-11-24. The Python
+multi-agent framework that the linked paper (arXiv 2412.20138) describes was removed from the default branch in that
+release. Its last release is tag `v0.7.1` (commit `3e44faa`, 2026-10-27), still present in the repository history.
+Both are audited, and reported separately:
+
+- **TradingAgents 1.0.4** (`d25ed95`): what the owner gets today by following the README.
+- **TradingAgents 0.7.1** (tag `v0.7.1`): the code closest to what the paper's results describe.
+
+The paper itself is read from arxiv.org (public, no login). Its figures are quoted as the paper's claims only.
+
+To keep the reading honest across a large code base (Vibe-Trading has about 4,300 tracked files), parts of the reading
+are done by parallel helper sessions that write notes with file and line references into the scratch directory; every
+reference that reaches `RESULTS.md` is re-opened and checked by the main session first.
