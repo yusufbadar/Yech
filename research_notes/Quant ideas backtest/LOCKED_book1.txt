@@ -1,0 +1,71 @@
+=== 20170101..20261231  (calendar ends 20261231)
+hold SPY         14.23%/yr vol 18.23 Sharpe 0.684 maxDD -34% t 2.16 (10y)
+hold 60/40       9.22%/yr vol 10.96 Sharpe 0.631 maxDD -21% t 1.99 (10y)
+hold SPY+QQQ     17%/yr vol 20.32 Sharpe 0.751 maxDD -31.2% t 2.37 (10y)
+BOOK v1          14.54%/yr vol 16.61 Sharpe 0.75 maxDD -25.9% t 2.37 (10y) | expo 0.88 | alpha vs SPY {"beta":0.76,"alphaYr":2.95,"t":1.02,"n":2513} | alpha vs SPY+QQQ {"beta":0.71,"alphaYr":1.57,"t":0.61,"n":2513}
+BOOK x1.10 (SPY's volatility) 15.56%/yr vol 18.23 Sharpe 0.748 maxDD -28.1% t 2.36 (10y)
+BOOK 2x costs    14.23%/yr vol 16.61 Sharpe 0.733 maxDD -26% t 2.32 (10y)
+P1 Sharpe above SPY and 60/40: PASS (0.75 vs 0.684 and 0.631)
+P2 alpha vs SPY t>=2: FAIL
+P3 more per year than SPY at SPY vol: PASS (15.56 vs 14.23)
+P4 smaller worst drop at that scale: PASS (-28.1 vs -34)
+P5 P1 at double costs: PASS
+by year: 2017 27.24 | 2018 -8.79 | 2019 23.21 | 2020 26.38 | 2021 28.14 | 2022 -14.78 | 2023 29.68 | 2024 25.36 | 2025 16.48 | 2026 3.89
+SPY by year: 2017 21.8 | 2018 -4.5 | 2019 31.14 | 2020 17.52 | 2021 28.65 | 2022 -18.24 | 2023 26.49 | 2024 24.92 | 2025 18.2 | 2026 7.3
+--- parts
+V1 SPY                     13.08%/yr vol 14.85 Sharpe 0.734 maxDD -23.4% t 2.32 (10y) | expo 0.88 | hold 14.23%/yr Sh 0.684 DD -34 | alpha t 0.94
+V1 QQQ                     15.68%/yr vol 19.72 Sharpe 0.711 maxDD -29.1% t 2.24 (10y) | expo 0.88 | hold 19.59%/yr Sh 0.782 DD -35.1 | alpha t 0.18
+V2 SPY+QQQ                 15.13%/yr vol 16.83 Sharpe 0.773 maxDD -26.2% t 2.44 (10y) | expo 0.87 | hold 17%/yr Sh 0.751 DD -31.2 | alpha t 0.75
+two-check dip SPY+QQQ      8.51%/yr vol 11.16 Sharpe 0.563 maxDD -13.7% t 1.78 (10y) | expo 0.19 | hold 17%/yr Sh 0.751 DD -31.2 | alpha t 0.41
+washout in-and-out SPY     11.6%/yr vol 10.01 Sharpe 0.896 maxDD -14.5% t 2.83 (10y) | expo 0.19 | hold 14.23%/yr Sh 0.684 DD -34 | alpha t 1.95
+washout overlay SPY        22.96%/yr vol 25.28 Sharpe 0.845 maxDD -44.5% t 2.67 (10y) | expo 1.19 | hold 14.23%/yr Sh 0.684 DD -34 | alpha t 1.91
+washout in-and-out QQQ     15.59%/yr vol 12.17 Sharpe 1.045 maxDD -11.6% t 3.3 (10y) | expo 0.19 | hold 19.59%/yr Sh 0.782 DD -35.1 | alpha t 2.34
+washout in-and-out IWM     16.84%/yr vol 11.56 Sharpe 1.187 maxDD -16.4% t 3.75 (10y) | expo 0.19 | hold 8.14%/yr Sh 0.346 DD -41.9 | alpha t 3.71
+200-day band alone SPY     10.78%/yr vol 12.79 Sharpe 0.669 maxDD -22% t 2.11 (10y) | expo 0.83 | hold 14.23%/yr Sh 0.684 DD -34 | alpha t 0.84
+V1 IWM                     5.72%/yr vol 18.95 Sharpe 0.257 maxDD -43.1% t 0.81 (10y) | expo 0.78 | hold 8.14%/yr Sh 0.346 DD -41.9 | alpha t -0.15
+V1 DIA                     7.86%/yr vol 14.46 Sharpe 0.423 maxDD -23.3% t 1.34 (10y) | expo 0.90 | hold 11.67%/yr Sh 0.57 DD -37.3 | alpha t -0.3
+V1 MDY                     4.03%/yr vol 16.93 Sharpe 0.17 maxDD -37.5% t 0.54 (10y) | expo 0.83 | hold 9.05%/yr Sh 0.396 DD -43.1 | alpha t -0.8
+V1 XLF                     9.28%/yr vol 17.08 Sharpe 0.459 maxDD -27.8% t 1.45 (10y) | expo 0.81 | hold 11.04%/yr Sh 0.472 DD -43.2 | alpha t 0.46
+V1 XLK                     21.64%/yr vol 22.88 Sharpe 0.862 maxDD -32.9% t 2.72 (10y) | expo 0.89 | hold 22.29%/yr Sh 0.812 DD -33.7 | alpha t 0.95
+V1 XLE                     5.35%/yr vol 24.47 Sharpe 0.234 maxDD -55.8% t 0.74 (10y) | expo 0.75 | hold 9.45%/yr Sh 0.37 DD -67.5 | alpha t -0.42
+V1 XLV                     7.38%/yr vol 14.24 Sharpe 0.396 maxDD -20.2% t 1.25 (10y) | expo 0.86 | hold 11.94%/yr Sh 0.606 DD -28.6 | alpha t -0.72
+V1 XLI                     11.37%/yr vol 16.27 Sharpe 0.589 maxDD -20.4% t 1.86 (10y) | expo 0.87 | hold 12.08%/yr Sh 0.54 DD -42.7 | alpha t 0.82
+V1 XLP                     4.12%/yr vol 12.94 Sharpe 0.183 maxDD -20.8% t 0.58 (10y) | expo 0.85 | hold 8.37%/yr Sh 0.443 DD -24.7 | alpha t -1.41
+V1 XLY                     6.1%/yr vol 18.16 Sharpe 0.279 maxDD -30.6% t 0.88 (10y) | expo 0.85 | hold 12.31%/yr Sh 0.518 DD -39.5 | alpha t -0.74
+V1 XLU                     3.94%/yr vol 16.12 Sharpe 0.165 maxDD -34.2% t 0.52 (10y) | expo 0.83 | hold 9.08%/yr Sh 0.419 DD -36.6 | alpha t -1.12
+V1 XLB                     3.93%/yr vol 17.46 Sharpe 0.165 maxDD -34.8% t 0.52 (10y) | expo 0.82 | hold 9.33%/yr Sh 0.413 DD -36.3 | alpha t -1.09
+V1 EFA                     7.66%/yr vol 13.25 Sharpe 0.434 maxDD -19.4% t 1.37 (10y) | expo 0.81 | hold 8.73%/yr Sh 0.428 DD -34.2 | alpha t 0.52
+V1 EEM                     7.33%/yr vol 16.97 Sharpe 0.354 maxDD -26.1% t 1.12 (10y) | expo 0.75 | hold 7.3%/yr Sh 0.32 DD -39.8 | alpha t 0.52
+V1 on 83 stocks (survivors): Sharpe -0.08 vs hold on average, return -2.0%/yr vs hold, worst drop 7 points shallower, better Sharpe in 25 of 83
+etf | mkt spy_ibs LOW + mkt sect_above10 LOW         hold 1  | A: t 3.2 28bp/day n163 | B: t 2.6 23bp/day n249 | C: t 0.6 5bp/day n223
+etf | mkt spy_ibs LOW + mkt sect_above10 LOW         hold 3  | A: t 2.6 17bp/day n402 | B: t 0.8 5bp/day n604 | C: t 0.4 2bp/day n541
+etf | mkt spy_ibs LOW + mkt sect_above10 LOW         hold 5  | A: t 2.5 14bp/day n578 | B: t 0.4 2bp/day n846 | C: t 0.2 1bp/day n766
+etf | mkt spy_ibs LOW + mkt sect_above10 LOW         hold 10 | A: t 1.6 7bp/day n912 | B: t -0.3 -1bp/day n1298 | C: t -0.0 -0bp/day n1194
+etf | own vs-market 5d LOW + mkt spy_ibs LOW         hold 1  | A: t 2.4 12bp/day n646 | B: t 2.9 17bp/day n501 | C: t 1.8 9bp/day n507
+etf | own vs-market 5d LOW + mkt spy_ibs LOW         hold 3  | A: t 3.2 10bp/day n1594 | B: t 2.4 10bp/day n1208 | C: t 0.7 3bp/day n1232
+etf | own vs-market 5d LOW + mkt spy_ibs LOW         hold 5  | A: t 2.3 6bp/day n2203 | B: t 1.7 6bp/day n1640 | C: t 0.3 1bp/day n1706
+etf | own vs-market 5d LOW + mkt spy_ibs LOW         hold 10 | A: t 1.2 3bp/day n2894 | B: t 1.1 3bp/day n2158 | C: t -0.1 -0bp/day n2267
+etf | mkt washout                                    hold 1  | A: t 0.6 5bp/day n175 | B: t 2.8 24bp/day n241 | C: t 1.4 11bp/day n175
+etf | mkt washout                                    hold 3  | A: t 1.0 6bp/day n470 | B: t 2.1 13bp/day n662 | C: t 3.1 18bp/day n480
+etf | mkt washout                                    hold 5  | A: t 1.5 7bp/day n700 | B: t 1.5 7bp/day n980 | C: t 2.1 10bp/day n748
+etf | mkt washout                                    hold 10 | A: t 1.0 4bp/day n1090 | B: t 0.6 2bp/day n1527 | C: t 1.1 4bp/day n1230
+stock | own r1 HIGH + own vs-market 20d LOW            hold 1  | A: t -4.1 -16bp/day n1902 | B: t -4.3 -16bp/day n1415 | C: t -2.7 -9bp/day n1464
+stock | own r1 HIGH + own vs-market 20d LOW            hold 3  | A: t -3.1 -11bp/day n2766 | B: t -2.6 -9bp/day n2212 | C: t -1.9 -6bp/day n2067
+stock | own r1 HIGH + own vs-market 20d LOW            hold 5  | A: t -3.0 -10bp/day n2991 | B: t -2.6 -9bp/day n2396 | C: t -1.7 -5bp/day n2255
+stock | own r1 HIGH + own vs-market 20d LOW            hold 10 | A: t -1.9 -5bp/day n3175 | B: t -1.5 -4bp/day n2511 | C: t -0.1 -0bp/day n2418
+stock | own volburst HIGH + own vs-market 20d LOW      hold 1  | A: t -4.5 -17bp/day n2570 | B: t -3.7 -13bp/day n1962 | C: t -2.0 -6bp/day n1929
+stock | own volburst HIGH + own vs-market 20d LOW      hold 3  | A: t -3.0 -10bp/day n2953 | B: t -2.5 -9bp/day n2274 | C: t -1.1 -4bp/day n2189
+stock | own volburst HIGH + own vs-market 20d LOW      hold 5  | A: t -2.7 -8bp/day n3090 | B: t -2.2 -7bp/day n2399 | C: t -1.6 -5bp/day n2303
+stock | own volburst HIGH + own vs-market 20d LOW      hold 10 | A: t -2.0 -5bp/day n3220 | B: t -1.2 -4bp/day n2481 | C: t -1.1 -3bp/day n2432
+stock | own streak LOW + mkt spy_ibs LOW               hold 1  | A: t 2.4 12bp/day n647 | B: t 3.0 18bp/day n500 | C: t 1.8 10bp/day n507
+stock | own streak LOW + mkt spy_ibs LOW               hold 3  | A: t 3.7 12bp/day n1597 | B: t 2.6 11bp/day n1206 | C: t 0.7 3bp/day n1232
+stock | own streak LOW + mkt spy_ibs LOW               hold 5  | A: t 2.9 8bp/day n2208 | B: t 1.4 5bp/day n1638 | C: t 0.6 2bp/day n1706
+stock | own streak LOW + mkt spy_ibs LOW               hold 10 | A: t 1.9 4bp/day n2904 | B: t 1.0 3bp/day n2156 | C: t -0.1 -0bp/day n2267
+stock | own range HIGH + mkt spy_ibs LOW               hold 1  | A: t 1.8 9bp/day n643 | B: t 2.4 16bp/day n492 | C: t 0.8 5bp/day n498
+stock | own range HIGH + mkt spy_ibs LOW               hold 3  | A: t 3.8 13bp/day n1588 | B: t 2.3 10bp/day n1193 | C: t 0.5 2bp/day n1216
+stock | own range HIGH + mkt spy_ibs LOW               hold 5  | A: t 2.8 8bp/day n2194 | B: t 1.2 5bp/day n1626 | C: t -0.4 -1bp/day n1690
+stock | own range HIGH + mkt spy_ibs LOW               hold 10 | A: t 1.6 4bp/day n2887 | B: t 0.3 1bp/day n2158 | C: t 0.0 0bp/day n2260
+stock | mkt washout                                    hold 1  | A: t 0.6 5bp/day n175 | B: t 2.7 24bp/day n241 | C: t 1.7 16bp/day n175
+stock | mkt washout                                    hold 3  | A: t 0.8 5bp/day n470 | B: t 2.1 13bp/day n662 | C: t 3.2 21bp/day n480
+stock | mkt washout                                    hold 5  | A: t 1.2 6bp/day n700 | B: t 1.3 7bp/day n980 | C: t 2.2 11bp/day n748
+stock | mkt washout                                    hold 10 | A: t 0.4 1bp/day n1090 | B: t 0.7 3bp/day n1527 | C: t 1.0 4bp/day n1230

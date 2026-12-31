@@ -50,3 +50,19 @@ Choice rule, fixed now: highest alpha t against holding SPY+QQQ over 1999-2016, 
    stocks BUY:   own streak LOW + mkt spy_ibs LOW (3 days); own range HIGH + mkt spy_ibs LOW (3 days)
    ETFs BUY:     mkt spy_ibs LOW + mkt sect_above10 LOW (1 day); own vs-market 5d LOW + mkt spy_ibs LOW (3 days)
    both panels:  mkt washout (3 days)
+
+## LOCKED YEARS OPENED ONCE, 2026-12-31 (2017-01-01 to 2026-12-31). Full printout: LOCKED_book1.txt. Nothing may be tuned on these years now.
+
+Book v1 (trend or dip, SPY+QQQ): 14.54%/yr, vol 16.6, Sharpe 0.75, worst drop -25.9%.  SPY: 14.23%/yr, Sharpe 0.68, -34.0%.  60/40: 9.22%/yr, 0.63.  SPY+QQQ held: 17.0%/yr, 0.75.
+ P1 PASS (Sharpe above SPY and 60/40)   P2 FAIL (alpha vs SPY t 1.02)   P3 PASS (15.56%/yr at SPY's volatility vs 14.23%)   P4 PASS   P5 PASS
+ Verdict: 4 of 5. NOT "beat holding" by our own standard. It matched SPY with a smaller drop and trailed holding SPY+QQQ in return.
+ And it does not generalise: on IWM, DIA, MDY and 7 of 9 sectors it made LESS than holding; on 83 stocks -2.0%/yr against holding. Do not sell it as an edge.
+
+Washout (my idea N4, frozen long before): CONFIRMED on unseen years.
+ Event test, next 3 days above normal: ETFs +18bp/day t 3.1; stocks +21bp/day t 3.2 (dev: t 2.1 to 3.0).
+ In-and-out, in the market 19% of days: SPY 11.6%/yr Sharpe 0.90 drop -14.5% (alpha t 1.95); QQQ 15.6%/yr Sharpe 1.05 drop -11.6% (alpha t 2.34);
+ IWM 16.8%/yr Sharpe 1.19 drop -16.4% against 8.1%/yr for holding (alpha t 3.71). Overlay on SPY (borrowed second unit for 3 days): 22.96%/yr, drop -44.5%.
+ Caveat: about 48 trade-days a year, bunched in sell-offs (2018, 2020, 2022, 2025); the T-bill interest on idle cash is inside these returns.
+
+Miner signals: AVOID "lagging stock pops" passes at 1 day (t -2.7, -9bp) and fades by 3 to 5 days (t -1.9, -1.7). "Jumpy laggard" 1 day t -2.0 (bare pass).
+ All four mined BUY signals FAILED (t 0.5 to 0.8 at their frozen holds). The two-check dip alone: 8.5%/yr, alpha t 0.41: faded.
