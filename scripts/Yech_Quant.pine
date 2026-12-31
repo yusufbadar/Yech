@@ -1,0 +1,164 @@
+//@version=6
+// Yech Quant: the "sell-off day" rule.
+// When most of the 9 big sector funds close near their day's low, buy at the next open and hold 3 days.
+// Found on 1999-2016, then checked ONCE on 2017-2026, years it had never seen. No promise it keeps working.
+strategy("Yech Quant", shorttitle = "Yech Quant", overlay = true, initial_capital = 10000,
+     default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
+     commission_type = strategy.commission.percent, commission_value = 0.03, slippage = 1,
+     process_orders_on_close = false, calc_on_every_tick = false, max_lines_count = 500, max_labels_count = 500)
+
+// ───────── Settings
+string G1 = "Test period"
+bool   useFrom = input.bool(false, "Start test on", inline = "f", group = G1)
+int    fromT   = input.time(timestamp("2017-01-01T00:00:00"), "", inline = "f", group = G1)
+bool   useTo   = input.bool(false, "End test on", inline = "t", group = G1)
+int    toT     = input.time(timestamp("2030-01-01T00:00:00"), "", inline = "t", group = G1)
+string G2 = "Rule (tested values: 7, 20, 3, stop off)"
+int    needN    = input.int(7, "Sectors that must close near their low (out of 9)", minval = 1, maxval = 9, group = G2)
+float  nearPct  = input.float(20.0, "Near the low = bottom % of the day's range", minval = 1, maxval = 50, group = G2)
+int    holdDays = input.int(3, "Days to hold", minval = 1, maxval = 20, group = G2)
+float  stopPct  = input.float(0.0, "Safety stop, % below entry (0 = off)", minval = 0, step = 0.5, group = G2)
+string G3 = "Looks"
+bool   showBox   = input.bool(true, "Show the box", group = G3)
+bool   showChase = input.bool(true, "Show DON'T CHASE tags (stocks, 1D only)", group = G3)
+bool   show200   = input.bool(false, "Show the 200-day average", group = G3)
+
+color C_BUY = #089981
+color C_OUT = #f23645
+color C_DIM = #787b86
+
+// ───────── Which chart is this
+bool isD     = timeframe.isdaily and timeframe.multiplier == 1
+bool isIntra = timeframe.isintraday
+bool okTF    = isD or isIntra
+bool inWin   = (not useFrom or time >= fromT) and (not useTo or time <= toT)
+
+// ───────── The signal: how many sectors closed in the bottom part of their day's range
+// On the 1D chart this reads today's finished bar. On smaller charts it reads YESTERDAY'S finished day, so nothing changes after the fact.
+int off = isD ? 0 : 1
+f_low(string sym) =>
+    [h, l, c] = request.security(sym, "D", [high[off], low[off], close[off]], lookahead = barmerge.lookahead_on)
+    float r = h - l
+    na(c) ? 0 : (r > 0 and (c - l) / r < nearPct / 100.0) ? 1 : 0
+
+int cnt = f_low("AMEX:XLF") + f_low("AMEX:XLK") + f_low("AMEX:XLE") + f_low("AMEX:XLV") + f_low("AMEX:XLI") + f_low("AMEX:XLP") + f_low("AMEX:XLY") + f_low("AMEX:XLU") + f_low("AMEX:XLB")
+bool wash = cnt >= needN
+
+bool newDay = isD ? true : timeframe.change("D")
+var int dayCount = 0
+if newDay
+    dayCount += 1
+
+bool buyEvt = okTF and inWin and wash and (isD ? barstate.isconfirmed : newDay)
+
+// ───────── Trades: buy at the next open, hold N days, sell at the open after that
+var int anchor = na
+if buyEvt
+    anchor := dayCount
+    if strategy.position_size == 0
+        strategy.entry("BUY", strategy.long)
+bool timeUp = not na(anchor) and dayCount - anchor >= holdDays and (isD or newDay)
+bool sellEvt = strategy.position_size > 0 and ((timeUp and not buyEvt) or not inWin)
+if sellEvt
+    strategy.close("BUY", comment = "OUT")
+if stopPct > 0 and strategy.position_size > 0
+    strategy.exit("STOP", "BUY", stop = strategy.position_avg_price * (1 - stopPct / 100.0))
+
+// ───────── Don't chase: a stock that lagged the market for a month, then jumps for a day (1D, stocks)
+float r1    = close / close[1] - 1
+float v60   = ta.stdev(r1, 60)
+float spy20 = request.security("AMEX:SPY", "D", close / close[20] - 1)
+float rel20 = close / close[20] - 1 - spy20
+float rkPop = ta.percentrank(v60 > 0 ? r1 / v60 : na, 250)
+float rkLag = ta.percentrank(rel20, 250)
+bool chase  = isD and syminfo.type == "stock" and rkPop > 80 and rkLag < 20 and barstate.isconfirmed
+
+// ───────── Drawings: thin straight lines, short tags
+var line  inLine = na
+var line  stLine = na
+bool opened = strategy.position_size > 0 and strategy.position_size[1] == 0
+bool closed = strategy.position_size == 0 and strategy.position_size[1] > 0
+if buyEvt and strategy.position_size == 0
+    label.new(bar_index, low, "BUY " + str.tostring(cnt) + "/9", yloc = yloc.belowbar, style = label.style_none, textcolor = C_BUY, size = size.small)
+if opened
+    float ep = strategy.position_avg_price
+    inLine := line.new(bar_index, ep, bar_index + 1, ep, color = C_BUY, width = 1)
+    if stopPct > 0
+        float sp = ep * (1 - stopPct / 100.0)
+        stLine := line.new(bar_index, sp, bar_index + 1, sp, color = C_OUT, width = 1, style = line.style_dashed)
+if strategy.position_size > 0 and not opened
+    line.set_x2(inLine, bar_index)
+    if stopPct > 0
+        line.set_x2(stLine, bar_index)
+if closed
+    line.set_x2(inLine, bar_index)
+    float pp = strategy.closedtrades.profit_percent(strategy.closedtrades - 1)
+    label.new(bar_index, high, "OUT " + (pp >= 0 ? "+" : "") + str.tostring(pp, "#.0") + "%", yloc = yloc.abovebar, style = label.style_none, textcolor = pp >= 0 ? C_BUY : C_OUT, size = size.small)
+if chase and showChase
+    label.new(bar_index, high, "DON'T CHASE", yloc = yloc.abovebar, style = label.style_none, textcolor = C_DIM, size = size.tiny)
+
+float ma200 = request.security(syminfo.tickerid, "D", ta.sma(close, 200)[off], lookahead = barmerge.lookahead_on)
+plot(show200 ? ma200 : na, "200-day average", color = color.new(C_DIM, 30), linewidth = 1)
+
+// ───────── Score: this rule against simply holding, inside the test period
+var float c0 = na
+var float eqPeak = na
+var float hdPeak = na
+var float eqDD = 0.0
+var float hdDD = 0.0
+var int   winBars = 0
+var int   inBars = 0
+if inWin and okTF
+    if na(c0)
+        c0 := close
+        hdPeak := close
+        eqPeak := strategy.equity
+    eqPeak := math.max(eqPeak, strategy.equity)
+    hdPeak := math.max(hdPeak, close)
+    eqDD := math.min(eqDD, strategy.equity / eqPeak - 1)
+    hdDD := math.min(hdDD, close / hdPeak - 1)
+    winBars += 1
+    if strategy.position_size > 0
+        inBars += 1
+
+// ───────── The box (top right)
+var table box = table.new(position.top_right, 3, 8, bgcolor = color.new(chart.bg_color, 0), frame_color = color.new(C_DIM, 60), frame_width = 1, border_color = color.new(C_DIM, 85), border_width = 1)
+f_pct(float v) => (v >= 0 ? "+" : "") + str.tostring(v * 100, "#") + "%"
+if showBox and barstate.islast
+    bool holding = strategy.position_size > 0
+    string big = not okTF ? "USE 1D" : holding ? "IN TRADE" : buyEvt ? "BUY" : "WAIT"
+    color bigC = not okTF ? C_DIM : holding ? C_BUY : buyEvt ? C_BUY : C_DIM
+    int dayN = na(anchor) ? 0 : math.min(holdDays, dayCount - anchor + (isD ? 0 : 1))
+    string why = not okTF ? "This rule works on daily bars" : holding ? "Day " + str.tostring(math.max(dayN, 1)) + " of " + str.tostring(holdDays) + ", then sell at the open" : buyEvt ? "Sell-off day: rule buys at the next open" : "No sell-off day, nothing to do"
+    table.cell(box, 0, 0, big, text_color = color.white, bgcolor = bigC, text_size = size.large)
+    table.merge_cells(box, 0, 0, 2, 0)
+    table.cell(box, 0, 1, why, text_color = chart.fg_color, text_size = size.small)
+    table.merge_cells(box, 0, 1, 2, 1)
+    table.cell(box, 0, 2, isD ? "Sectors near low today" : "Sectors near low yesterday", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
+    table.cell(box, 1, 2, str.tostring(cnt) + " of 9", text_color = wash ? C_BUY : chart.fg_color, text_size = size.small)
+    table.cell(box, 2, 2, "needs " + str.tostring(needN), text_color = C_DIM, text_size = size.small)
+    table.cell(box, 0, 3, "", text_size = size.small)
+    table.cell(box, 1, 3, "Rule", text_color = C_DIM, text_size = size.small)
+    table.cell(box, 2, 3, "Holding", text_color = C_DIM, text_size = size.small)
+    float ruleRet = strategy.equity / strategy.initial_capital - 1
+    float holdRet = na(c0) ? 0.0 : close / c0 - 1
+    table.cell(box, 0, 4, "Return", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
+    table.cell(box, 1, 4, f_pct(ruleRet), text_color = ruleRet >= 0 ? C_BUY : C_OUT, text_size = size.small)
+    table.cell(box, 2, 4, f_pct(holdRet), text_color = holdRet >= 0 ? C_BUY : C_OUT, text_size = size.small)
+    table.cell(box, 0, 5, "Worst drop", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
+    table.cell(box, 1, 5, f_pct(eqDD), text_color = C_OUT, text_size = size.small)
+    table.cell(box, 2, 5, f_pct(hdDD), text_color = C_OUT, text_size = size.small)
+    table.cell(box, 0, 6, "Trades won", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
+    table.cell(box, 1, 6, strategy.closedtrades > 0 ? str.tostring(100.0 * strategy.wintrades / strategy.closedtrades, "#") + "% of " + str.tostring(strategy.closedtrades) : "none yet", text_color = chart.fg_color, text_size = size.small)
+    table.merge_cells(box, 1, 6, 2, 6)
+    table.cell(box, 0, 7, "Time in the market", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
+    table.cell(box, 1, 7, winBars > 0 ? str.tostring(100.0 * inBars / winBars, "#") + "%" : "-", text_color = chart.fg_color, text_size = size.small)
+    table.cell(box, 2, 7, "100%", text_color = C_DIM, text_size = size.small)
+
+// ───────── Alerts (create one alert on this strategy with "alert() function calls only")
+if buyEvt and strategy.position_size == 0
+    alert("Yech Quant BUY " + syminfo.ticker + ": sell-off day, " + str.tostring(cnt) + " of 9 sectors closed near their lows. The rule buys at the next open and holds " + str.tostring(holdDays) + " days.", alert.freq_once_per_bar_close)
+if sellEvt
+    alert("Yech Quant SELL " + syminfo.ticker + ": the " + str.tostring(holdDays) + " days are up. The rule sells at the next open.", alert.freq_once_per_bar_close)
+if chase and showChase
+    alert("Yech Quant DON'T CHASE " + syminfo.ticker + ": lagged the market for a month, then jumped today. These did worse than normal the next day.", alert.freq_once_per_bar_close)
