@@ -7740,3 +7740,23 @@
 {"family":"sk_calendar","name":"winter or fomc on XLI","params":{},"sharpe":0.613,"t":2.6,"n":4534}
 {"family":"sk_calendar","name":"winter or fomc on XLB","params":{},"sharpe":0.66,"t":2.8,"n":4534}
 {"family":"sk_calendar","name":"winter or fomc on VNQ","params":{},"sharpe":0.44,"t":1.54,"n":3085}
+{"family":"sk_calendar","name":"c3 SPY/IEF switch","params":{},"sharpe":0.652,"t":2.47,"n":3631}
+{"family":"sk_calendar","name":"winter VFINX 19800101-20161231","params":{},"sharpe":0.457,"t":2.78,"n":9331}
+{"family":"sk_calendar","name":"winter VFINX 19800101-19981231","params":{},"sharpe":0.572,"t":2.5,"n":4802}
+{"family":"sk_calendar","name":"winter VFINX 19990101-20161231","params":{},"sharpe":0.37,"t":1.57,"n":4529}
+{"family":"sk_calendar","name":"winter VFINX 20030101-20161231","params":{},"sharpe":0.485,"t":1.81,"n":3525}
+{"family":"sk_calendar","name":"even weeks","params":{},"sharpe":0.626,"t":3,"n":5792}
+{"family":"sk_calendar","name":"even weeks costx2","params":{},"sharpe":0.523,"t":2.51,"n":5792}
+{"family":"sk_calendar","name":"even weeks costx3","params":{},"sharpe":0.42,"t":2.01,"n":5792}
+{"family":"sk_calendar","name":"even weeks delay -1","params":{},"sharpe":0.722,"t":3.46,"n":5792}
+{"family":"sk_calendar","name":"even weeks delay 1","params":{},"sharpe":0.522,"t":2.5,"n":5792}
+{"family":"sk_calendar","name":"even weeks delay 2","params":{},"sharpe":0.191,"t":0.92,"n":5792}
+{"family":"sk_calendar","name":"even weeks minus fomc window","params":{},"sharpe":0.378,"t":1.81,"n":5792}
+{"family":"sk_calendar_null","name":"even weeks on random calendars, 400 draws","params":{"median":0.204,"p95":0.422},"sharpe":0.204}
+{"family":"sk_calendar","name":"fomc close fills SPY","params":{},"sharpe":0.599,"t":2.87,"n":5792}
+{"family":"sk_calendar","name":"fomc close fills ^GSPC","params":{},"sharpe":0.595,"t":2.85,"n":5792}
+{"family":"sk_calendar","name":"fomc close fills VFINX","params":{},"sharpe":0.616,"t":2.95,"n":5792}
+{"family":"book1","name":"V1","params":{"n":4529,"years":18,"cagr":12.07,"vol":17.84,"sharpe":0.628,"maxdd":-29,"t":2.66,"total":675}}
+{"family":"book1","name":"V2","params":{"n":4529,"years":18,"cagr":12.85,"vol":17.76,"sharpe":0.669,"maxdd":-25.5,"t":2.84,"total":778}}
+{"family":"book1","name":"V3","params":{"n":4529,"years":18,"cagr":11.51,"vol":18.89,"sharpe":0.577,"maxdd":-29.1,"t":2.45,"total":609}}
+{"family":"book1","name":"V4","params":{"n":4529,"years":18,"cagr":11.6,"vol":17.75,"sharpe":0.607,"maxdd":-34,"t":2.57,"total":619}}

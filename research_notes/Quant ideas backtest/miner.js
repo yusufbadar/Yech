@@ -2,7 +2,7 @@
 const Q=require('./yq.js');const C=Q.cal(),T=C.length;const panel=process.argv[2]||'etf',SH=+(process.argv[3]||0);
 const A=s=>Q.aligned(s);
 const P={etf:'SPY QQQ IWM DIA MDY EFA EEM EWJ VGK FXI EWZ XLF XLK XLE XLV XLI XLP XLY XLU XLB SMH IBB XBI KRE XHB GDX'.split(' '),stock:Q.U.stock,other:'TLT IEF LQD HYG TIP GLD SLV DBC USO VNQ'.split(' ')}[panel];
-const t0=C.findIndex(d=>d>=19940103),tA=C.findIndex(d=>d>=20070101);
+const t0=C.findIndex(d=>d>=19940103),tA=C.findIndex(d=>d>=20070101),tBx=C.findIndex(d=>d>=20170101),tB=tBx<0?T:tBx,PER=[[t0,tA],[tA,tB],[tB,T]].filter(p=>p[1]>p[0]+20);
 const nan=()=>new Float64Array(T).fill(NaN);
 const dret=x=>{const r=nan();for(let t=1;t<T;t++)r[t]=x[t]/x[t-1]-1;return r;};
 // rolling rank of a[t] within its previous 250 values -> low (<.2) / high (>.8) flags
@@ -47,12 +47,14 @@ for(const k in MB)add('mkt '+k,'b'+k,P.map(()=>MB[k]));
 if(SH){const L=T-t0;for(const arrs of CD){const seen=new Set();for(let i=0;i<N;i++){const a=arrs[i];if(seen.has(a))continue;seen.add(a);const c=a.slice();for(let t=t0;t<T;t++)a[t]=c[t0+((t-t0-SH)%L+L)%L];}}}
 // ---------- returns: excess over the market's own normal day, per stage
 const HZ=[1,3,5,10],xo=[],xc=[];for(const o of own){const a=o.a,oc=nan(),cc=nan();for(let t=1;t<T;t++){cc[t]=a.ok[t]?o.r[t]:NaN;oc[t]=a.ok[t]?a.x[t]/a.o[t]-1:NaN;}
- for(const[u,w]of[[t0,tA],[tA,T]]){let s=0,k=0,s2=0,k2=0;for(let t=u;t<w;t++){if(cc[t]===cc[t]){s+=cc[t];k++;}if(oc[t]===oc[t]){s2+=oc[t];k2++;}}const m=k?s/k:0,m2=k2?s2/k2:0;for(let t=u;t<w;t++){cc[t]-=m;oc[t]-=m2;}}xo.push(oc);xc.push(cc);}
+ for(const[u,w]of PER){let s=0,k=0,s2=0,k2=0;for(let t=u;t<w;t++){if(cc[t]===cc[t]){s+=cc[t];k++;}if(oc[t]===oc[t]){s2+=oc[t];k2++;}}const m=k?s/k:0,m2=k2?s2/k2:0;for(let t=u;t<w;t++){cc[t]-=m;oc[t]-=m2;}}xo.push(oc);xc.push(cc);}
 const sum=HZ.map(()=>new Float64Array(T)),cnt=HZ.map(()=>new Uint16Array(T));
 function test(c1,c2){for(const s of sum)s.fill(0,t0);for(const c of cnt)c.fill(0,t0);const A1=CD[c1],A2=c2<0?null:CD[c2];
  for(let i=0;i<N;i++){const a=A1[i],b=A2?A2[i]:null,oc=xo[i],cc=xc[i];let last=-1e9;for(let t=t0;t<T;t++){if(a[t-1]&&(!b||b[t-1]))last=t;const age=t-last;if(age>=10)continue;const r=age===0?oc[t]:cc[t];if(r!==r)continue;
    for(let h=0;h<4;h++)if(age<HZ[h]){sum[h][t]+=r;cnt[h][t]++;}}}
- const out=[];for(let h=0;h<4;h++){const st=[];for(const[u,w]of[[t0,tA],[tA,T]]){let s=0,q=0,n=0;for(let t=u;t<w;t++)if(cnt[h][t]){const m=sum[h][t]/cnt[h][t];s+=m;q+=m*m;n++;}const m=n?s/n:0,sd=n?Math.sqrt(q/n-m*m):0;st.push({n,m,t:n>20&&sd>0?m/sd*Math.sqrt(n):0});}out.push(st);}return out;}
+ const out=[];for(let h=0;h<4;h++){const st=[];for(const[u,w]of PER){let s=0,q=0,n=0;for(let t=u;t<w;t++)if(cnt[h][t]){const m=sum[h][t]/cnt[h][t];s+=m;q+=m*m;n++;}const m=n?s/n:0,sd=n?Math.sqrt(q/n-m*m):0;st.push({n,m,t:n>20&&sd>0?m/sd*Math.sqrt(n):0});}out.push(st);}return out;}
+if(process.env.FROZEN){const FR={stock:[['own r1 HIGH','own vs-market 20d LOW'],['own volburst HIGH','own vs-market 20d LOW'],['own streak LOW','mkt spy_ibs LOW'],['own range HIGH','mkt spy_ibs LOW'],['mkt washout',null]],etf:[['mkt spy_ibs LOW','mkt sect_above10 LOW'],['own vs-market 5d LOW','mkt spy_ibs LOW'],['mkt washout',null]]}[panel]||[];
+ for(const[x,y]of FR){const i=CN.indexOf(x),j=y?CN.indexOf(y):-1;if(i<0||(y&&j<0)){console.log('missing',x,y);continue;}const r=test(i,j);for(let h=0;h<4;h++)console.log(`${panel} | ${(x+(y?' + '+y:'')).padEnd(46)} hold ${String(HZ[h]).padEnd(2)} | `+r[h].map((q,n)=>`${'ABC'[n]}: t ${q.t.toFixed(1)} ${(q.m*1e4).toFixed(0)}bp/day n${q.n}`).join(' | '));}process.exit(0);}
 const res=[];const K=CN.length;let ideas=0,mx=0;const TH=[2.5,3,3.5,4],H1=[0,0,0,0],H2=[0,0,0,0],H3=[0,0,0,0],soft=[];
 for(let i=0;i<K;i++){for(let j=-1;j<K;j++){if(j>=0&&(j<=i||CF[i]===CF[j]))continue;const r=test(i,j);for(let h=0;h<4;h++){ideas++;const[a,b]=r[h];if(a.n>=100){const u=Math.abs(a.t),ok2=Math.sign(b.t)===Math.sign(a.t)&&Math.abs(b.t)>=2&&b.n>=60;if(u>mx)mx=u;for(let q=0;q<TH.length;q++)if(u>=TH[q]){H1[q]++;if(ok2){H2[q]++;if(a.t>0)H3[q]++;}}if(u>=3&&ok2)soft.push({name:CN[i]+(j>=0?' + '+CN[j]:''),k:HZ[h],a,b});}if(Math.abs(a.t)>=4&&a.n>=100)res.push({name:CN[i]+(j>=0?' + '+CN[j]:''),k:HZ[h],a,b,ok:Math.sign(b.t)===Math.sign(a.t)&&Math.abs(b.t)>=2.5&&b.n>=60});}}}
 const conf=res.filter(r=>r.ok);console.log(`panel ${panel} shift ${SH}: conditions ${K}, ideas ${ideas}, passed A ${res.length}, confirmed in B ${conf.length}`);
