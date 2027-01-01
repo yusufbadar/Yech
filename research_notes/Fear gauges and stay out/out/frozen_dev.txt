@@ -1,0 +1,32 @@
+Frozen statements, 19940101 to 20161231 (data mode: dev, last bar loaded 20161230)
+
+SPY bad-day line (frozen on data to 2016): forward 20-day return of -6.72% or worse. In this range: 288 bad days in 32 separate episodes.
+
+F1 STAY OUT, control (dev: costs money): VIX_HI
+  scored from 19940103, 23 years. Alarm ON 13.9% of days. Mean next-day return over T-bills: alarm days 17.3 bp, other days 0.9 bp. Welch t 2.21 (first half 2.56, second half 0.72), slide p 1.000.
+  Episodes warned 4 of 32 (by luck 7.1). Bad days caught 14%. Spells 67: 8 hits, 59 false alarms. False-alarm cost 6.64%/yr, hit benefit 0.12%/yr.
+  Cash rule 2.95%/yr (Sharpe 0.10, worst drop -64.8%, invested 86%) | same-exposure hold 8.38%/yr | full hold 9.09%/yr (Sharpe 0.42, worst drop -55.4%).
+  Rule minus same-exposure hold: -5.43%/yr, at double cost -5.91, one bar late -3.92. Alpha against holding -3.35%/yr, t -1.71 (TREND on the same dates: t 1.18).
+  Expected from the dev years: alarm days are NOT worse than other days (t above -2); the rule loses to same-exposure holding.
+
+F2 STAY OUT, best of a weak lot (dev: suggestive on 6 episodes, an anecdote): VIX9D_LO
+  scored from 20111018, 5.2 years. Alarm ON 16.7% of days. Mean next-day return over T-bills: alarm days -4.5 bp, other days 7.9 bp. Welch t -2.87 (first half -2.42, second half -1.73), slide p 0.010.
+  Episodes warned 2 of 6 (by luck 2.0). Bad days caught 10%. Spells 31: 1 hits, 30 false alarms. False-alarm cost -0.66%/yr, hit benefit 0.32%/yr.
+  Cash rule 15.97%/yr (Sharpe 1.19, worst drop -12.8%, invested 83%) | same-exposure hold 12.20%/yr | full hold 14.62%/yr (Sharpe 1.07, worst drop -12.9%).
+  Rule minus same-exposure hold: 3.77%/yr, at double cost 2.86, one bar late 3.97. Alpha against holding 2.00%/yr, t 1.46 (TREND on the same dates: t -0.25).
+  Expected from the dev years: unknown. It counts as confirmed only if t <= -2 AND the rule beats same-exposure holding at double cost.
+
+Benchmark (known rule, not one of mine): TREND
+  scored from 19940103, 23 years. Alarm ON 25.4% of days. Mean next-day return over T-bills: alarm days 3.5 bp, other days 3.1 bp. Welch t 0.08 (first half -0.10, second half 0.19), slide p 0.515.
+  Episodes warned 15 of 32 (by luck 9.1). Bad days caught 66%. Spells 36: 6 hits, 30 false alarms. False-alarm cost 3.45%/yr, hit benefit 0.98%/yr.
+  Cash rule 7.60%/yr (Sharpe 0.46, worst drop -24.3%, invested 75%) | same-exposure hold 7.74%/yr | full hold 9.09%/yr (Sharpe 0.42, worst drop -55.4%).
+  Rule minus same-exposure hold: -0.14%/yr, at double cost -0.37, one bar late 0.77. Alpha against holding 2.30%/yr, t 1.18 (TREND on the same dates: t 1.18).
+  Expected from the dev years: alpha t around 1; alarm days about as good as other days.
+
+F3 BUY, best cell of Part B (dev: NOT above luck once the picking is counted; 11 of 30 slid searches had a best cell as good): VIX closes above its 10-day average by more than 2 of its 10-day standard deviations -> buy SPY at the next open and hold 5 trading days (a new signal while holding restarts the 5 days)
+  312 event days in 105 separate episodes. Mean 5-day return after the event 0.84%, normal 0.13%, excess 0.71% (t 4.73).
+  With washout known (event on a non-washout day, 147 days): extra 0.73%, t 3.34 (first half 2.23, second half 2.50); one bar late t 3.03; slide p 0.005. Washout day itself: extra 0.43%, t 2.54.
+  Traded (in SPY 5 days after each signal, else T-bills): 10.33%/yr, Sharpe 0.82, worst drop -13.2%, invested 21% | hold 9.07%/yr, Sharpe 0.42 | alpha 5.79%/yr, t 3.35 | at double cost 9.74%/yr.
+  Same, signals on NON-washout days only (from 19990101): 7.24%/yr, Sharpe 0.67, invested 14% | alpha 4.63%/yr, t 2.61.
+  Expected from the dev years: fades. It counts as confirmed only if the "washout known" t is 2 or more AND one bar late is 2 or more.
+

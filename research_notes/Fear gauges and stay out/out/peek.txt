@@ -1,0 +1,4 @@
+series rebuilt: 882
+values compared: 2123856
+mismatches: 0
+control (a signal that peeks one day ahead): 7 mismatches of 2408 (must be above 0)

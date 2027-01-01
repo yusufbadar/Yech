@@ -1,0 +1,5 @@
+--- shared sanity check (SPY 2003-2016 should be about 8.95% a year, Sharpe 0.49)
+dev calendar 19800102 20161230 9333
+hold SPY 8.95%/yr vol 18.77 Sharpe 0.487 maxDD -55.4% t 1.82 (14y)
+SPY 200d 7.59%/yr vol 12.19 Sharpe 0.459 maxDD -24.3% t 2.2 (23y) turnover 7.1 exposure 0.75 {"beta":0.41,"alphaYr":2.29,"t":1.17,"n":5792}
+leak {"checked":2408,"mismatches":0}
