@@ -7762,3 +7762,4 @@
 {"family":"book1","name":"V4","params":{"n":4529,"years":18,"cagr":11.6,"vol":17.75,"sharpe":0.607,"maxdd":-34,"t":2.57,"total":619}}
 {"family":{"name":"washout settings sweep (dev only)","n":125}}
 {"family":{"name":"washout settings sweep (dev only)","n":125}}
+{"family":{"name":"washout settings sweep (dev only)","n":125}}

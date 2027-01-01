@@ -55,8 +55,8 @@ My own test engine, 2017-2026, cash earns T-bill interest while waiting, costs i
 | Market | Rule, per year | Holding, per year | Rule's worst drop | Holding's worst drop | Time in market |
 |---|---|---|---|---|---|
 | SPY | 11.6% | 14.2% | -14.5% | -34.0% | 19% |
-| QQQ | 15.6% | 19.6% | -11.6% | about -35% | 19% |
-| IWM | 16.8% | 8.1% | -16.4% | about -40% | 19% |
+| QQQ | 15.6% | 19.6% | -11.6% | -35.1% | 19% |
+| IWM | 16.8% | 8.1% | -16.4% | -41.9% | 19% |
 
 TradingView's Strategy Tester, same rule, 2017-2026, no interest on idle cash (checked trade by trade against my engine: 428 of 432 entries on the same day):
 

@@ -6,7 +6,7 @@ function sig(N,P){const s=new Uint8Array(T);for(let t=0;t<T;t++){let k=0;for(con
 function W(s,H){const w=new Float64Array(T);for(let t=H-1;t<T;t++){let on=0;for(let j=0;j<H;j++)if(s[t-j])on=1;w[t]=on;}return w;}
 const syms=['SPY','QQQ','IWM'],FROM=19990101,TO=20161231,HALF=20080101;
 function row(N,P,H){const s=sig(N,P);let n=0;for(let t=0;t<T;t++)if(C[t]>=FROM&&C[t]<=TO&&s[t])n++;const out=[];
- for(const sym of syms){const res=Q.run({[sym]:W(s,H)},{from:FROM,to:TO});const st=Q.stats(res);const al=Q.alpha(res,Q.hold([sym],{from:FROM,to:TO}));
+ for(const sym of syms){const res=Q.run({[sym]:W(s,H)},{from:FROM,to:TO});const st=Q.stats(res);const al=Q.alpha(res,Q.hold(sym,{from:FROM,to:TO}));
   const h1=Q.byPeriod(res,[[FROM,HALF-1],[HALF,TO]]);out.push({sh:st.sharpe,cagr:st.cagr,maxdd:st.dd??st.maxdd??st.mdd,at:al.t,s1:h1[0].sharpe,s2:h1[1].sharpe});}
  return {N,P,H,days:n,out};}
 const rows=[];for(const N of [5,6,7,8,9])for(const P of [.1,.15,.2,.25,.3])for(const H of [1,2,3,5,8])rows.push(row(N,P,H));
