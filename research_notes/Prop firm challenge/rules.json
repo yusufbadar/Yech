@@ -129,11 +129,14 @@
     }
    },
    "assumptions": [
-    "Optional $1,000 daily loss limit not modelled (it is optional at checkout).",
-    "Funded contract scaling plan not modelled (current 50K table not found)."
+    "Optional $1,000 daily loss limit not modelled (confirmed optional: it can be added at checkout).",
+    "Funded contract scaling plan not modelled.",
+    "An older own page showed larger payout caps ($5,000 / $6,000); the current payout policy ($2,000, at most 50% of the balance) is used."
    ],
    "bots": "allowed with conditions",
-   "source": "sources/digest_group1.md"
+   "source": "sources/digest_group1.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   },
   {
    "id": "apex_intraday",
@@ -185,10 +188,13 @@
    "assumptions": [
     "PRICE UNCERTAIN: the only 50K figure found is '$890.00 / $89.00 (with Coupon Code), One Pack' on the firm's selector page.",
     "Payout caps 3 to 6 not found; the $2,000 cap of payout 2 is reused (assumption).",
-    "30 calendar days of access taken as 21 trading days. Funded daily loss limit amount not found for this plan, not modelled."
+    "30 calendar days of access taken as 21 trading days. Funded daily loss limit amount not found for this plan, not modelled.",
+    "NOT VERIFIED: apextraderfunding.com answers 403 to a plain download, so every Apex figure is still a search summary."
    ],
-   "bots": "full automation prohibited on funded accounts",
-   "source": "sources/digest_group1.md"
+   "bots": "full automation prohibited on funded accounts (not verified)",
+   "source": "sources/digest_group1.md",
+   "verified": "search summaries only: the firm's site refuses automated reading",
+   "verified_short": "search summary only"
   },
   {
    "id": "mffu_rapid",
@@ -206,7 +212,7 @@
    "fees": {
     "type": "once",
     "price": 209,
-    "reset": null,
+    "reset": 209,
     "activation": 0
    },
    "fees_alt": [
@@ -214,7 +220,7 @@
      "label": "promotional price on the homepage",
      "type": "once",
      "price": 125,
-     "reset": null,
+     "reset": 209,
      "activation": 0
     }
    ],
@@ -231,11 +237,14 @@
     }
    },
    "assumptions": [
-    "Reset fee not found: a failed attempt is priced as a new purchase.",
-    "No per-request payout cap found: none modelled."
+    "Reset fee $209, the same as a new purchase (embedded plan data).",
+    "No per-request payout cap: confirmed ('capped_withdrawals: false' in the plan data; no cap in the plan article).",
+    "One marketing table showed intraday trailing for the evaluation; the plan article (end of day) is used."
    ],
    "bots": "allowed with conditions",
-   "source": "sources/digest_group1.md"
+   "source": "sources/digest_group1.md",
+   "verified": "read directly 2027-01-01 (reset fee and evaluation lock level come from the plan data embedded in the how-it-works page, not from visible wording)",
+   "verified_short": "read directly"
   },
   {
    "id": "mffu_builder",
@@ -253,15 +262,15 @@
    "fees": {
     "type": "once",
     "price": 153,
-    "reset": null,
+    "reset": 153,
     "activation": 0
    },
    "fees_alt": [
     {
-     "label": "30% off price on the plan page",
+     "label": "40% off price shown on the plan page (two uses only)",
      "type": "once",
-     "price": 107,
-     "reset": null,
+     "price": 92,
+     "reset": 153,
      "activation": 0
     }
    ],
@@ -279,16 +288,19 @@
      "min": 500,
      "consistency": 0.5,
      "cap": 2000,
-     "max_payouts": 5
+     "max_payouts": 5,
+     "floor_after": 100
     }
    },
    "assumptions": [
-    "Reset fee not found: a failed attempt is priced as a new purchase.",
-    "Evaluation consistency rule not found: none modelled.",
-    "Lock level of the funded loss limit taken as start + $100 (the buffer is defined as loss limit + $100)."
+    "Reset fee $153, the same as a new purchase (embedded plan data).",
+    "No evaluation consistency rule: confirmed.",
+    "Funded loss limit locks at start + $100 and sits there after the first payout: confirmed."
    ],
    "bots": "allowed with conditions",
-   "source": "sources/digest_group1.md"
+   "source": "sources/digest_group1.md",
+   "verified": "read directly 2027-01-01 (reset fee from embedded plan data)",
+   "verified_short": "read directly"
   },
   {
    "id": "tpt_intraday",
@@ -331,10 +343,14 @@
     }
    },
    "assumptions": [
-    "No minimum payout is stated; $250 is used because a firm blog post mentions a $50 fee on smaller withdrawals."
+    "No minimum payout is stated; $250 is used because a firm blog post mentions a $50 fee on smaller withdrawals.",
+    "NOT VERIFIED: both Take Profit Trader sites answer 403 to a plain download, so every figure is still a search summary.",
+    "Own pages disagreed on the minimum days (3 now, 5 on an older page) and on the base of the 50% best-day rule (total profit used; a landing page says profit target)."
    ],
-   "bots": "not allowed",
-   "source": "sources/digest_group2.md"
+   "bots": "not allowed (not verified)",
+   "source": "sources/digest_group2.md",
+   "verified": "search summaries only: the firm's site refuses automated reading",
+   "verified_short": "search summary only"
   },
   {
    "id": "tpt_eod",
@@ -380,10 +396,15 @@
    },
    "assumptions": [
     "Whether the $1,000 daily loss limit applies in the Test stage is unclear; it is applied in both stages here.",
-    "The daily loss limit fails the account when hit below the starting balance; treated as a pause for the binary trader, who never bets past it."
+    "The daily loss limit fails the account when hit below the starting balance; treated as a pause for the binary trader, who never bets past it.",
+    "NOT VERIFIED: both Take Profit Trader sites answer 403 to a plain download, so every figure is still a search summary.",
+    "Own pages disagreed on the minimum days (3 now, 5 on an older page) and on the base of the 50% best-day rule (total profit used; a landing page says profit target).",
+    "Minimum payout taken as $250 (a firm blog says withdrawals under $250 carry a $50 fee), as for the Intraday plan."
    ],
-   "bots": "not allowed",
-   "source": "sources/digest_group2.md"
+   "bots": "not allowed (not verified)",
+   "source": "sources/digest_group2.md",
+   "verified": "search summaries only: the firm's site refuses automated reading",
+   "verified_short": "search summary only"
   },
   {
    "id": "tradeify_flex",
@@ -394,7 +415,7 @@
     "target": 3000,
     "max_loss": 2000,
     "dd": "eod",
-    "lock": 100,
+    "lock": null,
     "consistency": 0.4,
     "min_days": 3
    },
@@ -404,7 +425,15 @@
     "reset": 119,
     "activation": 0
    },
-   "fees_alt": [],
+   "fees_alt": [
+    {
+     "label": "with the 30% code shown on the homepage until 31 December",
+     "type": "once",
+     "price": 122,
+     "reset": 119,
+     "activation": 0
+    }
+   ],
    "funded": {
     "max_loss": 2000,
     "dd": "eod",
@@ -419,11 +448,16 @@
     }
    },
    "assumptions": [
+    "Evaluation loss limit: the homepage says it 'follows you up' in the test and stops at $50,100 only once funded, so no stop is modelled in the evaluation (a search summary of the help article had it stop in the evaluation too).",
     "Minimum payout not found: none modelled.",
-    "Price conflicts across the firm's own pages ($174 used, from the pricing reference)."
+    "List price $174 confirmed on the homepage; another live own page still shows an older $165 list price.",
+    "An older firm blog described 100% of the first $15,000; the current 90% is used.",
+    "Funded accounts start at 2 minis and grow to 4: not modelled."
    ],
-   "bots": "allowed with conditions",
-   "source": "sources/digest_group2.md"
+   "bots": "allowed with conditions (own bot, used only at this firm)",
+   "source": "sources/digest_group2.md",
+   "verified": "read directly 2027-01-01 on tradeify.co (help.tradeify.co refuses automated reading; facts found only there stay search summaries)",
+   "verified_short": "read directly"
   },
   {
    "id": "tradeify_daily",
@@ -434,7 +468,7 @@
     "target": 3000,
     "max_loss": 2000,
     "dd": "eod",
-    "lock": 100,
+    "lock": null,
     "consistency": 0.4,
     "min_days": 3
    },
@@ -444,7 +478,15 @@
     "reset": 119,
     "activation": 0
    },
-   "fees_alt": [],
+   "fees_alt": [
+    {
+     "label": "with the 30% code shown on the homepage until 31 December",
+     "type": "once",
+     "price": 122,
+     "reset": 119,
+     "activation": 0
+    }
+   ],
    "funded": {
     "max_loss": 2000,
     "dd": "eod",
@@ -462,10 +504,15 @@
     }
    },
    "assumptions": [
-    "The 'up to 2x the profit since the last payout' limit is not modelled."
+    "Evaluation loss limit: no stop modelled in the evaluation (see the Flex set).",
+    "The 'up to 2x the profit since the last payout' limit is not modelled.",
+    "List price $174 confirmed on the homepage; another live own page still shows an older $165 list price.",
+    "'Net positive for the cycle' before a payout comes from a search summary of a help article that could not be read."
    ],
-   "bots": "allowed with conditions",
-   "source": "sources/digest_group2.md"
+   "bots": "allowed with conditions (own bot, used only at this firm)",
+   "source": "sources/digest_group2.md",
+   "verified": "read directly 2027-01-01 on tradeify.co (help.tradeify.co refuses automated reading; facts found only there stay search summaries)",
+   "verified_short": "read directly"
   },
   {
    "id": "tradeify_gauntlet",
@@ -476,17 +523,25 @@
     "target": 3000,
     "max_loss": 2000,
     "dd": "eod",
-    "lock": 100,
+    "lock": null,
     "dll": 1250,
     "min_days": 1
    },
    "fees": {
     "type": "once",
-    "price": 95,
+    "price": 136,
     "reset": null,
     "activation": 0
    },
-   "fees_alt": [],
+   "fees_alt": [
+    {
+     "label": "with the 30% code shown until 31 December",
+     "type": "once",
+     "price": 95,
+     "reset": null,
+     "activation": 0
+    }
+   ],
    "funded": {
     "max_loss": 2000,
     "dd": "eod",
@@ -504,15 +559,22 @@
     }
    },
    "assumptions": [
-    "Whether the $53,000 balance must remain after a payout is not found: not required here."
+    "List price is $136; the $95 first recorded is the price after a 30% code.",
+    "Evaluation loss limit: no stop modelled in the evaluation (stated only for the funded stage).",
+    "Whether the $53,000 balance must remain after a payout is not found: not required here.",
+    "The funded daily loss limit rises from $1,250 to $2,000 once profit reaches $3,000: the rise is not modelled.",
+    "One request every 3 days is applied to the first payout as well (no minimum days is stated for the first).",
+    "'One payout request every 3 days' comes from a search summary of a help article that could not be read; the plan page itself states no minimum days."
    ],
-   "bots": "allowed with conditions",
-   "source": "sources/digest_group2.md"
+   "bots": "allowed with conditions (own bot, used only at this firm)",
+   "source": "sources/digest_group2.md",
+   "verified": "read directly 2027-01-01 on tradeify.co",
+   "verified_short": "read directly"
   },
   {
    "id": "bulenox",
    "firm": "Bulenox",
-   "label": "Bulenox Qualification 50K, trailing (funded rules third-party)",
+   "label": "Bulenox Qualification 50K, trailing",
    "typical": false,
    "eval": {
     "target": 3000,
@@ -549,11 +611,15 @@
     }
    },
    "assumptions": [
-    "WEAK SOURCES: activation fee and every funded-stage number (10 days, $1,000 minimum, 40% best day, $2,600 reserve, $1,500 caps) come from third-party pages only.",
-    "Funded loss limit taken as $2,500 intraday trailing locking at start + $100 (not confirmed on the firm's English pages)."
+    "Funded (Master) rules now confirmed on the firm's own help pages: $2,500 real-time trailing limit locking at $50,100 once the account reaches $52,600, 10 trading days per payout, $1,000 minimum, $2,600 reserve, 40% best-day rule, $1,500 cap on each of the first three payouts, $148 activation.",
+    "From the fourth payout the cap is 'less than 50% of total profit': not modelled (no cap from the fourth).",
+    "30 days of access taken as 21 trading days.",
+    "Whether the Master account is simulated is not stated on any page read."
    ],
    "bots": "own-built allowed per FAQ; Terms require approval for third-party algorithms",
-   "source": "sources/digest_group2.md"
+   "source": "sources/digest_group2.md",
+   "verified": "read directly 2027-01-01 (collapsed help-centre sections were read from the content feed the help page itself loads)",
+   "verified_short": "read directly"
   },
   {
    "id": "e2t_gauntlet",
@@ -577,15 +643,7 @@
     "reset": 165,
     "activation": 139
    },
-   "fees_alt": [
-    {
-     "label": "'No Activation Fee - Through Dec 31' banner",
-     "type": "once",
-     "price": 170,
-     "reset": 165,
-     "activation": 0
-    }
-   ],
+   "fees_alt": [],
    "funded": {
     "max_loss": 2000,
     "dd": "eod",
@@ -601,12 +659,15 @@
     }
    },
    "assumptions": [
-    "Withdrawals under $2,250 pay 50%, from $2,250 they pay 80%: the simulated trader waits for $2,250.",
-    "The simulated account ends when $5,000 has been withdrawn (the firm then moves it to a live account).",
-    "60 calendar days of access taken as 42 trading days. The $139 activation is charged in every funded account here; the firm deducts it from the first withdrawal."
+    "Withdrawals under $2,250 pay 50%, from $2,250 they pay 80% (confirmed): the simulated trader waits for $2,250.",
+    "The simulated account ends when $5,000 has been withdrawn (confirmed; the firm then moves it to a live account).",
+    "60 calendar days of access taken as 42 trading days. The $139 activation is charged in every funded account here; the firm deducts it from the first withdrawal. The 'no activation fee' banner does not cover the 50K size.",
+    "A funded daily-loss-limit breach is treated as closing the account ('must not be breached')."
    ],
-   "bots": "not found",
-   "source": "sources/digest_group3.md"
+   "bots": "not stated (trade copiers banned)",
+   "source": "sources/digest_group3.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   },
   {
    "id": "etf_1step",
@@ -617,7 +678,7 @@
     "target": 3000,
     "max_loss": 2000,
     "dd": "intraday",
-    "lock": 100,
+    "lock": null,
     "min_days": 5
    },
    "fees": {
@@ -626,7 +687,15 @@
     "reset": 47,
     "activation": 177
    },
-   "fees_alt": [],
+   "fees_alt": [
+    {
+     "label": "with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size)",
+     "type": "monthly",
+     "price": 20.7,
+     "reset": 47,
+     "activation": 177
+    }
+   ],
    "funded": {
     "max_loss": 2000,
     "dd": "intraday",
@@ -642,19 +711,29 @@
      "keep": 2100,
      "min": 250,
      "cap": [
+      1000,
       1250,
-      2000
+      1500,
+      1750
      ],
-     "total_cap": 25000
+     "total_cap": 25000,
+     "deadline_days": 20,
+     "deadline_balance": 2100
     }
    },
    "assumptions": [
-    "Payout cap is '$1,250 in the first cycle, rising toward $2,000': the steps are not found, $2,000 is used from the second cycle.",
-    "Split is 'up to 100%': 100% is used. 90% promo codes appear on the firm's pages but no discounted dollar price is stated.",
-    "Rule that an active day must also be at least 30% of the best day is not modelled."
+    "No stop on the trailing limit during the evaluation: confirmed ('no buffer or safety net during the evaluation').",
+    "Payout caps for accounts bought now: $1,000, $1,250, $1,500, then $1,750 (the $1,250 to $2,000 steps first recorded belong to other plans).",
+    "The funded account must reach the $2,100 safety net within 25 days plus 3 days of grace when the one-time fee was paid, or it can no longer earn payouts: modelled as 20 trading days.",
+    "The firm says it may move a trader to a small live account after the first payout ('at any time'): not modelled, the trader is assumed to stay in the simulated account up to the $25,000 limit.",
+    "Split is 100% in the simulated account: confirmed.",
+    "Rules not modelled: an active day must also be at least 30% of the best day; removal after giving back 35% of peak profit once up 20%.",
+    "A failed evaluation also resets free at the monthly renewal: not modelled (the $47 reset is charged)."
    ],
    "bots": "prohibited unless authorised in writing",
-   "source": "sources/digest_group3.md"
+   "source": "sources/digest_group3.md",
+   "verified": "read directly 2027-01-01 on elitetraderfunding.app (the firm's pages have moved there)",
+   "verified_short": "read directly"
   },
   {
    "id": "tradeday_qp",
@@ -692,7 +771,7 @@
      "min_days": 1,
      "min": 250,
      "keep": 0,
-     "split_marginal": [
+     "split_by_profit": [
       [
        4000,
        0.5
@@ -702,15 +781,24 @@
        0.8
       ]
      ],
-     "total_cap": 10000
+     "gross_cap": 10000
     }
    },
    "assumptions": [
-    "Split: the first $4,000 withdrawn pays 50%, the rest 80% (the firm's rule is worded on gross profit; this is the closest simple form).",
-    "The simulated account ends at $10,000 withdrawn (the firm reviews it for a live account)."
+    "Split follows the profit in the account at the time of the request: the part of a withdrawal taken from profit above $4,000 pays 80%, the part below pays 50% (confirmed). A fourth withdrawal policy that keeps $4,000 in the account is tried for this plan.",
+    "The simulated account ends when profit in the account plus payouts reaches $10,000 (the firm reviews it for a live account and removes profit above that level). What is still in the account at that point is assumed to be paid at the same split; the firm's pages do not say.",
+    "Regular price $124; the site was showing $49 (60% off)."
    ],
-   "bots": "third-party bots prohibited; self-built not found",
-   "source": "sources/digest_group3.md"
+   "bots": "own system allowed on supported platforms; third-party bots prohibited",
+   "source": "sources/digest_group3.md",
+   "verified": "read directly 2027-01-01",
+   "keeps": [
+    0.0,
+    0.5,
+    1.0,
+    2.0
+   ],
+   "verified_short": "read directly"
   },
   {
    "id": "tradeday_fastpass",
@@ -757,11 +845,14 @@
     }
    },
    "assumptions": [
-    "Evaluation contract scaling (starts at 2 minis) not modelled.",
-    "'50% of the account balance' read as 50% of the profit balance."
+    "'50% of the account balance' means 50% of the profit above the starting balance: confirmed by the firm's example.",
+    "Funded contract scaling (starts at 2 minis) not modelled.",
+    "The homepage still says 'no minimum trading day requirement'; the rules article (3 days) is used."
    ],
-   "bots": "third-party bots prohibited; self-built not found",
-   "source": "sources/digest_group3.md"
+   "bots": "own system allowed on supported platforms; third-party bots prohibited",
+   "source": "sources/digest_group3.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   },
   {
    "id": "alpha_zero",
@@ -799,11 +890,15 @@
     }
    },
    "assumptions": [
-    "Price conflict on own pages ($169 used; $139 on an October snapshot).",
-    "What a payout does to the loss limit is not found: nothing modelled."
+    "Price $169 confirmed ($139 survives only in hidden data of the product page).",
+    "A payout does not move the loss limit: confirmed.",
+    "Funded contract scaling (1 mini below $1,500 profit, 2 to $2,000, 3 above) not modelled.",
+    "Up to 4 payout requests a month not modelled (5 winning days per request already limit it)."
    ],
    "bots": "not allowed",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   },
   {
    "id": "alpha_standard",
@@ -841,10 +936,13 @@
     }
    },
    "assumptions": [
-    "What a payout does to the loss limit is not found: nothing modelled."
+    "A payout does not move the loss limit: confirmed.",
+    "Funded contract scaling not modelled."
    ],
    "bots": "not allowed",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   },
   {
    "id": "lucid_pro",
@@ -892,11 +990,15 @@
     }
    },
    "assumptions": [
-    "Funded loss limit ($2,000, lock at start + $100) is inferred from the payout buffer, not stated.",
-    "Optional $1,200 daily loss limit not modelled."
+    "Funded loss limit ($2,000 end of day, locked at $50,100 above $52,100): confirmed.",
+    "Optional daily loss limit ($1,200 while below $52,100, then 60% of the best end-of-day profit) not modelled.",
+    "The price differs with the daily-limit option; $181.43 may belong to one of the options.",
+    "Reset $127 from the homepage summary; a category page showed $90."
    ],
    "bots": "allowed with conditions",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01 for the rules (help centre); price and reset fee are search summaries (lucidtrading.com refuses automated reading)",
+   "verified_short": "read directly (rules); price from a search summary"
   },
   {
    "id": "lucid_flex",
@@ -929,15 +1031,20 @@
      "frac": 0.5,
      "cap": 2000,
      "max_payouts": 5,
-     "floor_after": 100
+     "floor_after": 100,
+     "min": 500
     }
    },
    "assumptions": [
-    "Price ($130) and reset ($80.75) come from a category listing only.",
-    "Minimum payout not found: none modelled."
+    "Price ($130) and reset ($80.75) come from a category listing summary only; four configurations exist and $130 may be the cheapest.",
+    "Minimum payout $500: confirmed.",
+    "Optional daily loss limit not modelled.",
+    "Funded contract scaling (2 minis below $1,000 profit, rising to 4) not modelled."
    ],
    "bots": "allowed with conditions",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01 for the rules (help centre); price and reset fee are search summaries",
+   "verified_short": "read directly (rules); price from a search summary"
   },
   {
    "id": "fn_flex",
@@ -960,7 +1067,7 @@
    },
    "fees_alt": [
     {
-     "label": "first-purchase price in the firm's table",
+     "label": "first-purchase price in the firm's table (first two purchases)",
      "type": "once",
      "price": 74.99,
      "reset": 82.99,
@@ -983,9 +1090,13 @@
      "floor_after": 100
     }
    },
-   "assumptions": [],
+   "assumptions": [
+    "Minimum days not stated; the 40% best-day rule forces at least 3."
+   ],
    "bots": "allowed on the Futures help pages; general Terms forbid unauthorised automation",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01 (help centre)",
+   "verified_short": "read directly"
   },
   {
    "id": "fn_rapidpro",
@@ -1037,7 +1148,9 @@
    },
    "assumptions": [],
    "bots": "allowed on the Futures help pages; general Terms forbid unauthorised automation",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01 (help centre)",
+   "verified_short": "read directly"
   },
   {
    "id": "topone_access",
@@ -1056,13 +1169,13 @@
     "type": "once",
     "price": 39,
     "reset": 35,
-    "activation": 189
+    "activation": 123
    },
    "fees_alt": [],
    "funded": {
     "max_loss": 2000,
     "dd": "intraday",
-    "lock": 100,
+    "lock": null,
     "dll": 1000,
     "payout": {
      "split": 0.9,
@@ -1073,41 +1186,52 @@
      "keep": 2000,
      "min": 500,
      "cap": 1500,
-     "max_payouts": 3
+     "max_payouts": 3,
+     "floor_after": 100
     }
    },
    "assumptions": [
-    "PRICE UNCERTAIN: it is not clear that $39 is the 50K price. Activation $189 is from the homepage only.",
-    "Funded loss limit amount and lock level are not stated: $2,000 intraday trailing locking at start + $100 assumed."
+    "$39 is the 50K price (same for every size): confirmed. Activation fee is $123 ($189 belongs to the end-of-day version).",
+    "Funded loss limit: $2,000 intraday trailing with no stop until the first payout request, then fixed at start + $100: confirmed and modelled.",
+    "Each payout needs $2,500 of profit (the $2,000 buffer plus $500): confirmed and modelled.",
+    "30 days taken as 21 trading days.",
+    "'At least 50% of each later request must be profit made since the last payout' is not modelled."
    ],
    "bots": "not allowed",
-   "source": "sources/digest_group4.md"
+   "source": "sources/digest_group4.md",
+   "verified": "read directly 2027-01-01",
+   "verified_short": "read directly"
   }
  ],
  "claims": [
   {
    "set": "topstep",
-   "pass_claim": "16.8% of Combines started in 2025 (topstep.com/risk-disclosure)",
+   "pass_claim": "16.8% of Combines started in 2025 (topstep.com/risk-disclosure, read directly)",
    "paid_claim": "33.3% of funded individuals, 2025 (same page)"
   },
   {
    "set": "tradeify_flex",
-   "pass_claim": "17.2% of evaluations started, Aug 2025 to Jul 2026 (firm disclaimer as quoted by third parties)",
-   "paid_claim": "28.5% of funded traders (same)"
+   "pass_claim": "17.2% of evaluation accounts, Aug 2025 to Jul 2026 (tradeify.co/select-plan footer, read directly)",
+   "paid_claim": "28.5% of funded participants (same)"
+  },
+  {
+   "set": "mffu_rapid",
+   "pass_claim": "19.97% completed the evaluation, period not stated (myfundedfutures.com home page, read directly)",
+   "paid_claim": "39.2% of funded (same)"
   },
   {
    "set": "tpt_intraday",
-   "pass_claim": "16.86% in 2024 (attributed to the firm by third-party pages)",
+   "pass_claim": "16.86% in 2024 (attributed to the firm by third-party pages; not verified)",
    "paid_claim": "none found"
   },
   {
    "set": "e2t_gauntlet",
-   "pass_claim": "8.89% in 2025 (earn2trade.com blog; exact page unconfirmed)",
-   "paid_claim": "none found"
+   "pass_claim": "8.89% of candidates in 2025, subscriptions passed against new subscriptions (earn2trade.com/gauntlet-mini, read directly)",
+   "paid_claim": "18.20% of simulated funded accounts had at least one withdrawal in 2025 (earn2trade.com/trader-career-path, read directly)"
   },
   {
    "set": "tradeday_qp",
-   "pass_claim": "36% of evaluations, Jan to Sep 2026 (tradeday.com/rules-and-fees)",
+   "pass_claim": "36% of evaluations, January to September 2026 (tradeday.com/rules-and-fees, read directly)",
    "paid_claim": "none found"
   }
  ]

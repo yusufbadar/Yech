@@ -85,13 +85,18 @@ def min_days_funded(s):
 # helpers that fetch cells
 # ---------------------------------------------------------------------------------------------------------
 
+def keeps_of(sid):
+    """withdrawal cushions tried for this rule set (multiples of the loss limit); a set may add its own"""
+    return SETS[sid].get("keeps", KEEPS)
+
+
 def grid_specs(ids, edges, risks, n, model=B, tpd=2):
     sp = []
     for sid in ids:
         for e in edges:
             for r in risks:
                 sp.append(ev_spec(sid, model(e), r, n, tpd))
-                for k in KEEPS:
+                for k in keeps_of(sid):
                     sp.append(fu_spec(sid, model(e), r, n, k, tpd))
     return sp
 
@@ -107,7 +112,7 @@ def fu(sid, model, r, keep, n=N_MAIN, tpd=2, horizon=HORIZON):
 def best_funded(sid, model, r, fees, n=N_MAIN, tpd=2):
     """funded summary under the withdrawal policy (cushion kept) that pays the trader most"""
     best = None
-    for k in KEEPS:
+    for k in keeps_of(sid):
         f = fu(sid, model, r, k, n, tpd)
         net = f["pay_mean"] - f["funded_fees"]
         if best is None or net > best[0]:
@@ -315,7 +320,7 @@ def main():
         for e in (0.0, 0.10):
             for r in (0.10, 0.20):
                 sp.append(ev_spec(sid, B(e, True), r, N_MAIN))
-                sp += [fu_spec(sid, B(e, True), r, N_MAIN, k) for k in KEEPS]
+                sp += [fu_spec(sid, B(e, True), r, N_MAIN, k) for k in keeps_of(sid)]
     R.run(sp)
     rows = []
     for sid in IDS:
@@ -355,7 +360,7 @@ def main():
         for v, s, _ in variants:
             for c in sizes:
                 sp.append(ev_spec(sid, NQ(v, c, s), 0.0, N_MAIN))
-                sp += [fu_spec(sid, NQ(v, c, s), 0.0, N_MAIN, k) for k in KEEPS]
+                sp += [fu_spec(sid, NQ(v, c, s), 0.0, N_MAIN, k) for k in keeps_of(sid)]
     R.run(sp)
     for v, s, vname in variants:
         rows = []
@@ -451,12 +456,12 @@ def main():
         nq = cell(x, NQ("B", 1, 1.0), 0.0)
         rows.append([label(x).replace(" 50K", ""), usd(f["price"] + f.get("activation", 0)), pct(c0[0]["P"], 0), pct(cc[0]["P"], 0),
                      usd(c0[2]["ev_attempt"]), usd(cc[2]["ev_attempt"]), usd(c1[2]["ev_attempt"]), BE[x],
-                     pct(nq[0]["P"], 0) + " / " + usd(nq[2]["ev_attempt"]), SETS[x].get("bots", "not found")])
+                     pct(nq[0]["P"], 0) + " / " + usd(nq[2]["ev_attempt"]), SETS[x].get("bots", "not found"), SETS[x].get("verified_short", "")])
     write("T0_scoreboard", table(["Plan (50K size)", "One attempt at list price (fee + activation)", "Chance of passing, no edge",
                                   "Chance of passing, no edge after costs", "Expected value per attempt, no edge",
                                   "Expected value per attempt, no edge after costs", "Expected value per attempt with a real edge of +0.10",
                                   "Average trade needed to break even", "Repository's Nasdaq rule at 1 MNQ: chance of passing / expected value per attempt",
-                                  "Automated trading"], rows))
+                                  "Automated trading", "How the firm's rules were checked"], rows))
 
     # ---- T14: how many trades it takes to tell an edge from luck (arithmetic, not simulation) ----
     rows = []

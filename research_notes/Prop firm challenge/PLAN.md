@@ -147,3 +147,27 @@ Items 6 to 9 were made after looking at that first run, and are marked so.
 8. Added tables: T12 (how many plans have a positive expected value), T13 (simulator next to the pass rates firms
    publish), T14 (trades needed to tell an edge from luck; arithmetic), and extra columns in the rankings.
 9. Not done: the 504-day funded horizon check. Payout figures are for 252 trading days (12 months) only.
+
+2027-01-01, before the final run (second pass on the firm facts)
+
+10. CHANGE OF METHOD for the firm facts. During the session direct downloads started to work for most firm sites. So
+    every line gathered from search summaries was checked against the page itself by plain download (no browser
+    automation, no login, no form). Results are in `sources/verify_group*.md`; regulator and news pages in
+    `sources/verify_regulatory.md`. Pages that answered "403 forbidden" were NOT worked around in any way (no changed
+    request headers, no cached or archived copies, no mirrors): Apex Trader Funding, Take Profit Trader, Tradeify's
+    help centre, Lucid's and FundedNext's marketing sites. Facts from those stay search summaries and are labelled so.
+    One exception to "visible page text" is declared: Bulenox's help page loads its collapsed sections from a public
+    content address on the same site, and that address was read.
+11. Rule sets changed because the pages said something different from the summaries (all before the final run):
+    Tradeify Growth Gauntlet list price $95 -> $136 ($95 is the price with a code); Tradeify evaluations no longer
+    stop the trailing limit at $50,100 (the page states that stop only for the funded stage); Top One activation
+    $189 -> $123, funded limit trails without a stop until the first payout; My Funded Futures reset fees set to the
+    plan prices ($209, $153) and Builder's limit moves to start + $100 after a payout; Elite Trader Funding 1 Step has
+    no stop in the evaluation, payout caps $1,000/$1,250/$1,500/$1,750, and a deadline to reach the $2,100 safety net;
+    TradeDay Quick Pay pays 50% on profit up to $4,000 in the account (not on the first $4,000 withdrawn); LucidFlex
+    minimum payout $500; Bulenox funded rules now from its own pages.
+12. Two engine additions for those rules: a payout split that depends on the profit in the account (`split_by_profit`)
+    and a funded deadline (`deadline_days`, `deadline_balance`). TradeDay Quick Pay also gets a fourth withdrawal
+    policy (keep two loss limits, $4,000, in the account), because its split rewards that. `validate.py` was rerun
+    after the additions and given a fifth group of checks (V5) for the two additions: 19 of 19 pass.
+13. Each rule set now carries a `verified` note and the scoreboard a column saying how that firm's rules were checked.

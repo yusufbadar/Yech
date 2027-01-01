@@ -62,6 +62,28 @@ def _cap_at(seq_or_val, k):
     return arr[np.minimum(k, len(arr) - 1)]
 
 
+def _paid_share(po, a, eq, cum):
+    """trader's share of a withdrawal `a` taken from an account with profit `eq` after `cum` withdrawn so far"""
+    sp_ = po.get("split_by_profit", None)  # [[upper bound of profit in the account, share], ...]
+    sm = po.get("split_marginal", None)    # [[upper bound of cumulative gross, share], ...]
+    share, lo_b = np.zeros(len(a)), 0.0
+    if sp_:
+        # the withdrawal comes off the top of the account's profit: each slice is paid at the rate of the profit
+        # band it is taken from
+        for hi_b, rate in sp_:
+            hi_b = np.inf if hi_b is None else hi_b
+            share += rate * np.clip(np.minimum(eq, hi_b) - np.maximum(eq - a, lo_b), 0.0, None)
+            lo_b = hi_b
+        return share
+    if sm:
+        for hi_b, rate in sm:
+            hi_b = np.inf if hi_b is None else hi_b
+            share += rate * np.clip(np.minimum(cum + a, hi_b) - np.maximum(cum, lo_b), 0.0, None)
+            lo_b = hi_b
+        return share
+    return a * po.get("split", 1.0)
+
+
 def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_cushion=1.0, cap_to_target=True):
     """
     Returns a dict of per-path arrays.
@@ -102,6 +124,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
         cyc_start = np.zeros(n)
         npay_s = np.zeros(n, dtype=np.int32)
         cum = np.zeros(n)           # gross amount withdrawn so far
+        reached = np.zeros(n, dtype=bool)
         lockv = np.full(n, np.inf if lock is None else float(lock))
         stop_win = binary and bool(np.max(po.get("win_days", 0))) and po.get("win_day_min", 0) > 0
     # results
@@ -224,6 +247,11 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             res["passed"][orig[done]] = True
             res["days"][orig[fin]] = day
         else:
+            dl = po.get("deadline_days", None)  # the balance must reach deadline_balance by this day or the account ends
+            if dl is not None:
+                reached |= eq >= po.get("deadline_balance", 0.0) - EPS
+                if day >= dl:
+                    dead |= ~reached
             cyc_days += 1
             cyc_win += day_pnl >= po.get("win_day_min", 0.01)
             cyc_best = np.maximum(cyc_best, day_pnl)
@@ -250,16 +278,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 a = np.where(ok, amt, 0.0)
                 o = orig[ok]
                 res["gross"][o] += a[ok]
-                sm = po.get("split_marginal", None)   # [[upper bound of cumulative gross, share], ...]
-                if sm:
-                    share, lo_b = np.zeros(m), 0.0
-                    for hi_b, rate in sm:
-                        hi_b = np.inf if hi_b is None else hi_b
-                        share += rate * np.clip(np.minimum(cum + a, hi_b) - np.maximum(cum, lo_b), 0.0, None)
-                        lo_b = hi_b
-                    res["paid"][o] += share[ok]
-                else:
-                    res["paid"][o] += a[ok] * po.get("split", 1.0)
+                res["paid"][o] += _paid_share(po, a, eq, cum)[ok]
                 cum = cum + a
                 first = res["first_pay_day"][o] < 0
                 res["first_pay_day"][o[first]] = day
@@ -284,6 +303,20 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 conc |= ~dead & (npay_s >= mp)
             if tc is not None:
                 conc |= ~dead & (cum >= tc - EPS)
+            gc = po.get("gross_cap", None)  # the firm reviews the account once profit in it plus payouts reach this
+            if gc is not None:
+                hit = ~dead & ~conc & (eq + cum >= gc - EPS)
+                if hit.any():
+                    # profit above the cap is forfeited; what is left in the account up to the cap is paid out
+                    a = np.where(hit, np.clip(np.minimum(eq, gc - cum), 0.0, None), 0.0)
+                    res["gross"][orig[hit]] += a[hit]
+                    res["paid"][orig[hit]] += _paid_share(po, a, np.minimum(eq, gc - cum), cum)[hit]
+                    first = hit & (res["first_pay_day"][orig] < 0) & (a > 0)
+                    res["first_pay_day"][orig[first]] = day
+                    res["npay"][orig[hit & (a > 0)]] += 1
+                    cum = cum + a
+                    eq = eq - np.where(hit, eq, 0.0)
+                    conc |= hit
             res["concluded"][orig[conc]] = True
             fin = dead | conc
             res["life"][orig[fin]] = day
@@ -301,7 +334,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 reg = reg[keep]
             if mode == "funded":
                 cyc_days, cyc_win, cyc_best, cyc_start = cyc_days[keep], cyc_win[keep], cyc_best[keep], cyc_start[keep]
-                npay_s, lockv, cum = npay_s[keep], lockv[keep], cum[keep]
+                npay_s, lockv, cum, reached = npay_s[keep], lockv[keep], cum[keep], reached[keep]
     return res
 
 

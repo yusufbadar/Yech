@@ -42,6 +42,26 @@ for dd, lock, keep in [("static", None, 1.0), ("eod", 0, 1.0), ("intraday", 0, 0
     check(f"V4 funded, no edge, {dd}, keep={keep}: mean(withdrawn + final balance - start)", x.mean(), 0.0,
           3 * x.std() / math.sqrt(N), "dollars; must be 0")
 
+# V5 the two payout features added on 2027-01-01 (identities, not statistics)
+base = {"max_loss": 2000, "dd": "eod", "lock": 0}
+po = {"min_days": 5, "min": 500, "cap": 2000}
+def fund(extra, seed):
+    return run_phase(dict(base, payout=dict(po, **extra)), Binary(0.0, 1.0), 50_000, np.random.default_rng(seed),
+                     "funded", r=0.2, tpd=2, horizon=252, keep_cushion=0.0)
+f1 = fund({"split_by_profit": [[None, 0.8]]}, 7)
+check("V5 profit-band split with one band of 80%: largest gap between paid and 0.8 x withdrawn",
+      float(np.abs(f1["paid"] - 0.8 * f1["gross"]).max()), 0.0, 1e-6, "dollars; must be 0")
+f2 = fund({"split_by_profit": [[4000, 0.5], [None, 0.8]]}, 7)
+share = f2["paid"].sum() / f2["gross"].sum()
+check("V5 profit-band split 50% up to $4,000 then 80%: overall share paid lies between the two rates",
+      float(share), 0.65, 0.15, "between 0.50 and 0.80")
+f3, f4 = fund({}, 11), fund({"deadline_days": 20, "deadline_balance": -1e9}, 11)
+check("V5 funded deadline that is always met changes nothing: gap in total withdrawn",
+      float(np.abs(f3["gross"] - f4["gross"]).max()), 0.0, 1e-6, "dollars; must be 0")
+f5 = fund({"deadline_days": 5, "deadline_balance": 1e9}, 11)
+check("V5 funded deadline that cannot be met: longest account life in days", float(f5["life"].max()), 5.0, 1e-9,
+      "must be 5")
+
 out = ["| Check | Simulated | Known answer | Allowed gap | Result | Formula |", "|---|---|---|---|---|---|"] + rows
 print("\n".join(out))
 import os
