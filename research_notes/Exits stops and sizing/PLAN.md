@@ -142,3 +142,24 @@ If the data disagrees with these, the data wins and the disagreement is reported
 
 `run_all.sh` reruns everything. `run_locked.js <from> <to>` runs the frozen rules on any date range without edits.
 No price files are committed.
+
+## Appended 2027-01-01, after the first full run and before running what follows
+
+What the first run showed that makes these worth adding: no design reached IMPROVES; many stops reached HURTS or leaned that way;
+and the shuffled-day worlds (where no exit can have a real effect) showed almost the same damage as the real data. So the
+damage looks built into the mechanics of a stop rather than into the market. Three follow-ups, fixed here before they run.
+
+- A1. CLOSE-ONLY STOPS (27 more tests: 9 stops x 3 entries). The same nine hard stops (2, 5, 8, 10, 15%; 1, 2, 3, 4 ATR) with the
+  base time exit, but the stop is only checked at the close and the sale is at the next open. Purpose: separate the idea of a stop
+  from the intraday fill (long lower wicks, bad prints in the data). Same base, same pass marks. Ids `SC_<stop>_TN`.
+  Also compared directly with the intraday version of the same stop.
+- A2. AFTER THE STOP (a measurement, no pass mark). For every intraday stop-out of the nine hard stops (base time exit, random
+  entries): price at that day's close, and 1, 5 and 20 days later, against the stop fill, next to what the same market normally
+  does over the same span (like with like: close-to-close normals, one number per day). If price is reliably higher after the
+  stop than normal, the stop sells into a bounce; if lower, the stop is saving money.
+- A3. READING THE SHUFFLED WORLDS. A verdict of HURTS in a shuffled world is not luck; it is the built-in price of that exit
+  (cost per day held, uneven exposure, gaps). So each design's real t is also placed against its five shuffled t values:
+  "worse than its built-in price" only if the real t is below all five, "better" only if above all five. This reading was chosen
+  after seeing the first run and is labelled as such in the results.
+
+Total tests now about 400; the bar stays |t| 3.5.
