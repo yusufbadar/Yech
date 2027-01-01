@@ -69,7 +69,7 @@ var int anchor = na
 if buyEvt
     anchor := dayCount
     if strategy.position_size == 0
-        strategy.entry("BUY", strategy.long)
+        strategy.entry("BUY", strategy.long, comment = "BUY " + str.tostring(cnt) + "/9")
 bool timeUp = not na(anchor) and dayCount - anchor >= holdDays and (isD or newDay)
 bool sellEvt = strategy.position_size > 0 and ((timeUp and not buyEvt) or not inWin)
 if sellEvt
@@ -91,8 +91,6 @@ var line  inLine = na
 var line  stLine = na
 bool opened = strategy.position_size > 0 and strategy.position_size[1] == 0
 bool closed = strategy.position_size == 0 and strategy.position_size[1] > 0
-if buyEvt and strategy.position_size == 0
-    label.new(bar_index, low, "BUY " + str.tostring(cnt) + "/9", yloc = yloc.belowbar, style = label.style_none, textcolor = C_BUY, size = size.small)
 if opened
     float ep = strategy.position_avg_price
     inLine := line.new(bar_index, ep, bar_index + 1, ep, color = C_BUY, width = 1)
@@ -106,7 +104,8 @@ if strategy.position_size > 0 and not opened
 if closed
     line.set_x2(inLine, bar_index)
     float pp = strategy.closedtrades.profit_percent(strategy.closedtrades - 1)
-    label.new(bar_index, high, "OUT " + (pp >= 0 ? "+" : "") + str.tostring(pp, "#.0") + "%", yloc = yloc.abovebar, style = label.style_none, textcolor = pp >= 0 ? C_BUY : C_OUT, size = size.small)
+    // one short tag at the right end of the entry line: what the trade made
+    label.new(bar_index, line.get_y1(inLine), (pp >= 0 ? "+" : "") + str.tostring(pp, "#.0") + "%", style = label.style_label_left, color = color.new(chart.bg_color, 100), textcolor = pp >= 0 ? C_BUY : C_OUT, size = size.small)
 if chase and showChase
     label.new(bar_index, high, "DON'T CHASE", yloc = yloc.abovebar, style = label.style_none, textcolor = C_DIM, size = size.tiny)
 
