@@ -29,6 +29,16 @@ First, test that the price source is reachable. If it is blocked, try one other 
 you used, and re-run the `check.js` sanity figures against it. If nothing is reachable: write that in `RESULTS.md`, open the
 pull request anyway, and stop. Do not fill the gap from memory.
 
+WARNING, OLD FUND PRICES (found 2026-12-31 by the macro session; details and a one-command check in
+`Macro data timing/FUND_DATA_WARNING.md`). The price source's "adjusted" close adds dividends back but NOT the capital-gain payouts
+of the old mutual funds, so on a payout day the fund seems to fall several percent while its market does not move. `VFINX` has
+8 such days, every late December from 1980 to 1986 (1.2% to 6.6% each, about 25% together): held 1980-1986 it shows 12.74% a year
+against 12.53% for the index WITHOUT dividends. `NAESX`, `VTRIX` and `VWEHX` show the same pattern before 1989, larger
+(`VTRIX` -39.7% on 1987-12-29; screened on quiet-market days, no reference index to prove each day); `VUSTX` has one such
+day (1992-12-11) and `VFITX` one (1993-12-31). `VFINX` from 1987 on is clean. Until the owner decides otherwise `yq.js` does NOT repair this. So: holding one of these funds before 1989 is understated,
+and a rule that happens to be out of the market in late December is credited with dodging a loss that never happened. Either start
+fund tests in 1989 or later, or repair the days in your own code and say so in your results.
+
 `yq.js` gives you: `load`, `cal` (trading days), `aligned` (open/high/low/close on the calendar), `cash`, `sma`, `ema`, `ret`, `std`,
 `hi`, `lo`, `rsi`, `run(W, opts)` (weights decided at the close of day t, bought at the open of t+1, with costs and T-bill interest),
 `hold`, `stats`, `byPeriod`, `alpha`, `leak` (rebuilds your signal on shortened data; any mismatch means it peeks ahead), `logTrial`.
