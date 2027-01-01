@@ -28,6 +28,8 @@ Alpha t of each setting's top-10% rule, by holding period (days). * = in a posit
 | rf_sign_d4 | -0.94 | 0.78 | 0.43 | -0.20 |
 | rf_sign_d6 | -1.47 | 0.21 | -0.00 | -0.44 |
 
+Average alpha t over the 18 settings, by holding period: h=1: -0.13 (0 of 18 at 2 or more), h=3: 1.08 (1 of 18 at 2 or more), h=5: 0.71 (0 of 18 at 2 or more), h=10: -0.28 (0 of 18 at 2 or more)
+
 Settings with alpha t >= 2: 1 of 72. Best eligible: 2.27. Panel winner: gbt_sign_d3_n300, h=3.
 
 Benchmarks 2002-2008 (after costs):
@@ -73,6 +75,8 @@ Alpha t of each setting's top-10% rule, by holding period (days). * = in a posit
 | rf_sign_d4 | -0.88 | 1.62 | 0.77 | 0.78 |
 | rf_sign_d6 | 0.37 | 2.81 | 1.68 | 0.16 |
 
+Average alpha t over the 18 settings, by holding period: h=1: 0.11 (0 of 18 at 2 or more), h=3: 2.17 (14 of 18 at 2 or more), h=5: 1.39 (5 of 18 at 2 or more), h=10: 0.50 (0 of 18 at 2 or more)
+
 Settings with alpha t >= 2: 19 of 72. Best eligible: 2.98. Panel winner: gbt_sign_d2_n300, h=3.
 
 Benchmarks 2002-2008 (after costs):
@@ -92,6 +96,37 @@ Family winners in 2002-2008:
 | logit | logit_c10 | 3 | 2.58 | 12.79 | 1.88 | 19.1 | 0.76 | -31.0 | 76% | 69.5 | 0.017 (2.3) |
 | gbt | gbt_sign_d2_n300 | 3 | 2.98 | 13.66 | 2.18 | 20.13 | 0.846 | -31.0 | 73% | 73.6 | 0.036 (5.4) |
 | rf | rf_sign_d6 | 3 | 2.81 | 11.87 | 2.12 | 17.78 | 0.853 | -24.7 | 57% | 59.1 | 0.025 (3.6) |
+
+## Luck checks: the whole pipeline on slid / shuffled inputs
+
+
+26 stock ETFs
+
+| run | rows | best validation t | settings with t>=2 | settings with t>=3 | panel winner -> 2009-2016 alpha t | ridge winner 2009-16 t | logit winner 2009-16 t | gbt winner 2009-16 t | rf winner 2009-16 t |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| REAL | 100734 | 2.27 | 1 | 0 | gbt_sign_d3_n300 h3: 0.76 | -0.6 | -0.12 | 0.76 | -0.15 |
+| slide311 | 93220 | 1.05 | 0 | 0 | logit_c0.1 h3: -1.30 | -1.47 | -1.3 | 1.06 | -0.29 |
+| slide733 | 82807 | 2.66 | 4 | 0 | rf_reg_d4 h5: -0.19 | -1.62 | -2.33 | 0.07 | -0.19 |
+| slide1249 | 70856 | 0.56 | 0 | 0 | ridge_c10 h3: 1.30 | 1.3 | -0.07 | -0.57 | 1.22 |
+| slide1877 | 60578 | -0.18 | 0 | 0 | logit_c0.1 h3: -1.86 | -0.36 | -1.86 | -1.0 | -0.94 |
+| slide2609 | 55555 | 0.51 | 0 | 0 | ridge_c0.1 h10: -1.17 | -1.17 | -3.47 | -1.6 | -1.37 |
+| shuffle1 | 70876 | 0.67 | 0 | 0 | gbt_reg_d2_n300 h10: -1.11 | -1.08 | 0.06 | -1.11 | -1.04 |
+| shuffle2 | 70334 | 0.09 | 0 | 0 | ridge_c0.1 h10: -1.14 | -1.14 | -2.6 | -1.65 | -1.69 |
+| shuffle3 | 70573 | 0.82 | 0 | 0 | ridge_c0.1 h5: -0.80 | -0.8 | -0.79 | -1.76 | -0.33 |
+
+stocks (survivors)
+
+| run | rows | best validation t | settings with t>=2 | settings with t>=3 | panel winner -> 2009-2016 alpha t | ridge winner 2009-16 t | logit winner 2009-16 t | gbt winner 2009-16 t | rf winner 2009-16 t |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| REAL | 380918 | 2.98 | 19 | 0 | gbt_sign_d2_n300 h3: 0.58 | -0.34 | 0.23 | 0.58 | 0.01 |
+| slide311 | 375700 | 1.8 | 0 | 0 | gbt_reg_d3_n100 h1: 0.00 | -0.42 | 0.0 | 0.0 | -0.33 |
+| slide733 | 369353 | 2.32 | 1 | 0 | gbt_sign_d2_n100 h5: -0.13 | 0.51 | 0.94 | -0.13 | -0.48 |
+| slide1249 | 362482 | 1.04 | 0 | 0 | logit_c10 h3: 0.20 | -0.83 | 0.2 | -0.28 | -2.47 |
+| slide1877 | 357029 | 0.7 | 0 | 0 | gbt_sign_d2_n100 h1: -0.90 | -0.71 | -0.51 | -0.9 | -0.46 |
+| slide2609 | 354010 | 1.52 | 0 | 0 | logit_c10 h10: -1.69 | -1.71 | -1.69 | -2.16 | -3.04 |
+| shuffle1 | 362736 | 1.62 | 0 | 0 | gbt_sign_d3_n300 h10: 0.89 | 0.55 | 0.0 | 0.89 | -1.75 |
+| shuffle2 | 362541 | 0.42 | 0 | 0 | gbt_reg_d2_n100 h3: 0.13 | 0.68 | -1.11 | 0.13 | 0.01 |
+| shuffle3 | 362564 | 1.06 | 0 | 0 | rf_reg_d4 h3: -1.40 | 0.0 | 0.0 | -0.69 | -1.4 |
 
 ## Confirmation 2009-2016 (one run, started 2027-01-01 02:53:30 UTC)
 
@@ -113,10 +148,10 @@ Pass marks (PLAN.md section 8):
 
 | rule | 2002-08 alpha t | P1 alpha t >= 3 | P2 2x cost t >= 2 | P3 above all luck runs | P4 beyond washout t >= 2 and Sharpe > W2 | P5 one bar late t >= 2 | P6 Sharpe > panel | P7 peek | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ridge ridge_c10 h3 | 1.15 | no (-0.6) | no (-1.21) | no (real -0.60; luck max same family None, luck max panel winner None; best validation real 2.27 vs luck max None) | no (t -0.69; Sharpe 0.49 vs 0.60) | no (-1.09) | no (0.49 vs 0.74) | no (not run mismatches) | FAIL |
-| logit logit_c1 h3 | 1.46 | no (-0.12) | no (-0.96) | no (real -0.12; luck max same family None, luck max panel winner None; best validation real 2.27 vs luck max None) | no (t -0.19; Sharpe 0.61 vs 0.60) | no (-1.01) | no (0.61 vs 0.74) | no (not run mismatches) | FAIL |
-| PANEL WINNER gbt gbt_sign_d3_n300 h3 | 2.27 | no (0.76) | no (-0.14) | no (real 0.76; luck max same family None, luck max panel winner None; best validation real 2.27 vs luck max None) | no (t 0.66; Sharpe 0.76 vs 0.60) | no (-0.7) | yes (0.76 vs 0.74) | no (not run mismatches) | FAIL |
-| rf rf_reg_d4 h5 | 1.63 | no (-0.15) | no (-0.47) | no (real -0.15; luck max same family None, luck max panel winner None; best validation real 2.27 vs luck max None) | no (t -0.25; Sharpe 0.51 vs 0.60) | no (-0.47) | no (0.51 vs 0.74) | no (not run mismatches) | FAIL |
+| ridge ridge_c10 h3 | 1.15 | no (-0.6) | no (-1.21) | no (real -0.60; luck max same family 1.3, luck max panel winner 1.3; best validation real 2.27 vs luck max 2.66) | no (t -0.69; Sharpe 0.49 vs 0.60) | no (-1.09) | no (0.49 vs 0.74) | yes (0 mismatches) | FAIL |
+| logit logit_c1 h3 | 1.46 | no (-0.12) | no (-0.96) | no (real -0.12; luck max same family 0.06, luck max panel winner 1.3; best validation real 2.27 vs luck max 2.66) | no (t -0.19; Sharpe 0.61 vs 0.60) | no (-1.01) | no (0.61 vs 0.74) | yes (0 mismatches) | FAIL |
+| PANEL WINNER gbt gbt_sign_d3_n300 h3 | 2.27 | no (0.76) | no (-0.14) | no (real 0.76; luck max same family 1.06, luck max panel winner 1.3; best validation real 2.27 vs luck max 2.66) | no (t 0.66; Sharpe 0.76 vs 0.60) | no (-0.7) | yes (0.76 vs 0.74) | yes (0 mismatches) | FAIL |
+| rf rf_reg_d4 h5 | 1.63 | no (-0.15) | no (-0.47) | no (real -0.15; luck max same family 1.22, luck max panel winner 1.3; best validation real 2.27 vs luck max 2.66) | no (t -0.25; Sharpe 0.51 vs 0.60) | no (-0.47) | no (0.51 vs 0.74) | yes (0 mismatches) | FAIL |
 
 Panel winner in detail (gbt_sign_d3_n300 h3), 2009-2016:
 
@@ -179,10 +214,10 @@ Pass marks (PLAN.md section 8):
 
 | rule | 2002-08 alpha t | P1 alpha t >= 3 | P2 2x cost t >= 2 | P3 above all luck runs | P4 beyond washout t >= 2 and Sharpe > W2 | P5 one bar late t >= 2 | P6 Sharpe > panel | P7 peek | verdict |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ridge ridge_c10 h3 | 2.17 | no (-0.34) | no (-1.12) | no (real -0.34; luck max same family None, luck max panel winner None; best validation real 2.98 vs luck max None) | no (t -0.32; Sharpe 0.79 vs 0.71) | no (-0.33) | no (0.79 vs 1.15) | no (not run mismatches) | FAIL |
-| logit logit_c10 h3 | 2.58 | no (0.23) | no (-0.26) | no (real 0.23; luck max same family None, luck max panel winner None; best validation real 2.98 vs luck max None) | no (t 0.29; Sharpe 0.81 vs 0.71) | no (0.08) | no (0.81 vs 1.15) | no (not run mismatches) | FAIL |
-| PANEL WINNER gbt gbt_sign_d2_n300 h3 | 2.98 | no (0.58) | no (-0.1) | no (real 0.58; luck max same family None, luck max panel winner None; best validation real 2.98 vs luck max None) | no (t 0.63; Sharpe 0.95 vs 0.71) | no (0.0) | no (0.95 vs 1.15) | no (not run mismatches) | FAIL |
-| rf rf_sign_d6 h3 | 2.81 | no (0.01) | no (-0.55) | no (real 0.01; luck max same family None, luck max panel winner None; best validation real 2.98 vs luck max None) | no (t 0.07; Sharpe 0.70 vs 0.71) | no (0.05) | no (0.70 vs 1.15) | no (not run mismatches) | FAIL |
+| ridge ridge_c10 h3 | 2.17 | no (-0.34) | no (-1.12) | no (real -0.34; luck max same family 0.68, luck max panel winner 0.89; best validation real 2.98 vs luck max 2.32) | no (t -0.32; Sharpe 0.79 vs 0.71) | no (-0.33) | no (0.79 vs 1.15) | yes (0 mismatches) | FAIL |
+| logit logit_c10 h3 | 2.58 | no (0.23) | no (-0.26) | no (real 0.23; luck max same family 0.94, luck max panel winner 0.89; best validation real 2.98 vs luck max 2.32) | no (t 0.29; Sharpe 0.81 vs 0.71) | no (0.08) | no (0.81 vs 1.15) | yes (0 mismatches) | FAIL |
+| PANEL WINNER gbt gbt_sign_d2_n300 h3 | 2.98 | no (0.58) | no (-0.1) | no (real 0.58; luck max same family 0.89, luck max panel winner 0.89; best validation real 2.98 vs luck max 2.32) | no (t 0.63; Sharpe 0.95 vs 0.71) | no (0.0) | no (0.95 vs 1.15) | yes (0 mismatches) | FAIL |
+| rf rf_sign_d6 h3 | 2.81 | no (0.01) | no (-0.55) | no (real 0.01; luck max same family 0.01, luck max panel winner 0.89; best validation real 2.98 vs luck max 2.32) | no (t 0.07; Sharpe 0.70 vs 0.71) | no (0.05) | no (0.70 vs 1.15) | yes (0 mismatches) | FAIL |
 
 Panel winner in detail (gbt_sign_d2_n300 h3), 2009-2016:
 
@@ -227,3 +262,38 @@ One small tree in place of the model (fitted to the model's predictions on its p
 | 1 | 0.261 | spy_r5_rank <= 0.338 (or missing) | 35% | 8.88 | 0.777 | 49% | -0.76 | -0.27 | -0.75 | no |
 | 2 | 0.415 | spy_r5_rank <= 0.338 (or missing) AND yield20 <= -0.381; OR spy_r5_rank > 0.338 AND yield20 <= -0.378; OR spy_r5_rank <= 0.338 (or missing) AND yield20 > -0.381 (or missing) | 39% | 8.23 | 0.708 | 50% | -1.82 | -0.64 | -1.11 | no |
 | 3 | 0.53 | spy_r5_rank <= 0.338 (or missing) AND yield20 <= -0.381 AND techfear_rank <= 0.402; OR spy_r5_rank <= 0.338 (or missing) AND yield20 <= -0.381 AND techfear_rank > 0.402 (or missing); OR spy_r5_rank > 0.338 AND yield20 <= -0.378 AND vix > 29.49; OR spy_r5_rank <= 0.338 (or missing) AND yield20 > -0.381 (or missing) AND sect_low > 4.5 (or missing) | 20% | 5.71 | 0.776 | 27% | 0.82 | 0.39 | 0.04 | no |
+
+## Luck check for the small trees (PLAN.md addition of 2027-01-01)
+
+The tree step on each luck run's panel winner. Alpha t in 2009-2016; '-' = the tree has no leaf above zero, so it never buys.
+
+| run | ETF d1 | ETF d2 | ETF d3 | stock d1 | stock d2 | stock d3 |
+| --- | --- | --- | --- | --- | --- | --- |
+| REAL | 0.56 | 1.13 | 2.70 | -0.27 | -0.64 | 0.39 |
+| slide311 | 0.59 | 0.59 | 0.59 | -2.01 | 0.03 | -0.28 |
+| slide733 | 0.95 | 0.80 | 0.76 | - | 0.03 | 0.03 |
+| slide1249 | 1.96 | 1.17 | 1.56 | - | - | - |
+| slide1877 | 1.23 | 0.82 | 0.82 | -0.13 | -0.07 | -0.50 |
+| slide2609 | -0.64 | -0.81 | -1.29 | - | - | -0.60 |
+| shuffle1 | - | - | 0.19 | - | - | - |
+| shuffle2 | - | -1.81 | -2.60 | - | - | - |
+| shuffle3 | -2.78 | -2.86 | -1.73 | -1.63 | -2.07 | -2.15 |
+
+48 luck trees, 33 of them trade at all; largest alpha t among them 1.96; number reaching the best real tree's 2.70: 0.
+
+## Panel facts
+
+Stock list in universe.js: 83 names; with bars before 2017: 77. First bar of each ETF: SPY 19930129, MDY 19950504, EWJ 19960318, DIA 19980120, XLF 19981222, XLK 19981222, XLE 19981222, XLV 19981222, XLI 19981222, XLP 19981222, XLY 19981222, XLU 19981222, XLB 19981222, QQQ 19990310, IWM 20000526, SMH 20000605, EWZ 20000714, IBB 20010212, EFA 20010827, EEM 20030414, FXI 20041008, VGK 20050310, XBI 20060206, XHB 20060206, GDX 20060522, KRE 20060622. Stocks whose first bar is after 1994: BRK-B 19960509, AMZN 19970515, NVDA 19990122, GS 19990504, UPS 19991110, GME 20020213, NFLX 20020523, CRM 20040623, GOOGL 20040819, MA 20060525, V 20080319, AVGO 20090806, TSLA 20100629, GM 20101118, META 20120518, BABA 20140919, SHOP 20150520, KHC 20150706, PYPL 20150706.
+
+## Peek test
+
+| cut | panel | input cells checked | mismatches | predictions checked | mismatches |
+| --- | --- | --- | --- | --- | --- |
+| 20050630 | etf | 9866178 | 0 | 7463 | 0 |
+| 20050630 | stock | 29213385 | 0 | 24505 | 0 |
+| 20100630 | etf | 14152184 | 0 | 9776 | 0 |
+| 20100630 | stock | 41904089 | 0 | 25885 | 0 |
+| 20140630 | etf | 17579626 | 0 | 9776 | 0 |
+| 20140630 | stock | 52052617 | 0 | 27344 | 0 |
+
+Total mismatches: 0. Bars the shared loader drops as bad ticks (it looks one bar ahead to do so): {'^IRX': 24}

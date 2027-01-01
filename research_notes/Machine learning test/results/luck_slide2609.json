@@ -1,0 +1,95 @@
+{
+ "run": "slide2609",
+ "transform": [
+  "slide",
+  2609
+ ],
+ "etf": {
+  "rows": 55555,
+  "best_val": 0.51,
+  "n_ge2": 0,
+  "n_ge3": 0,
+  "winners": {
+   "ridge": {
+    "setting": "ridge_c0.1",
+    "h": 10,
+    "val_alpha_t": 0.51,
+    "conf_alpha_t": -1.17,
+    "conf_alpha_yr": -3.46,
+    "conf_sharpe": 0.374,
+    "panel_winner": true
+   },
+   "logit": {
+    "setting": "logit_c0.1",
+    "h": 1,
+    "val_alpha_t": 0.17,
+    "conf_alpha_t": -3.47,
+    "conf_alpha_yr": -11.93,
+    "conf_sharpe": -0.077,
+    "panel_winner": false
+   },
+   "gbt": {
+    "setting": "gbt_reg_d2_n300",
+    "h": 10,
+    "val_alpha_t": -0.42,
+    "conf_alpha_t": -1.6,
+    "conf_alpha_yr": -4.1,
+    "conf_sharpe": 0.31,
+    "panel_winner": false
+   },
+   "rf": {
+    "setting": "rf_sign_d4",
+    "h": 5,
+    "val_alpha_t": -0.49,
+    "conf_alpha_t": -1.37,
+    "conf_alpha_yr": -3.95,
+    "conf_sharpe": 0.373,
+    "panel_winner": false
+   }
+  }
+ },
+ "stock": {
+  "rows": 354010,
+  "best_val": 1.52,
+  "n_ge2": 0,
+  "n_ge3": 0,
+  "winners": {
+   "ridge": {
+    "setting": "ridge_c10",
+    "h": 10,
+    "val_alpha_t": 1.35,
+    "conf_alpha_t": -1.71,
+    "conf_alpha_yr": -2.3,
+    "conf_sharpe": -0.05,
+    "panel_winner": false
+   },
+   "logit": {
+    "setting": "logit_c10",
+    "h": 10,
+    "val_alpha_t": 1.52,
+    "conf_alpha_t": -1.69,
+    "conf_alpha_yr": -1.5,
+    "conf_sharpe": -0.071,
+    "panel_winner": true
+   },
+   "gbt": {
+    "setting": "gbt_sign_d3_n100",
+    "h": 5,
+    "val_alpha_t": 0.93,
+    "conf_alpha_t": -2.16,
+    "conf_alpha_yr": -8.52,
+    "conf_sharpe": 0.073,
+    "panel_winner": false
+   },
+   "rf": {
+    "setting": "rf_reg_d4",
+    "h": 5,
+    "val_alpha_t": 1.44,
+    "conf_alpha_t": -3.04,
+    "conf_alpha_yr": -10.92,
+    "conf_sharpe": -0.116,
+    "panel_winner": false
+   }
+  }
+ }
+}

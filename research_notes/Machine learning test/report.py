@@ -11,6 +11,7 @@ val, frozen = J("validation.json"), J("frozen.json")
 conf = J("confirmation.json") if have("confirmation.json") else None
 luck = {n: J("luck_%s.json" % n) for n in PL.LUCK if have("luck_%s.json" % n)}
 peek = J("peek.json") if have("peek.json") else None
+ltree = {n: J("lucktree_%s.json" % n) for n in PL.LUCK if have("lucktree_%s.json" % n)}
 L = []
 P = lambda *a: L.append(" ".join(str(x) for x in a))
 NAME = {"etf": "26 stock ETFs", "stock": "stocks (survivors)"}
@@ -36,6 +37,8 @@ for p in PL.PANELS:
     T = {(r["setting"], r["h"]): r for r in v["table"]}
     for c in ml.CONFIGS:
         row([c] + ["%.2f%s" % (T[(c, h)]["alpha_t"], "*" if T[(c, h)]["invested_days"] < .05 else "") for h in ml.HZ])
+    P("\nAverage alpha t over the 18 settings, by holding period: " + ", ".join("h=%d: %.2f (%d of 18 at 2 or more)" % (
+        h, sum(T[(c, h)]["alpha_t"] for c in ml.CONFIGS) / 18, sum(T[(c, h)]["alpha_t"] >= 2 for c in ml.CONFIGS)) for h in ml.HZ))
     P("\nSettings with alpha t >= 2: %d of 72. Best eligible: %.2f. Panel winner: %s, h=%d.\n" % (
         v["n_ge2"], v["best"], frozen[p]["panel_winner"]["setting"], frozen[p]["panel_winner"]["h"]))
     P("Benchmarks 2002-2008 (after costs):\n")
@@ -157,6 +160,28 @@ if conf:
         final.insert(0 if p == "etf" else min(1, len(final)), dict(name="Model rule: %s, hold %d days, top 10%% of the %s" % (pw["setting"], pw["h"], NAME[p]), type="model", panel=p, setting=pw["setting"], h=pw["h"]))
     json.dump(dict(note="made by report.py; run_locked.py runs exactly these", rules=final[:3]), open(os.path.join(R, "final_rules.json"), "w"), indent=1)
     json.dump(score, open(os.path.join(R, "scoreboard.json"), "w"), indent=1)
+
+if ltree and conf:
+    P("\n## Luck check for the small trees (PLAN.md addition of 2027-01-01)\n")
+    P("The tree step on each luck run's panel winner. Alpha t in 2009-2016; '-' = the tree has no leaf above zero, so it never buys.\n")
+    head(["run", "ETF d1", "ETF d2", "ETF d3", "stock d1", "stock d2", "stock d3"])
+    f = lambda x: "-" if x is None else "%.2f" % x
+    real = {p: [t["result"]["alpha_t"] if t["result"] else None for t in [w for w in conf[p]["winners"].values() if w["panel_winner"]][0]["trees"]] for p in PL.PANELS}
+    row(["REAL"] + [f(x) for p in PL.PANELS for x in real[p]])
+    allv = []
+    for n, lt in ltree.items():
+        v = [t["alpha_t"] for p in PL.PANELS for t in lt[p]["trees"]]
+        allv += [x for x in v if x is not None]
+        row([n] + [f(x) for x in v])
+    best_real = max(x for p in PL.PANELS for x in real[p] if x is not None)
+    P("\n%d luck trees, %d of them trade at all; largest alpha t among them %.2f; number reaching the best real tree's %.2f: %d." % (
+        6 * len(ltree), len(allv), max(allv), best_real, sum(x >= best_real for x in allv)))
+
+import yqpy as Q
+P("\n## Panel facts\n")
+P("Stock list in universe.js: %d names; with bars before 2017: %d. First bar of each ETF: %s. Stocks whose first bar is after 1994: %s." % (
+    len(Q.U["stock"]), len(val["stock"]["markets"]), ", ".join("%s %d" % (s, Q.load(s)["d"][0]) for s in sorted(val["etf"]["markets"], key=lambda s: Q.load(s)["d"][0])),
+    ", ".join("%s %d" % (s, Q.load(s)["d"][0]) for s in sorted(val["stock"]["markets"], key=lambda s: Q.load(s)["d"][0]) if Q.load(s)["d"][0] > 19940103)))
 
 if peek:
     P("\n## Peek test\n")

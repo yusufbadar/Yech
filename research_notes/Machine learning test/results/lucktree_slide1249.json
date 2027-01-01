@@ -1,0 +1,69 @@
+{
+ "run": "slide1249",
+ "etf": {
+  "setting": "ridge_c10",
+  "h": 3,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.443,
+    "alpha_t": 1.96,
+    "alpha_yr": 6.39,
+    "invested_days": 0.861,
+    "rules": [
+     "d200 <= 0.002951"
+    ]
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.181,
+    "alpha_t": 1.17,
+    "alpha_yr": 3.6,
+    "invested_days": 0.602,
+    "rules": [
+     "d200 <= 0.002951 AND d50 <= -0.04206"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.106,
+    "alpha_t": 1.56,
+    "alpha_yr": 3.94,
+    "invested_days": 0.306,
+    "rules": [
+     "d200 <= 0.002951 AND d50 <= -0.04206 AND spy_d200_rank <= 0.162"
+    ]
+   }
+  ]
+ },
+ "stock": {
+  "setting": "logit_c10",
+  "h": 3,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   }
+  ]
+ }
+}

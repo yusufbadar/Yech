@@ -1,0 +1,35 @@
+data mode: dev, bars 19800102..20161230; scoring 20090101..20161231
+all figures after costs; alpha is against the same panel held equally unless the row says otherwise
+
+Model rule: gbt_sign_d3_n300, hold 3 days, top 10% of the 26 stock ETFs  [etf panel, 26 markets]
+  panel held equally                   12.99%/yr  vol 18.85  Sharpe  0.74  worst drop  -26.2%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  washout rule on the panel             6.73%/yr  vol 11.80  Sharpe  0.60  worst drop  -16.3%  invested  27% of days  alpha   1.59%/yr (t  0.49)
+  washout rule on SPY (alpha vs SPY)    6.43%/yr  vol 11.04  Sharpe  0.61  worst drop  -16.9%  invested  27% of days  alpha   0.59%/yr (t  0.20)
+  SPY held                             14.27%/yr  vol 17.22  Sharpe  0.85  worst drop  -27.2%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  RULE after costs                     10.81%/yr  vol 14.91  Sharpe  0.76  worst drop  -21.2%  invested  86% of days  alpha   2.30%/yr (t  0.76)
+  RULE at double costs                  7.83%/yr  vol 14.91  Sharpe  0.57  worst drop  -24.6%  invested  86% of days  alpha  -0.43%/yr (t -0.14)
+  RULE one bar late                     5.99%/yr  vol 14.86  Sharpe  0.46  worst drop  -24.0%  invested  86% of days  alpha  -2.13%/yr (t -0.70)
+  alpha with the washout rule also in the regression: 1.94%/yr (t 0.66); at the panel's volatility the rule makes 14.37%/yr; held positions beat their own normal by 4.86 bp a day (t 1.80, 1736 days)
+  year by year, rule / panel held (%): 2009: 29.2 / 32.1  2010: 22.5 / 16.7  2011: 6.3 / -3.1  2012: 17.1 / 16.9  2013: 2.1 / 23.5  2014: 7.7 / 9.8  2015: -2.1 / -2.1  2016: 7.3 / 14.5
+
+Model rule: gbt_sign_d2_n300, hold 3 days, top 10% of the stocks (survivors)  [stock panel, 77 markets]
+  panel held equally                   21.59%/yr  vol 18.45  Sharpe  1.15  worst drop  -26.6%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  washout rule on the panel             8.02%/yr  vol 11.72  Sharpe  0.71  worst drop  -16.7%  invested  27% of days  alpha  -0.37%/yr (t -0.12)
+  washout rule on SPY (alpha vs SPY)    6.43%/yr  vol 11.04  Sharpe  0.61  worst drop  -16.9%  invested  27% of days  alpha   0.59%/yr (t  0.20)
+  SPY held                             14.27%/yr  vol 17.22  Sharpe  0.85  worst drop  -27.2%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  RULE after costs                     12.87%/yr  vol 13.60  Sharpe  0.95  worst drop  -14.5%  invested  55% of days  alpha   1.99%/yr (t  0.58)
+  RULE at double costs                 10.26%/yr  vol 13.59  Sharpe  0.78  worst drop  -14.9%  invested  55% of days  alpha  -0.33%/yr (t -0.10)
+  RULE one bar late                    10.24%/yr  vol 12.91  Sharpe  0.81  worst drop  -15.5%  invested  55% of days  alpha   0.01%/yr (t  0.00)
+  alpha with the washout rule also in the regression: 2.10%/yr (t 0.63); at the panel's volatility the rule makes 17.63%/yr; held positions beat their own normal by 3.92 bp a day (t 0.81, 1098 days)
+  year by year, rule / panel held (%): 2009: 25.5 / 52.0  2010: 22.9 / 19.9  2011: 3.1 / 1.9  2012: 12.0 / 20.4  2013: 10.2 / 47.0  2014: 13.0 / 14.9  2015: 12.8 / 6.9  2016: 5.1 / 18.1
+
+Depth-3 tree distilled from gbt_sign_d3_n300 h3 (etf)  [etf panel, 26 markets]
+  panel held equally                   12.99%/yr  vol 18.85  Sharpe  0.74  worst drop  -26.2%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  washout rule on the panel             6.73%/yr  vol 11.80  Sharpe  0.60  worst drop  -16.3%  invested  27% of days  alpha   1.59%/yr (t  0.49)
+  washout rule on SPY (alpha vs SPY)    6.43%/yr  vol 11.04  Sharpe  0.61  worst drop  -16.9%  invested  27% of days  alpha   0.59%/yr (t  0.20)
+  SPY held                             14.27%/yr  vol 17.22  Sharpe  0.85  worst drop  -27.2%  invested 100% of days  alpha   0.00%/yr (t  0.00)
+  RULE after costs                      6.80%/yr  vol  5.63  Sharpe  1.18  worst drop   -8.8%  invested  19% of days  alpha   4.88%/yr (t  2.70)
+  RULE at double costs                  6.40%/yr  vol  5.63  Sharpe  1.11  worst drop   -8.8%  invested  19% of days  alpha   4.51%/yr (t  2.50)
+  RULE one bar late                     5.51%/yr  vol  5.42  Sharpe  1.00  worst drop   -7.4%  invested  19% of days  alpha   3.68%/yr (t  2.12)
+  alpha with the washout rule also in the regression: 4.70%/yr (t 2.65); at the panel's volatility the rule makes 22.31%/yr; held positions beat their own normal by 17.28 bp a day (t 2.98, 385 days)
+  year by year, rule / panel held (%): 2009: 10.9 / 32.1  2010: 12.8 / 16.7  2011: 7.9 / -3.1  2012: 6.5 / 16.9  2013: 1.7 / 23.5  2014: 2.8 / 9.8  2015: 1.3 / -2.1  2016: 11.0 / 14.5

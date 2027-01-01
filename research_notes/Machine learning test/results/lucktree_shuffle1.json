@@ -1,0 +1,65 @@
+{
+ "run": "shuffle1",
+ "etf": {
+  "setting": "gbt_reg_d2_n300",
+  "h": 10,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.437,
+    "alpha_t": 0.19,
+    "alpha_yr": 0.21,
+    "invested_days": 0.998,
+    "rules": [
+     "dollar5 > -1.674 (or missing) AND techfear_rank <= 0.966 (or missing) AND dollar20_rank <= 0.589"
+    ]
+   }
+  ]
+ },
+ "stock": {
+  "setting": "gbt_sign_d3_n300",
+  "h": 10,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   }
+  ]
+ }
+}

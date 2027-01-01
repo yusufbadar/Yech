@@ -17,14 +17,15 @@ frm, to = int(sys.argv[1]), int(sys.argv[2])
 rules = json.load(open(os.path.join(PL.RES, "final_rules.json")))["rules"]
 C = Q.cal()
 print("data mode: %s, bars %d..%d; scoring %d..%d" % (Q.SET, C[0], C[-1], frm, to))
+print("all figures after costs; alpha is against the same panel held equally unless the row says otherwise")
 if frm > C[-1]:
     sys.exit("no bars in that range: fetch the full history and set YQ_SET=lock")
-years = range(frm // 10000, min(to, int(C[-1])) // 10000 + 1)
+years = range(frm // 10000 - 1, min(to, int(C[-1])) // 10000 + 1)   # one year earlier, so positions carried into the first days exist
 pans, rws = {}, {}
 
 
 def line(name, e):
-    print("  %-34s %7.2f%%/yr  vol %5.2f  Sharpe %5.2f  worst drop %6.1f%%  invested %3.0f%% of days  alpha vs panel %6.2f%%/yr (t %5.2f)" % (
+    print("  %-34s %7.2f%%/yr  vol %5.2f  Sharpe %5.2f  worst drop %6.1f%%  invested %3.0f%% of days  alpha %6.2f%%/yr (t %5.2f)" % (
         name, e["cagr"], e["vol"], e["sharpe"], e["maxdd"], e.get("invested_days", 1) * 100, e["alpha_yr"], e["alpha_t"]))
 
 

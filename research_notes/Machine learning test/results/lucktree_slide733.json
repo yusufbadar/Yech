@@ -1,0 +1,74 @@
+{
+ "run": "slide733",
+ "etf": {
+  "setting": "rf_reg_d4",
+  "h": 5,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.793,
+    "alpha_t": 0.95,
+    "alpha_yr": 2.89,
+    "invested_days": 0.818,
+    "rules": [
+     "vix > 14.26 (or missing)"
+    ]
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.768,
+    "alpha_t": 0.8,
+    "alpha_yr": 1.3,
+    "invested_days": 0.122,
+    "rules": [
+     "vix > 14.26 (or missing) AND techfear > 1.194 (or missing)"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.601,
+    "alpha_t": 0.76,
+    "alpha_yr": 1.17,
+    "invested_days": 0.12,
+    "rules": [
+     "vix > 14.26 (or missing) AND techfear > 1.194 (or missing) AND sect_above10_rank <= 0.818"
+    ]
+   }
+  ]
+ },
+ "stock": {
+  "setting": "gbt_sign_d2_n100",
+  "h": 5,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.063,
+    "alpha_t": 0.03,
+    "alpha_yr": 0.04,
+    "invested_days": 0.177,
+    "rules": [
+     "vix_rank > 0.11 (or missing) AND credit20 > 0.02252"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.063,
+    "alpha_t": 0.03,
+    "alpha_yr": 0.04,
+    "invested_days": 0.177,
+    "rules": [
+     "vix_rank > 0.11 (or missing) AND credit20 > 0.02252 AND credit20_rank > 0.99",
+     "vix_rank > 0.11 (or missing) AND credit20 > 0.02252 AND credit20_rank <= 0.99 (or missing)"
+    ]
+   }
+  ]
+ }
+}
