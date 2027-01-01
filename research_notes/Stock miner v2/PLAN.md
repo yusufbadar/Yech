@@ -184,3 +184,16 @@ Added attacks on my own result, written before running them:
    - F1: `own d50 HIGH + own new52 HIGH`, hold 3 (strongest strict pair of new family 1).
    - F2: `own volburst HIGH + own shock DOWN + mkt vix LOW`, hold 1 (leader of new family 5, needs ^VIX).
    Nothing is frozen from the buy side: 3 strict buys against 0 to 1 by luck is not clearly above luck.
+
+## Appendix 3 (2027-01-01 UTC, after appendix 2 was run, before RESULTS.md was written)
+
+- Both candidates passed every check of section 7 and the bias attack of appendix 2 (`out/eval_named.txt`,
+  `out/eval_named_randomwalk.txt`, `out/eval_named_neighbours.txt`). F1 and F2 are frozen in `frozen.json`.
+- LABEL. By the wording of section 6 both would be called SELL (they lose more than 0.10% per trade against the stock's own normal).
+  I do not use that label. The after-cost portfolio test (sell the flagged stock, sit in cash, buy it back) adds about 1% a year
+  against the list in 1994-2006 and nothing in 2007-2016, and per trade against the LIST the loss in 2007-2016 is below a round
+  trip. Both rules are therefore labelled STAY OUT (do not open a new position while the flag is on), the weaker label.
+- PASS MARK FOR THE LOCKED YEARS, fixed now: a frozen rule is confirmed only if "against the list" has t of -2 or lower and
+  "raw return minus the list's raw return" is negative. My own guess: F2 is more likely to hold than F1, because F1 was weak in 2012-2016.
+- Extra reporting scripts added for the write-up, no new ideas: `singles.js` (every single condition), `byyear.js` (frozen
+  rules by year), per-trade numbers against the list inside `run_locked.js`, `selftest.sh` (the made-up-data checks).

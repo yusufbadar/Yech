@@ -1,0 +1,20 @@
+search runs: 18; ideas tested in all of them together: 1978323 (real runs: 289358 and 313287)
+
+ALL DAYS: 321 strict survivors, 318 losing-side, 3 buy-side; holds: 1d 64, 3d 231, 5d 26, 10d 0, 20d 0, 60d 0
+  losing-side survivors with at or near a 52-week high (new52 HIGH or xs hi52 HIGH): 235 (not counted in an earlier line: 235)
+  losing-side survivors with big down day on heavy volume (shock DOWN): 25 (not counted in an earlier line: 25)
+  losing-side survivors with top 12-month momentum (xs mom HIGH): 21 (not counted in an earlier line: 20)
+  losing-side survivors with Friday: 21 (not counted in an earlier line: 4)
+  losing-side survivors with none of these: 34
+  survivors using each NEW measurement: hi52age 9, gapabs 8, gapfollow 20, voldry 2, vs-sector 5d 0, vs-sector 20d 3, sector 20d 0, sector vs-market 20d 0, samemonth 0, updays20 8, maxret20 3, xs r20 22, xs mom 21, xs hi52 68, xs vol 0, shock 25, new52 170
+  survivors using only the first miner's measurements: 28
+
+20 BIGGEST DAYS REMOVED: 322 strict survivors, 316 losing-side, 6 buy-side; holds: 1d 70, 3d 223, 5d 29, 10d 0, 20d 0, 60d 0
+  losing-side survivors with at or near a 52-week high (new52 HIGH or xs hi52 HIGH): 229 (not counted in an earlier line: 229)
+  losing-side survivors with big down day on heavy volume (shock DOWN): 24 (not counted in an earlier line: 24)
+  losing-side survivors with top 12-month momentum (xs mom HIGH): 22 (not counted in an earlier line: 21)
+  losing-side survivors with Friday: 18 (not counted in an earlier line: 3)
+  losing-side survivors with none of these: 39
+  survivors using each NEW measurement: hi52age 7, gapabs 9, gapfollow 21, voldry 2, vs-sector 5d 0, vs-sector 20d 5, sector 20d 0, sector vs-market 20d 0, samemonth 0, updays20 7, maxret20 3, xs r20 24, xs mom 22, xs hi52 66, xs vol 0, shock 24, new52 166
+  survivors using only the first miner's measurements: 33
+luck survivor in surv_all_2584.big.json: own nightday HIGH + mkt fearpremium HIGH + mkt yield5 LOW hold 1: A t 4.0, B t 2.7
