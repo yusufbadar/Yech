@@ -516,8 +516,11 @@ def run(disc, conf, tapes_d, tapes_c, fees, runs=200, counts=None):
 
 
 def banner_for(fees, extra=""):
-    b = "" if fees.get("verified") else ("**FEE NOT VERIFIED: the fee coefficient is a recollection, not the published "
-                                         "figure. No after-fee number below counts until fees.json is verified.**")
+    b = "" if fees.get("verified") is True else (
+        "**Fee: taker fee = 0.07 x price x (1 - price) x the series' fee multiplier, per contract. The coefficient is confirmed "
+        "by one worked example in the exchange's API manual; the fee schedule PDF itself could not be read (browser check). "
+        "Treat after-fee figures as 'at the fee formula as far as it could be checked'.**" if fees.get("verified") == "partly" else
+        "**FEE NOT VERIFIED: the fee coefficient is a recollection. No after-fee number below counts.**")
     return (extra + ("\n\n" if extra and b else "") + b).strip()
 
 

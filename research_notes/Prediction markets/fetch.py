@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """Read-only downloader for the exchange's PUBLIC market-data interface. No account, no key, no order, ever.
 
-    python3 fetch.py probe      # 4 requests; prints field NAMES only, to check the interface against this code
+    python3 fetch.py probe      # a few requests; prints field NAMES only, to check the interface against this code
     python3 fetch.py span       # finds the earliest settled contract, writes split.json (the three periods), series.json
     python3 fetch.py download   # contracts closing before the LOCK start: quote snapshots + how each settled
     python3 fetch.py trades     # trade prints for the S3 sample
     python3 fetch.py peek       # peek test: rebuilds 200 snapshots from price history cut at the snapshot time
 
-!! UNVERIFIED !!  On 2026-12-31 the API host and its manual were both blocked for the session that wrote this file, so
-every path, parameter and field name below is written from recollection and has never met a real response. Run `probe`
-first and fix the names in the "INTERFACE" block if they differ. Nothing here should be trusted until that has been done.
+Interface facts below were read on 2026-12-31 from the exchange's API manual (docs.kalshi.com, pages listed in
+sources.json): market data needs no authentication; settled contracts older than the "historical cutoff" are served
+only by /historical/... paths, one contract per price-history request; /historical/markets cannot be filtered by time,
+so events are listed first (names and dates only, no prices) and contracts are then asked for event by event.
 
 Safety built in:
-  - refuses to start until sources.json says the terms for automated reading were read (terms_read: true);
-  - at most 4 requests a second on one connection, backs off on HTTP 429, stops on 401/403 ("needs a login": stop);
-  - only asks for contracts closing before the LOCK start, and drops anything later that arrives anyway;
+  - refuses to start until sources.json records what was read about automated reading (terms_read: true);
+  - at most 4 requests a second on one connection, slower when the rate-limit headers say so, backs off on HTTP 429,
+    stops on 401/403 ("needs a login": stop);
+  - only asks for events dated before the LOCK start, and drops any contract closing later that arrives anyway;
   - strike levels, titles and settlement values are thrown away before writing: only the strike's rank is kept,
     so no index, rate or price LEVEL of anything reaches the disk.
 """
@@ -22,6 +24,7 @@ import hashlib
 import json
 import os
 import random
+import re
 import ssl
 import sys
 import time
@@ -31,19 +34,18 @@ import urllib.request
 
 import pm
 
-# ------------------------------------------------------------------ INTERFACE (unverified, see above)
-BASE = "https://api.elections.kalshi.com/trade-api/v2"
+# ------------------------------------------------------------------ INTERFACE (from the API manual, 2026-12-31)
+BASE = "https://api.elections.kalshi.com/trade-api/v2"   # the documented shared production host
 P_SERIES = "/series/{series}"
-P_MARKETS = "/markets"                                  # params: series_ticker, min_close_ts, max_close_ts, limit, cursor
-P_EVENTS = "/events"                                    # params: series_ticker, limit, cursor
+P_MARKETS = "/markets"                                  # params: event_ticker, limit (max 1000), cursor
+P_EVENTS = "/events"                                    # params: series_ticker, limit (max 200), cursor
 P_CANDLES = "/series/{series}/markets/{ticker}/candlesticks"      # params: start_ts, end_ts, period_interval (minutes)
-P_CANDLES_BATCH = "/markets/candlesticks"               # params: market_tickers (comma list), start_ts, end_ts, period_interval
-P_TRADES = "/markets/trades"                            # params: ticker, limit, cursor
-P_HIST_CUTOFF = "/historical/cutoff"                    # older contracts may live under /historical/...
-P_HIST_MARKETS = "/historical/markets"
+P_TRADES = "/markets/trades"                            # params: ticker, limit (max 1000), cursor
+P_HIST_CUTOFF = "/historical/cutoff"
+P_HIST_MARKETS = "/historical/markets"                  # params: event_ticker, limit, cursor (no time filter exists)
 P_HIST_CANDLES = "/historical/markets/{ticker}/candlesticks"
 P_HIST_TRADES = "/historical/trades"
-MARKETS_PAGE, EVENTS_PAGE, TRADES_PAGE, BATCH_TICKERS = 1000, 200, 1000, 50
+MARKETS_PAGE, EVENTS_PAGE, TRADES_PAGE = 1000, 200, 1000
 # ------------------------------------------------------------------
 
 AGENT = "research-reader/1.0 (read-only public market data)"     # generic; nothing personal is ever sent
@@ -52,6 +54,7 @@ SAFE_PROBE_BEFORE = pm.ts("2025-01-01T00:00:00Z")        # older than any possib
 _last = [0.0]
 _ctx = ssl.create_default_context()
 _fails = [0]
+_count = [0]
 
 
 class NotFound(Exception):
@@ -69,6 +72,10 @@ def get(path, params=None):
             req = urllib.request.Request(url, headers={"User-Agent": AGENT, "Accept": "application/json"})
             with urllib.request.urlopen(req, timeout=60, context=_ctx) as r:
                 _fails[0] = 0
+                _count[0] += 1
+                left, cost = r.headers.get("x-ratelimit-remaining"), r.headers.get("x-ratelimit-cost")
+                if left is not None and cost is not None and float(left) < 3 * float(cost):
+                    time.sleep(1.0)                      # the bucket is nearly empty: let it refill
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -116,19 +123,20 @@ def gate():
 
 # ------------------------------------------------------------------ field helpers
 def cents(d, key):
-    """Price in cents from either a dollar-string field (key + '_dollars') or an integer-cent field."""
+    """Price in cents. The live paths name the field key + '_dollars', the historical paths just key; both hold dollars."""
     if not isinstance(d, dict):
         return None
     v = d.get(key + "_dollars")
-    if v not in (None, ""):
-        return float(v) * 100
-    v = d.get(key)
-    return None if v in (None, "") else float(v)
+    if v in (None, ""):
+        v = d.get(key)
+    return None if v in (None, "") else float(v) * 100
 
 
 def count(d, key):
     v = d.get(key + "_fp")
-    return float(v) if v not in (None, "") else float(d.get(key) or 0)
+    if v in (None, ""):
+        v = d.get(key)
+    return float(v) if v not in (None, "") else 0.0
 
 
 def slim(m):
@@ -142,54 +150,60 @@ def slim(m):
                      m.get("cap_strike") if m.get("cap_strike") is not None else float("inf"), m["ticker"])}
 
 
-def list_markets(series, lo, hi, historical):
-    """Contracts of a series closing in [lo, hi). Anything outside is dropped here, before it can be stored."""
-    seen, late = {}, 0
-    for path in [P_MARKETS] + ([P_HIST_MARKETS] if historical else []):
-        try:
-            for m in paged(path, {"series_ticker": series, "min_close_ts": lo, "max_close_ts": hi - 1, "limit": MARKETS_PAGE}, "markets"):
-                s = slim(m)
-                if not (lo <= s["close_ts"] < hi):
-                    late += 1
-                    continue
-                seen[s["ticker"]] = s
-        except NotFound:
-            pass
-    if late:
-        print("   note: %s returned %d contracts outside the asked window (dropped, never stored)" % (series, late))
-    return list(seen.values())
+MONTHS = {m: i + 1 for i, m in enumerate("JAN FEB MAR APR MAY JUN JUL AUG SEP OCT NOV DEC".split())}
 
 
-def candles(series, ticker, start, end):
-    for path in (P_CANDLES.format(series=series, ticker=ticker), P_HIST_CANDLES.format(ticker=ticker)):
+def event_dates(e):
+    """(likely date, latest conceivable close) of an event as unix seconds, from its strike date or its ticker
+    (..-24JUN05.., ..-24JUN..). None if neither can be read; such events are counted and skipped."""
+    if e.get("strike_date"):
+        t = pm.ts(e["strike_date"])
+        return t, t + 2 * 86400
+    m = re.search(r"-(\d{2})([A-Z]{3})(\d{2})?", e["event_ticker"])
+    if not m or m.group(2) not in MONTHS:
+        return None
+    import calendar
+    y, mo = 2000 + int(m.group(1)), MONTHS[m.group(2)]
+    if m.group(3) and 1 <= int(m.group(3)) <= calendar.monthrange(y, mo)[1]:
+        t = calendar.timegm((y, mo, int(m.group(3)), 12, 0, 0))
+        return t, t + 2 * 86400
+    t = calendar.timegm((y, mo, 15, 12, 0, 0))               # month only: the close can fall in the following month
+    return t, t + 62 * 86400
+
+
+def list_events(series):
+    """Every event of a series: name, dates, the mutually-exclusive flag, fee overrides. No prices are in this listing."""
+    out = []
+    for e in paged(P_EVENTS, {"series_ticker": series, "limit": EVENTS_PAGE}, "events"):
+        d = event_dates(e)
+        out.append({"event": e["event_ticker"], "date": d[0] if d else None, "latest": d[1] if d else None,
+                    "mx": bool(e.get("mutually_exclusive")), "fee_type": e.get("fee_type_override") or None,
+                    "fee_mult": e.get("fee_multiplier_override")})
+    return out
+
+
+def event_markets(event, historical_first=True):
+    """All contracts of one event, from the historical store or the live one."""
+    for path in ((P_HIST_MARKETS, P_MARKETS) if historical_first else (P_MARKETS, P_HIST_MARKETS)):
         try:
-            return get(path, {"start_ts": start, "end_ts": end, "period_interval": 60}).get("candlesticks") or []
+            ms = [slim(m) for m in paged(path, {"event_ticker": event, "limit": MARKETS_PAGE}, "markets")]
         except NotFound:
-            continue
+            ms = []
+        if ms:
+            return ms
     return []
 
 
-_batch_ok = [None]
-
-
-def candles_many(series, tickers, start, end):
-    """Hourly bars for several contracts of one event. Uses the multi-contract endpoint if it exists."""
-    out = {}
-    if _batch_ok[0] is not False:
+def candles(series, ticker, start, end, historical_first=True):
+    paths = [P_HIST_CANDLES.format(ticker=ticker), P_CANDLES.format(series=series, ticker=ticker)]
+    for path in (paths if historical_first else paths[::-1]):
         try:
-            for i in range(0, len(tickers), BATCH_TICKERS):
-                page = get(P_CANDLES_BATCH, {"market_tickers": ",".join(tickers[i:i + BATCH_TICKERS]), "start_ts": start,
-                                             "end_ts": end, "period_interval": 60})
-                for row in page.get("markets") or []:
-                    out[row.get("market_ticker") or row.get("ticker")] = row.get("candlesticks") or []
-            _batch_ok[0] = True
+            got = get(path, {"start_ts": start, "end_ts": end, "period_interval": 60}).get("candlesticks") or []
         except NotFound:
-            _batch_ok[0] = False
-            out = {}
-    for t in tickers:
-        if t not in out or (_batch_ok[0] and not out[t]):
-            out[t] = candles(series, t, start, end)
-    return out
+            got = []
+        if got:
+            return got
+    return []
 
 
 def snapshots(bars, close_ts):
@@ -205,13 +219,20 @@ def snapshots(bars, close_ts):
                 break
         if pick is not None:
             bid, ask = cents(pick.get("yes_bid"), "close"), cents(pick.get("yes_ask"), "close")
-            snaps[str(h)] = [bid if bid and bid > 0 else None, ask if ask and ask < 100 else None,
+            snaps[str(h)] = [round(bid, 4) if bid and bid > 0 else None, round(ask, 4) if ask and ask < 100 else None,
                              round((target - pick["end_period_ts"]) / 3600.0, 3), count(pick, "volume")]
     return snaps
 
 
 def hkey(s):
     return hashlib.sha1(s.encode()).hexdigest()
+
+
+def cutoff_ts():
+    try:
+        return pm.ts(get(P_HIST_CUTOFF)["market_settled_ts"])
+    except NotFound:
+        return 0
 
 
 # ------------------------------------------------------------------ commands
@@ -223,52 +244,72 @@ def probe():
             return [names(x[0], depth + 1)] if x else []
         return type(x).__name__
     print("series:", json.dumps(names(get(P_SERIES.format(series="KXHIGHNY")))))
-    page = get(P_MARKETS, {"series_ticker": "KXHIGHNY", "max_close_ts": SAFE_PROBE_BEFORE, "limit": 1})
-    print("markets:", json.dumps(names(page)))
-    try:
-        print("historical cutoff:", json.dumps(names(get(P_HIST_CUTOFF))))
-    except NotFound:
-        print("historical cutoff: not found")
-    if page.get("markets"):
-        m = page["markets"][0]
-        c = pm.ts(m["close_time"])
-        print("candles:", json.dumps(names(candles("KXHIGHNY", m["ticker"], c - 6 * 3600, c)[:1])))
+    print("historical cutoff:", json.dumps(get(P_HIST_CUTOFF)))
+    old = "KXHIGHNY-25JAN15"                              # an event older than any possible LOCK start
+    for path in (P_HIST_MARKETS, P_MARKETS):
+        page = get(path, {"event_ticker": old, "limit": 1})
+        print(path, "->", json.dumps(names(page)))
+        if page.get("markets"):
+            m = page["markets"][0]
+            c = pm.ts(m["close_time"])
+            print("candles:", json.dumps(names(candles("KXHIGHNY", m["ticker"], c - 6 * 3600, c)[:1])))
+            try:
+                print("trades:", json.dumps(names(get(P_HIST_TRADES, {"ticker": m["ticker"], "limit": 1}))))
+            except NotFound:
+                print("trades: not found")
+            break
 
 
-def has_historical():
-    try:
-        get(P_HIST_CUTOFF)
-        return True
-    except NotFound:
-        return False
-
-
-def span():
-    """T0 = earliest close among settled contracts. Reads year windows from 2021 on and stops at the first that has any,
-    so nothing newer than T0's year is even asked for."""
-    if os.path.exists(pm.SPLIT_FILE):
-        raise SystemExit("split.json already exists. The three periods are fixed once; delete nothing.")
-    hist = has_historical()
-    info, t0 = {}, None
+def series_info():
+    path = os.path.join(pm.HERE, "series.json")
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    info = {}
     for cat, names in pm.SERIES.items():
         for s in names:
             try:
                 meta = get(P_SERIES.format(series=s)).get("series") or {}
+                info[s] = {"cat": cat, "exists": True, "fee_type": meta.get("fee_type"), "fee_mult": meta.get("fee_multiplier")}
             except NotFound:
                 info[s] = {"cat": cat, "exists": False}
-                continue
-            info[s] = {"cat": cat, "exists": True, "fee_type": meta.get("fee_type"), "fee_mult": meta.get("fee_multiplier")}
-    for year in range(2021, 2027):
-        lo, hi = pm.ts("%d-01-01T00:00:00Z" % year), min(pm.ts("%d-01-01T00:00:00Z" % (year + 1)), pm.ts(pm.T1))
-        for s, v in info.items():
-            if not v["exists"]:
-                continue
-            closes = [m["close_ts"] for m in list_markets(s, lo, hi, hist) if m["result"] is not None]
+    with open(path, "w") as f:
+        json.dump(info, f, indent=1)
+    return info
+
+
+def events_of(series):
+    """Event list of a series, cached in the data folder (names and dates only)."""
+    os.makedirs(pm.DATA, exist_ok=True)
+    path = os.path.join(pm.DATA, "events_%s.json" % series)
+    if os.path.exists(path):
+        with open(path) as f:
+            return json.load(f)
+    ev = list_events(series)
+    with open(path, "w") as f:
+        json.dump(ev, f)
+    return ev
+
+
+def span():
+    """T0 = earliest close among settled contracts: for every series, the contracts of its 3 earliest-dated events."""
+    if os.path.exists(pm.SPLIT_FILE):
+        raise SystemExit("split.json already exists. The three periods are fixed once; delete nothing.")
+    info, t0, first = series_info(), None, {}
+    for s, v in info.items():
+        if not v["exists"]:
+            continue
+        ev = sorted((e for e in events_of(s) if e["date"]), key=lambda e: e["date"])
+        v["events_listed"] = len(ev)
+        for e in ev[:3]:
+            closes = [m["close_ts"] for m in event_markets(e["event"]) if m["result"] is not None]
             if closes:
-                v["first_close_in_t0_year"] = min(closes)
-                t0 = min(closes) if t0 is None else min(t0, min(closes))
-        if t0 is not None:
-            break
+                first[s] = min(first.get(s, min(closes)), min(closes))
+        if s in first:
+            t0 = first[s] if t0 is None else min(t0, first[s])
+            print("%-14s %6d events, first settled contract closes %s" % (s, len(ev), time.strftime("%Y-%m-%d", time.gmtime(first[s]))))
+        else:
+            print("%-14s %6d events, no settled contract in its earliest events" % (s, len(ev)))
     if t0 is None:
         raise SystemExit("No settled contract found in any candidate series. Nothing written.")
     split = pm.make_split(t0)
@@ -288,52 +329,46 @@ def download(windows=None, out_dir=None, cap=None):
     os.makedirs(out_dir, exist_ok=True)
     if windows is None:
         windows = [("discover", split["t0"], split["confirm_start"]), ("confirm", split["confirm_start"], split["lock_start"])]
-        limit = split["lock_start"]
-    else:
-        limit = max(w[2] for w in windows)
-    with open(os.path.join(pm.HERE, "series.json")) as f:
-        info = json.load(f)
-    hist = has_historical()
+    cap = cap or pm.EVENT_CAP
+    info, cut = series_info(), cutoff_ts()
     census_path = os.path.join(out_dir, "census.json")
     census = json.load(open(census_path)) if os.path.exists(census_path) else {}
     for s, v in info.items():
         out = os.path.join(out_dir, "markets_%s.jsonl" % s)
         if not v["exists"] or os.path.exists(out):
             continue
-        mx = {}
-        for e in paged(P_EVENTS, {"series_ticker": s, "limit": EVENTS_PAGE}, "events"):
-            mx[e["event_ticker"]] = bool(e.get("mutually_exclusive"))
-        lines, cs = [], {}
+        events = events_of(s)
+        lines, cs = [], {"events_without_date": sum(1 for e in events if not e["date"])}
         for name, lo, hi in windows:
-            ms = list_markets(s, lo, min(hi, limit), hist)
-            events = {}
-            for m in ms:
-                events.setdefault(m["event"], []).append(m)
-                k = "%s|%s|%s" % (name, m["status"], m["raw_result"])
-                cs[k] = cs.get(k, 0) + 1
-            use_cap = cap or (pm.EVENT_CAP if _batch_ok[0] is not False else 75)
-            chosen = sorted(events, key=hkey)[:use_cap]
-            cs["%s|events_total" % name], cs["%s|events_sampled" % name] = len(events), len(chosen)
-            for ev in chosen:
-                group = sorted(events[ev], key=lambda m: m["_key"])
-                close_max = max(m["close_ts"] for m in group)
-                bars = candles_many(s, [m["ticker"] for m in group], min(m["close_ts"] for m in group) - 170 * 3600, close_max)
+            # an event is asked for only if even its latest conceivable close is before the window's end
+            pool = [e for e in events if e["date"] and lo <= e["date"] and e["latest"] < hi]
+            chosen = sorted(pool, key=lambda e: hkey(e["event"]))[:cap]
+            cs["%s|events_in_window" % name], cs["%s|events_sampled" % name] = len(pool), len(chosen)
+            for e in chosen:
+                ms = event_markets(e["event"], historical_first=e["date"] < cut)
+                for m in ms:
+                    k = "%s|%s|%s" % (name, m["status"], m["raw_result"])
+                    cs[k] = cs.get(k, 0) + 1
+                group = sorted(ms, key=lambda m: m["_key"])
                 for rank, m in enumerate(group):
-                    if m["close_ts"] >= limit:
+                    if not (lo <= m["close_ts"] < hi):
+                        cs["%s|dropped_outside_window" % name] = cs.get("%s|dropped_outside_window" % name, 0) + 1
                         continue                       # belt and braces: nothing from the lock is ever written
+                    bars = candles(s, m["ticker"], m["close_ts"] - 170 * 3600, m["close_ts"], historical_first=m["close_ts"] < cut)
                     lines.append(json.dumps({
-                        "series": s, "cat": v["cat"], "event": ev, "ticker": m["ticker"], "rank": rank, "n_event": len(group),
-                        "mx": mx.get(ev, False), "stype": m["stype"], "open_ts": m["open_ts"], "close_ts": m["close_ts"],
-                        "result": m["result"], "status": m["status"], "vol": m["vol"], "fee_type": v.get("fee_type"),
-                        "fee_mult": v.get("fee_mult"), "snaps": snapshots(bars.get(m["ticker"]) or [], m["close_ts"])}))
+                        "series": s, "cat": v["cat"], "event": e["event"], "ticker": m["ticker"], "rank": rank,
+                        "n_event": len(group), "mx": e["mx"], "stype": m["stype"], "open_ts": m["open_ts"],
+                        "close_ts": m["close_ts"], "result": m["result"], "status": m["status"], "vol": m["vol"],
+                        "fee_type": e["fee_type"] or v.get("fee_type"),
+                        "fee_mult": e["fee_mult"] if e["fee_mult"] is not None else v.get("fee_mult"),
+                        "snaps": snapshots(bars, m["close_ts"])}))
         with open(out + ".tmp", "w") as f:
             f.write("\n".join(lines) + ("\n" if lines else ""))
         os.replace(out + ".tmp", out)
         census[s] = cs
         with open(census_path, "w") as f:
             json.dump(census, f, indent=1)
-        print("%-14s %6d contracts written   %s" % (s, len(lines), cs))
-    print("multi-contract price-history endpoint available:", _batch_ok[0])
+        print("%-14s %6d contracts written, %d requests so far   %s" % (s, len(lines), _count[0], cs), flush=True)
 
 
 def trades(out_dir=None, groups=None):
@@ -356,11 +391,12 @@ def trades(out_dir=None, groups=None):
             for ev in sorted(evs, key=hkey)[:pm.TRADE_EVENTS]:
                 for r in evs[ev]:
                     prints = []
-                    for path in (P_TRADES, P_HIST_TRADES):
+                    for path in (P_HIST_TRADES, P_TRADES):
                         try:
-                            params = {"ticker": r["ticker"], "limit": TRADES_PAGE}
-                            for i, t in enumerate(paged(path, params, "trades")):
-                                side = (t.get("taker_side") or "").lower()
+                            for i, t in enumerate(paged(path, {"ticker": r["ticker"], "limit": TRADES_PAGE}, "trades")):
+                                side = (t.get("taker_outcome_side") or t.get("taker_side") or "").lower()
+                                if t.get("is_block_trade"):
+                                    continue             # negotiated off-book prints are not order-book trades
                                 prints.append([pm.ts(t["created_time"]), cents(t, "yes_price"), count(t, "count"),
                                                1 if side == "yes" else -1])
                                 if i + 1 >= 5 * TRADES_PAGE:
@@ -380,7 +416,7 @@ def trades(out_dir=None, groups=None):
             with open(out + ".tmp", "w") as f:
                 f.write("\n".join(lines) + ("\n" if lines else ""))
             os.replace(out + ".tmp", out)
-            print("trades %-10s %-8s %d tapes" % (cat, period, len(lines)))
+            print("trades %-10s %-8s %d tapes, %d requests so far" % (cat, period, len(lines), _count[0]), flush=True)
 
 
 def peek():

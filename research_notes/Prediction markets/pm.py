@@ -114,14 +114,15 @@ def load_fees():
 def fee_cents(price_cents, mult=1.0, fees=None, scale=1.0):
     """Taker fee per contract, in cents, for an order of fees['order_size'] contracts at price_cents.
 
-    Formula shape: k x contracts x P x (1 - P) dollars, rounded UP to the next cent per order.
-    k comes from fees.json; it is the published figure only when fees.json says verified: true.
+    Formula: k x contracts x P x (1 - P) dollars, rounded UP per order to fees['rounding_dollars'].
+    k comes from fees.json, which says how far it has been checked against the exchange's own pages.
     `mult` is the series' own fee multiplier as the exchange's series data reports it. `scale`=2 gives double fee.
     """
     fees = fees or load_fees()
     p = min(max(price_cents / 100.0, 0.0), 1.0)
     n = fees["order_size"]
-    order_fee_cents = math.ceil(fees["taker_k"] * (mult or 1.0) * n * p * (1 - p) * 100 - 1e-9)
+    step = 100 * fees.get("rounding_dollars", 0.01)             # rounding step in cents (0.01 cent for a direct member)
+    order_fee_cents = math.ceil(fees["taker_k"] * (mult or 1.0) * n * p * (1 - p) * 100 / step - 1e-9) * step
     return scale * order_fee_cents / n
 
 

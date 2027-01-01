@@ -64,15 +64,16 @@ def contract_changes(group, start, end):
     """-> {hour end: x}. Downloads hourly quote bars of the group's events closing in [start, end)."""
     import fetch
     import pm
-    with open(pm.HERE + "/series.json") as f:
-        info = json_load(f)
-    hist = fetch.has_historical()
+    info = fetch.series_info()
     events = {}
     for s in GROUPS[group]:
         if not info.get(s, {}).get("exists"):
             continue
-        for m in fetch.list_markets(s, start, end, hist):
-            events.setdefault((m["event"], s), []).append(m)
+        for e in fetch.events_of(s):
+            if e["date"] and start - 2 * 86400 <= e["date"] < end + 62 * 86400:
+                ms = [m for m in fetch.event_markets(e["event"]) if start <= m["close_ts"] < end]
+                if ms:
+                    events[(e["event"], s)] = ms
     per_event = []
     for (ev, s), ms in events.items():
         kinds = {m["stype"] for m in ms}
@@ -83,7 +84,7 @@ def contract_changes(group, start, end):
             continue                                 # named outcomes (cut / hold / hike) have no order without their titles
         ms = sorted(ms, key=lambda m: m["_key"])
         close = max(m["close_ts"] for m in ms)
-        bars = fetch.candles_many(s, [m["ticker"] for m in ms], max(start - 3600, close - 60 * 86400), close)
+        bars = {m["ticker"]: fetch.candles(s, m["ticker"], max(start - 3600, close - 60 * 86400), close) for m in ms}
         mids = []                                    # per strike: {hour end: mid}
         for m in ms:
             d = {}
@@ -112,11 +113,6 @@ def contract_changes(group, start, end):
             if t <= close:
                 out[t] = v
     return out
-
-
-def json_load(f):
-    import json
-    return json.load(f)
 
 
 # ------------------------------------------------------------------ lead and lag

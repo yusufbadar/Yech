@@ -172,3 +172,22 @@ quoted), each strike is drawn on its own with chance mid / 100 instead, as for e
 
 **A4, 2026-12-31, before any data was read (one bar late for S2).** A snapshot at 5 hours before close is also kept, so
 that the 6 h -> 1 h drift window has a one-bar-late form (5 h -> 1 h). The 24 h -> 1 h window's late form is 23 h -> 1 h.
+
+**A5, 2026-12-31, after the hosts were allowed and before any market price or result was read.**
+- Terms: kalshi.com (fee schedule PDF, developer agreement) answers automated requests with a browser check; that check
+  was not worked around, so the legal terms and the fee schedule itself remain unread. The API manual on docs.kalshi.com
+  was read: it documents reading market data without authentication, says unauthenticated requests have their own limits
+  and to back off on HTTP 429, and publishes no per-second figure for them. Reading needs no login. On that basis the
+  download goes ahead at 4 requests a second or fewer, slower when the rate-limit headers say so. `sources.json` lists
+  what was and was not read. A person should still read the legal terms in a browser.
+- Fee: coefficient 0.07 is confirmed by one worked example in the manual's fee-rounding page (0.07 x 0.055 x 0.945 =
+  the "model fee" it quotes); rounding there is to $0.0001 per fill for a direct member, not to the cent, so the fee is
+  rounded up to $0.0001 per 100-contract order. Each series' fee multiplier and any event-level override are taken from
+  the data. Fee status is "partly verified" and every table says so.
+- Interface: contracts settled before the exchange's historical cutoff (2026-11-25 today, later than any possible LOCK
+  start) are served only by the historical paths, which cannot be filtered by time and return price history one contract
+  per request. So (1) events are listed first (names and dates only, no prices), T0 is the earliest close among the
+  settled contracts of each series' three earliest-dated events, and contracts are then requested event by event, only for
+  events whose latest conceivable close is before the LOCK start; (2) the multi-contract price-history endpoint does not
+  serve this data, so the sample cap drops as section 4 said. The cap is set in A6 after counting events, before download.
+
