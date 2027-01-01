@@ -210,3 +210,11 @@ Pass marks, rules, settings and the judged data set (H) stay as fixed in section
 To see whether `lookahead-analysis` catches cheating, two deliberately wrong strategies are added: `PeekControl` (buys
 when TOMORROW's close is higher, via `shift(-1)`) and `WholeSampleControl` (buys when the close is below the average of
 the WHOLE file, past and future). They are tests of the tool. Their returns are not results and are not in the scoreboard.
+
+## 13. Note, 2027-01-01 (UTC), before any hyperopt run: a luck check for the tuner itself
+
+Added to section 5 item 6: hyperopt H1 (entry settings only, 300 epochs, same command) is also run five times on rule (b)
+with its signals slid by 97, 193, 293, 397 and 499 days, i.e. on signals that cannot mean anything. The best tuned
+"strategy" from each meaningless run is then run on CONFIRM like the real one. This shows how good a result the tuner
+manufactures from noise, which is the yardstick for the real tuned result. Nothing from these runs can pass anything.
+Hyperopt uses data set H, 4 worker processes, `--min-trades 20`.
