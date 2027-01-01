@@ -113,6 +113,12 @@ I then ran each frozen rule **once** on 2017-2026. Full write-ups are in `resear
 | Pairs of related markets | No. The partner adds nothing beyond a plain dip |
 | Crypto, long or cash | Nothing beat holding after retail fees |
 | Order flow from public trades (delta, absorption, volume profile) | A real effect, about 0.01% per trade against a 0.10% cost. Real and useless for a retail trader |
+| Earnings: after a big-up earnings reaction, buy the next open, hold 3 days | Half. On unseen years the main list of 83 big stocks held (+0.48% per trade) but a second list of 98 others did not (-0.10%). Not confirmed. Also: holding through earnings beat stepping aside |
+| Candlestick patterns (40 textbook patterns) | No. 0 of 9,440 tests |
+| Volume, value area, anchored VWAP on daily bars | No. Volume adds nothing to price |
+| Stops, profit targets, trailing stops, position sizing | No. They raise the win rate and make the account's worst drop bigger. That is why Yech Quant has no stop by default |
+| Prop firm challenges | Not a good bet without a proven edge: about 1 pass in 10 after costs, a loss on average at every plan checked |
+| AI trading agents (TradingAgents, Vibe-Trading) | No evidence they trade profitably. Do not connect them to a broker |
 | Overnight only, daytime only | Both lose after costs |
 | Day trading on 5-minute bars (opening range, gaps, VWAP, volume bursts, sector breadth; 40,416 ideas on 44 markets) | No. Zero winners. The closest miss made 0.09% per trade against 0.16% of costs |
 | Copying hedge fund filings | Not tested (data blocked). Filings arrive about 45 days late |

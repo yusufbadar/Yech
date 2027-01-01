@@ -1,0 +1,86 @@
+Frozen rules on 20170101..20261231 (data mode: lock; last bar on file 20261231)
+
+=== 1. Frozen rules as event tests. bp/d = abnormal return per day held; per trade = abnormal %; net = raw % after 0.10% (0.20%) round-trip cost ===
+list row                                                        bp/d      t  trades per trade     raw  net x1  net x2 median raw    wins
+A    RULE 1 companion: big up, next open to next close          21.2   2.37     802     0.16%   0.10%   0.00%  -0.10%      0.06%  49.13%
+A    RULE 1 BUY: big up, next open, sell close of day 3         15.4   2.86     802     0.48%   0.60%   0.50%   0.40%      0.41%  54.49%
+A    RULE 2 companion: big down, next open to next close        -5.5  -0.61     836    -0.08%  -0.08%  -0.18%  -0.28%     -0.16%  43.66%
+A    RULE 2 STAY OUT: big down, next open to close of day 3     -2.7  -0.46     836    -0.08%   0.15%   0.05%  -0.05%     -0.16%  46.89%
+A    RULE 2 companion: big down, close R to close R+1          -19.2  -2.02     836    -0.20%  -0.12%  -0.22%  -0.32%     -0.10%  44.74%
+A    RULE 3: the report day itself, close R-1 to close R       -18.9  -1.14    3111    -0.13%  -0.06%  -0.16%  -0.26%     -0.11%  48.28%
+B    RULE 1 companion: big up, next open to next close           2.6   0.29     896    -0.02%  -0.07%  -0.17%  -0.27%     -0.04%  46.65%
+B    RULE 1 BUY: big up, next open, sell close of day 3         -3.1  -0.63     896    -0.10%  -0.03%  -0.13%  -0.23%      0.03%  49.11%
+B    RULE 2 companion: big down, next open to next close        15.6   1.97     850     0.13%   0.15%   0.05%  -0.05%      0.00%  47.88%
+B    RULE 2 STAY OUT: big down, next open to close of day 3      7.7   1.49     850     0.20%   0.35%   0.25%   0.15%      0.26%  51.53%
+B    RULE 2 companion: big down, close R to close R+1           13.9   1.51     850     0.12%   0.15%   0.05%  -0.05%      0.09%  49.76%
+B    RULE 3: the report day itself, close R-1 to close R         1.2   0.10    3906    -0.03%   0.02%  -0.08%  -0.18%     -0.00%  49.13%
+A+B  RULE 1 companion: big up, next open to next close          12.3   1.86    1698     0.06%   0.01%  -0.09%  -0.19%     -0.00%  47.82%
+A+B  RULE 1 BUY: big up, next open, sell close of day 3          6.1   1.47    1698     0.17%   0.27%   0.17%   0.07%      0.20%  51.65%
+A+B  RULE 2 companion: big down, next open to next close         4.6   0.68    1686     0.03%   0.04%  -0.06%  -0.16%     -0.08%  45.79%
+A+B  RULE 2 STAY OUT: big down, next open to close of day 3      3.3   0.67    1686     0.07%   0.25%   0.15%   0.05%      0.06%  49.23%
+A+B  RULE 2 companion: big down, close R to close R+1           -2.6  -0.35    1686    -0.04%   0.02%  -0.08%  -0.18%     -0.03%  47.27%
+A+B  RULE 3: the report day itself, close R-1 to close R       -14.1  -1.18    7017    -0.07%  -0.02%  -0.12%  -0.22%     -0.05%  48.75%
+A    RULE 1 companion: big up, next open to next close (one     15.5   2.23     802     0.20%   0.23%   0.13%   0.03%      0.07%  48.63%
+A    RULE 1 BUY: big up, next open, sell close of day 3 (one    11.8   2.43     802     0.36%   0.58%   0.48%   0.38%      0.34%  54.11%
+A    RULE 2 companion: big down, next open to next close (on     8.1   0.96     836     0.07%   0.14%   0.04%  -0.06%      0.02%  48.44%
+A    RULE 2 STAY OUT: big down, next open to close of day 3      2.6   0.44     836     0.07%   0.38%   0.28%   0.18%      0.22%  51.32%
+A    RULE 2 companion: big down, close R to close R+1 (one b     8.0   0.87     836     0.06%   0.19%   0.09%  -0.01%      0.09%  49.52%
+B    RULE 1 companion: big up, next open to next close (one    -11.6  -1.72     896    -0.09%  -0.05%  -0.15%  -0.25%     -0.01%  47.54%
+B    RULE 1 BUY: big up, next open, sell close of day 3 (one    -6.4  -1.44     896    -0.16%   0.06%  -0.04%  -0.14%      0.12%  50.33%
+B    RULE 2 companion: big down, next open to next close (on     2.7   0.40     850     0.08%   0.11%   0.01%  -0.09%      0.07%  49.65%
+B    RULE 2 STAY OUT: big down, next open to close of day 3      9.5   2.10     850     0.18%   0.37%   0.27%   0.17%      0.25%  53.06%
+B    RULE 2 companion: big down, close R to close R+1 (one b     1.0   0.14     850     0.06%   0.12%   0.02%  -0.08%      0.11%  50.12%
+A+B  RULE 1 companion: big up, next open to next close (one      2.7   0.53    1698     0.05%   0.08%  -0.02%  -0.12%      0.02%  48.06%
+A+B  RULE 1 BUY: big up, next open, sell close of day 3 (one     2.5   0.67    1698     0.09%   0.31%   0.21%   0.11%      0.23%  52.12%
+A+B  RULE 2 companion: big down, next open to next close (on     7.4   1.15    1686     0.07%   0.12%   0.02%  -0.08%      0.05%  49.05%
+A+B  RULE 2 STAY OUT: big down, next open to close of day 3      7.5   1.56    1686     0.13%   0.37%   0.27%   0.17%      0.23%  52.19%
+A+B  RULE 2 companion: big down, close R to close R+1 (one b     7.0   1.01    1686     0.06%   0.15%   0.05%  -0.05%      0.09%  49.82%
+
+=== 1b. RULE 1, two-bar version (test V1): report bar E from the calendar date only; decide at the close of E+1; buy open E+2, sell close E+4 ===
+A    two-bar big up: buy open E+2, sell close E+4               17.9   3.39     882     0.45%   0.69%   0.59%   0.49%      0.47%  55.10%
+A    two-bar big down (mirror, description)                      2.9   0.48     889     0.00%   0.35%   0.25%   0.15%      0.14%  50.28%
+B    two-bar big up: buy open E+2, sell close E+4               -3.8  -0.88    1018    -0.06%   0.10%   0.00%  -0.10%      0.12%  50.49%
+B    two-bar big down (mirror, description)                      2.0   0.46     955     0.04%   0.19%   0.09%  -0.01%      0.10%  49.84%
+A+B  two-bar big up: buy open E+2, sell close E+4                7.3   1.83    1900     0.18%   0.38%   0.28%   0.18%      0.26%  52.63%
+A+B  two-bar big down (mirror, description)                      4.8   1.03    1844     0.03%   0.27%   0.17%   0.07%      0.11%  50.05%
+V1 neighbours, list A: big = 1.5: t 2.92, per trade 0.37% | big = 2.5: t 3.13, per trade 0.50% | big = 3: t 3.33, per trade 0.56% | one bar later (open E+3 to close E+5): t 2.17, per trade 0.28% | hold 1 day: t 2.37, per trade 0.15% | hold 5 days: t 1.44, per trade 0.39%
+V1 neighbours, list B: big = 1.5: t -0.89, per trade -0.03% | big = 2.5: t -0.41, per trade -0.06% | big = 3: t -1.58, per trade -0.21% | one bar later (open E+3 to close E+5): t -0.57, per trade -0.04% | hold 1 day: t -1.27, per trade -0.07% | hold 5 days: t -1.00, per trade -0.08%
+V1 on slid dates, list A (t): -0.85  -0.57  -1.22  -0.05  0.58  0.88  1.14  1.28  -0.56  -0.43
+
+=== 2. RULE 1 by year (lists A+B pooled): trades, average abnormal % per trade, average raw % ===
+2017   190    0.08%    0.28%
+2018   175    0.23%   -0.25%
+2019   182   -0.07%    0.08%
+2020   112    0.49%    0.71%
+2021   136    0.42%    0.82%
+2022   148    0.32%    0.24%
+2023   190    0.16%    0.11%
+2024   216    0.39%    0.49%
+2025   161   -0.03%    0.27%
+2026   188   -0.08%    0.20%
+
+=== 3. RULE 1 as a small portfolio (each live signal gets 1/max(5, live signals) of the account; idle money in T-bills) ===
+list A: holding the list equally  18.13%/yr vol 19.64 Sharpe 0.82 maxDD -35.5% t 2.59 (10y) | holding SPY 14.23%/yr vol 18.23 Sharpe 0.684 maxDD -34% t 2.16 (10y)
+list A    as frozen    cost x1: 9.86%/yr vol 8.26 Sharpe 0.877 maxDD -11.7% t 2.77 (10y) | invested 15.48% of the time-money | trades/yr 80 | alpha vs list 5.15%/yr t 2.07 beta 0.13 | alpha vs SPY 5.53%/yr t 2.22 beta 0.14
+list A    as frozen    cost x2: 8.1%/yr vol 8.25 Sharpe 0.682 maxDD -12.1% t 2.15 (10y) | invested 15.48% of the time-money | trades/yr 80 | alpha vs list 3.53%/yr t 1.42 beta 0.13 | alpha vs SPY 3.91%/yr t 1.57 beta 0.14
+list A    one bar late cost x1: 9.3%/yr vol 7.59 Sharpe 0.879 maxDD -9.2% t 2.78 (10y) | invested 15.48% of the time-money | trades/yr 80 | alpha vs list 4.69%/yr t 2.06 beta 0.12 | alpha vs SPY 5.11%/yr t 2.23 beta 0.13
+list A+B: holding the list equally  16.24%/yr vol 19.64 Sharpe 0.737 maxDD -39.6% t 2.33 (10y) | holding SPY 14.23%/yr vol 18.23 Sharpe 0.684 maxDD -34% t 2.16 (10y)
+list A+B  as frozen    cost x1: 6.2%/yr vol 10.66 Sharpe 0.382 maxDD -18% t 1.21 (10y) | invested 27.87% of the time-money | trades/yr 170 | alpha vs list 0.82%/yr t 0.27 beta 0.22 | alpha vs SPY 1.19%/yr t 0.38 beta 0.23
+list A+B  as frozen    cost x2: 2.75%/yr vol 10.68 Sharpe 0.073 maxDD -24.2% t 0.23 (10y) | invested 27.87% of the time-money | trades/yr 170 | alpha vs list -2.48%/yr t -0.8 beta 0.22 | alpha vs SPY -2.11%/yr t -0.68 beta 0.23
+list A+B  one bar late cost x1: 5.98%/yr vol 10.04 Sharpe 0.379 maxDD -17.2% t 1.2 (10y) | invested 27.87% of the time-money | trades/yr 170 | alpha vs list 0.73%/yr t 0.25 beta 0.21 | alpha vs SPY 1.12%/yr t 0.38 beta 0.22
+
+=== 4. RULE 3: a rule that steps aside for the report (out at close R-1, back at open R+1) against the same rule held through. List A ===
+E1 always hold            after costs  hold through: 18.13%/yr vol 19.64 Sharpe 0.82 maxDD -35.5% t 2.59 (10y) | step aside: 18.25%/yr vol 19.15 Sharpe 0.841 maxDD -35.3% t 2.66 (10y) | step aside minus hold 0.00%/yr t 0.00
+E1 always hold            before costs hold through: 18.13%/yr vol 19.64 Sharpe 0.82 maxDD -35.5% t 2.59 (10y) | step aside: 18.7%/yr vol 19.15 Sharpe 0.861 maxDD -35.3% t 2.72 (10y) | step aside minus hold 0.39%/yr t 0.71
+E2 above 50-day average   after costs  hold through: 8.83%/yr vol 9.07 Sharpe 0.702 maxDD -13.9% t 2.22 (10y) | step aside: 9.03%/yr vol 8.81 Sharpe 0.741 maxDD -14.3% t 2.34 (10y) | step aside minus hold 0.17%/yr t 0.46
+E2 above 50-day average   before costs hold through: 9.8%/yr vol 9.07 Sharpe 0.8 maxDD -13.2% t 2.53 (10y) | step aside: 10.19%/yr vol 8.81 Sharpe 0.861 maxDD -13.5% t 2.72 (10y) | step aside minus hold 0.33%/yr t 0.91
+E3 RSI(2) dip             after costs  hold through: 4.4%/yr vol 3.66 Sharpe 0.511 maxDD -5.5% t 1.62 (10y) | step aside: 4.32%/yr vol 3.56 Sharpe 0.503 maxDD -5.4% t 1.59 (10y) | step aside minus hold -0.08%/yr t -0.52
+E3 RSI(2) dip             before costs hold through: 5.1%/yr vol 3.66 Sharpe 0.693 maxDD -5.5% t 2.19 (10y) | step aside: 5.03%/yr vol 3.56 Sharpe 0.693 maxDD -5.4% t 2.19 (10y) | step aside minus hold -0.07%/yr t -0.45
+
+=== 5. Size of the report day. Share of each stock's own yearly variance that falls on its report days (average over stocks), and the tail ===
+list A: 3111 reports. Report days are 1.53% of days and carry 12.35% of the variance. Mean |move| 2.78 normal days; worse than -2 normal days: 26.87%; worse than -3: 17.33%; better than +2: 25.78%. Raw: down 5% or more 18.32%, down 10% or more 5.01%, up 5% or more 16.36%, up 10% or more 5.34%
+list B: 3906 reports. Report days are 1.59% of days and carry 9.33% of the variance. Mean |move| 2.37 normal days; worse than -2 normal days: 21.76%; worse than -3: 14.03%; better than +2: 22.94%. Raw: down 5% or more 13.24%, down 10% or more 3.28%, up 5% or more 13.70%, up 10% or more 2.82%
+
+=== 6. Peek test: rule 1 and rule 2 positions rebuilt with every price and volume hidden after a cut date ===
+checked 203487 position-days, mismatches 0
+cheating rule (must be above zero): mismatches 0
