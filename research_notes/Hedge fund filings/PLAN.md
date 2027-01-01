@@ -212,3 +212,42 @@ Every claim about Renaissance is tagged FACT (primary document: filing, Senate r
 REPORT (journalism or a book describing what insiders said) or SPECULATION, with its source. Anything remembered but
 not found in a source that could be opened is tagged "unverified". No fund performance after 2016 is discussed
 beyond the long-run averages the cited sources publish as a single figure.
+
+## Additions (each written before it was run)
+
+### 2026-12-31, before any holdings or prices for single stocks were downloaded: manager name resolution
+
+The regulator's name lookup lists only current entity names, so four names needed a second lookup (full-text search
+restricted to 13F-HR filings). Nothing about returns was known when these were fixed; see `managers.py`.
+
+- B02 Janus: filed under regulator ID 812295 (Janus Capital Corp, later Janus Capital Management LLC).
+- B03 Legg Mason (Bill Miller): his units filed only notices pointing to the parent's combined report, so the parent
+  Legg Mason, Inc. (704051) is used. It is diluted by the parent's other units, more so after 2005.
+- B04 Alliance Capital: likewise reported through its parent AXA (898427, 888002) until its own reports start with
+  the quarter ending 2010-12-31. Diluted by other AXA units.
+- A14 Tiger Global and A29 Citadel: lookup words widened ("tiger global management", "citadel") so the right filers are found.
+- All ten List B names have 13F filings, so the reserve names are not used.
+- Where one manager has several filers for the same quarter, the report with the largest total is used (not the sum),
+  to avoid counting the same holdings twice.
+
+### 2026-12-31, before any holdings were downloaded: details the plan left open
+
+- Identity check of section 7: the price source shows old prices already divided by every later split, including
+  splits after 2016 that this study is not allowed to see. So a match is also accepted when the price is off from the
+  filing's implied price by a whole split factor (2, 3, 4, 5, 7, 10, 20 or the reverse-split equivalents) within 10%,
+  provided the ratio is steady across the quarters the security was held (median deviation of the log ratio at most 0.15
+  when there are three or more quarters). Returns are unaffected by such a constant factor.
+- Cost is charged on the change between one quarter's target weights and the next (drift within the quarter is ignored).
+- The final filing quarter (ending 2016-09-30) is traded in mid-November 2016; its holding period would end in
+  February 2017, which is locked, so it is not evaluated. The last evaluated holding period ends in November 2016.
+- RT4 share counts are adjusted for splits visible up to 2016 between the two quarter ends.
+- A rule and period count as "measurable" only with at least 8 reportable quarters as well as the 80% share.
+- `run_locked.sh` runs only rules whose verdict on data to 2016 is PASS (at most three, largest |t| first) and refuses
+  to run otherwise, so that untested rules cannot use up the locked years.
+
+### 2026-12-31: the filings archive is blocked from this environment
+
+The regulator's filing-list and name-lookup services answered; its document archive (where the holdings tables live)
+refused every request from this network with "Undeclared Automated Tool", with a generic client name, on three tries
+spread over about an hour. Per section 11 no holdings test was run. No manager list, rule, setting or pass mark was
+changed after this point.
