@@ -98,7 +98,31 @@ const proxyOut={};{const all=L.panel(L.LISTA.concat(L.LISTB)),px=PX.build(all,ra
  for(const r of ORDER(res)){if(r.id==='A5')continue;const a=r.p[0],tp=r.trades?r.trades[0]:null;console.log(pad(r.id,4)+pad(r.name.slice(0,51),52)+lp(bp(a.m),8)+lp(f2(a.t),7)+lp(tp?tp.n:'',8)+lp(tp?pc(tp.ab):'',12));proxyOut[r.id]={t:a.t,m:a.m};}
  proxyOut._agree=px.agree;proxyOut._n=E.length;}
 
+// ---------- 11. family E at zero cost, real against slid dates (PLAN addition 2, item 1)
+H('11. Family E before costs: what skipping the report day itself is worth, real dates against slid dates (diff per year, t of both halves together)');
+const SHIFTS2=[263,412,655,930,1201],e0={};
+{const row=(lab,E)=>{const r=EF.testsE(PA,E,'main',0);console.log(pad(lab,22)+['E1','E2','E3'].map(k=>lp(pc(r[k].pool.m*252)+'%',9)+lp(' t '+f2(r[k].pool.t),9)+lp('['+f2(r[k].p[1].t)+'/'+f2(r[k].p[2].t)+']',15)).join(' |'));return r;};
+ console.log(pad('dates',22)+['E1 always hold','E2 above 50-day','E3 RSI dip'].map(x=>pad('  '+x,34)).join(' '));
+ const r=row('real',EA);for(const k of['E1','E2','E3'])e0[k]={real:r[k].pool.m*252,realT:[r[k].p[1].t,r[k].p[2].t,r[k].pool.t],slid:[]};
+ for(const sh of SHIFTS.concat(SHIFTS2)){const x=row('slid by '+sh,L.events(PA,raw,sh));for(const k of['E1','E2','E3'])e0[k].slid.push(x[k].pool.m*252);}}
+
+// ---------- 12. second luck set at mixed spots in the quarter (PLAN addition 2, item 2)
+H('12. Luck check, second set: report dates slid to mixed spots in the quarter');
+const luck2={};for(const sh of SHIFTS2){const r=full(PA,sh).res;luck2[sh]={strict:count(r,L.strict),soft:count(r,L.soft),softIds:ORDER(r).filter(x=>L.soft(x)).map(x=>x.id)};console.log(`slid by ${lp(sh,5)} days: strict ${luck2[sh].strict}, soft ${luck2[sh].soft}  ${luck2[sh].softIds.join(' ')}`);
+ for(const x of ORDER(main.res))x.luckSoft2=(x.luckSoft2||0)+(L.soft(r[x.id])?1:0);}
+console.log(`real dates        : strict ${count(main.res,L.strict)}, soft ${count(main.res,L.soft)}`);
+
+// ---------- 13. description: day-by-day profile and the pooled panel (PLAN addition 2, item 3)
+H('13. Description only: abnormal return on each day around the report (bp, close to close), t of both halves together');
+{const prof=(P,E)=>{const ts=[];for(let k=-20;k<=20;k++)ts.push({id:'k'+k,fam:'P',name:''+k,sel:e=>true,en:[k-1,'C'],ex:[k,'C']});return L.runEvents(P,E,ts).res;};
+ const a=prof(PA,EA),b=prof(PB,EB),up=E=>E.filter(e=>e.z>=2),dn=E=>E.filter(e=>e.z<=-2);
+ const au=prof(PA,up(EA)),ad=prof(PA,dn(EA)),bu=prof(PB,up(EB)),bd=prof(PB,dn(EB));
+ console.log(pad('day',5)+['A all','B all','A after big up','B after big up','A after big down','B after big down'].map(x=>lp(x,20)).join(''));
+ for(let k=-20;k<=20;k++){const c=r=>lp(bp(r['k'+k].pool.m)+' ('+f2(r['k'+k].pool.t)+')',20);console.log(pad((k>0?'R+':k<0?'R':'R')+(k||''),5)+c(a)+c(b)+(k>0?c(au)+c(bu)+c(ad)+c(bd):''));}}
+H('13b. Description only: lists A and B pooled into one panel (173 stocks), main rows');
+const resAB={};{const all=L.panel(L.LISTA.concat(L.LISTB)),E=L.events(all,raw,0),{res}=L.runEvents(all,E,L.eventTests());Object.assign(resAB,res);table(Object.fromEntries(Object.entries(res).filter(([k])=>/^(A|B([1-5]|2[1-9]|30)$|D[12]$)/.test(k))));}
+
 // ---------- save
 fs.mkdirSync(path.join(__dirname,'out'),{recursive:true});
-const slim=r=>({id:r.id,name:r.name,disc:{t:r.p[1].t,m:r.p[1].m,n:r.p[1].n},conf:{t:r.p[2].t,m:r.p[2].m,n:r.p[2].n},bothT:r.pool.t,trades:r.tradesPool||null,luckSoft:r.luckSoft,strict:L.strict(r),soft:L.soft(r)});
-fs.writeFileSync(path.join(__dirname,'out','results.json'),JSON.stringify({listA:ORDER(main.res).map(slim),listB:ORDER(resB).map(slim),late:ORDER(resLate).map(slim),luck:Object.fromEntries(SHIFTS.map(s=>[s,{strict:luck[s].strict,soft:luck[s].soft,softIds:luck[s].softIds}])),E:eOut,proxy:proxyOut},null,1));
+const slim=r=>({id:r.id,name:r.name,disc:{t:r.p[1].t,m:r.p[1].m,n:r.p[1].n},conf:{t:r.p[2].t,m:r.p[2].m,n:r.p[2].n},bothT:r.pool.t,trades:r.tradesPool||null,luckSoft:r.luckSoft,luckSoft2:r.luckSoft2,strict:L.strict(r),soft:L.soft(r)});
+fs.writeFileSync(path.join(__dirname,'out','results.json'),JSON.stringify({listA:ORDER(main.res).map(slim),listB:ORDER(resB).map(slim),late:ORDER(resLate).map(slim),luck:Object.fromEntries(SHIFTS.map(s=>[s,{strict:luck[s].strict,soft:luck[s].soft,softIds:luck[s].softIds}])),luck2,E:eOut,E0:e0,AB:ORDER(resAB).map(slim),proxy:proxyOut},null,1));

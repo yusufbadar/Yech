@@ -63,11 +63,11 @@ function runEvents(P,E,tests,pool=[1,2]){const res={},daily={};
    for(let t=t0;t<=tout;t++){if(t<=last[e.i])continue;const useOn=!(ts.en[1]==='O'&&t===tin),useId=!(ts.ex[1]==='O'&&t===tout);
     let a=0,ok=true;if(useOn){if(s.aOn[t]===s.aOn[t]){a+=s.aOn[t];raw*=1+s.on[t];}else ok=false;}if(useId&&ok){if(s.aId[t]===s.aId[t]){a+=s.aId[t];raw*=1+s.id[t];}else ok=false;}
     if(!ok)continue;sum[t]+=a;cnt[t]++;ab+=a;days++;last[e.i]=t;}
-   const p=per(e.r);if(days&&p>=0)tr[p].push([ab,raw-1]);}
+   const p=per(e.r);if(days&&p>=0)tr[p].push([ab,raw-1,e.r,e.i]);}
   const D=nan();let held=0;for(let t=0;t<T;t++)if(cnt[t]){D[t]=sum[t]/cnt[t];held+=cnt[t];}
   daily[ts.id]=D;const trades=tr.map(a=>({n:a.length,ab:a.length?a.reduce((x,y)=>x+y[0],0)/a.length:0,raw:a.length?a.reduce((x,y)=>x+y[1],0)/a.length:0}));
   const allTr=[].concat(...pool.map(p=>tr[p]));
-  res[ts.id]={id:ts.id,fam:ts.fam,name:ts.name,...summarize(D,pool),trades,tradesPool:{n:allTr.length,ab:allTr.length?allTr.reduce((x,y)=>x+y[0],0)/allTr.length:0,raw:allTr.length?allTr.reduce((x,y)=>x+y[1],0)/allTr.length:0}};}
+  res[ts.id]={id:ts.id,fam:ts.fam,name:ts.name,...summarize(D,pool),trades,list:allTr,tradesPool:{n:allTr.length,ab:allTr.length?allTr.reduce((x,y)=>x+y[0],0)/allTr.length:0,raw:allTr.length?allTr.reduce((x,y)=>x+y[1],0)/allTr.length:0}};}
  for(const[id,name,a,b]of SPREADS){if(!daily[a]||!daily[b])continue;const D=nan();for(let t=0;t<T;t++)if(daily[a][t]===daily[a][t]&&daily[b][t]===daily[b][t])D[t]=daily[a][t]-daily[b][t];daily[id]=D;res[id]={id,fam:id[0],name,...summarize(D,pool),spread:true};}
  return{res,daily};}
 // pass marks from PLAN.md section 5, mark 1 (strict) and the softer count
