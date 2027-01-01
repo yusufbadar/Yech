@@ -1,0 +1,22 @@
+dev calendar 19800102 20161230 9333
+SPY       etf     19930129 20161230 6026
+QQQ       etf     19990310 20161230 4484
+TLT       etf     20020730 20161230 3633
+GLD       etf     20041118 20161230 3051
+VFINX     fund    19800102 20161230 9333
+VUSTX     fund    19860519 20161230 7721
+^VIX      index   19900102 20161230 6805
+^VIX3M    index   20060717 20161230 2635
+BTC-USD   crypto  20140917 20161231 837
+DBC       etf     20060206 20161230 2746
+HYG       etf     20070411 20161230 2451
+ES=F      future  20000917 20161230 4120
+EURUSD=X  forex   20031201 20161230 3389
+NVDA      stock   19990122 20161230 4516
+hold SPY 8.95%/yr vol 18.77 Sharpe 0.487 maxDD -55.4% t 1.82 (14y)
+hold TLT 6.03%/yr vol 13.88 Sharpe 0.406 maxDD -26.6% t 1.52 (14y)
+hold GLD 6.74%/yr vol 18.23 Sharpe 0.384 maxDD -45.8% t 1.44 (14y)
+hold VFINX 9%/yr vol 18.88 Sharpe 0.488 maxDD -55.3% t 1.82 (14y)
+SPY 200d 7.59%/yr vol 12.19 Sharpe 0.459 maxDD -24.3% t 2.2 (23y) turnover 7.1 exposure 0.75 {"beta":0.41,"alphaYr":2.29,"t":1.17,"n":5792}
+leak {"checked":2408,"mismatches":0}
+cheat leak {"checked":2408,"mismatches":3} 107.23%/yr vol 12.25 Sharpe 5.815 maxDD -8.7% t 27.88 (23y)

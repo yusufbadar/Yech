@@ -1,0 +1,55 @@
+{
+ "note": "chosen on 2002-2008 predictions only; committed before the 2009-2016 run",
+ "period": [
+  20020101,
+  20081231
+ ],
+ "etf": {
+  "panel_winner": {
+   "setting": "gbt_sign_d3_n300",
+   "h": 3
+  },
+  "family_winners": {
+   "ridge": {
+    "setting": "ridge_c10",
+    "h": 3
+   },
+   "logit": {
+    "setting": "logit_c1",
+    "h": 3
+   },
+   "gbt": {
+    "setting": "gbt_sign_d3_n300",
+    "h": 3
+   },
+   "rf": {
+    "setting": "rf_reg_d4",
+    "h": 5
+   }
+  }
+ },
+ "stock": {
+  "panel_winner": {
+   "setting": "gbt_sign_d2_n300",
+   "h": 3
+  },
+  "family_winners": {
+   "ridge": {
+    "setting": "ridge_c10",
+    "h": 3
+   },
+   "logit": {
+    "setting": "logit_c10",
+    "h": 3
+   },
+   "gbt": {
+    "setting": "gbt_sign_d2_n300",
+    "h": 3
+   },
+   "rf": {
+    "setting": "rf_sign_d6",
+    "h": 3
+   }
+  }
+ }
+}

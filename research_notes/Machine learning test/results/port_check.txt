@@ -1,0 +1,6 @@
+port_check etf: wrote 1417 series x 5792 days; hold SPY 2003-2016 8.95%/yr vol 18.77 Sharpe 0.487 maxDD -55.4% t 1.82 (14y)
+port_check stock: wrote 4069 series x 5792 days; hold SPY 2003-2016 8.95%/yr vol 18.77 Sharpe 0.487 maxDD -55.4% t 1.82 (14y)
+etf: 1417 series, 8207264 cells; missing-value mismatches 0; cells differing by more than 1e-9: 0; largest difference 0.00e+00 ()
+stock: 4069 series, 23567648 cells; missing-value mismatches 0; cells differing by more than 1e-9: 0; largest difference 0.00e+00 ()
+python engine: hold SPY 2003-2016 8.95%/yr vol 18.77 Sharpe 0.487 maxDD -55.4% t 1.82 (14.0y)
+PORT CHECK PASSED
