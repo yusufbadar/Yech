@@ -1,5 +1,5 @@
 // node run_locked.js <from yyyymmdd> <to yyyymmdd>
-// Runs exactly the rules in frozen.js (the headline rule and any frozen rule) on the given date range. Nothing else.
+// Runs exactly the rules in frozen.js (the headline rule, any frozen rule, and the watch item) on the given date range. Nothing else.
 // For the locked years the coordinator fetches the full data and sets YQ_SET=lock:
 //   YQ_SET=lock YQ_DATA=<dir with all bars> node run_locked.js 20170101 20261231
 'use strict';
@@ -9,7 +9,7 @@ if (!(from > 19000000 && to >= from)) { console.error('usage: node run_locked.js
 if (to > X.Q.LOCK && X.Q.SET !== 'lock') { console.error('This range reaches into the locked years. Only the coordinator may run it, with YQ_SET=lock.'); process.exit(1); }
 console.log(`range ${from} to ${to}, data mode ${X.Q.SET}`);
 const bp = x => (x * 1e4).toFixed(1);
-for (const rule of [F.HEADLINE, ...F.FROZEN]) {
+for (const rule of [F.HEADLINE, ...F.FROZEN, ...F.WATCH]) {
   console.log(`\n=== ${rule.id} (${rule.kind}): ${rule.text}`);
   const panels = rule.panel ? [rule.panel] : ['stock', 'eqETF', 'otherETF'];
   for (const panel of panels) {

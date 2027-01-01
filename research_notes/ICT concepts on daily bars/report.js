@@ -94,6 +94,21 @@ if (peek) { P('## 9. Peek test\n'); for (const tf of ['D', 'W']) { const q = pee
   const c = peek.cheat; P(`- Proof that the test bites: a swing low used on its own bar (three bars before it can be known) gives ${c.cheatMismatches} mismatches in ${c.checked} values. The same swing low used when it is really known gives ${c.honestMismatches}.`);
   P(`- Size of the trap (stock panel, hold 5): the cheating version shows a FAKE ${c.cheatHold5.A.bp} bp/day (t ${c.cheatHold5.A.t}) in A and ${c.cheatHold5.B.bp} bp/day (t ${c.cheatHold5.B.t}) in B. The honest version shows ${c.honestHold5.A.bp} bp/day (t ${c.honestHold5.A.t}) and ${c.honestHold5.B.bp} bp/day (t ${c.honestHold5.B.t}).\n`); }
 
+
+// ---- engine and data checks
+const extra = J('extra.json');
+if (extra) { P('## 9b. Engine and data checks (extra_checks.js)\n');
+  P('Known washout result measured with this engine (SPY, bought at the next open after a washout day, 1999-2016):\n'); P('| Hold | Excess bp/day | t | Days in position | Trades | Per trade above normal |'); P('|---|---|---|---|---|---|'); for (const r of extra.washout) P(`| ${r.k} | ${r.bpDay} | ${r.t} | ${r.days} | ${r.trades} | ${r.perTradePct}% |`);
+  P('\nNext bar\'s open-to-close excess return after a close in the bottom fifth or top fifth of the bar, bp (t):\n'); P('| Panel | Bottom fifth, A | Bottom fifth, B | Top fifth, A | Top fifth, B | One bar later: bottom A / B | One bar later: top A / B |'); P('|---|---|---|---|---|---|---|');
+  const q = x => `${x.bp} (${x.t})`; for (const r of extra.closePos) P(`| ${r.panel} | ${q(r.bottom.A)} | ${q(r.bottom.B)} | ${q(r.top.A)} | ${q(r.top.B)} | ${q(r.bottomLate.A)} / ${q(r.bottomLate.B)} | ${q(r.topLate.A)} / ${q(r.topLate.B)} |`);
+  P('\nAre the bars joined up? Share of bars whose previous close lies outside the bar\'s own high-low range:\n'); P('| Panel | Period | Bars | Open equals previous close | Previous close outside this bar\'s range |'); P('|---|---|---|---|---|'); for (const r of extra.bars) P(`| ${r.panel} | ${r.period} | ${r.bars} | ${r.openEqualsPrevClose}% | ${r.prevCloseOutsideNextRange}% |`);
+  P('\nSofter descriptive count, decided after seeing that nothing passed (not a pass mark): cells with |t| >= 2 in both periods, same sign.\n'); for (const k in extra.hint) { const h = extra.hint[k]; P(`- ${k}: real ${h.real}, slid ${h.slid.join(', ')}. Real cells: ${h.cells.join('; ') || 'none'}`); } P(''); }
+// ---- compact scoreboard for RESULTS.md and the pull request
+{ const SB = []; SB.push('| Idea | Side | Stocks, daily, hold 5: discovery t / confirmation t | Stock ETFs, daily, hold 5: discovery t / confirmation t | Largest discovery t anywhere (where) and its confirmation t | Cells passing the soft mark: real / average of 5 slid runs | After costs, stocks hold 5: net bp per trade A / B | Result |'); SB.push('|---|---|---|---|---|---|---|---|');
+  for (const sig of ideas) { const rs = grid.filter(r => r.sig === sig), a = G.get('D|stock|' + sig + '|5'), b = G.get('D|eqETF|' + sig + '|5'), best = rs.filter(r => r.A.n >= 100).sort((x, y) => Math.abs(y.A.t) - Math.abs(x.A.t))[0], soft = rs.filter(r => r.soft).length, ls = luck.filter(r => r.sig === sig && r.soft).length / 5;
+    SB.push(`| ${X.label(sig)}${rs.some(r => r.tf === 'W') ? '' : ' (daily only)'} | ${sig.endsWith('.L') ? 'buy' : 'sell (mirror)'} | ${tt(a.A.t)} / ${tt(a.B.t)} | ${tt(b.A.t)} / ${tt(b.B.t)} | ${tt(best.A.t)} (${TFN[best.tf]}, ${best.panel}, hold ${best.k}) then ${tt(best.B.t)} | ${soft} / ${ls.toFixed(1)} | ${sig.endsWith('.L') ? f1(a.netA) + ' / ' + f1(a.netB) : 'not a buy'} | ${verdicts.find(v => v.sig === sig).v} |`); }
+  fs.writeFileSync(path.join(OUT, 'scoreboard.md'), SB.join('\n') + '\n'); }
+
 // ---- 10 full detail
 P('## 10. Every cell of the grid\n');
 for (const tf of ['D', 'W']) for (const p of PANELS) { P(`### ${TFN[tf]} bars, ${p}\n`); P('| Signal | ' + X.HZ.map(k => 'hold ' + k).join(' | ') + ' |'); P('|---|' + X.HZ.map(() => '---').join('|') + '|');

@@ -174,3 +174,14 @@ No look at any bar after 2016-12-31. No new idea without a dated line appended b
   must find about nothing). Neither is a result about markets.
 - "Net per trade" pass mark 3 uses the grid cell itself; the neighbour, peek and backtest parts of mark 3 are checked by
   hand for any cell that gets that far.
+
+2027-01-01, after the first full run (zero cells passed, real or slid). These are checks of the engine and of the data, not
+new trading ideas; they are added to `run_all.sh` as `extra_checks.js`, written down here before running:
+
+- Engine check: the known washout result (SPY bought at the next open after a washout day, 3 days, 1999-2016) must come out
+  close to the figure in `START_HERE.md` (+0.45% over 3 days, t about 3) when measured with this engine.
+- Data check for the forex panel: the grid showed very large one-day t-values there in period B only, with the "wrong" sign.
+  Check whether the next bar's open-to-close return depends on where the close sits inside the bar (top fifth against
+  bottom fifth), per panel and period, at the next bar and one bar later. A liquid market should show almost nothing.
+- A softer descriptive count, decided after seeing that nothing passed and so NOT a pass mark: cells with |t| >= 2 in both
+  periods and the same sign, real against slid.

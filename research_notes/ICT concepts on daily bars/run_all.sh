@@ -15,5 +15,6 @@ mkdir -p results
   echo "== neighbours"; node neigh.js
   echo "== backtests";  node trade.js
   echo "== headline and frozen rules on the confirmation period, through run_locked.js"; node run_locked.js 20070101 20161231
+  echo "== engine and data checks"; node extra_checks.js
   echo "== tables";     node report.js
 } 2>&1 | tee results/log.txt
