@@ -1,0 +1,59 @@
+{
+ "cuts": [
+  {
+   "cut": 20050630,
+   "panels": {
+    "etf": {
+     "input_cells_checked": 9866178,
+     "input_mismatches": 0,
+     "predictions_checked": 7463,
+     "prediction_mismatches": 0
+    },
+    "stock": {
+     "input_cells_checked": 29213385,
+     "input_mismatches": 0,
+     "predictions_checked": 24505,
+     "prediction_mismatches": 0
+    }
+   }
+  },
+  {
+   "cut": 20100630,
+   "panels": {
+    "etf": {
+     "input_cells_checked": 14152184,
+     "input_mismatches": 0,
+     "predictions_checked": 9776,
+     "prediction_mismatches": 0
+    },
+    "stock": {
+     "input_cells_checked": 41904089,
+     "input_mismatches": 0,
+     "predictions_checked": 25885,
+     "prediction_mismatches": 0
+    }
+   }
+  },
+  {
+   "cut": 20140630,
+   "panels": {
+    "etf": {
+     "input_cells_checked": 17579626,
+     "input_mismatches": 0,
+     "predictions_checked": 9776,
+     "prediction_mismatches": 0
+    },
+    "stock": {
+     "input_cells_checked": 52052617,
+     "input_mismatches": 0,
+     "predictions_checked": 27344,
+     "prediction_mismatches": 0
+    }
+   }
+  }
+ ],
+ "bars_dropped_by_loader_bad_tick_filter": {
+  "^IRX": 24
+ },
+ "total_mismatches": 0
+}

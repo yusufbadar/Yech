@@ -1,0 +1,67 @@
+{
+ "run": "shuffle2",
+ "etf": {
+  "setting": "ridge_c0.1",
+  "h": 10,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.241,
+    "alpha_t": -1.81,
+    "alpha_yr": -1.6,
+    "invested_days": 0.944,
+    "rules": [
+     "vixstretch <= 1.002 (or missing) AND small20_rank <= 0.482"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.136,
+    "alpha_t": -2.6,
+    "alpha_yr": -1.81,
+    "invested_days": 0.663,
+    "rules": [
+     "vixstretch <= 1.002 (or missing) AND small20_rank <= 0.482 AND sect_spread <= 0.006725"
+    ]
+   }
+  ]
+ },
+ "stock": {
+  "setting": "gbt_reg_d2_n100",
+  "h": 3,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.0,
+    "alpha_t": null,
+    "alpha_yr": null,
+    "invested_days": 0.0,
+    "rules": []
+   }
+  ]
+ }
+}

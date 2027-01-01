@@ -1,0 +1,79 @@
+{
+ "run": "shuffle3",
+ "etf": {
+  "setting": "ridge_c0.1",
+  "h": 5,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.429,
+    "alpha_t": -2.78,
+    "alpha_yr": -3.84,
+    "invested_days": 0.919,
+    "rules": [
+     "dollar5_rank > 0.5275"
+    ]
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.249,
+    "alpha_t": -2.86,
+    "alpha_yr": -3.47,
+    "invested_days": 0.648,
+    "rules": [
+     "dollar5_rank > 0.5275 AND vix_rank <= 0.49 (or missing)"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.128,
+    "alpha_t": -1.73,
+    "alpha_yr": -1.71,
+    "invested_days": 0.482,
+    "rules": [
+     "dollar5_rank > 0.5275 AND vix_rank <= 0.49 (or missing) AND japan1 > 0.5537",
+     "dollar5_rank > 0.5275 AND vix_rank > 0.49 AND japan1 > 1.154",
+     "dollar5_rank <= 0.5275 (or missing) AND japan1_rank > 0.697 AND spy_volume_rank > 0.732"
+    ]
+   }
+  ]
+ },
+ "stock": {
+  "setting": "rf_reg_d4",
+  "h": 3,
+  "trees": [
+   {
+    "depth": 1,
+    "buy_leaf_cover": 0.184,
+    "alpha_t": -1.63,
+    "alpha_yr": -2.47,
+    "invested_days": 0.441,
+    "rules": [
+     "credit5 > 0.00713"
+    ]
+   },
+   {
+    "depth": 2,
+    "buy_leaf_cover": 0.057,
+    "alpha_t": -2.07,
+    "alpha_yr": -1.78,
+    "invested_days": 0.146,
+    "rules": [
+     "credit5 > 0.00713 AND sect_above200 > 8.5"
+    ]
+   },
+   {
+    "depth": 3,
+    "buy_leaf_cover": 0.083,
+    "alpha_t": -2.15,
+    "alpha_yr": -2.11,
+    "invested_days": 0.205,
+    "rules": [
+     "credit5 > 0.00713 AND sect_above200 > 8.5 AND sect_above10_rank > 0.418 (or missing)",
+     "credit5 <= 0.00713 (or missing) AND spy_r5_rank > 0.49 AND sect_spread_rank <= 0.062",
+     "credit5 > 0.00713 AND sect_above200 > 8.5 AND sect_above10_rank <= 0.418"
+    ]
+   }
+  ]
+ }
+}

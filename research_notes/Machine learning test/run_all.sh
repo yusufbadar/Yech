@@ -22,6 +22,11 @@ python3 port_check.py "$YQ_DATA/port" | tee -a results/port_check.txt
 for pair in "slide311 slide733" "slide1249 slide1877" "slide2609 shuffle1" "shuffle2 shuffle3"; do
   for n in $pair; do [ -f "${ML_RESULTS:-results}/luck_$n.json" ] || ML_THREADS=2 python3 pipeline.py luck $n & done; wait
 done
+# 4b. the same luck check for the small-tree step (PLAN.md addition of 2027-01-01)
+for pair in "slide311 slide733" "slide1249 slide1877" "slide2609 shuffle1" "shuffle2 shuffle3"; do
+  for n in $pair; do [ -f "${ML_RESULTS:-results}/lucktree_$n.json" ] || ML_THREADS=2 python3 pipeline.py lucktree $n & done; wait
+done
 # 5. peek test, then the tables and the frozen rule list
 python3 pipeline.py peek
 python3 report.py
+./run_locked.sh 20090101 20161231 | tee "${ML_RESULTS:-results}/run_locked_2009_2016.txt"
