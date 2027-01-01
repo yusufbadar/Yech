@@ -440,23 +440,36 @@ def write_outputs(R, out_dir, banner):
     with open(os.path.join(out_dir, "results.json"), "w") as fh:
         json.dump(R, fh, indent=1, default=float)
     L = [banner, "", "# Scoreboard", "",
-         "Mean = cents per contract, one number per event then per day. t = day-clustered. After fee = tradable form "
-         "(buy at the ask, pay the taker fee), cents per contract; x2 = at double fee.", "",
-         "| Test | Discover mean | t | days | Confirm mean | t | days | After fee D / C | x2 fee D / C | Verdict |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "Test names: C = calibration leg (L: YES quoted at 15 cents or less; F: YES quoted at 85 or more), by category and "
+         "time before close. S2 = drift of the favourite between two times before close. S3 = price coming back after a "
+         "large trade. Mean = cents per contract, one number per event, then one per day. t = day-clustered. "
+         "After fee = the tradable form (buy at the ask, pay the taker fee), cents per contract; x2 = at double fee. "
+         "Cost = average fee plus half the quoted spread for that leg in DISCOVER.", "",
+         "| Test | Discover mean | t | days | Confirm mean | t | days | After fee D / C | x2 fee D / C | Cost | Verdict |",
+         "|---|---|---|---|---|---|---|---|---|---|---|"]
     for tid in R["order"]:
         d, c = R["discover"][tid], R["confirm"][tid]
         if tid.startswith("S1"):
-            L.append("| %s | sell-set > 0 in %s of %d events, buy-set in %s of %d | | | sell %s of %d, buy %s of %d | | | "
-                     "sum of mids %s / %s | x2: sell %s / %s | %s |" % (
-                         tid, pct(d["sell"]["share_pos"]), d["sell"]["n"], pct(d["buy"]["share_pos"]), d["buy"]["n"],
-                         pct(c["sell"]["share_pos"]), c["sell"]["n"], pct(c["buy"]["share_pos"]), c["buy"]["n"],
-                         f(d["sum_mid_mean"], 1), f(c["sum_mid_mean"], 1),
-                         pct(d["sell"]["share_pos2"]), pct(c["sell"]["share_pos2"]), R["verdict"][tid]))
-        else:
-            L.append("| %s | %s | %s | %d | %s | %s | %d | %s / %s | %s / %s | %s |" % (
-                tid, f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"],
-                f(d.get("net")), f(c.get("net")), f(d.get("net2")), f(c.get("net2")), R["verdict"][tid]))
+            continue
+        cost = None if d.get("fee") is None or d.get("half_spread") is None else d["fee"] + d["half_spread"]
+        L.append("| %s | %s | %s | %d | %s | %s | %d | %s / %s | %s / %s | %s | %s |" % (
+            tid, f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"],
+            f(d.get("net")), f(c.get("net")), f(d.get("net2")), f(c.get("net2")), f(cost), R["verdict"][tid]))
+    L += ["", "## S1: does the whole set of an event's strikes cost more (or less) than a sure thing?", "",
+          "Events = mutually exclusive events with 3 or more strikes, every strike with a fresh bar, exactly one winner. "
+          "Sum of mids = average total of the strikes' mid quotes (100 = fair). Sell-set = sum of bids - 100 - fees "
+          "(selling every strike at its bid); buy-set = 100 - sum of asks - fees. Shares are events where that number is above zero.", "",
+          "| Test | Events D / C | Sum of mids D / C | Sell-set mean D / C | Sell-set > 0, D / C | same at x2 fee | Buy-set mean D / C | Buy-set > 0, D / C | Verdict |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for tid in R["order"]:
+        if not tid.startswith("S1"):
+            continue
+        d, c = R["discover"][tid], R["confirm"][tid]
+        L.append("| %s | %d / %d | %s / %s | %s / %s | %s / %s | %s / %s | %s / %s | %s / %s | %s |" % (
+            tid, d["sell"]["n"], c["sell"]["n"], f(d["sum_mid_mean"], 1), f(c["sum_mid_mean"], 1),
+            f(d["sell"]["mean"]), f(c["sell"]["mean"]), pct(d["sell"]["share_pos"]), pct(c["sell"]["share_pos"]),
+            pct(d["sell"]["share_pos2"]), pct(c["sell"]["share_pos2"]), f(d["buy"]["mean"]), f(c["buy"]["mean"]),
+            pct(d["buy"]["share_pos"]), pct(c["buy"]["share_pos"]), R["verdict"][tid]))
     lk = R["luck"]
     L += ["", "## Luck check (%d re-runs)" % lk["runs"], "",
           "| Family | Tests | Real: reach discovery mark | Real: also confirmed | Luck: discovery, average (worst) | Luck: confirmed, average (worst) |",
