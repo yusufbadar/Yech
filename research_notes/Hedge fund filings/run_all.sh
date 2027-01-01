@@ -6,6 +6,7 @@ cd "$(dirname "$0")" || exit 1
 export YQ_END=20161231
 set -e
 python3 selftest.py | tail -1          # logic checks on made-up data
+python3 book_table.py > /dev/null       # arithmetic on the book's reported return table -> out/medallion_reported.md
 python3 census.py > /dev/null           # manager IDs and filing lists  -> out/census.md
 echo "census written: out/census.md"
 python3 fetch_filings.py                # holdings from the regulator's archive (exit 3 if the archive refuses)

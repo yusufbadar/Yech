@@ -1,4 +1,4 @@
-**BLOCKED: the regulator's document archive (www.sec.gov, where the 13F holdings tables live) refused every request from this environment, so no holdings could be downloaded and NOT ONE of the 43 planned copy-the-funds tests was run. Nothing below is filled in from memory. The price source worked. Part B (Renaissance) is done from documents that could be opened.**
+**BLOCKED: the regulator's document archive (www.sec.gov, where the 13F holdings tables live) refused every request from this environment, so no holdings could be downloaded and NOT ONE of the 43 planned copy-the-funds tests was run. Nothing below is filled in from memory. The price source worked. Part B (Renaissance) is done from documents that could be opened, most of them checked twice.**
 
 # Hedge fund filings: does copying published holdings work, and what is publicly known about Renaissance?
 
@@ -36,7 +36,7 @@ Tests planned: 43. Tests run: 0. Winners: 0. There are no coverage figures becau
 
 ### C. Filing census: the one thing measured (from `census.py`, output in `out/census.md`)
 
-Filings dated up to 2016-12-31, for quarters ending 1998-12-31 to 2016-09-30 (72 quarters).
+Filings dated up to 2016-12-31, for quarters ending 1998-12-31 to 2016-09-30 (72 quarters). Source: the regulator's filing-list service [S8].
 
 | | List A: 30 managers famous today | List B: 10 managers famous in 2000 |
 |---|---|---|
@@ -64,12 +64,13 @@ What can be said from documents instead, and it bears directly on the expectatio
 - FACT: for the years the Senate examined, the flagship fund's stock trading was done inside option accounts that the banks owned. "The referenced account was opened in the name of the bank and operated as the bank's own proprietary trading account. All assets were purchased in the name of the bank." [S1 p.3]. Renaissance's own statement: "Medallion does not own the underlying instruments" [S2 p.132, as transcribed by a research helper from the scanned page].
 - FACT: "Of the four RenTec funds, only the Medallion Fund made use of the basket option structure." [S1 p.32]
 - FACT: the Senate report cites Renaissance's quarterly holdings report once: "As of March 31, 2014, its combined holdings exceeded $41 billion." [S1 p.31]
+- REPORT: a 2000 magazine profile, citing the regulator's filings: "At the end of the second quarter, Renaissance held stock positions of about $2 billion in all its funds" [B5]. The same article describes a separate stock fund for outsiders that "will turn over only one to three times per year".
 - SPECULATION (mine): if the banks were the legal owners, those positions may not have been in Renaissance's own quarterly reports at all, in which case the reports would mostly show the slower outside-investor funds. No document I opened says how the option positions were treated in the quarterly reports, so this is a question for the data, not a finding.
 - FACT: one snapshot of what such a bank-held book looked like (Barclays' own analysis, June 2010): 4,124 names held long worth $9,898 million and 2,935 names sold short worth $10,274 million; 7,059 names and $20,172 million in total, in 19 countries, 79.5% of the value in the United States [S2 Exhibit 58, p.708]. (My arithmetic: about $2.9 million per name.)
 
 ### What is publicly known (Part B, step 5)
 
-Tags. **FACT** = stated in a government, regulatory or sworn document that I opened and checked myself (where it is the firm's own representation to a regulator, that is said). **REPORT** = a book or journalist reporting what insiders said. **SPECULATION** = inference, marked as mine. Sources [S1] etc. are listed at the end.
+Tags. **FACT** = stated in a government, regulatory or sworn document that I opened and checked myself (where it is the firm's own representation to a regulator, that is said). **REPORT** = a book or journalist reporting what insiders said. **SPECULATION** = inference, marked as mine. Sources [S1] etc. are listed at the end. A dagger (†) marks a source that a research helper opened and quoted but that I did not re-open myself; treat those one notch lower.
 
 #### Who built it
 
@@ -83,6 +84,20 @@ Tags. **FACT** = stated in a government, regulatory or sworn document that I ope
 | About 300 staff, about 50 on the strategy behind the options; "over 90 members of RenTec's staff hold doctorates" | FACT | [S2 p.71], [S1 p.31] |
 | "The algorithm has been developed over 25 years. It probably has a thousand man-years of work into it." Over "a million lines of code". One or two changes a week | FACT (Brown, under oath, 2014) | [S2 pp.58, 72] |
 
+Early history, from the book and the press (all REPORT unless a named person is speaking):
+
+| Claim | Tag | Source |
+|---|---|---|
+| Book timeline: 1964 Simons becomes a code breaker; 1978 he "leaves academia to start Monemetrics, a currency trading firm, and a hedge fund called Limroy"; 1979 "Lenny Baum and James Ax join"; 1982 "Firm's name changes to Renaissance Technologies Corporation"; 1988 "Simons shuts down Limroy, launches the Medallion fund"; 1989 Ax leaves and Elwyn Berlekamp leads Medallion | REPORT (the book's own timeline, publisher's sample) | [B1] |
+| Two Bloomberg articles give 1977, not 1978, for leaving academia | REPORT (discrepancy, unresolved) | [B6], [B7] |
+| The early futures rules were simple: "If a futures contract opened sharply higher versus its previous close, they would short it; if it opened sharply lower, they would buy it" (attributed to Sandor Straus, a former manager) | REPORT | [B6] |
+| The 1989 rebuild: Berlekamp "became President of Axcom in August 1989 ... Algorithms were soon revised. Trading resumed in November 1989"; "On December 31, 1990, Berlekamp sold out his interest." | STATEMENT (Berlekamp's own university page) | [B4] |
+| The rebuild moved to short-term trading: "in 1990, after focusing exclusively on shorter-term trading, Medallion chalked up a 56 percent return, net of fees" | REPORT | [B7] |
+| The book on the same change: "cutting Medallion's average holding time to just a day and a half from a week and a half" | REPORT (book, via a reader's highlights) | [B9]† |
+| Peter Brown on arriving from IBM's speech-recognition group: "Nick recommended us to Jim"; the stock system "had only lost money"; "We rewrote the entire equities system and then ... in, I think, 1996, we were put in charge of equities trading"; "at the end of 2002, Bob and I also took over the rest of the technical side of the firm"; Simons "retired at the end of 2009. And at that point, Bob and I became co-CEOs." | STATEMENT (Brown, 2023 interview, official transcript) | [B3] |
+| Hiring: "We don't hire people from business schools. We don't hire people from Wall Street ... We hire people who have done good science." (Simons, 2000). "We find it much easier to teach mathematicians about the markets than it is to teach mathematics and programming to people who know about the markets." (Brown, 2023) | STATEMENT | [B5], [B3] |
+| Sandor Straus "had transformed into a data purist, foraging and cleaning data the rest of the world cared little about"; he collected "tick data featuring intraday volume and pricing information" | REPORT (book, via readers' highlights) | [B9]† |
+
 #### Returns before and after fees
 
 | Claim | Tag | Source |
@@ -92,8 +107,16 @@ Tags. **FACT** = stated in a government, regulatory or sworn document that I ope
 | After fees: "a net average return in excess of 40 percent per annum since 1998, including net returns for 2005 through 2010 ranging from approximately 33 to 98 percent" | Same | [S4] |
 | Fees on Medallion: management fee "at the annualized rate of 5% of net asset value"; profit share "ranges between 20% and 44%" | Same | [S4] |
 | Why a fund owned by staff charges itself fees: it "has the effect of shifting income away from the largest owners of the firm, like me, to the rest of the employees" | FACT (Simons, 2008) | [S3 p.128] |
-| The 2019 book's figures, as quoted by a reviewer: "From 1988 to 2018, Medallion returned 66.1% annually before fees. Net of fees, the gains were 39.1%." Fees: "5 and 44" | REPORT (the book, seen through a review; I could not open the book itself) | [S11] |
-| A second review of the same book gives "69% gross return (39% after fees ...)" for 1988 through 2018. The two reviews disagree on the before-fee figure and I could not open the book to settle it | REPORT | [S12] |
+| The book's own headline: "Since 1988, Renaissance's flagship Medallion hedge fund has generated average annual returns of 66 percent, racking up trading profits of more than $100 billion (see Appendix 1 for how I arrive at these numbers)." | REPORT (the book, publisher's sample) | [B1] |
+| The book's year-by-year table (its Appendix 1), as reproduced in an academic note, is in `out/medallion_reported.md` for 1988 to 2016. Plain average over those 29 years: 65.0% a year before fees, 39.0% after fees (my arithmetic, `book_table.py`). The note's own averages for 1988 to 2018: 66.07% and 39.20% | REPORT (book appendix via the paper) plus my arithmetic | [B2] |
+| In that table the fund lost money after fees in 1 year of 29 (1989) and in no year before fees | Same | [B2] |
+| The table's after-fee column is exactly (before-fee minus 5%) times (1 minus the profit share) in every year, so it is calculated, not separately reported | My arithmetic | `book_table.py` |
+| **Two independent sources agree.** The firm told the Labor Department 71.88% a year before fees for January 1994 to December 2013; the book's table averages 71.16% over the same years | Cross-check, my arithmetic | [S5], [B2], `book_table.py` |
+| They disagree on one thing: the firm said after-fee returns for 2005 to 2010 ranged "from approximately 33 to 98 percent"; the book's table shows 29.4% to 82.4% for those years. The table applies the top 44% profit share to everyone; the firm says the share varies from 20% to 44% by investor | Discrepancy, explained only in part | [S4], [B2] |
+| Academic note on the book's figures: "$100 invested in Medallion would have grown to $398.7 million, representing a compound return of 63.3%" (1988 to 2018, before fees); "a beta of approximately -1.0"; "To date, there is no adequate rational market explanation for this performance." It adds that this "overstate[s] growth that could be achieved in the aggregate because there were times when the fund was not accepting new investments" | PAPER | [B2] |
+| What was printed at the time: after fees, "annual returns of 35.6 percent" since March 1988 (November 2000); "From the end of 1989 through 2006, it returned 38.5 percent annualized, net of fees" (November 2007); "annualized returns of almost 80 percent a year, before fees" (November 2016) | REPORT | [B5], [B6], [B7] |
+| Berlekamp, who ran it in 1990: "Returns to all investors in calendar 1990 exceeded 55%, net of all trading costs and steep performance fees"; for the rest of the decade "an annualized net rate of return to investors of about 30%" | STATEMENT | [B4] |
+| Loose ends: one review of the book gives 69% before fees where the book says 66% [B11]; Bloomberg gives 85.9% for 2007 where the table has 73.42% after fees [B7]; Bloomberg in 2007 gives the profit share as 36% where the table has 44% [B6] | Discrepancies, unresolved | as cited |
 
 The gap between about 72 to 77% before fees and about 40% after fees is the fee schedule above. Nobody outside the firm can buy either number.
 
@@ -108,6 +131,18 @@ The gap between about 72 to 77% before fees and about 40% after fees is the fee 
 | Size of Medallion: about $8.9 billion on 30 June 2014 | FACT that the firm told the Labor Department so | [S6] |
 | By 31 March 2009 "over 99%" of Medallion was firm and employee money | FACT | [S1 p.33] |
 
+Rows from the press and the book:
+
+| Claim | Tag | Source |
+|---|---|---|
+| "By 1993, after three dazzling years, Medallion had reached $270 million in assets and stopped taking new money." | REPORT (2000) | [B5] |
+| "In 1993, Renaissance stopped accepting new money from outsiders"; a former investor "along with every other outsider, was finally booted from Medallion in 2005" | REPORT (2016) | [B7] |
+| "In 2003, we used to have investors. Then we threw all the investors out at one point." | STATEMENT (Brown, 2013 talk) | [B8] |
+| "Too much money destroys returns. Renaissance currently caps Medallion's assets between $9 billion and $10 billion, about twice what it was a decade ago. Profits get distributed every six months." | REPORT (2016) | [B7] |
+| Fund size in the book's table: about $5.2 billion from 2004 to 2009, $10 billion from 2010 to 2013, $9.5 billion from 2014 to 2016 | REPORT (book appendix via the paper) | [B2] |
+| "The size limit meant Medallion sometimes identified more market aberrations and phenomena than it could put to use. The discarded trading signals usually involved longer-term opportunities." | REPORT (book, via a reader's highlights) | [B9]† |
+| Simons: "we bought out all the investors because there's a capacity to the fund"; it "can't manage an enormous amount of money because ... you are going to end up pushing the market around too much" | STATEMENT (2015 interviews) | [B12]†, [B13]† |
+
 Plain reading: the edge is real but small in dollars. Past roughly $10 billion the firm's own trading would move prices enough to eat it, so they cap the fund and pay out the profits every year. That is the opposite of a strategy that scales.
 
 #### Leverage (borrowed money)
@@ -121,6 +156,8 @@ Plain reading: the edge is real but small in dollars. Past roughly $10 billion t
 | Outside the options: "the Medallion Funds' equities positions generally equal 4 to 5 times its investor capital" | FACT that the firm told the Labor Department so (2012) | [S4] |
 | Why borrow at all: "On an unlevered basis, our models would produce modest returns with very low volatility. Therefore, we can responsibly increase our leverage to produce stronger returns." | FACT (Brown, under oath) | [S2 p.58] |
 | "the rate of return obtained by applying the recommendations to an unleveraged portfolio would be very small" | FACT (the firm's written statement to the Senate) | [S2 p.130] |
+| The book: "Competitors generally had about seven dollars of financial instruments for each dollar of cash. By contrast, Medallion's options strategy allowed it to have $12.50 worth of financial instruments for every dollar of cash"; "In 2002, Medallion managed over $5 billion, but it controlled more than $60 billion of investment positions" | REPORT (book, via readers' highlights) | [B9]† |
+| Bloomberg, on the stock-trading group: "leverage of four to five times its capital, according to documents filed with the U.S. Department of Labor" (this is [S4] above) | REPORT | [B7] |
 | My arithmetic, mixing figures from different years, so a rough order of size only: about 72% a year before fees divided by about 12 times borrowed exposure is about 6% a year per dollar of positions actually held | SPECULATION | from [S5] and [S1 pp.80-81] |
 
 #### Holding periods and trading volume
@@ -133,6 +170,17 @@ Plain reading: the edge is real but small in dollars. Past roughly $10 billion t
 | Medallion, 1 January 2007 to 31 March 2009: 86.97% of positions closed within three months, 97.41% within six, 99.84% within twelve; 0.16% held over a year. The table starts at three months; subtracting its first row, 74.72% were closed within two months | FACT (table from a Renaissance chart) plus my subtraction | [S1 p.64] |
 | "Many of those trading positions lasted minutes, and the overall composition of the securities basket changed on a second-to-second basis." | FACT that the Senate staff wrote this about the option accounts it reviewed (two hedge funds) | [S1 p.3] |
 | The whole portfolio turned over "several times a year", and the firm "viewed the rate of change as critical to the success" of the strategy | FACT | [S1 p.64] |
+
+Rows from the press and the book:
+
+| Claim | Tag | Source |
+|---|---|---|
+| "Unlike Medallion, which turns over its holdings dozens of times each year, RIEF keeps its positions for months or longer." | REPORT (2007) | [B6] |
+| "A source says positions are held anywhere from seconds to seasons." | REPORT (2016, unnamed source) | [B7] |
+| Simons, 1999: "We do this all day long. We're always in and out and out and in. So we're dependent on activity to make money." | STATEMENT (quoted in a 2000 profile) | [B5] |
+| The book, for about 2010: "Medallion still held thousands of long and short positions at any time, and its holding period ranged from one or two days to one or two weeks." Faster trades existed "but many of those were for hedging purposes or to gradually build its positions." | REPORT (book, via readers' highlights) | [B9]† |
+| The book gives 150,000 to 300,000 trades a day, much of it one order cut into small pieces | REPORT (book, as read aloud on a podcast and paraphrased in a reader's notes) | [B10]† |
+| The win rate: "Medallion was right on only about 50.75% of its trades", which "taken over millions of trades ... allowed the firm to make billions" (the paper's paraphrase of a remark by Robert Mercer reported in the book). It is a remark to a friend, not a measured statistic | REPORT (book via the paper) | [B2] |
 
 Plain reading: a holdings list published once a quarter, 45 days late, describes a portfolio most of which no longer exists.
 
@@ -153,6 +201,28 @@ Plain reading: a holdings list published once a quarter, 45 days late, describes
 | People do override the machine in a crisis: "the models don't see the government intervention but we do ... So we have actually intervened and we do that from time to time" | FACT (Brown on a 2008 call, quoted by the Senate report) | [S1 pp.62-63] |
 | Careful cost modelling: the firm's current regulatory brochure lists "forecast models, risk models, and cost models" and says profit depends on "the accuracy of the underlying forecast and cost models" | FACT per a research helper who opened the brochure; I could not re-open it myself, and it is dated after 2016 | [S9] |
 
+What insiders have said in talks and interviews, and what the book and press add:
+
+| Claim | Tag | Source |
+|---|---|---|
+| Thousands of weak signals, none good enough alone: "any one of these or any handful of these wouldn't be enough to overcome transaction costs, but if you combined lots and lots and lots of them together, then you can overcome transaction costs and you have something" | STATEMENT (Brown, 2013 talk) | [B8] |
+| The one example ever disclosed: "when it's cloudy in Paris, the French market is less likely to go up than when it's sunny in Paris" | STATEMENT (Brown, 2013) | [B8] |
+| Strong, obvious signals are gone: "if there were signals that made a lot of sense that were very strong, they would have long ago been traded out"; "It's all noise in finance" | STATEMENT (Brown, 2013) | [B8] |
+| Signals wear out: "a system from 10 years ago ... gradually degrades with time, and that must be because other people are catching on" | STATEMENT (Brown, 2013) | [B8] |
+| Scale of the search in 2013: "like 90 PhDs in math and physics, who just sit there looking for these signals all day long. We have 10,000 processors" | STATEMENT (Brown, 2013) | [B8] |
+| The test a signal must pass: "We search through historical data looking for anomalous patterns that we would not expect to occur at random. Our scheme is to analyze data and markets to test for statistical significance and consistency over time" | STATEMENT (Simons, 2000) | [B5] |
+| Costs: "If you don't get those details straight, the transaction costs will just eat you alive." | STATEMENT (Brown, 2023) | [B3] |
+| Costs again: "They also pay close attention to the cost of trades and to how their own trading moves the markets." | REPORT (2016) | [B7] |
+| The simplest tools, used carefully: "our most important statistical tool was simple regression with one target and one independent variable"; "we had 7 Phd's just cleaning data and organizing the databases" | STATEMENT by Nick Patterson (former staff) on a 2016 podcast, as transcribed by a listener; I checked the transcription exists, not the recording | [B14] |
+| One system: "Medallion uses dozens of 'strategies' that run together as one system. The code powering the fund includes several million lines"; "in practice everybody can work on everything" | REPORT (2016) | [B7] |
+| The book says the same: "Medallion would have a single, monolithic trading system. All staffers enjoyed full access to each line of the source code" | REPORT (book, via a reader's highlights) | [B9]† |
+| Methods the book's introduction names: "hidden Markov models, kernel methods of machine learning, and stochastic differential equations" | REPORT (the book, publisher's sample) | [B1] |
+| The machine decides: "We don't override the models." The article adds: "Only in cases of extreme volatility, or if the signals appear to be weakening, does the firm sometimes manually cut back." | STATEMENT and REPORT (2000) | [B5] |
+| "We just don't interfere with our trading systems. Yes, of course there are a few occasions where something's going on in the world and so we'll cut back" | STATEMENT (Brown, 2023) | [B3] |
+| August 2007, when many similar funds lost together: Brown wanted to hold, "But it was three against one. And so, we continued cutting back ... what we learned from that was to always make sure we have enough on reserve to just hang on." | STATEMENT (Brown, 2023) | [B3] |
+| Data: "The real thing was to gather a tremendous amount of data -- and we had to get it by hand in the early days"; "We take in terabytes of data a day"; "In a certain sense, what we did was machine learning" | STATEMENT (Simons, 2015 interview) | [B12]† |
+| "By 1997, though, more than half of the trading signals Simons's team was discovering were nonintuitive, or those they couldn't fully understand." | REPORT (book, via a reader's highlights) | [B9]† |
+
 #### The inside fund and the outside funds
 
 | Claim | Tag | Source |
@@ -164,6 +234,16 @@ Plain reading: a holdings list published once a quarter, 45 days late, describes
 | Medallion "is long and short equal amounts of equity"; the outside fund "is designed to be a dollar long" | FACT (Simons, oral) | [S3 p.178] |
 | A bank's view in August 2009: the fund "open to outside investors (RIEF, a 175/75 S+P plus style) has badly underperformed S+P this year and AUM is down from $25 billion to less tha[n] $10 billion" | FACT that a Deutsche Bank executive wrote this internally; not a performance record | [S2 Exhibit 26, p.423] |
 | The firm says it runs each fund family's models "on separate machines that do not interact with one another" | FACT per a research helper who opened the brochure; not re-opened by me; dated after 2016 | [S9] |
+
+Rows from the press and interviews:
+
+| Claim | Tag | Source |
+|---|---|---|
+| "In August 2005, Simons started Renaissance Institutional Equities Fund, or RIEF, which invests in U.S. stocks. Through Sept. 30 [2007], it has returned 12.8 percent annualized." Simons said at launch it "could theoretically manage as much as $100 billion"; it had $25.6 billion on 30 September 2007 | REPORT (2007) | [B6] |
+| Why it was built: "suppose there was a vehicle that had S&P-like returns, but with significantly lower risk ... So, that was the genesis of the institutional funds." | STATEMENT (Brown, 2023) | [B3] |
+| An earlier stock fund for outsiders (1999): "about 1,000 positions", "will turn over only one to three times per year", leverage "a modest 2- or 3-to-1" | REPORT (2000) | [B5] |
+| The book on RIEF's early years: "In 2008, after RIEF dropped about 17 percent ... in 2009 ... RIEF lost over 6 percent and the S&P 500 soared 26.5 percent." | REPORT (book, via a reader's highlights) | [B9]† |
+| The academic note's summary: the outside funds' returns "have been relatively mundane and in no way comparable to Medallion" | PAPER (helper's quote) | [B2]† |
 
 Plain reading: the fund outsiders can buy is a different product: holds stocks for longer, is mostly long, borrows little. The fund with the famous record takes no outside money.
 
@@ -177,32 +257,32 @@ Plain reading: the fund outsiders can buy is a different product: holds stocks f
 
 #### Unverified
 
-Things I recall or that a helper recalled but that no opened source supports. Do not rely on them.
+Recalled, or seen only in a search-result snippet, with no opened source. Do not rely on these.
 
-- UNVERIFIED: Robert Mercer's remark that the firm is right about 50.75% of the time. Attributed to the 2019 book; I saw it only as reader highlights in search results, not in a source I opened. (The firm's own sworn wording, "profitable only slightly more often than not", is the verified version of the same idea.)
-- UNVERIFIED: that the book gives Medallion's typical holding period as one to two days and its leverage as about 12.5 times. (The Senate report's verified figures are above.)
-- UNVERIFIED: the fee history (profit share raised from 20% to 36% and then 44%, and in which years) and a fund-size cap of about $5 billion raised later to about $10 billion. (Verified: 5% and 20% to 44% as of 2012, and a size of $8.9 billion in mid-2014.)
-- UNVERIFIED: the early history usually told from the book: Monemetrics (1978), Leonard Baum, the 1989-1990 redesign toward short-term trading under Elwyn Berlekamp, Henry Laufer, Sandor Straus collecting and cleaning price data, Brown and Mercer arriving from IBM's speech-recognition group in 1993.
-- UNVERIFIED: descriptions by former staff in interviews and lectures (for example Nick Patterson on heavy data cleaning and simple methods such as regression; hidden Markov models; one combined model rather than many separate ones). I believe these exist but opened none of them.
-- UNVERIFIED: that RIEF started in 2005 with a stated capacity of up to $100 billion. (Verified: it existed by 2008, is long-only in design, and a bank wrote in 2009 that its assets had fallen from $25 billion to under $10 billion.)
-- UNVERIFIED: the academic paper by Bradford Cornell on Medallion's record; not opened.
+- UNVERIFIED: that the options let leverage reach about 20 times according to the book (one podcast reading only; the Senate report's 20:1 ceiling is verified above).
+- UNVERIFIED: the book appendix's own stated source for its table (said to be fund annual reports and investors).
+- UNVERIFIED: details of the newer outside fund RIDA (launch date, what it trades, risk target) and the outside funds' exact fee levels before 2017.
+- UNVERIFIED: a line sometimes attributed to Peter Brown about trading as much as possible and gathering as much data as possible. It is not in the two Brown transcripts opened.
+- UNVERIFIED: that the academic note [B2] was later published in a journal; only the December 2019 working-paper text was opened.
+- Not found at all: a transcript of Robert Mercer's 2014 lifetime-award speech, a full transcript of Simons's 2010 MIT talk, lectures by Robert Frey, and any court-hosted document from the firm's trade-secret suit against two former employees.
 
 ### What a small account can and cannot copy (Part B, step 6)
 
 | Ingredient | What the documents say | Can a small account with free daily data copy it? | What to do instead |
 |---|---|---|---|
 | Honest accounting of costs | The firm names cost models next to forecast models [S9]; it trades tens of millions of times a year, so a tiny cost error would sink it | **Yes.** This is the cheapest thing to copy | Put a cost on every trade in every test, show it doubled, and drop any rule whose edge is smaller than the cost (this repository's rulebook already does) |
-| Many small independent bets | "a large number of recommendations ... law of large numbers" [S2 p.130] | **Partly.** A small account can spread over a few dozen positions and a handful of unrelated rules, not thousands | Prefer several weak, unrelated rules to one strong-looking one; never size one idea to matter alone |
-| Testing against luck | Their own statement: right "only slightly more often than not" and "easily overwhelmed by external events" [S2 p.130]. An edge that small cannot be seen without very careful testing | **Yes.** Two periods, slid-in-time luck runs, counting the tests: all free | Keep the rulebook's discipline. Expect most ideas to fail, as the earlier searches here found |
+| Many small independent bets | "a large number of recommendations ... law of large numbers" [S2 p.130]; no single signal "would be enough to overcome transaction costs" [B8] | **Partly.** A small account can spread over a few dozen positions and a handful of unrelated rules, not thousands | Prefer several weak, unrelated rules to one strong-looking one; never size one idea to matter alone |
+| Testing against luck | Their own statement: right "only slightly more often than not" and "easily overwhelmed by external events" [S2 p.130]. Their signal test: "statistical significance and consistency over time" [B5]. An edge that small cannot be seen without very careful testing | **Yes.** Two periods, slid-in-time luck runs, counting the tests: all free | Keep the rulebook's discipline. Expect most ideas to fail, as the earlier searches here found |
 | No faith in a single model | "never to put your full faith in a model" [S2 p.58] | **Yes** | Cap what any one rule can lose |
 | Staying in liquid markets | "only highly liquid, publicly listed securities" [S3 p.133] | **Yes** | Trade large, liquid stocks and funds only |
 | Speed | Positions that "lasted minutes"; 100,000 to 150,000 trades a day per bank [S1 pp.3, 52] | **No.** Free data is one bar a day, and orders reach the market seconds to minutes later | Do not look for patterns that live for less than a day. Rules that trade at most every few days are the realistic ones |
-| Data | "all the publicly available data we can find", every quote and trade worldwide, cleaned by a large staff [S2 p.130] | **No.** Free data is adjusted daily bars for living companies (this session could not even price dead companies) | Assume any pattern visible in free daily bars has been seen by people with better data |
+| Data | "all the publicly available data we can find", every quote and trade worldwide, cleaned by a large staff [S2 p.130] | **No.** Free data is adjusted daily bars for living companies (this session could not even price dead companies) | Assume any pattern visible in free daily bars has been seen by people with better data: "if there were signals that made a lot of sense that were very strong, they would have long ago been traded out" [B8] |
 | Borrowed money | 12 to 20 times capital in bank-owned accounts, with the loss limited to the premium [S1 pp.2, 80-81] | **No.** A retail account gets 2:1 on stocks, pays interest on it, and is liquidated on a bad week | Treat their headline returns as what a small edge looks like AFTER 12 times borrowing, not as a target |
 | Staff and time | About 300 people, over 90 doctorates, "a thousand man-years" [S2 pp.71-72, S1 p.31] | **No** | Borrow the method, not the ambition |
+| Simple tools used carefully | A former researcher: the most important tool was "simple regression with one target and one independent variable", and seven PhDs did nothing but clean data [B14] | **Yes, in spirit.** Nothing here needs exotic mathematics | Spend the effort on clean data and honest tests, not on complicated models |
 | Their fund itself | Closed to outsiders since 2005 [S3 p.134] | **No** | The fund outsiders can buy (RIEF) is by the founder's own description a substitute for an index fund |
 
-**What this implies for realistic expectations.** The firm's own sworn description is of a tiny edge per trade that pays only because it is repeated tens of millions of times a year with borrowed money of 12 times capital or more; "on an unlevered basis, our models would produce modest returns". A small account has none of those multipliers. Its edge per trade, if it finds one, is no larger than theirs; it can make perhaps a few hundred trades a year, not tens of millions; and it cannot borrow 12 times. So the realistic target is not a Renaissance-like return. It is: lose less to costs and to self-deception than most people do, and keep the few weak, honest edges that survive testing. Copying the firm's quarterly holdings list is the one thing its public record gives little reason to expect anything from, and this session could not test it.
+**What this implies for realistic expectations.** The reported record (about 65% a year before fees and 39% after, 1988 to 2016, one losing year, per the book's table) is the output of the whole machine, not of a stock-picking idea. The firm's own sworn description is of a tiny edge per trade that pays only because it is repeated tens of millions of times a year with borrowed money of 12 times capital or more; "on an unlevered basis, our models would produce modest returns". A small account has none of those multipliers. Its edge per trade, if it finds one, is no larger than theirs; it can make perhaps a few hundred trades a year, not tens of millions; and it cannot borrow 12 times. So the realistic target is not a Renaissance-like return. It is: lose less to costs and to self-deception than most people do, and keep the few weak, honest edges that survive testing. Copying the firm's quarterly holdings list is the one thing its public record gives little reason to expect anything from, and this session could not test it.
 
 ## Frozen rules
 
@@ -214,7 +294,7 @@ A note for whoever does run it: a copy rule cannot be a chart-symbol rule in Pin
 
 ## How it could be wrong
 
-1. **The central question has no answer here.** Anyone reading "not run" as "does not work" would be wrong. Published studies (see the note below) report that some copy rules did beat the market in past decades before costs; this session neither confirms nor refutes them.
+1. **The central question has no answer here.** Anyone reading "not run" as "does not work" would be wrong. Published studies (see the table further down) report that copying a few concentrated stock pickers, or managers' largest positions, did beat the market in past decades; this session neither confirms nor refutes them.
 2. **The pipeline has only been proven on made-up data.** The parser for the older typed tables (1999 to 2012) is written from the known layout and checked against the filing's own stated total, but real filings are messier than my two samples. Expect rejected filings on first contact; the run reports every one, and a high rejection rate for a manager would bias that manager's history.
 3. **The manager list is hindsight and the coverage rule may make the early years unmeasurable.** List A was written in 2026 by someone who knows who became famous; List B only partly offsets that. And free prices do not include dead companies (the plumbing check shows a 2008 failure coming back unpriced), so 1999 to 2003, when many List B holdings later died, may fail the 90% coverage bar. If so the honest result will be "cannot be measured with free prices", not a number.
 
@@ -232,9 +312,20 @@ The regulator asks automated clients to identify themselves with a name and cont
 
 Data never enters git (`data/` is ignored). No request asked for anything dated after 2016-12-31; the price fetcher discards the part of the response that carries the latest quote before anything is written to disk.
 
-## What published studies say about copying 13F holdings
+## What published studies say about copying disclosed holdings
 
-Not opened in this session, so nothing is quoted. From memory only, and therefore UNVERIFIED: academic papers since the early 2000s have studied "copycat" portfolios built from these filings, and the general finding I recall is a small advantage before costs for the largest positions of concentrated stock pickers and little for diversified or fast-trading managers. That recollection is the reason for the expectation written in `PLAN.md` and is not evidence.
+These are other people's results, not mine, quoted from the papers' public abstracts by a research helper (†: not re-opened by me). They are context for whoever runs Part A, not evidence from this session.
+
+| Study | Finding, in the abstract's words | Link |
+|---|---|---|
+| Frank, Poterba, Shackelford and Shoven, "Copycat Funds" (2004) | For high-expense mutual funds in the 1990s, "after expenses copycat funds earned statistically indistinguishable, and possibly higher, returns" | https://ideas.repec.org/a/ucp/jlawec/y2004v47i2p515-41.html † |
+| Martin and Puthenpurackal, on copying Berkshire Hathaway, 1976-2006 (2008) | A portfolio that copies the investments "at the beginning of the following month after they are publicly disclosed also earns significantly positive abnormal returns of 10.75% over the S&P 500 Index" | https://www.valuewalk.com/imitation-sincerest-form-flattery-warren-buffett-berkshire-hathaway/ † |
+| Cohen, Polk and Silli (later Anton, Cohen and Polk), "Best Ideas" | Managers' highest-conviction positions "outperform the market, as well as the other stocks in those managers' portfolios, by approximately 2.8 to 4.5 percent per year" | https://personal.lse.ac.uk/polk/research/BestIdeas.pdf † |
+| Griffin and Xu, "How Smart Are the Smart Guys?" (2009) | From quarterly holdings, "hedge funds are better than mutual funds at stock picking by only 1.32% per year on a value-weighted basis, and this result is insignificant on an equal-weighted basis" | https://ideas.repec.org/a/oup/rfinst/v22y2009i7p2331-2370.html † |
+| Agarwal, Jiang, Tang and Yang, on holdings that funds were allowed to keep confidential (2013) | "Confidential holdings exhibit superior performance up to twelve months." (That is, the positions left OUT of the public report did better) | https://ideas.repec.org/a/bla/jfinan/v68y2013i2p739-783.html † |
+| Aragon, Hertzel and Shi, "Why Do Hedge Funds Avoid Disclosure?" (2013) | "confidential positions earn positive and significant abnormal returns over the post-filing confidential period" | https://ideas.repec.org/a/cup/jfinqa/v48y2013i05p1499-1518_00.html † |
+
+Plain reading: the studies that found something found it for a few concentrated stock pickers and for managers' largest positions (rules R1 and R4 here), in earlier decades and mostly before costs; for hedge funds as a group the advantage was small; and the best positions were often the ones kept out of the public report. None of them is about a quant firm, and none uses the 90% coverage rule of this study.
 
 ## Sources
 
@@ -250,5 +341,22 @@ Opened and checked by me unless noted. Quotes from the two hearings were checked
 - [S8] The regulator's filing-list service for Renaissance Technologies LLC (ID 1037389) and the other 39 managers, via `census.py`. https://data.sec.gov/submissions/CIK0001037389.json
 - [S9] Renaissance Technologies LLC, Form ADV Part 2A brochure dated 30 March 2026. Opened by a research helper, not re-opened by me (the link returned an error when I tried). https://files.adviserinfo.sec.gov/IAPD/Content/Common/crd_iapd_Brochure.aspx?BRCHR_VRSN_ID=1033088
 - [S10] Press accounts of the September 2021 tax settlement, opened by a research helper: Reuters via CNBC, 3 September 2021, https://www.cnbc.com/2021/09/03/renaissance-executives-agree-to-pay-7-billion-to-settle-tax-dispute.html
-- [S11] Barry Ritholtz, "How Jim Simons Built the Best Hedge Fund Ever" (Bloomberg Opinion column, republished on the author's site), October 2019, reviewing Gregory Zuckerman, *The Man Who Solved the Market* (Portfolio/Penguin, 2019). https://ritholtz.com/2019/10/bbrg-how-jim-simons-built-the-best-hedge-fund-ever
-- [S12] CFA Institute, Enterprising Investor, book review of *The Man Who Solved the Market*, 2020. https://rpc.cfainstitute.org/blogs/enterprising-investor/2020/book-review-the-man-who-solved-the-market
+
+Book, press, interviews and papers (B1 to B8 and B11 opened and checked by me; † = opened by a research helper only):
+
+- [B1] Gregory Zuckerman, *The Man Who Solved the Market* (2019), publisher's sample (front matter, timeline, introduction). https://cdn.penguin.co.uk/dam-assets/books/9780241309735/9780241309735-sample.pdf
+- [B2] Bradford Cornell, "Medallion Fund: The Ultimate Counterexample?", working paper, 2 December 2019 (reproduces the book's Appendix 1 as its Table 1). https://www.cornell-capital.com/uploads/papers/medallion-fund.pdf
+- [B3] Peter Brown interviewed by Raj Mahajan, Goldman Sachs "Exchanges: Great Investors", recorded 27 July 2023, official transcript. https://www.goldmansachs.com/pdfs/insights/podcasts/episodes/09-11-2023-peter-brown-f/transcript.pdf
+- [B4] Elwyn Berlekamp, "Financial Engineering", his own University of California, Berkeley page. https://math.berkeley.edu/~berlek/research_interests/finance.html
+- [B5] Hal Lux, "The Secret World of Jim Simons", Institutional Investor, 1 November 2000. https://www.institutionalinvestor.com/article/2btfwtg2jyu7f6oj3i6f4/home/the-secret-world-of-jim-simons
+- [B6] Richard Teitelbaum, "Simons at Renaissance Cracks Code, Doubling Assets", Bloomberg, 27 November 2007 (copy on a Stanford course archive). https://web.stanford.edu/class/archive/cs/cs224n/cs224n.1114/renaissance.html
+- [B7] Katherine Burton, "Inside a Moneymaking Machine Like No Other", Bloomberg Markets, November 2016 (syndicated full text, Business Day, 5 December 2016). https://www.businessday.co.za/bd/companies/financial-services/2016-12-05-inside-the-worlds-greatest-money-making-machine/
+- [B8] Peter Brown and Robert Mercer, remarks at the workshop "Twenty Years of Bitext", October 2013, transcript by Matt Post (archived copy). https://gwern.net/doc/psychology/linguistics/bilingual/2013-10-brown-20yearsofbitext.html
+- [B9]† Readers' public Kindle highlights of the book on Goodreads (verbatim excerpts, no page numbers), for example https://www.goodreads.com/notes/46025922-the-man-who-solved-the-market/88044824-alok-kejriwal and https://www.goodreads.com/notes/46025922-the-man-who-solved-the-market/13424516-zubair-habib
+- [B10]† Acquired podcast, "Renaissance Technologies", transcript, 18 March 2024 (reads book passages aloud), https://www.acquired.fm/episodes/renaissance-technologies ; and Novel Investor's notes on the book, https://novelinvestor.com/notes/the-man-who-solved-the-market-by-gregory-zuckerman/
+- [B11] CFA Institute, Enterprising Investor, review of the book, 2020. https://rpc.cfainstitute.org/blogs/enterprising-investor/2020/book-review-the-man-who-solved-the-market (A second review, by Barry Ritholtz, October 2019, repeats the book's figures: https://ritholtz.com/2019/10/bbrg-how-jim-simons-built-the-best-hedge-fund-ever)
+- [B12]† James Simons interviewed by Chris Anderson, TED2015, official transcript. https://www.ted.com/talks/jim_simons_a_rare_interview_with_the_mathematician_who_cracked_wall_street/transcript
+- [B13]† James Simons, Numberphile interview (2015), transcript marked "not verbatim" by its host. https://hedgefundalpha.com/strategies/jim-simons-numberphile/
+- [B14] A listener's transcription of Nick Patterson on the "Talking Machines" podcast (episode of 29 February 2016). https://news.ycombinator.com/item?id=19065226
+
+One disclosure about the lock: the paper [B2] prints the book's table through 2018. While checking it, two rows of the fund's own reported returns for years after 2016 appeared on my screen. They are a private fund's results, not market prices; they are not in `book_table.py`, not in any table here, and nothing in this write-up reasons from them. No stock, ETF, index or futures price after 2016-12-31 was requested or seen.
