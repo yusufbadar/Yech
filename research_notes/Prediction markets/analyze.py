@@ -70,6 +70,8 @@ class Frame:
         self.n_ev, self.n_cd = len(ev_id), len(cd_id)
         self.ev_cd = np.array(ev_cd, int)
         self.cd_day = np.array(self.cd_day, int)
+        days, self.ev_day = np.unique(self.cd_day[self.ev_cd], return_inverse=True) if n else (np.zeros(0, int), np.zeros(0, int))
+        self.n_day = len(days)
         # within-event cumulative mids, for drawing one winner per mutually exclusive event (PLAN 8, A3)
         if n:
             cs = np.cumsum(self.mid)
@@ -83,18 +85,20 @@ class Frame:
             self.lo = self.hi = np.zeros(0)
             self.one_winner = np.zeros(0, bool)
 
-    def cluster(self, val, mask):
-        """One number per event, then one per (category, day); returns the day numbers and how many events."""
+    def cluster(self, val, mask, pooled=False):
+        """One number per event, then one per (category, day), or per calendar day across categories when pooled;
+        returns the day numbers and how many events."""
         if not mask.any():
             return np.zeros(0), 0, np.zeros(0, int)
         s = np.bincount(self.ev[mask], weights=val[mask], minlength=self.n_ev)
         c = np.bincount(self.ev[mask], minlength=self.n_ev)
         ok = c > 0
         em = s[ok] / c[ok]
-        ds = np.bincount(self.ev_cd[ok], weights=em, minlength=self.n_cd)
-        dc = np.bincount(self.ev_cd[ok], minlength=self.n_cd)
+        key, nk = (self.ev_day, self.n_day) if pooled else (self.ev_cd, self.n_cd)
+        ds = np.bincount(key[ok], weights=em, minlength=nk)
+        dc = np.bincount(key[ok], minlength=nk)
         dok = dc > 0
-        return ds[dok] / dc[dok], int(ok.sum()), self.cd_day[dok]
+        return ds[dok] / dc[dok], int(ok.sum()), (np.zeros(0, int) if pooled else self.cd_day[dok])
 
     def redraw(self, rng):
         """Results redrawn from the mids: the world where every price is exactly fair."""
@@ -121,8 +125,9 @@ def stat(vals, events=None):
 def c_test(F, cat, leg, cut, res=None, light=False):
     """Favourite-longshot leg. L: YES mid <= cut. F: YES mid >= 100 - cut. Number = 100 x result - mid."""
     res = F.res if res is None else res
-    m = (F.cat == cat) & ((F.mid <= cut) if leg == "L" else (F.mid >= 100 - cut))
-    dv, ne, _ = F.cluster(100 * res - F.mid, m)
+    pooled = cat is None                      # cat None = all categories pooled (amendment A7)
+    m = (np.ones(F.n, bool) if pooled else (F.cat == cat)) & ((F.mid <= cut) if leg == "L" else (F.mid >= 100 - cut))
+    dv, ne, _ = F.cluster(100 * res - F.mid, m, pooled)
     out = stat(dv, ne)
     if light:
         return out
@@ -131,14 +136,14 @@ def c_test(F, cat, leg, cut, res=None, light=False):
     else:               # tradable form: buy YES at the ask
         gross, fee = 100 * res - F.ask, F.fee_yes
     for name, v in (("net", gross - fee), ("net2", gross - 2 * fee), ("fee", fee), ("half_spread", (F.ask - F.bid) / 2)):
-        d, _, _ = F.cluster(v, m)
+        d, _, _ = F.cluster(v, m, pooled)
         out[name] = float(d.mean()) if len(d) else None
     out["contracts"] = int(m.sum())
     return out
 
 
 def calibration_table(F, cat):
-    """5-cent buckets of YES mid. cat None = all categories (day numbers of the categories averaged by day)."""
+    """5-cent buckets of YES mid. cat None = all categories pooled (one number per event, then per calendar day)."""
     rows = []
     base = np.ones(F.n, bool) if cat is None else (F.cat == cat)
     for b in range(20):
@@ -149,10 +154,7 @@ def calibration_table(F, cat):
         for name, v in (("diff", 100 * F.res - F.mid), ("mid", F.mid), ("win", 100 * F.res),
                         ("yes_net", 100 * F.res - F.ask - F.fee_yes),
                         ("no_net", 100 * (1 - F.res) - (100 - F.bid) - F.fee_no)):
-            dv, ne, days = F.cluster(v, m)
-            if cat is None and len(dv):          # average the categories' day numbers by calendar day
-                u, inv = np.unique(days, return_inverse=True)
-                dv = np.bincount(inv, weights=dv) / np.bincount(inv)
+            dv, ne, _ = F.cluster(v, m, cat is None)
             cols[name] = stat(dv, ne)
         rows.append({"bucket": "%d-%d" % (5 * b, 5 * b + 5), "contracts": int(m.sum()), "events": cols["diff"]["events"],
                      "days": cols["diff"]["days"], "mid": cols["mid"]["mean"], "win": cols["win"]["mean"],
@@ -175,7 +177,7 @@ def s1_test(recs, cat, h, fees):
     n_events = 0
     for event, rs in by_event(recs).items():
         r0 = rs[0]
-        if r0["cat"] != cat or not r0.get("mx") or r0["n_event"] < 3:
+        if (cat != "all" and r0["cat"] != cat) or not r0.get("mx") or r0["n_event"] < 3:
             continue
         n_events += 1
         if len(rs) != r0["n_event"]:
@@ -226,7 +228,7 @@ def ladder_count(recs, cat, h):
     """Threshold ladders: adjacent strikes where the one that must be cheaper is bid above the other's ask."""
     pairs = crossed = 0
     for event, rs in by_event(recs).items():
-        if rs[0]["cat"] != cat or rs[0].get("mx") or len(rs) < 2:
+        if (cat != "all" and rs[0]["cat"] != cat) or rs[0].get("mx") or len(rs) < 2:
             continue
         kinds = {r.get("stype") for r in rs}
         if len(kinds) != 1 or next(iter(kinds)) not in ("greater", "greater_or_equal", "less", "less_or_equal"):
@@ -248,7 +250,7 @@ def s2_rows(recs, cat, h0, h1, cut, fees):
     stat_rows, net_rows, net2_rows = [], [], []
     dropped = 0
     for r in recs:
-        if r["cat"] != cat:
+        if cat != "all" and r["cat"] != cat:
             continue
         q0 = pm.quote(r, h0)
         if q0 is None:
@@ -285,7 +287,7 @@ def s3_test(tapes, cat, size_min, fees):
     rows, net_rows, net2_rows = [], [], []
     n_large = 0
     for tp in tapes:
-        if tp["cat"] != cat:
+        if cat != "all" and tp["cat"] != cat:
             continue
         prints = sorted(tp["prints"])                 # [ts, yes price in cents, contracts, +1 taker bought YES / -1 NO]
         if len(prints) < 3:
@@ -334,7 +336,7 @@ def evaluate(recs, tapes, fees, frames=None):
     """All tests of the plan on one period's contracts. Returns {test id: numbers}."""
     frames = frames or {h: Frame(recs, h, fees) for h in HORIZONS + list(LATE.values())}
     res = {}
-    for ci, cat in enumerate(pm.CATS):
+    for ci, cat in [(i, c) for i, c in enumerate(pm.CATS)] + [(None, "all")]:
         for h in HORIZONS:
             for leg in "LF":
                 tid = "C|%s|%dh|%s" % (cat, h, leg)
@@ -410,7 +412,7 @@ def luck_check(frames_d, frames_c, res_d, res_c, runs, seed=20261231):
         nd = nb = 0
         for h in HORIZONS:
             rd, rc = frames_d[h].redraw(rng), frames_c[h].redraw(rng)
-            for ci in range(len(pm.CATS)):
+            for ci in list(range(len(pm.CATS))) + [None]:
                 for leg in "LF":
                     a, b = reaches(c_test(frames_d[h], ci, leg, C_CUTS[0], rd, True), c_test(frames_c[h], ci, leg, C_CUTS[0], rc, True))
                     nd, nb = nd + a, nb + b

@@ -210,3 +210,16 @@ reach. Changes, all fixed now:
 - Known consequence, stated before looking: fed, inflation and jobs have fewer than 30 release days in CONFIRM whatever
   is downloaded, so their tests can only end as "too few to judge"; they are collected for the calibration tables.
 
+**A7, 2027-01-01 03:45 UTC, while the download was running and before any result was computed or looked at.**
+- **Pooled tests added (12).** The reduced sample of A6 will leave most single categories short of 30 days per period.
+  Every test family is therefore also run once on all five categories pooled ("all"): C 3 horizons x 2 legs = 6, S1 3,
+  S2 2, S3 1. One number per event, then one number per calendar day across categories (events weighted equally within
+  the day). Same pass marks. The total is now 72 tests; the luck check covers the 36 C tests and the 18 S2 and S3 tests.
+- **Pacing.** After a refused request the downloader now waits 0.7 to 1.3 seconds (it waited about 3) before trying
+  again: still one connection and about one attempt a second while refused, well inside the 4-a-second cap. The 4-hour
+  limit of A6 is unchanged and counts from the first start (03:18 UTC); the restart at 03:45 was given the time remaining.
+- **Noted from record structure only (no outcome was compared with any price):** hourly bars exist only for hours in
+  which something changed, and a daily weather contract lives about 38 hours and closes hours after the day's high is
+  known. So weather has no 1-week horizon, and its 1-hour snapshots are mostly one-sided or stale. That is how the plan's
+  quote rules treat them; nothing is changed.
+
