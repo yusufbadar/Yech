@@ -176,3 +176,31 @@ This is called data set "H" (hourly-built); OKX's own daily candles are set "N" 
   `lookahead-analysis` and `recursive-analysis` use set H. The hourly reference strategies (e1, e2) are unaffected.
 - Test count roughly doubles for the daily rules: about 150 hand-set discovery backtests in all. The bar stays at t 3.0
   for the judged setting; the duplicates are the same rules on two versions of the same prices, not new ideas.
+
+## 11. Amendment 3, 2027-01-01 (UTC): dead candles in the exchange's hourly archive
+
+State of work: all of amendment 2 had been run and `analyze.py` had printed the main table for both data sets. So this
+change comes AFTER seeing results, and is written down for exactly that reason. The first-pass table is kept unchanged
+in `results/first_pass_before_cleaning.csv`.
+
+What gave it away: in set H, plain holding on hourly candles showed a yearly volatility of 459% and 14 trades where 12
+are possible, and rule (b) showed +579% in discovery. Those are not market results. The cause, found by listing
+zero-volume days (volumes only):
+
+- XTZ/USDT on OKX has candles from 2019-03-24 but almost no trading until January 2020: 223 days with zero volume or
+  high = low, prices printed anywhere between 0.03 and 5.00 on a few coins of volume.
+- CRO, MANA, NEO and ONT have a block of 92 frozen zero-volume days, 2019-10-02 to 2020-01-01: a hole in OKX's hourly
+  archive, after which the price jumps to where the market really was.
+- BTC, ETH, ETC, TRX, XRP, OKB and BCH have no such stretch. OKX's own daily candles (set N) have none either, which is
+  probably why OKX's daily archive for those pairs starts on 2020-01-01. Nothing of the kind exists in 2021-2023.
+
+Freqtrade's backtester believes every candle, so it bought and sold at those prices.
+
+Change (set H only), a rule about volume and nothing else: a pair's candles are used only from the day after its LAST
+run of 7 or more consecutive dead days (volume zero, or high equal to low). `build_daily.py` applies it to the built
+daily candles and to the hourly candles the reference strategies use, and prints what it cut. Effect: CRO, MANA, NEO, ONT
+and XTZ start on 2020-01-02 in set H; the other seven pairs are untouched (five from January 2018, OKB from March 2018,
+BCH from November 2018).
+
+Everything run on set H or on hourly candles is rerun from scratch. Set N and the Bitfinex check are not touched.
+Pass marks, rules, settings and the judged data set (H) stay as fixed in section 7 and amendment 2.
