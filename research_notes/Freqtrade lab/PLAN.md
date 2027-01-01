@@ -151,3 +151,28 @@ Changes, each forced by the above:
 6. Hourly candles (for e1, e2 and their benchmark): OKX, same 12 pairs, as far back as each goes.
 
 Everything else in sections 4 to 7 stands.
+
+## 10. Amendment 2, 2027-01-01 (UTC), after the hourly download
+
+State of work when this was written: the daily backtests of amendment 1 (main table, neighbours, one bar late, luck
+check: 81 runs on OKX's own daily candles) had been run. I had looked at ONE of them, the console report of rule (a),
+discovery, 0.1% fee (it made +57.65% where freqtrade's "market change" line said +78.34%). No other result had been opened,
+and `analyze.py` had not been run.
+
+What the hourly download showed (dates only): OKX's hourly candles start 2018-01-11 for 8 of the 12 pairs (BTC, ETH, ETC,
+MANA, NEO, TRX, XRP, and from March 2018 OKB and ONT; BCH 2018-11, XTZ 2019-03, CRO 2019-06), although its daily candles
+for most of them start only on 2020-01-01. The exchange simply keeps less daily history than hourly history.
+
+Change: the daily rules are run a second time on daily candles built from the hourly ones (`build_daily.py`: UTC days,
+first open, highest high, lowest low, last close, summed volume; the unfinished first and last day of each pair dropped).
+This is called data set "H" (hourly-built); OKX's own daily candles are set "N" (native).
+
+- Set H is the one the pass marks of section 7 are applied to, decided now, before any set-H run: it has about three
+  years of discovery for 9 pairs where set N has one year for 10 pairs. Set N stays in the tables as run.
+- If a rule's alpha has opposite signs in N and H over CONFIRM (where both sets cover the same days), that is reported
+  as a data problem and the rule cannot pass.
+- `build_daily.py` also prints how far the built candles are from OKX's own daily candles where both exist.
+- Same 12 pairs, same rules, same settings, same neighbours, slides, fees and pass marks. Hyperopt (section 5 item 6),
+  `lookahead-analysis` and `recursive-analysis` use set H. The hourly reference strategies (e1, e2) are unaffected.
+- Test count roughly doubles for the daily rules: about 150 hand-set discovery backtests in all. The bar stays at t 3.0
+  for the judged setting; the duplicates are the same rules on two versions of the same prices, not new ideas.
