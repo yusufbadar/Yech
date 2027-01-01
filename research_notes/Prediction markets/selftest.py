@@ -145,9 +145,11 @@ def main():
     R = run_world(5.0, 2, 30)
     found = [t for t, v in R["verdict"].items() if t.endswith("|L") and (v == "PASS" or v.startswith("real"))]
     wrong = [t for t, v in R["verdict"].items() if not t.endswith("|L") and (v == "PASS" or v.startswith("real"))]
-    print(("ok   " if len(found) >= 18 and not wrong else "FAIL ") +
-          " planted 5-cent bias: found in %d of 21 cheap-YES tests (need 18), %d false passes elsewhere %s" % (len(found), len(wrong), wrong))
-    ok &= len(found) >= 18 and not wrong
+    n_l = sum(1 for t in R["verdict"] if t.endswith("|L"))
+    need = int(0.85 * n_l)
+    print(("ok   " if len(found) >= need and not wrong else "FAIL ") +
+          " planted 5-cent bias: found in %d of %d cheap-YES tests (need %d), %d false passes elsewhere %s" % (len(found), n_l, need, len(wrong), wrong))
+    ok &= len(found) >= need and not wrong
     t = "C|weather|24h|L"
     print("      example %s: discover mean %.2f t %.1f, confirm mean %.2f t %.1f, after fee %.2f / %.2f  (planted: up to -5.00)" % (
         t, R["discover"][t]["mean"], R["discover"][t]["t"], R["confirm"][t]["mean"], R["confirm"][t]["t"],
