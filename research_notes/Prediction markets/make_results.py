@@ -168,8 +168,10 @@ w("")
 T.extend(open(os.path.join(pm.HERE, "out", "scoreboard.md")).read().split("\n# Scoreboard\n")[1].split("\n## Counts")[0].strip().split("\n"))
 w("")
 w("Reading the luck table: with results redrawn from exactly fair prices, %s of the 36 calibration tests reach the discovery "
-  "mark on average (worst re-run: %d). The real data has %d. Real is not above luck."
-  % (f(lk["C"]["discovery"]["mean"]), lk["C"]["discovery"]["max"], R["real_counts"]["C"]["discovery"]))
+  "mark on average and %s are also confirmed (worst re-runs: %d and %d). The real data has %d at the discovery mark and %d "
+  "confirmed, which is inside what luck alone produces."
+  % (f(lk["C"]["discovery"]["mean"]), f(lk["C"]["confirmed"]["mean"]), lk["C"]["discovery"]["max"], lk["C"]["confirmed"]["max"],
+     R["real_counts"]["C"]["discovery"], R["real_counts"]["C"]["confirmed"]))
 w("")
 w("## Calibration after fees (all five categories pooled)")
 w("")

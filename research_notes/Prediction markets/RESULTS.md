@@ -125,7 +125,7 @@ Events = mutually exclusive events with 3 or more strikes, every strike with a f
 | Calibration legs (results redrawn from fair prices) | 36 | 1 | 0 | 0.14 (2) | 0.02 (1) |
 | Drift and large trades (signs flipped) | 18 | 0 | 0 | 0.00 (0) | 0.00 (0) |
 
-Reading the luck table: with results redrawn from exactly fair prices, 0.14 of the 36 calibration tests reach the discovery mark on average (worst re-run: 2). The real data has 1. Real is not above luck.
+Reading the luck table: with results redrawn from exactly fair prices, 0.14 of the 36 calibration tests reach the discovery mark on average and 0.02 are also confirmed (worst re-runs: 2 and 1). The real data has 1 at the discovery mark and 0 confirmed, which is inside what luck alone produces.
 
 ## Calibration after fees (all five categories pooled)
 
