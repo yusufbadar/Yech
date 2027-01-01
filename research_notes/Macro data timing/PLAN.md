@@ -226,3 +226,41 @@ recession flag in 2014-08; missing months count as "no warning" / "no recession"
   "at least three quarters of the neighbours".
 - The weekly-data version L0 uses every week that ended on or before the decision day, published or not.
 - t-values are from plain least squares on monthly returns, as in `yq.js`; the luck check is the judge of whether they mean anything.
+
+---
+
+## Appended 2026-12-31, after the first full run. Corrections that make the test stricter, and the attack list
+
+The first full run was looked at before this section was written. Its scoreboard is kept in git history
+(`results/` of the commit that adds this section's code is the corrected one). What changes and why:
+
+**A6. The stocks-or-bonds benchmark in the plan was too easy (my mistake).** Section 7 measured SB rules by alpha against
+holding stocks. But over 1986-2016 simply holding the bond fund has an "alpha" of about 5% a year against stocks (t 2.9): bonds
+had a great run and move differently from stocks. Any rule that sits in bonds half the time collects that with no timing skill
+at all; one count rule "passed" on exactly this. Like with like demands the comparison with a fixed mix. From now on the alpha
+of SB and SB+T rules is measured against holding stocks AND holding bonds together (and TREND10 stocks-or-bonds as well for
+SB+T). The old number stays in the table as "t vs stocks only" for the record. The luck check uses the same corrected benchmark.
+
+**A7. A pass needs the mark on BOTH data versions.** Section 10 said "on the proper (or vintage) data version". Read strictly
+from now on: both halves positive, the full-sample t mark (3.5 for a pass, 2 for "worth watching") and the luck mark (under 5%)
+must all hold on the proper-delay data AND on the first-release (vintage) data. First-release data is what an investor
+actually saw, so where the two disagree the vintage one rules.
+
+**A8. Faulty measurement fixed.** The "bear market around each recession" was defined as the S&P 500 high inside the window
+to the low after that high. When the index ends the window at a new high (1980, 1990-91) that gives zero. It is now the
+largest fall between two month-ends inside the window [peak-12 months, trough]. No effect on any pass mark.
+
+**A9. Attacks on the best results (diagnostics, not new ideas; none of them can turn a fail into a pass).** For every rule
+that is not a plain fail, and in any case for the count rules ALL>=3, ALL>=4 and UNRATE_MA:
+- alpha with single episodes removed: 1981-82, 1987 (September to November), 2000-02, 2008-09, one at a time
+- leave one signal out of the count (13 variants) on both data versions
+- the whole-search luck check repeated on first-release data, and where the best real t sits among the best t of each slid search
+- alpha per half on first-release data next to revised data
+
+Count of tests after this section: unchanged for the pre-declared rules (104 + 212 neighbours); the attacks add about 80
+diagnostic runs that are reported but cannot pass anything.
+
+**A10 (2027-01-01, bookkeeping only).** A2 says the 8 `VFINX` days cost "about 27%": that was the plain sum of the gaps.
+Compounded it is 24.6% (`check_funds.js`). During this session the owner asked for the fund-price finding to be written into
+the shared rulebook: `research_notes/START_HERE.md` and the fund comment in `Quant ideas backtest/universe.js` were edited in
+a separate commit for that reason only. No other file outside this folder was changed; `yq.js` was not touched.
