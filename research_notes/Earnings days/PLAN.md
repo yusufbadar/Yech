@@ -143,3 +143,25 @@ Frozen rule (`build_events.js`):
    and will have few events.
 
 Real dates are thin in 2003 because of the 6% gap above; the DISCOVER period keeps its planned start and simply has few 2003 events.
+
+### 2027-01-01, addition 2: follow-up checks, written after the first full run and before running them
+
+The first full run (sections 0-10 of `out/analysis.txt`) showed three things that the plan as written cannot settle:
+
+1. Family E passes its mark on slid dates too (skipping ANY day four times a year loses money after costs). So the planned
+   E test mostly measures trading cost. Added: E at zero cost, on real dates and on the slid dates, side by side. Only the gap
+   between real and slid says anything about reports.
+2. All five planned slide offsets are a whole number of quarters plus half a quarter, so every slid run looks at the same
+   mid-quarter spot. Added: five more offsets at mixed spots in the quarter: +263, +412, +655, +930, +1201 trading days.
+   Both sets are reported; the pass rule is unchanged.
+3. Description only, no pass or fail, not counted as ideas: the average abnormal return on each day from R-20 to R+20
+   (lists A and B), and the main rows rerun on lists A and B pooled into one panel.
+
+Frozen-rule reporting (decided now, before it is computed): a BUY rule is also shown as a small portfolio on list A:
+every live signal gets 1 / max(5, number of live signals) of the account, idle money earns T-bills, every change of
+weight pays cost. Reported: return per year, volatility, Sharpe, worst drop, time invested, alpha against holding list A
+equally and against SPY. Peek test: positions rebuilt with all prices and volumes hidden after eight cut dates.
+
+Count of tests so far: 64 planned. Robustness reruns of the same 64 (one bar late, list B, 6 neighbouring settings, 5 slid
+runs, proxy) are not new ideas. Addition 2 adds no new ideas either: item 1 is two of the planned E tests at another cost,
+item 3 is description.
