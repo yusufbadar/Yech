@@ -1,0 +1,145 @@
+
+ETF: 43 markets, periods 19940101-20061231 | 20070101-20161231
+  real : tests 1600 (testable 1385) strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.30 tC 2.97  [3s]
+  late : strict N-pass 0 C-pass 0 | soft N 0 C 0
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.83 tC 3.35
+  slid  457: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.54 tC 3.51
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.47 tC 3.66
+  slid  739: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.15 tC 3.15
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.07 tC 3.25
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.87 tC 3.50
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.81 tC 3.59
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.46 tC 3.05
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.11 tC 2.87
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 1 | biggest |t| in A: tN 3.59 tC 3.76
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.22 tC 3.47
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 1 | biggest |t| in A: tN 3.02 tC 3.21
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.63 tC 3.26
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.91 tC 3.06
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.96 tC 3.06
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.97 tC 3.04
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.76 tC 3.44
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.46 tC 3.88
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.08 tC 3.16
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.93 tC 3.30
+
+STOCK: 77 markets, periods 19940101-20061231 | 20070101-20161231
+  real : tests 1600 (testable 1531) strict N-pass 0 C-pass 0 | soft N 3 C 3 | biggest |t| in A: tN 4.43 tC 4.99  [62s]
+  late : strict N-pass 0 C-pass 0 | soft N 2 C 2
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.21 tC 3.02
+  slid  457: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.11 tC 3.21
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.71 tC 3.71
+  slid  739: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.71 tC 3.33
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.83 tC 3.07
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.35 tC 2.98
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.16 tC 3.62
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.41 tC 3.98
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.28 tC 3.31
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.51 tC 3.33
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.09 tC 3.93
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.49 tC 3.34
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 1 C 0 | biggest |t| in A: tN 3.17 tC 3.68
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.01 tC 3.28
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 4.09 tC 3.57
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.47 tC 3.30
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.04 tC 3.78
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.62 tC 3.48
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.76 tC 3.32
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.87 tC 3.12
+
+INDEX: 9 markets, periods 19940101-20061231 | 20070101-20161231
+  real : tests 1600 (testable 1161) strict N-pass 0 C-pass 3 | soft N 1 C 10 | biggest |t| in A: tN 3.89 tC 5.02  [202s]
+  late : strict N-pass 0 C-pass 0 | soft N 1 C 0
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.99 tC 2.91
+  slid  457: strict N-pass 0 C-pass 0 | soft N 1 C 0 | biggest |t| in A: tN 3.67 tC 2.62
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.18 tC 2.94
+  slid  739: strict N-pass 0 C-pass 0 | soft N 1 C 0 | biggest |t| in A: tN 3.69 tC 3.76
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.77 tC 3.13
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 1 C 0 | biggest |t| in A: tN 3.42 tC 2.93
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.28 tC 3.48
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.36 tC 3.54
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 1 | biggest |t| in A: tN 3.43 tC 3.68
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.13 tC 3.63
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.34 tC 3.30
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.93 tC 3.86
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.37 tC 3.13
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.22 tC 3.25
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.57 tC 2.82
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.70 tC 2.98
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.56 tC 3.07
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.49 tC 4.32
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.41 tC 3.00
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.41 tC 3.08
+
+VOLRATE: 9 markets, periods 19940101-20061231 | 20070101-20161231
+  real : tests 1600 (testable 1030) strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 4.38 tC 2.77  [224s]
+  late : strict N-pass 0 C-pass 0 | soft N 0 C 0
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.68 tC 2.79
+  slid  457: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 4.46 tC 3.15
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.29 tC 3.30
+  slid  739: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.26 tC 3.48
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.51 tC 3.28
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.60 tC 2.63
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.90 tC 2.85
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.93 tC 3.40
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.80 tC 2.91
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.81 tC 3.35
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.95 tC 3.41
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.06 tC 2.61
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 1 C 0 | biggest |t| in A: tN 3.74 tC 2.77
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 2 C 0 | biggest |t| in A: tN 4.13 tC 3.58
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.89 tC 2.81
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.93 tC 2.99
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.79 tC 2.88
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.17 tC 2.98
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.97 tC 3.22
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.98 tC 2.81
+
+FUTURE: 15 markets, periods 20000329-20081231 | 20090101-20161231
+  real : tests 1600 (testable 1296) strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.24 tC 3.35  [240s]
+  late : strict N-pass 0 C-pass 0 | soft N 0 C 0
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.33 tC 3.15
+  slid  457: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.03 tC 3.49
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.91 tC 3.59
+  slid  739: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.08 tC 3.23
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.34 tC 3.76
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.24 tC 3.00
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.97 tC 4.19
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.44 tC 2.82
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.13 tC 3.31
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.19 tC 4.04
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.29 tC 3.47
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.59 tC 3.74
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.39 tC 2.75
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.08 tC 3.29
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.22 tC 3.65
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.64 tC 3.18
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.53 tC 3.29
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.17 tC 3.04
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.00 tC 3.07
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.01 tC 3.18
+
+FOREX: 7 markets, periods 19970130-20061231 | 20070101-20161231
+  real : tests 1440 (testable 749) strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.89 tC 2.50  [261s]
+  late : strict N-pass 0 C-pass 0 | soft N 0 C 0
+  slid  311: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.94 tC 2.74
+  slid  457: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.64 tC 2.68
+  slid  593: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.77 tC 2.74
+  slid  739: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.37 tC 0.00
+  slid  887: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.62 tC 0.00
+  slid 1021: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.85 tC 0.00
+  slid 1163: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.80 tC 0.00
+  slid 1301: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.48 tC 0.00
+  slid 1447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.44 tC 0.00
+  slid 1597: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.41 tC 0.00
+  slid 1741: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.98 tC 1.88
+  slid 1879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.03 tC 2.22
+  slid 2029: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.24 tC 3.36
+  slid 2161: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.44 tC 2.68
+  slid 2309: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.91 tC 2.75
+  slid 2447: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.87 tC 3.42
+  slid 2591: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.77 tC 3.54
+  slid 2731: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.23 tC 3.12
+  slid 2879: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 3.14 tC 2.76
+  slid 2999: strict N-pass 0 C-pass 0 | soft N 0 C 0 | biggest |t| in A: tN 2.64 tC 2.73
+done in 271s
