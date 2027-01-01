@@ -11,3 +11,5 @@ Real ALIVE count among them: 1.
 | 1817 | 0 of 23 | 0 |
 
 Luck average: 0.20 ALIVE per run, against 1 real. Real t-values of 2 or more (AFTER window, net): 1.
+
+Rules that came out ALIVE in a slid run: #23 at slide 1438 (t 2.7)

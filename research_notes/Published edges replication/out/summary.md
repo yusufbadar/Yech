@@ -1,0 +1,4 @@
+- index-level effects (22): DEAD 7, FADED 11, TOO FEW YEARS 4
+- stock-list effects, survivors (8): FADED 3, DEAD 3, ALIVE strong 1, TOO FEW YEARS 1
+- decay of the gross edge, for the 18 judged effects that had a positive edge on at least 5 years before publication: median 70%, smallest 37%, largest 431%; 18 of 18 shrank, 4 changed sign
+- judged effects with a before-publication net t of 2 or more: 13; of these, with an after-publication net t of 2 or more: 1

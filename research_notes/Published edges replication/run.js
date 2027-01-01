@@ -72,10 +72,10 @@ for (const e of E) {
 // ---------- tables
 const cell = (e, x, key = 'net') => { if (!x || !x[key]) return 'no data'; const m = metric(e, x[key]); return `${f2(m.v)} (t ${n1(m.t)})`; };
 const yrs = x => x ? `${Math.floor(x.net.from / 10000)}-${Math.floor(x.net.to / 10000)}` : '-';
-let sb = '| # | Effect | Published | Level | Before publication: edge after costs, % a year (t) | After publication: edge after costs, % a year (t) | After, both halves | Luck check: ALIVE in 5 slid runs | Decay of the gross edge | After-cost verdict |\n|---|---|---|---|---|---|---|---|---|---|\n';
+let sb = '| # | Effect | Published | Level | Before publication: edge after costs, % a year (t) | After publication: edge after costs, % a year (t) | After, before costs (t) | After, both halves, after costs | Luck check: ALIVE in 5 slid runs | Decay of the gross edge | After-cost verdict |\n|---|---|---|---|---|---|---|---|---|---|---|\n';
 for (const R of res) { const { e, o } = R; const lk = e.alwaysOn ? 'n/a (always in)' : R.luck.filter(x => x && x.alive).length + ' of 5';
   const hv = o.h1 && o.h2 ? `${f2(metric(e, o.h1).v)} / ${f2(metric(e, o.h2).v)}` : '-';
-  sb += `| ${e.id} | ${e.name}${e.useAlpha ? ' (alpha)' : ''} | ${e.cite}${e.pubNote ? '; ' + e.pubNote : ''} | ${e.level === 'stocks' ? 'stock list, survivors' : 'index'} | ${o.before ? yrs(o.before) + ': ' + cell(e, o.before) : 'no data'} | ${o.after ? yrs(o.after) + ': ' + cell(e, o.after) : 'no data'} | ${hv} | ${lk} | ${R.decay} | ${R.verdict} |\n`; }
+  sb += `| ${e.id} | ${e.name}${e.useAlpha ? ' (alpha)' : ''} | ${e.cite}${e.pubNote ? '; ' + e.pubNote : ''} | ${e.level === 'stocks' ? 'stock list, survivors' : 'index'} | ${o.before ? yrs(o.before) + ': ' + cell(e, o.before) : 'no data'} | ${o.after ? yrs(o.after) + ': ' + cell(e, o.after) : 'no data'} | ${o.after ? cell(e, o.after, 'gross') : ''} | ${hv} | ${lk} | ${R.decay} | ${R.verdict} |\n`; }
 fs.writeFileSync(path.join(OUT, 'scoreboard.md'), sb);
 
 let dt = '| # | Effect | Window | Years | Gross edge (t) | Net edge (t) | Net at double cost | One bar late, net (t) | Alpha vs comparison (t) | Beta | Rule: return, vol, Sharpe, worst drop | Comparison: return, vol, Sharpe, worst drop | Time invested | Turnover a year |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n';
@@ -112,7 +112,7 @@ fs.writeFileSync(path.join(OUT, 'luck.md'), lk);
 {
   const FR = require('./frozen.js'); let fz = '';
   for (const r of FR.rules) {
-    const b = r.build(), win = [['before publication', L.START, 19891231], ['AFTER publication', 19910101, END], ['after, 1st half', 19910101, 20031231], ['after, 2nd half', 20040101, END], ['2007-2016', 20070101, END]];
+    const b = r.build(), win = [['before publication', L.START, 19891231], ['AFTER publication', 19910101, END], ['after, 1st half', 19910101, 20031231], ['after, 2nd half', 20040101, END], ['last ten years', 20070101, END]];
     fz += `### ${r.key}: ${r.name}\n\n| Window | Net edge over the list average, % a year (t) | Gross | At double cost | One bar late (t) | Alpha (t), beta | Rule: return, vol, Sharpe, worst drop | List average: return, vol, Sharpe, worst drop | Turnover a year |\n|---|---|---|---|---|---|---|---|---|\n`;
     for (const [lab, a, z] of win) { const n = L.evaluate(b, a, z, { cm: 1 }), g = L.evaluate(b, a, z, { cm: 0 }), x2 = L.evaluate(b, a, z, { cm: 2 }), lt = L.evaluate(b, a, z, { cm: 1, late: 1 }), st = q => `${n1(q.cagr)}%, ${n1(q.vol)}, ${n2(q.sharpe)}, ${n1(q.maxdd)}%`;
       fz += `| ${lab} ${Math.floor(n.from / 10000)}-${Math.floor(n.to / 10000)} | ${f2(n.edge)} (${n1(n.t)}) | ${f2(g.edge)} | ${f2(x2.edge)} | ${f2(lt.edge)} (${n1(lt.t)}) | ${f2(n.al.alphaYr)} (${n1(n.al.t)}), ${n2(n.al.beta)} | ${st(n.s)} | ${st(n.b)} | ${n1(n.turn)} |\n`; }
@@ -126,6 +126,14 @@ fs.writeFileSync(path.join(OUT, 'luck.md'), lk);
   fs.writeFileSync(path.join(OUT, 'frozen.md'), fz); console.log(fz);
 }
 
+{ // summary counts
+  const cnt = f => { const c = {}; res.filter(f).forEach(R => { const v = R.verdict.replace(/ \(costs\)/, ''); c[v] = (c[v] || 0) + 1; }); return Object.entries(c).map(([k, v]) => `${k} ${v}`).join(', '); };
+  const dec = res.filter(R => R.decay !== 'n/a' && !['TOO FEW YEARS'].includes(R.verdict)).map(R => parseInt(R.decay)).sort((a, b) => a - b);
+  let sm = `- index-level effects (22): ${cnt(R => R.e.level === 'index')}\n- stock-list effects, survivors (8): ${cnt(R => R.e.level === 'stocks')}\n`;
+  sm += `- decay of the gross edge, for the ${dec.length} judged effects that had a positive edge on at least 5 years before publication: median ${dec[Math.floor(dec.length / 2)]}%, smallest ${dec[0]}%, largest ${dec[dec.length - 1]}%; ${dec.filter(d => d > 0).length} of ${dec.length} shrank, ${dec.filter(d => d >= 100).length} changed sign\n`;
+  sm += `- judged effects with a before-publication net t of 2 or more: ${res.filter(R => R.o.before && R.o.before.net.n >= 1260 && !['TOO FEW YEARS'].includes(R.verdict) && metric(R.e, R.o.before.net).t >= 2).length}; of these, with an after-publication net t of 2 or more: ${res.filter(R => R.o.before && R.o.before.net.n >= 1260 && !['TOO FEW YEARS'].includes(R.verdict) && metric(R.e, R.o.before.net).t >= 2 && metric(R.e, R.o.after.net).t >= 2).length}\n`;
+  fs.writeFileSync(path.join(OUT, 'summary.md'), sm); console.log(sm);
+}
 const lkBad = res.reduce((s, R) => s + R.leak.mismatches, 0), lkN = res.reduce((s, R) => s + R.leak.checked, 0);
 chk.push(`peek test: ${lkN} weight values rebuilt on shortened data across the 30 rules, mismatches = ${lkBad}`);
 chk.push(`tests run: ${nTests} verdict tests, ${nNb} neighbour settings, ${nRob} tradable-ETF lines, ${nLuck} luck-check slots (${SHIFTS.length} slides x 30 rules)`);

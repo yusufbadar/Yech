@@ -84,7 +84,7 @@ add({ id: 1, name: 'Weekend (Monday) effect', fam: 'A day of week', level: 'inde
 add({ id: 2, name: 'Friday strength', fam: 'A day of week', level: 'index', pub: 1973, cite: 'Cross 1973', kind: 'BUY', mkt: '^GSPC',
   p: { day: 5 }, nb: [['Wednesday only', { day: 3 }], ['Thursday only', { day: 4 }]],
   build: p => dateRule('^GSPC', u => F().DOW[u] === p.day) });
-add({ id: 3, name: 'Turnaround Tuesday', fam: 'I index pullbacks', level: 'index', pub: 1992, pubNote: 'folklore, no dated source: all data counts as AFTER', cite: 'folklore (unverified)', kind: 'BUY', mkt: 'SPY', sameClose: true,
+add({ id: 3, name: 'Turnaround Tuesday', fam: 'I index pullbacks', level: 'index', pub: 1992, cite: 'trading folklore, no dated source (unverified); all data counts as AFTER', kind: 'BUY', mkt: 'SPY', sameClose: true,
   p: { drop: 0, anyDay: false }, nb: [['Monday down more than 1%', { drop: 0.01, anyDay: false }], ['any weekday after a down day', { drop: 0, anyDay: true }]],
   build: p => { const a = L.get('SPY'); return stateRule('SPY', t => (p.anyDay || F().DOW[t] === 1) && a.x[t] < a.x[t - 1] * (1 - p.drop), t => a.x[t] > 0 && a.x[t - 1] > 0, 'open'); } });
 add({ id: 4, name: 'Turn of the month', fam: 'B month turn and holidays', level: 'index', pub: 1988, cite: 'Lakonishok & Smidt 1988; Ariel 1987', kind: 'BUY', mkt: '^GSPC',
@@ -135,7 +135,7 @@ add({ id: 13, name: 'Bond trend (10-month average)', fam: 'F trend', level: 'ind
   p: { syms: ['VUSTX'], m: 10, lag: 'close' }, nb: [['8 months', { syms: ['VUSTX'], m: 8, lag: 'close' }], ['12 months', { syms: ['VUSTX'], m: 12, lag: 'close' }]],
   rob: [['on TLT, next open', { syms: ['TLT'], m: 10, lag: 'open' }]],
   build: p => slots(p.syms, smaMonthly(p.m), 1, p.lag, 0.0003) });
-add({ id: 14, name: 'Gold trend (10-month average)', fam: 'F trend', level: 'index', pub: 2007, pubNote: "Faber's rule applied to gold; gold is not in the paper", cite: 'Faber 2007 (rule only)', kind: 'BUY above / STAY OUT below', mkt: 'GC=F',
+add({ id: 14, name: 'Gold trend (10-month average)', fam: 'F trend', level: 'index', pub: 2007, cite: 'Faber 2007 rule applied to gold (gold is not in the paper)', kind: 'BUY above / STAY OUT below', mkt: 'GC=F',
   p: { syms: ['GC=F'], m: 10, lag: 'close' }, nb: [['8 months', { syms: ['GC=F'], m: 8, lag: 'close' }], ['12 months', { syms: ['GC=F'], m: 12, lag: 'close' }]],
   rob: [['on GLD, next open', { syms: ['GLD'], m: 10, lag: 'open' }]],
   build: p => slots(p.syms, smaMonthly(p.m), 1, p.lag, 0.0003) });
