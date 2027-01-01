@@ -1,0 +1,8 @@
+{"status":"NOTHING IS FROZEN: no test passed. These six are the nearest misses, listed as FAILS so the locked years can confirm they stay dead",
+ "rules":[
+ {"cls":"STOCK","pattern":"gap_down","context":"hivol","hold":1,"sign":-1,"signal":"STAY OUT one day (not a rule: fail)","verdict":"FAIL: soft pass only; tC -5.0 in A, -2.0 in B; tM says size of the move, not the gap"},
+ {"cls":"STOCK","pattern":"threerev_down","context":"hivol","hold":1,"sign":-1,"signal":"STAY OUT one day (not a rule: fail)","verdict":"FAIL: soft pass only; tC -3.5 in A, -3.2 in B; gone one bar late"},
+ {"cls":"STOCK","pattern":"harami_bull","context":"high20","hold":5,"sign":-1,"signal":"STAY OUT five days (not a rule: fail)","verdict":"FAIL: soft pass only; tC -3.3 in A, -2.2 in B"},
+ {"cls":"INDEX","pattern":"threerev_up","context":"dec5","hold":1,"sign":-1,"signal":"signal-only (not a rule: fail)","verdict":"FAIL: strict C-pass caused by mixing time zones; gone inside the US and Europe and on ETFs; under 2 one bar late"},
+ {"cls":"INDEX","pattern":"keyrev_down","context":"none","hold":1,"sign":1,"signal":"signal-only (not a rule: fail)","verdict":"FAIL: strict C-pass caused by mixing time zones; gone inside the US and Europe and on ETFs; under 2 one bar late"},
+ {"cls":"INDEX","pattern":"threerev_up","context":"none","hold":1,"sign":-1,"signal":"signal-only (not a rule: fail)","verdict":"FAIL: strict C-pass caused by mixing time zones; gone inside the US and Europe and on ETFs; under 2 one bar late"}]}

@@ -1,0 +1,5 @@
+as is            : spinning_top alone, hold 1: A tN -0.6 tC -0.8 tM -1.0 | B tN -0.2 tC -0.4 tM -1.2
+with +0.4% planted: spinning_top alone, hold 1: A tN 16.2 tC 22.1 tM 21.5 | B tN 15.2 tC 26.8 tM 26.1
+planted, then slid: spinning_top alone, hold 1: A tN 2.2 tC 1.1 tM 1.4 | B tN 2.4 tC 0.8 tM 0.5
+planted effect found by the engine and gone after sliding: YES
+cheating signal: peek test mismatches 3 of 97200 (must be above 0)

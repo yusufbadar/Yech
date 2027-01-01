@@ -13,7 +13,7 @@ const CLASSES={
 const TRADABLE={ETF:1,STOCK:1};
 const COST={ETF:.0003,STOCK:.0005,INDEX:.0003,VOLRATE:.0003,FUTURE:.0002,FOREX:.0002}; // per side
 // session markets: an open equal to yesterday's close is suspicious. Not so for markets that hardly shut.
-const isSession=(cls,s)=>(cls==='ETF'||cls==='STOCK'||cls==='INDEX'||cls==='VOLRATE')&&s!=='DX-Y.NYB';
+const isSession=(cls,s)=>(cls==='ETF'||cls==='STOCK'||cls.startsWith('INDEX')||cls==='VOLRATE')&&s!=='DX-Y.NYB';
 const HZ=[1,3,5,10],MAXAGE=10,NB=5;
 const CTX=['none','dec5','adv5','dec20','adv20','low20','high20','above200','below200','hivol'];
 const SHIFTS=[311,457,593,739,887,1021,1163,1301,1447,1597,1741,1879,2029,2161,2309,2447,2591,2731,2879,2999];
@@ -158,8 +158,9 @@ const MINA=100,MINB=60;
 function passes(row,stat,soft){const a=row.per[0],b=row.per[1];if(!b)return false;const ta=a['t'+stat],tb=b['t'+stat],na=stat==='N'?a.n:a['n'+stat],nb=stat==='N'?b.n:b['n'+stat];
  if(na<MINA||nb<MINB)return false;const[A,B]=soft?[3,2]:[4,2.5];return Math.abs(ta)>=A&&Math.abs(tb)>=B&&Math.sign(ta)===Math.sign(tb);}
 const testable=(row,stat)=>{const a=row.per[0],b=row.per[1];return b&&(stat==='N'?a.n:a['n'+stat])>=MINA&&(stat==='N'?b.n:b['n'+stat])>=MINB;};
-function summary(rows){const o={tests:0,testable:0,N:0,C:0,softN:0,softC:0,maxN:0,maxC:0,softByPat:new Array(NP).fill(0)};
+function summary(rows){const o={tests:0,testable:0,N:0,C:0,softN:0,softC:0,maxN:0,maxC:0,softByPat:new Array(NP).fill(0),testC:0,testM:0,a2N:0,a2C:0,a2M:0,ab2N:0,ab2C:0,ab2M:0};
  for(const r of rows){if(!r.any)continue;o.tests++;if(testable(r,'N'))o.testable++;if(passes(r,'N'))o.N++;if(passes(r,'C'))o.C++;const sn=passes(r,'N',1),sc=passes(r,'C',1);if(sn)o.softN++;if(sc){o.softC++;o.softByPat[r.p]++;}
-  if(r.per[0].n>=MINA)o.maxN=Math.max(o.maxN,Math.abs(r.per[0].tN));if(r.per[0].nC>=MINA)o.maxC=Math.max(o.maxC,Math.abs(r.per[0].tC));}return o;}
+  for(const S of['N','C','M'])if(testable(r,S)){const ta=r.per[0]['t'+S],tb=r.per[1]['t'+S];if(S==='C')o.testC++;if(S==='M')o.testM++;if(Math.abs(ta)>=2){o['a2'+S]++;if(Math.abs(tb)>=2&&Math.sign(ta)===Math.sign(tb))o['ab2'+S]++;}} // Addendum 2
+ if(r.per[0].n>=MINA)o.maxN=Math.max(o.maxN,Math.abs(r.per[0].tN));if(r.per[0].nC>=MINA)o.maxC=Math.max(o.maxC,Math.abs(r.per[0].tC));}return o;}
 
 module.exports={Q,CLASSES,TRADABLE,COST,HZ,CTX,SHIFTS,PNAMES,PLEN,NP,MINA,MINB,build,loadClass,transform,search,passes,testable,summary,patternDefs,isSession};
