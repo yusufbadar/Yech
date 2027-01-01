@@ -1,0 +1,667 @@
+// Yech NQ: the index futures version (NQ, MNQ, and also ES, MES, RTY, M2K, YM, MYM).
+//   At most one day trade a day, always closed by 16:00.
+//   Stay long:   long by default. When yesterday's VIX closed above 20 it sits out the sessions that tend to be weak.
+//   10:00 push:  at 10:00 New York, if price is unusually far from yesterday's close and still moving away from today's open, go with it until 16:00.
+//   IV wall break (In and out style): a 30-minute candle closes beyond the day's expected range; go with it until 16:00.
+//   Optional setups, off by default because they failed on unseen years:
+//     Sweep + IFVG: price breaks yesterday's or the overnight high/low, pulls back, and a 30-minute candle closes back through a fair value gap in the direction of the break.
+//     Gap flip:     the day opens beyond yesterday's last-hour range, then a 5-minute candle closes back through it.
+// Rules were chosen on 2003 to 2017 data only, then checked once on 2018 to March 2026.
+// Every signal uses closed candles only. Orders fill at the next candle's open.
+// AUDIT COPY, from research_notes/Pine script audit. Changes against scripts/Yech_NQ.pine are marked "Audit fix". Not compiled: see AUDIT.md.
+// Audit fix C6: backtest_fill_limits_assumption = 1, so the target must be traded through by one tick before it counts as filled.
+//@version=6
+strategy("Yech NQ | Index futures", "Yech NQ", overlay = true, dynamic_requests = true,
+     currency = currency.USD, initial_capital = 1000000, default_qty_type = strategy.fixed, default_qty_value = 1, pyramiding = 10,
+     commission_type = strategy.commission.cash_per_contract, commission_value = 2.25, slippage = 1,
+     margin_long = 5, margin_short = 5, calc_on_every_tick = false, process_orders_on_close = false, fill_orders_on_standard_ohlc = true, behind_chart = false,
+     backtest_fill_limits_assumption = 1,
+     max_boxes_count = 500, max_lines_count = 500, max_labels_count = 500, max_bars_back = 500)
+
+// ───────────────────────────── Inputs ─────────────────────────────
+const string G1 = "Start here"
+const string G2 = "What to draw"
+const string G3 = "Advanced: rules (tested, leave as is)"
+const string G4 = "Colors"
+string inStyle = input.string("Stay long + day trade", "Style", options = ["Stay long + day trade", "In and out only"], group = G1, display = display.none, tooltip = "Stay long + day trade: long most of the time, steps aside when the market is nervous (yesterday's VIX above 20), plus one day trade on unusually strong or weak mornings. This version beat holding on years it had never seen.\n\nIn and out only: at most one day trade a day, never holds overnight. It uses the 10:00 push and the IV wall break. Much smaller drops, but at size 1 it made less than holding.")
+string inPer   = input.string("All history", "Test period", options = ["All history", "Last 30 days", "Last 90 days", "Last 6 months", "Last year", "Last 3 years", "Last 5 years", "My dates"], group = G1, display = display.none, tooltip = "Backtest only this period. Use this instead of the date menu in TradingView's report: that menu also cuts off the older prices the rules need, so short ranges come out empty. For years of history on a 5-minute chart, set TradingView's report menu to Entire history.")
+int    inFrom  = input.time(timestamp("2025-01-01T00:00:00"), "My dates: from", group = G1, display = display.none, active = inPer == "My dates")
+int    inTo    = input.time(timestamp("2030-01-01T00:00:00"), "My dates: to", group = G1, display = display.none, active = inPer == "My dates")
+float  inSize  = input.float(1.0, "Trade size, times the account", minval = 0.05, maxval = 4, step = 0.25, group = G1, display = display.none, tooltip = "1 means the contracts together are worth about as much as the account. 2 doubles every gain and every loss. Contracts are rounded down to whole ones. The account size is Initial capital, in the Properties tab.")
+bool   inDash  = input.bool(true, "Show the box", group = G1, display = display.none)
+string inPos   = input.string("Top right", "Box position", options = ["Top right", "Bottom right", "Top left", "Middle left", "Bottom left"], group = G1, display = display.none)
+string inTxt   = input.string("Small", "Box text", options = ["Tiny", "Small", "Normal"], group = G1, display = display.none)
+int    inShow  = input.int(60, "Past trades", minval = 0, maxval = 120, group = G2, display = display.none)
+bool   inLv    = input.bool(true, "Key levels (yesterday, overnight)", group = G2, display = display.none)
+bool   inWalls = input.bool(true, "IV walls (expected high and low today)", group = G2, display = display.none, tooltip = "Yesterday's close plus and minus one expected daily move, from the Nasdaq volatility index (VXN) or the VIX. Drawn for context, not traded.")
+bool   inGapD  = input.bool(true, "The fair value gap behind each sweep trade", group = G2, display = display.none)
+bool   inM     = input.bool(true, "10:00 push", group = G3, display = display.none)
+string inWs    = input.string("Auto", "IV wall break", options = ["Auto", "On", "Off"], group = G3, display = display.none, tooltip = "A 30-minute close beyond an IV wall between 10:00 and 15:00: go with it until 16:00. Auto uses it only in the In and out style. It did well on NQ in both test periods but failed on the S&P, Russell and Dow, so treat it as promising, not proven.")
+bool   inW     = inWs == "On" or (inWs == "Auto" and inStyle == "In and out only")
+bool   inA     = input.bool(false, "Sweep + IFVG (off: failed on unseen years)", group = G3, display = display.none, tooltip = "Break of a key level, pullback, then a 30-minute close through a fair value gap in the direction of the break. 2003 to 2017 looked good, 2018 to 2026 made almost nothing after costs.")
+bool   inG     = input.bool(false, "Gap flip (off: lost on unseen years)", group = G3, display = display.none)
+string inDir   = input.string("Both", "Direction", options = ["Both", "Long only", "Short only"], group = G3, display = display.none)
+float  inSl    = input.float(1.0, "Stop loss, daily ATRs", minval = 0.1, step = 0.25, group = G3, display = display.none, tooltip = "One daily ATR is a normal day's range. Tighter stops made results worse in every period tested.")
+float  inTp    = input.float(1.5, "Take profit, daily ATRs", minval = 0.1, step = 0.25, group = G3, display = display.none, tooltip = "Rarely reached: most trades simply end at 16:00, which is where the profit came from in testing.")
+int    inLB    = input.int(10, "Sweep + IFVG: gap age, 30-minute candles", minval = 2, maxval = 40, group = G3, display = display.none)
+int    inWB    = input.int(4, "Sweep + IFVG: candles allowed after the sweep", minval = 1, maxval = 12, group = G3, display = display.none)
+float  inGv    = input.float(0.05, "Sweep + IFVG: smallest gap, share of a normal day", minval = 0, step = 0.05, group = G3, display = display.none)
+float  inGg    = input.float(0.4, "Gap flip: smallest opening gap, share of a normal day", minval = 0, step = 0.1, group = G3, display = display.none)
+float  inMk    = input.float(2.5, "10:00 push: how far is unusual, times normal", minval = 0.5, step = 0.25, group = G3, display = display.none)
+float  inVx    = input.float(20, "Stay long: nervous above this VIX", minval = 5, step = 1, group = G3, display = display.none)
+color  cUp     = input.color(#089981, "Long / profit", group = G4, display = display.none)
+color  cDn     = input.color(#F23645, "Short / loss", group = G4, display = display.none)
+color  cAc     = input.color(#FF9800, "Accent", group = G4, display = display.none)
+// Audit: values for the chart checks in AUDIT.md. Off by default, shown only in the Data Window, changes no trade.
+bool   inAudit = input.bool(false, "Audit: show check values in the Data Window", group = G3, display = display.none)
+// Audit fix C4: the costs declared in strategy() above, so the box can count them. Keep these two equal to commission_value and slippage.
+const float FEE = 2.25
+const int SLIP = 1
+
+// ───────────────────────────── Market and clock ─────────────────────────────
+const string NY = "America/New_York"
+string rt = syminfo.root
+string own = syminfo.ticker
+bool isFut = syminfo.type == "futures"
+string etf = rt == "NQ" or rt == "MNQ" ? "NASDAQ:QQQ" : rt == "ES" or rt == "MES" ? "AMEX:SPY" : rt == "RTY" or rt == "M2K" ? "AMEX:IWM" : rt == "YM" or rt == "MYM" ? "AMEX:DIA" : ""
+string volx = rt == "NQ" or rt == "MNQ" ? "CBOE:VXN" : "CBOE:VIX"
+int  tfm = timeframe.isintraday ? int(timeframe.in_seconds() / 60) : 0
+bool okTf = timeframe.isminutes and tfm >= 1 and tfm <= 30 and 30 % math.max(tfm, 1) == 0
+bool okSym = etf != ""
+bool run = okTf and okSym
+bool newest = barstate.islastconfirmedhistory or barstate.islast
+
+int dNow = year(time, NY) * 10000 + month(time, NY) * 100 + dayofmonth(time, NY)
+int mS = hour(time, NY) * 60 + minute(time, NY)
+int mE = mS + tfm
+int wd = dayofweek(time, NY)
+f_ymd(int t) => year(t, NY) * 10000 + month(t, NY) * 100 + dayofmonth(t, NY)
+// Early closes at 13:00: the day after Thanksgiving, Christmas Eve, and the day before July 4
+f_half() =>
+    int mo = month(time, NY)
+    int dd = dayofmonth(time, NY)
+    (mo == 11 and wd == dayofweek.friday and dd >= 23 and dd <= 29) or (mo == 12 and dd == 24 and wd >= dayofweek.monday and wd <= dayofweek.thursday) or (mo == 7 and dd == 3 and wd >= dayofweek.monday and wd <= dayofweek.thursday)
+bool half = f_half()
+int sEnd = half ? 780 : 960
+
+// ───────────────────────────── Data from other symbols ─────────────────────────────
+// Daily numbers come from the matching ETF, because its day is the real 9:30 to 16:00 session.
+// Each request returns the current and the previous day, and the code picks the last day that is fully over.
+f_dd() =>
+    float r = high - low
+    float ib = r > 0 ? (close - low) / r : 0.5
+    float rv = math.sqrt(math.sum(math.pow(math.log(close / close[1]), 2), 20) / 20)
+    float at = ta.rma(math.max(high, close[1]) - math.min(low, close[1]), 14) / close
+    [time, ib, rv, at, ib[1], rv[1], at[1]]
+[qT, ib0, rv0, at0, ib1, rv1, at1] = request.security(etf == "" ? syminfo.tickerid : etf, "1D", f_dd(), lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+[vT, vx0, vx1] = request.security("CBOE:VIX", "1D", [time, close, close[1]], lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+[wT, wx0, wx1] = request.security(volx, "1D", [time, close, close[1]], lookahead = barmerge.lookahead_on, ignore_invalid_symbol = true)
+bool qNow = f_ymd(qT) == dNow
+float pIb = qNow ? ib1 : ib0
+float pRv = qNow ? rv1 : rv0
+float pAt = qNow ? at1 : at0
+float pVx = f_ymd(vT) == dNow ? vx1 : vx0
+float pWx = f_ymd(wT) == dNow ? wx1 : wx0
+pWx := na(pWx) ? pVx : pWx
+
+// Normal size of the first half hour over the last 60 days, from 30-minute candles of the ETF
+f_m60() =>
+    var array<float> a = array.new<float>()
+    var float av = na
+    var int dt = 0
+    var float av1 = na
+    if hour(time, NY) == 9 and minute(time, NY) == 30
+        av1 := a.size() >= 60 ? a.avg() : na
+        dt := f_ymd(time)
+        a.push(math.abs(close / open - 1))
+        if a.size() > 60
+            a.shift()
+        av := a.size() >= 60 ? a.avg() : na
+    [dt, av, av1]
+[mD, mAv, mAv1] = request.security(etf == "" ? syminfo.tickerid : etf, "30", f_m60(), ignore_invalid_symbol = true)
+float mNorm = mD == dNow ? mAv1 : mAv
+
+// Contract rolls: the continuous chart jumps when the contract changes. Stored levels are moved by the same amount.
+float rawC = request.security(ticker.modify(syminfo.tickerid, backadjustment = backadjustment.off), timeframe.period, close, ignore_invalid_symbol = true)
+float adjC = request.security(ticker.modify(syminfo.tickerid, backadjustment = backadjustment.on), timeframe.period, close, ignore_invalid_symbol = true)
+float off = nz(fixnan(adjC - close))
+float roll = bar_index > 1 and math.abs(off[1] - off) > syminfo.mintick * 3 ? off[1] - off : 0.0
+// True once any loaded candle shows an unadjusted price from an older contract
+var bool needAdj = false
+if not na(adjC) and math.abs(adjC - close) > syminfo.mintick * 3
+    needAdj := true
+float ref = na(rawC) or rawC <= 0 ? close : rawC
+
+// ───────────────────────────── The day ─────────────────────────────
+bool rth = run and mS >= 570 and mS < sEnd and wd >= dayofweek.monday and wd <= dayofweek.friday and qNow
+var int   dId  = 0
+var float dO = na
+var float dH = na
+var float dL = na
+var float dC = na
+var float d60H = na
+var float d60L = na
+var float pH = na
+var float pL = na
+var float pC = na
+var float p60H = na
+var float p60L = na
+var float nH = na
+var float nL = na
+var float oH = na
+var float oL = na
+var float vD = na
+var float aD = na
+var int   xOpen = 0
+if roll != 0
+    dO += roll
+    dH += roll
+    dL += roll
+    dC += roll
+    d60H += roll
+    d60L += roll
+    pH += roll
+    pL += roll
+    pC += roll
+    p60H += roll
+    p60L += roll
+    nH += roll
+    nL += roll
+    oH += roll
+    oL += roll
+bool newDay = rth and dNow != dId
+if newDay
+    dId := dNow
+    pH := dH
+    pL := dL
+    pC := dC
+    p60H := d60H
+    p60L := d60L
+    oH := nH
+    oL := nL
+    nH := na
+    nL := na
+    dO := open
+    dH := high
+    dL := low
+    d60H := na
+    d60L := na
+    vD := pRv
+    aD := pAt * ref
+    xOpen := bar_index
+if rth
+    dH := math.max(dH, high)
+    dL := math.min(dL, low)
+    dC := close
+    if mS >= sEnd - 60
+        d60H := na(d60H) ? high : math.max(d60H, high)
+        d60L := na(d60L) ? low : math.min(d60L, low)
+else if run
+    nH := na(nH) ? high : math.max(nH, high)
+    nL := na(nL) ? low : math.min(nL, low)
+bool dayEnd = rth and mE >= sEnd
+
+// ───────────────────────────── Optional: sweep + inverted fair value gap on 30-minute candles ─────────────────────────────
+type Gap
+    float top
+    float bot
+    int n
+    int x
+var array<Gap> bull = array.new<Gap>()
+var array<Gap> bear = array.new<Gap>()
+type Sw
+    int n = -1000
+    bool done = false
+    int x = 0
+    float p = na
+var array<Sw> sw = array.from(Sw.new(), Sw.new(), Sw.new(), Sw.new())
+var int   bN = 0
+var float bO = na
+var float bH = na
+var float bL = na
+var int   bX = 0
+var float b1H = na
+var float b1L = na
+var float b1C = na
+var int   b1D = 0
+var float b2H = na
+var float b2L = na
+if roll != 0
+    b1H += roll
+    b1L += roll
+    b1C += roll
+    b2H += roll
+    b2L += roll
+    for g in bull
+        g.top += roll
+        g.bot += roll
+    for g in bear
+        g.top += roll
+        g.bot += roll
+int slot = math.floor((mS - 570) / 30)
+bool binNew = rth and (newDay or slot != nz(slot[1], -1) or not rth[1])
+if binNew
+    bO := open
+    bH := high
+    bL := low
+    bX := bar_index
+else if rth
+    bH := math.max(bH, high)
+    bL := math.min(bL, low)
+bool binEnd = rth and ((mE - 570) % 30 == 0 or mE >= sEnd)
+int  sgA = 0
+float gT = na
+float gB = na
+int  gX = 0
+float swP = na
+int  swX = 0
+string swN = ""
+if binEnd
+    bN += 1
+    float c = close
+    float zU = 0.0
+    float zD = 0.0
+    Gap gU = na
+    Gap gD = na
+    if bull.size() > 0
+        for i = bull.size() - 1 to 0
+            Gap g = bull.get(i)
+            if bN - g.n > inLB
+                bull.remove(i)
+            else if c < g.bot
+                if g.top - g.bot > zD
+                    zD := g.top - g.bot
+                    gD := g
+                bull.remove(i)
+    if bear.size() > 0
+        for i = bear.size() - 1 to 0
+            Gap g = bear.get(i)
+            if bN - g.n > inLB
+                bear.remove(i)
+            else if c > g.top
+                if g.top - g.bot > zU
+                    zU := g.top - g.bot
+                    gU := g
+                bear.remove(i)
+    if bL > b2H
+        bull.push(Gap.new(bL, b2H, bN, bX))
+    if bH < b2L
+        bear.push(Gap.new(b2L, bH, bN, bX))
+    bool nd = b1D != dId
+    if nd
+        for i = 0 to 3
+            sw.set(i, Sw.new())
+    float pc = nd ? bO : b1C
+    for i = 0 to 3
+        float lv = i == 0 ? pH : i == 1 ? oH : i == 2 ? pL : oL
+        int s = i < 2 ? 1 : -1
+        Sw a = sw.get(i)
+        if bN - a.n > inWB
+            a := Sw.new()
+        if a.n < 0 and not na(lv) and (s > 0 ? bH > lv and pc <= lv : bL < lv and pc >= lv)
+            a := Sw.new(bN, false, bX, lv)
+        else if a.n >= 0 and not a.done
+            float z = s > 0 ? zU : zD
+            if z > 0
+                a.done := true
+                if sgA == 0 and z / ref >= inGv * nz(vD, 1) and mE < 930 and not (half and mE >= 750)
+                    sgA := s
+                    Gap g = s > 0 ? gU : gD
+                    gT := g.top
+                    gB := g.bot
+                    gX := g.x
+                    swP := lv
+                    swX := a.x
+                    swN := i == 0 ? "yesterday's high" : i == 1 ? "the overnight high" : i == 2 ? "yesterday's low" : "the overnight low"
+        sw.set(i, a)
+    b2H := b1H
+    b2L := b1L
+    b1H := bH
+    b1L := bL
+    b1C := c
+    b1D := dId
+
+// ───────────────────────────── Optional: opening gap that flips ─────────────────────────────
+int gapS = rth and not na(p60L) and dO < p60L and (p60L - dO) / ref >= inGg * nz(vD, 1) ? 1 : rth and not na(p60H) and dO > p60H and (dO - p60H) / ref >= inGg * nz(vD, 1) ? -1 : 0
+bool chk5 = rth and (tfm >= 5 or (mE - 570) % 5 == 0)
+int sgG = gapS != 0 and chk5 and mE <= 930 and not (half and mE > 750) and gapS * (close - (gapS > 0 ? p60L : p60H)) > 0 ? gapS : 0
+
+// ───────────────────────────── The 10:00 push ─────────────────────────────
+float m1 = (close - dO) / ref
+float m2 = (close - pC) / ref
+// A 30-minute close beyond an IV wall
+float wS = pWx / 100 / math.sqrt(252)
+int sgW = binEnd and mE >= 600 and mE <= 900 and not (half and mE > 720) and not na(wS) ? (m2 > wS ? 1 : m2 < -wS ? -1 : 0) : 0
+int sgM = rth and mE == 600 and not na(mNorm) and math.abs(m2) > inMk * mNorm and m1 * m2 > 0 ? (m2 > 0 ? 1 : -1) : 0
+
+// ───────────────────────────── Test period ─────────────────────────────
+int perDays = inPer == "Last 30 days" ? 30 : inPer == "Last 90 days" ? 90 : inPer == "Last 6 months" ? 183 : inPer == "Last year" ? 365 : inPer == "Last 3 years" ? 1096 : inPer == "Last 5 years" ? 1826 : 0
+int perFrom = inPer == "My dates" ? inFrom : perDays > 0 ? last_bar_time - perDays * 86400000 : 0
+bool inPeriod = time >= perFrom and (inPer != "My dates" or time < inTo)
+
+// ───────────────────────────── Orders ─────────────────────────────
+// Everything is one net position: the optional long holding plus at most one day trade.
+bool stay = inStyle != "In and out only"
+float unit = strategy.equity / (ref * syminfo.pointvalue)
+f_q(float x) => math.floor(math.max(x, 0) * unit + 0.0001)
+var int    dDir = 0
+var float  dQ   = 0
+var float  dEp  = na
+var float  dSl  = na
+var float  dTp  = na
+var int    dBar = 0
+var string dWhy = ""
+var string dTag = ""
+var float  hQ   = 0
+var int    took = 0
+var int    nDay = 0
+var int    wDay = 0
+var float  gW   = 0
+var float  gL   = 0
+var float  sR   = 0
+var float  sR2  = 0
+bool opened = false
+bool closed = false
+float xP = na
+string xW = ""
+int xDir = dDir
+float eps = 0.5
+if roll != 0 and dDir != 0
+    dEp += roll
+    dSl += roll
+    dTp += roll
+// Was the day trade filled, and did its stop or target get hit?
+if dDir != 0 and bar_index == dBar + 1
+    dEp := open
+    opened := true
+if dDir != 0 and bar_index > dBar and math.abs(strategy.position_size - hQ) < eps and dQ > 0
+    closed := true
+    bool sl = dDir > 0 ? low <= dSl : high >= dSl
+    xP := sl ? dSl : dTp
+    xW := sl ? "SL" : "TP"
+// Audit fix C10: if the last candle of the session never printed, close the day trade on the first candle outside the session instead of holding it overnight.
+if dDir != 0 and (dayEnd or (run and not rth)) and not closed
+    closed := true
+    xP := close
+    xW := "16:00"
+    strategy.cancel("SL")
+    strategy.cancel("TP")
+float moveD = 0
+if closed
+    // Audit fix C4: take off the declared fees and slippage. A limit target pays slippage on the entry only.
+    float costPts = 2 * FEE / syminfo.pointvalue + (xW == "TP" ? 1 : 2) * SLIP * syminfo.mintick
+    float r = (dDir * (xP - dEp) - costPts) / ref
+    nDay += 1
+    wDay += r > 0 ? 1 : 0
+    gW += math.max(r, 0)
+    gL += math.max(-r, 0)
+    sR += r
+    sR2 += r * r
+    if xW == "16:00"
+        moveD := -dDir * dQ
+    dDir := 0
+
+// The optional long holding: decided at 9:30 for the day and at 16:00 for the night
+bool stress = nz(pVx) > inVx
+bool pre = run and mE == 570 and wd >= dayofweek.monday and wd <= dayofweek.friday
+float hWant = hQ
+if stay and inPeriod and pre
+    hWant := stress and pIb >= 0.5 ? 0 : hQ > 0 ? hQ : f_q(1)
+if stay and inPeriod and dayEnd
+    bool on = not (stress and dO >= pC)
+    float q1 = f_q(1)
+    hWant := not on ? 0 : hQ > 0 and math.abs(q1 / hQ - 1) < 0.2 ? hQ : q1
+if not inPeriod
+    hWant := 0
+float move = moveD + (hWant - hQ)
+if move != 0
+    strategy.order(move > 0 ? "Buy" : "Sell", move > 0 ? strategy.long : strategy.short, qty = math.abs(move), comment = moveD != 0 ? "16:00" : hWant > hQ ? "Stay long" : "Step aside", alert_message = "Yech NQ: " + (move > 0 ? "buy " : "sell ") + str.tostring(math.abs(move)) + " " + own + (moveD != 0 ? ", day trade closed at 16:00" : ""))
+    // Audit fix C3: an alert at the close of the signal candle. The order alert above only arrives when the order fills.
+    alert("Yech NQ signal: " + (move > 0 ? "buy " : "sell ") + str.tostring(math.abs(move)) + " " + own + " at the next candle's open", alert.freq_once_per_bar_close)
+hQ := hWant
+
+// A new day trade
+f_ok(bool on, int d) => on and d != 0 and (inDir == "Both" or (inDir == "Long only" ? d > 0 : d < 0)) ? d : 0
+int cA = f_ok(inA, sgA)
+int cG = f_ok(inG, sgG)
+int cM = f_ok(inM, sgM)
+int cW = f_ok(inW, sgW)
+int sg = cA != 0 ? cA : cG != 0 ? cG : cM != 0 ? cM : cW
+string kind = cA != 0 ? "A" : cG != 0 ? "G" : cM != 0 ? "M" : "W"
+bool goD = sg != 0 and took != dId and dDir == 0 and inPeriod and not dayEnd and not na(aD) and barstate.isconfirmed
+if goD
+    took := dId
+    float q = f_q(inSize)
+    if q > 0
+        dDir := sg
+        dQ := q
+        dBar := bar_index
+        dEp := close
+        dSl := math.round_to_mintick(close - sg * inSl * aD)
+        dTp := math.round_to_mintick(close + sg * inTp * aD)
+        dTag := kind == "A" ? "IFVG" : kind == "G" ? "Gap flip" : kind == "W" ? "IV wall break" : "10:00 push"
+        dWhy := kind == "A" ? "Broke " + swN + ", pulled back, then closed back through a fair value gap" : kind == "G" ? "Opened " + (sg > 0 ? "below" : "above") + " yesterday's last-hour range, then closed back through it" : kind == "W" ? "Closed a 30-minute candle beyond the IV wall" : "Unusually " + (sg > 0 ? "strong" : "weak") + " by 10:00, " + str.tostring(math.abs(100 * m2), "0.0") + "% from yesterday's close"
+        strategy.order(sg > 0 ? "Long" : "Short", sg > 0 ? strategy.long : strategy.short, qty = q, comment = (sg > 0 ? "BUY " : "SHORT ") + dTag, alert_message = "Yech NQ: " + (sg > 0 ? "buy " : "short ") + str.tostring(q) + " " + own + " near " + str.tostring(close, format.mintick) + ", stop " + str.tostring(dSl, format.mintick) + ", target " + str.tostring(dTp, format.mintick) + ", out by 16:00")
+        strategy.order("SL", sg > 0 ? strategy.short : strategy.long, qty = q, stop = dSl, oca_name = "day", oca_type = strategy.oca.cancel, comment = "SL", alert_message = "Yech NQ: stop hit on " + own)
+        strategy.order("TP", sg > 0 ? strategy.short : strategy.long, qty = q, limit = dTp, oca_name = "day", oca_type = strategy.oca.cancel, comment = "TP", alert_message = "Yech NQ: target hit on " + own)
+        // Audit fix C3
+        alert("Yech NQ signal: " + (sg > 0 ? "buy " : "short ") + str.tostring(q) + " " + own + " at the next candle's open, stop " + str.tostring(dSl, format.mintick) + ", target " + str.tostring(dTp, format.mintick) + ", out by 16:00", alert.freq_once_per_bar_close)
+
+// ───────────────────────────── Drawing: trades ─────────────────────────────
+color fg  = chart.fg_color
+color bgc = chart.bg_color
+color mut = color.new(fg, 45)
+type Viz
+    box tp
+    box sl
+    line en
+    label b
+    line g1
+    line g2
+var array<Viz> viz = array.new<Viz>()
+var Viz cur = na
+var float cT = na
+var float cB = na
+var int   cX = 0
+if goD and dDir != 0 and dBar == bar_index
+    cT := kind == "A" ? gT : na
+    cB := kind == "A" ? gB : na
+    cX := gX
+if opened and inShow > 0
+    int x = bar_index
+    box b1 = box.new(x, math.max(dEp, dTp), x + 1, math.min(dEp, dTp), border_color = color.new(cUp, 75), bgcolor = color.new(cUp, 88), text_size = size.small, text_color = cUp, text_halign = text.align_left, text_valign = xDir > 0 ? text.align_top : text.align_bottom)
+    box b2 = box.new(x, math.max(dEp, dSl), x + 1, math.min(dEp, dSl), border_color = color.new(cDn, 78), bgcolor = color.new(cDn, 92), text_size = size.small, text_color = cDn, text_halign = text.align_left, text_valign = xDir > 0 ? text.align_bottom : text.align_top)
+    line l0 = line.new(x, dEp, x + 1, dEp, color = color.new(fg, 30), width = 1)
+    line g1 = na
+    line g2 = na
+    if inGapD and not na(cT) and bar_index - cX < 450
+        g1 := line.new(cX, cT, x, cT, color = color.new(cAc, 20), width = 1)
+        g2 := line.new(cX, cB, x, cB, color = color.new(cAc, 20), width = 1)
+    cur := Viz.new(b1, b2, l0, na, g1, g2)
+    viz.push(cur)
+if not na(cur)
+    int xr = math.max(bar_index, cur.en.get_x1() + 1)
+    cur.tp.set_right(xr)
+    cur.sl.set_right(xr)
+    cur.en.set_x2(xr)
+    if closed
+        float pr = 100 * xDir * (xP - dEp) / ref
+        cur.tp.set_text("")
+        cur.sl.set_text("")
+        cur.b := label.new(xr, xP, (xW == "16:00" ? "" : xW + " ") + (pr > 0 ? "+" : "") + str.tostring(pr, "0.0") + "%", style = label.style_label_left, color = color.new(bgc, 100), textcolor = pr > 0 ? cUp : cDn, size = size.small, tooltip = dTag + "\n" + dWhy + "\nEntry " + str.tostring(dEp, format.mintick) + "\nExit " + str.tostring(xP, format.mintick) + (xW == "16:00" ? " at 16:00" : xW == "TP" ? " (target)" : " (stop)"))
+        cur := na
+while viz.size() > inShow
+    Viz o = viz.shift()
+    box.delete(o.tp)
+    box.delete(o.sl)
+    line.delete(o.en)
+    label.delete(o.b)
+    line.delete(o.g1)
+    line.delete(o.g2)
+
+// ───────────────────────────── Drawing: levels for today ─────────────────────────────
+type Hz
+    float p
+    string t
+    color c
+    string tip
+var array<line> tmpL = array.new<line>()
+var array<label> tmpT = array.new<label>()
+float rHi = ta.highest(high, 120)
+float rLo = ta.lowest(low, 120)
+float rGap = nz(rHi - rLo) * 0.05
+f_p(float x) => str.tostring(x, format.mintick)
+if newest and run
+    while tmpL.size() > 0
+        line.delete(tmpL.pop())
+    while tmpT.size() > 0
+        label.delete(tmpT.pop())
+    bool live = rth
+    float uH = live ? pH : dH
+    float uL = live ? pL : dL
+    float uC = live ? pC : dC
+    float uoH = live ? oH : nH
+    float uoL = live ? oL : nL
+    float w1 = (live ? pWx : nz(wx0, pWx)) / 100 / math.sqrt(252) * ref
+    array<Hz> hz = array.new<Hz>()
+    if inLv
+        hz.push(Hz.new(uH, "PDH", color.new(fg, 35), "Yesterday's high"))
+        hz.push(Hz.new(uL, "PDL", color.new(fg, 35), "Yesterday's low"))
+        hz.push(Hz.new(uoH, "ON high", cAc, "Overnight high"))
+        hz.push(Hz.new(uoL, "ON low", cAc, "Overnight low"))
+    if inWalls and not na(uC) and not na(w1)
+        hz.push(Hz.new(uC + w1, "IV high", #2962FF, "IV wall: options expect today's close below this about 5 times out of 6"))
+        hz.push(Hz.new(uC - w1, "IV low", #2962FF, "IV wall: options expect today's close above this about 5 times out of 6"))
+    int x0 = math.max(live ? xOpen : bar_index - 60, bar_index - 400)
+    int x1 = bar_index + 2
+    // Levels that sit almost on top of each other share one line and one name
+    array<Hz> lv = array.new<Hz>()
+    for h in hz
+        if not na(h.p) and h.p > rLo - rGap * 8 and h.p < rHi + rGap * 8
+            bool done = false
+            for q in lv
+                if not done and math.abs(q.p - h.p) < rGap
+                    q.t := q.t + ", " + h.t
+                    q.tip := q.tip + "\n" + h.tip + ", " + f_p(h.p)
+                    done := true
+            if not done
+                lv.push(Hz.new(h.p, h.t, h.c, h.tip + ", " + f_p(h.p)))
+    for h in lv
+        tmpL.push(line.new(x0, h.p, x1, h.p, color = color.new(h.c, 25), width = 1))
+        // The name sits at the left end of its line, on the side away from price
+        tmpT.push(label.new(x0, h.p, h.t, style = h.p > close ? label.style_label_lower_left : label.style_label_upper_left, color = color.new(bgc, 100), textcolor = h.c, size = size.small, tooltip = h.tip))
+    if not na(cur) and dDir != 0
+        cur.tp.set_text("TP " + f_p(dTp))
+        cur.sl.set_text("SL " + f_p(dSl))
+
+// ───────────────────────────── The box ─────────────────────────────
+var float eq0 = na
+var int   t0 = na
+// Holding means the same starting account buys once, in whole contracts, and rolls them
+var float hC = na
+var float hE = na
+var float hPk = na
+var float hDd = 0.0
+var float eP = na
+var float eDd = 0.0
+bool ready = run and not na(pH) and not na(vD) and not na(aD)
+// Audit fix C2: the largest position held, as a multiple of the account, so the box shows when the comparison with holding is not like with like.
+var float maxLev = 0.0
+if strategy.equity > 0
+    maxLev := math.max(maxLev, math.abs(strategy.position_size) * ref * syminfo.pointvalue / strategy.equity)
+if ready and inPeriod and na(eq0)
+    eq0 := strategy.equity
+    eP := eq0
+    t0 := time
+    hC := f_q(1)
+    hE := eq0
+    hPk := eq0
+else if not na(eq0) and inPeriod
+    hE += hC * syminfo.pointvalue * (close - close[1] - roll)
+    hPk := math.max(hPk, hE)
+    hDd := math.max(hDd, 1 - hE / hPk)
+    eP := math.max(eP, strategy.equity)
+    eDd := math.max(eDd, 1 - strategy.equity / eP)
+string txt = inTxt == "Tiny" ? size.tiny : inTxt == "Normal" ? size.normal : size.small
+var table tb = na
+f_row(int r, string a, string b, color c, string tip) =>
+    table.merge_cells(tb, 1, r, 2, r)
+    table.cell(tb, 0, r, a, text_color = mut, text_halign = text.align_left, text_size = txt, tooltip = tip)
+    table.cell(tb, 1, r, b, text_color = c, text_halign = text.align_right, text_size = txt, tooltip = tip)
+f_row3(int r, string a, string b, string h, color cb, color ch, string tip) =>
+    table.cell(tb, 0, r, a, text_color = mut, text_halign = text.align_left, text_size = txt, tooltip = tip)
+    table.cell(tb, 1, r, b, text_color = cb, text_halign = text.align_right, text_size = txt, tooltip = tip)
+    table.cell(tb, 2, r, h, text_color = ch, text_halign = text.align_right, text_size = txt, tooltip = tip)
+if newest and inDash
+    table.delete(tb)
+    tb := table.new(inPos == "Top right" ? position.top_right : inPos == "Bottom right" ? position.bottom_right : inPos == "Bottom left" ? position.bottom_left : inPos == "Top left" ? position.top_left : position.middle_left, 3, 16, bgcolor = chart.bg_color, frame_color = color.new(chart.fg_color, 80), frame_width = 1)
+    if not run
+        table.merge_cells(tb, 0, 0, 2, 0)
+        table.cell(tb, 0, 0, okSym ? "Yech NQ needs a 1 to 30 minute chart.\nSwitch to 5m." : "Yech NQ is for NQ1! or MNQ1!\n(also ES, RTY and YM).\nFor stocks use Yech v3.", text_color = cAc, text_size = txt)
+    else
+        bool inT = dDir != 0 and bar_index > dBar
+        bool sig = dDir != 0 and bar_index == dBar
+        string act = sig ? (dDir > 0 ? "BUY" : "SHORT") : inT ? (dDir > 0 ? "LONG" : "SHORT") : not ready ? "NO DATA" : stay and hQ > 0 ? "HOLDING" : took == dId and rth ? "DONE TODAY" : rth and mE < 930 ? "WAIT" : "CLOSED"
+        color acC = sig or inT ? (dDir > 0 ? cUp : cDn) : stay and hQ > 0 ? cUp : act == "WAIT" ? cAc : color.new(fg, 60)
+        string why = sig ? dTag + ": fills at the next candle" : inT ? dTag + ". Out by 16:00" : not ready ? "Needs more price history" : stay and hQ > 0 ? "Long until the VIX rule says step aside" : act == "WAIT" ? "No setup yet today" : act == "DONE TODAY" ? "One trade a day" : "Next setups start at 9:30 New York"
+        table.merge_cells(tb, 0, 0, 2, 0)
+        table.merge_cells(tb, 0, 1, 2, 1)
+        table.cell(tb, 0, 0, act, text_color = color.white, bgcolor = acC, text_size = inTxt == "Tiny" ? size.normal : size.large, text_formatting = text.format_bold)
+        table.cell(tb, 0, 1, why, text_color = fg, text_size = txt, tooltip = dDir != 0 ? dWhy : "")
+        int r = 2
+        if not chart.is_standard
+            f_row(r, "Chart type", "Use normal candles", cDn, "Heikin Ashi, Renko and similar charts show prices that never traded.")
+            r += 1
+        if f_q(inSize) < 1
+            f_row(r, "Account size", "Too small", cDn, "One contract is worth " + str.tostring(ref * syminfo.pointvalue / strategy.equity * inSize, "0.0") + " times the size you chose, so no trades are taken. Use MNQ1!, or raise Initial capital or Trade size.")
+            r += 1
+        if sig or inT
+            f_row(r, "Entry", f_p(dEp), fg, "")
+            r += 1
+            f_row(r, "Take profit", f_p(dTp), cUp, "Most trades end at 16:00 before reaching this.")
+            r += 1
+            f_row(r, "Stop loss", f_p(dSl), cDn, "")
+            r += 1
+        f_row(r, "VIX yesterday", str.tostring(pVx, "0.0") + (stress ? "  nervous" : "  calm"), stress ? cDn : cUp, "Above " + str.tostring(inVx, "0") + " the market is nervous.")
+        r += 1
+        float yrs = na(t0) ? na : (time - t0) / 31557600000.0
+        float eI = na(eq0) ? na : strategy.equity / eq0
+        bool ann = nz(yrs) >= 1
+        float hI = na(eq0) ? 1 : hE / eq0
+        float pe = na(eI) ? na : 100 * ((ann ? math.pow(math.max(eI, 0.0001), 1 / yrs) : eI) - 1)
+        float ph = 100 * ((ann ? math.pow(math.max(hI, 0.0001), 1 / yrs) : hI) - 1)
+        table.cell(tb, 0, r, na(t0) ? "Track record" : "Since " + str.format_time(t0, "MMM yyyy", NY), text_color = fg, text_halign = text.align_left, text_size = txt, bgcolor = color.new(fg, 90))
+        table.cell(tb, 1, r, "Yech", text_color = fg, text_halign = text.align_right, text_size = txt, bgcolor = color.new(fg, 90))
+        table.cell(tb, 2, r, "Holding", text_color = mut, text_halign = text.align_right, text_size = txt, bgcolor = color.new(fg, 90))
+        r += 1
+        f_row3(r, ann ? "Per year" : "Return", na(pe) ? "-" : (pe > 0 ? "+" : "") + str.tostring(pe, "0") + "%", (ph > 0 ? "+" : "") + str.tostring(ph, "0") + "%", nz(pe) > 0 ? cUp : cDn, fg, "After costs, over the period shown. Holding means buying once with the same account, in whole contracts, without the fake price jumps at contract changes.")
+        r += 1
+        f_row3(r, "Worst drop", "-" + str.tostring(100 * eDd, "0") + "%", "-" + str.tostring(100 * hDd, "0") + "%", cDn, cDn, "Largest fall from a peak, measured on candle closes.")
+        r += 1
+        f_row(r, "Day trades", nDay > 0 ? str.tostring(100.0 * wDay / nDay, "0") + "% won of " + str.tostring(nDay) : "none in this period", fg, "Won per $1 lost: " + (gL > 0 ? "$" + str.tostring(gW / gL, "0.00") : "n/a") + ", after the declared fees and slippage. The chart only holds a few months of small candles. For years of history open the Strategy Report and set its date menu to Entire history.")
+        r += 1
+        float mR = nDay > 1 ? sR / nDay : na
+        float vR = nDay > 1 ? (sR2 - nDay * mR * mR) / (nDay - 1) : na
+        float tS = nz(vR) > 0 ? mR / math.sqrt(vR / nDay) : na
+        f_row(r, "Could it be luck?", nDay < 30 ? "Too few trades" : tS >= 2 ? "Unlikely" : tS >= 1 ? "Maybe" : "Yes", nDay < 30 ? fg : tS >= 2 ? cUp : tS >= 1 ? cAc : cDn, "t-score " + (na(tS) ? "n/a" : str.tostring(tS, "0.0")) + ". Above 2 is hard to get by chance. Below 1 is what luck looks like.")
+        r += 1
+        // Audit fix C5: the fixed "+27% a year" row is gone. It showed a typed-in figure, not this chart's result.
+        // Audit fix C2: show the largest position instead.
+        f_row(r, "Largest position", str.tostring(maxLev, "0.0") + "x account", maxLev > 1.05 ? cAc : fg, "The largest position this test held, as a multiple of the account. Holding, in the next column, is 1.0x. Above 1.0x the strategy took more risk than holding at those times, so compare the two with that in mind.")
+        r += 1
+        if stay and needAdj and isFut
+            f_row(r, "Report", "Turn on B-ADJ", cAc, "Bottom right of the chart: click TRD, then choose Adjusted for contract changes (B-ADJ). Without it, TradingView's report counts the price jump at every contract change as profit.")
+            r += 1
+
+// ───────────────────────────── Audit: values for the chart checks in AUDIT.md ─────────────────────────────
+// Shown in the Data Window only. Nothing here is used by any order.
+plot(inAudit ? pVx : na, "audit S1 pVx, must equal the previous session's VIX close", display = display.data_window)
+plot(inAudit ? vx0 : na, "audit S1 vx0, raw request, newest daily bar", display = display.data_window)
+plot(inAudit ? vx1 : na, "audit S1 vx1, raw request, the daily bar before", display = display.data_window)
+plot(inAudit ? pIb : na, "audit S1 pIb, must equal the ETF's close position for the previous session", display = display.data_window)
+plot(inAudit ? 100 * pAt : na, "audit S1 pAt in %, the ETF's ATR for the previous session", display = display.data_window)
+plot(inAudit ? (qNow ? 1 : 0) : na, "audit S1 qNow, 1 when the ETF's daily bar has today's date", display = display.data_window)
+plot(inAudit ? 100 * mNorm : na, "audit S1 mNorm in %, normal first half hour, must not include today", display = display.data_window)
+plot(inAudit ? (rth ? 1 : 0) : na, "audit S1 rth, 1 inside the 9:30 to 16:00 session", display = display.data_window)
+plot(inAudit ? roll : na, "audit S5 roll, not 0 on a contract change when B-ADJ is off", display = display.data_window)
+plot(inAudit ? maxLev : na, "audit C2 largest position, times the account", display = display.data_window)
