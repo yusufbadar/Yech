@@ -81,7 +81,7 @@ def get(path, params=None):
                     time.sleep(1.0)                      # the bucket is nearly empty: let it refill
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code in (400, 404):                     # 400: e.g. the live price-history path asked about an archived contract
                 raise NotFound(path)
             if e.code in (401, 403):
                 raise SystemExit("HTTP %d on %s: reading needs a login or is not allowed. Stopping, as the plan says." % (e.code, path))
