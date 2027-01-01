@@ -1,1 +1,5 @@
 # panel  rule id  hold  buy|avoid     (one line per rule; read by run_all.sh and run_locked.sh)
+# NOTHING PASSED. These are the three most distinct nearest misses, kept only so the locked years can check the "nothing" verdict.
+stock F_sellclimax_50 3 avoid
+stock C_obv_up_50 3 buy
+stock A_lo_dn_50 20 buy

@@ -192,3 +192,13 @@ On those bars the 540 ADDS t-values had mean about 0 and spread 1.0, with no pas
    (the event study counts to that bar's close). SELL rules are run as "hold the market except for H bars after the signal".
 6. The twin is only allowed to signal on bars where the volume rule could be computed (volume present), so the two are compared
    on the same days.
+
+## Additions of 2027-01-01, written AFTER the planned run was seen (descriptive only, no new rule tested)
+
+The planned run gave 0 PASS and 0 SOFT. These lines add reporting, not tests:
+1. `report.js` now also lists every test with |ADDS t| >= 3 in discovery, counts tests beyond 2 per panel in real and slid runs,
+   and shows, per family, how often the sign matched chart lore in the slid runs.
+2. `check_splits.js` also prints its summary for splits before and after 2001.
+3. `frozen.txt` (read by `run_locked.sh`): nothing passed, so nothing is frozen as a recommendation. The three most distinct
+   nearest misses, ranked by share of the pass bar reached, are listed there only so the locked years can check the "nothing" verdict:
+   F_sellclimax_50 (stock, hold 3, run as AVOID), C_obv_up_50 (stock, hold 3, BUY), A_lo_dn_50 (stock, hold 20, BUY).

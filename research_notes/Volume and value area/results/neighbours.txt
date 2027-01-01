@@ -1,0 +1,36 @@
+Neighbours (nothing reached SOFT: the 3 nearest misses)
+
+C_obv_up_50 (stock), planned hold(s) 3. ADDS t discovery / confirmation (bp a day)
+  planned setting    hold 3     4.06 /   1.66   (12.57 / 6.26)  days 3198+3054 / 2337+2458  same sign
+  planned setting    hold 5     2.59 /   1.11   (8.3 / 4.11)  days 3161+3075 / 2267+2459  same sign
+  planned setting    hold 10    -0.3 /   0.53   (-1.02 / 2.18)  days 3086+3095 / 2148+2431  SIGN FLIPS
+  planned setting    hold 15   -0.09 /  -0.81   (-0.33 / -3.39)  days 3015+3028 / 2060+2408  SIGN FLIPS
+  planned setting    hold 20    0.24 /  -0.32   (0.98 / -1.57)  days 2921+2956 / 1966+2357  SIGN FLIPS
+  N=30               hold 3     3.01 /   2.11   (9.82 / 9.62)  days 3180+3056 / 2289+2436  same sign
+  N=75               hold 3      0.3 /   1.94   (1.01 / 6.58)  days 3216+3086 / 2349+2462  same sign
+
+F_sellclimax_50 (stock), planned hold(s) 3. ADDS t discovery / confirmation (bp a day)
+  planned setting    hold 3    -2.95 /  -2.39   (-23.24 / -21.45)  days 1463+2455 / 1177+1818  same sign
+  planned setting    hold 5    -3.17 /  -2.45   (-18.41 / -17.95)  days 2016+2907 / 1611+2158  same sign
+  planned setting    hold 10   -2.03 /  -2.04   (-8.1 / -10.3)  days 2705+3203 / 2147+2427  same sign
+  planned setting    hold 15   -2.14 /  -0.86   (-7.15 / -3.51)  days 2995+3260 / 2362+2503  same sign
+  planned setting    hold 20   -3.01 /  -1.11   (-8.81 / -3.71)  days 3141+3273 / 2461+2515  same sign
+  n=30               hold 3    -3.27 /  -2.29   (-25.74 / -19.1)  days 1459+2456 / 1163+1814  same sign
+  n=75               hold 3    -3.01 /  -1.52   (-23.81 / -14)  days 1442+2458 / 1151+1829  same sign
+  n=50 vm=2.5        hold 3    -2.11 /  -1.32   (-15.16 / -10.44)  days 1766+2315 / 1416+1695  same sign
+  n=50 vm=4          hold 3    -2.97 /  -1.96   (-27.82 / -25.76)  days 994+2579 / 715+1919  same sign
+  n=50 wm=1.5        hold 3    -3.39 /  -1.25   (-22.26 / -11.51)  days 1695+3192 / 1305+2383  same sign
+  n=50 wm=2.5        hold 3    -3.58 /  -1.06   (-34.17 / -11.39)  days 1226+1251 / 999+1121  same sign
+
+F_sellclimax_20 (stock), planned hold(s) 3. ADDS t discovery / confirmation (bp a day)
+  planned setting    hold 3    -3.14 /  -1.87   (-24.63 / -15.93)  days 1459+2457 / 1176+1809  same sign
+  planned setting    hold 5    -3.77 /  -2.29   (-22.33 / -15.94)  days 2007+2913 / 1607+2149  same sign
+  planned setting    hold 10   -2.84 /  -1.84   (-11.57 / -9.12)  days 2719+3211 / 2137+2414  same sign
+  planned setting    hold 15    -2.3 /  -1.41   (-7.76 / -5.79)  days 3026+3260 / 2369+2494  same sign
+  planned setting    hold 20   -2.95 /  -1.41   (-8.83 / -4.99)  days 3182+3273 / 2471+2515  same sign
+  n=15               hold 3    -3.04 /  -2.09   (-23.69 / -18.06)  days 1434+2456 / 1180+1804  same sign
+  n=30               hold 3    -3.27 /  -2.29   (-25.74 / -19.1)  days 1459+2456 / 1163+1814  same sign
+  n=20 vm=2.5        hold 3    -2.55 /  -2.26   (-17.5 / -16.99)  days 1809+2315 / 1457+1679  same sign
+  n=20 vm=4          hold 3    -2.07 /  -1.85   (-20.41 / -23.79)  days 977+2586 / 693+1919  same sign
+  n=20 wm=1.5        hold 3    -3.74 /   -0.6   (-24.57 / -5.15)  days 1693+3189 / 1284+2387  same sign
+  n=20 wm=2.5        hold 3    -3.62 /  -0.86   (-34.81 / -9.19)  days 1225+1227 / 1027+1096  same sign

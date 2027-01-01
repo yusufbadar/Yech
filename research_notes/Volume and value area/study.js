@@ -20,7 +20,7 @@ for (const panel of ['etf', 'stock']) { const r = L.study({ panel, ...o }); out.
 for (const r of rows) { r.grade = L.grade(r); r.gradeOwn = L.gradeOwn(r); }
 const cnt = g => rows.filter(r => r.grade === g).length, cntO = g => rows.filter(r => r.gradeOwn === g).length;
 out.counts = { tests: rows.length, addsPass: cnt('PASS12'), addsSoft: cnt('SOFT') + cnt('PASS12'), ownPass: cntO('PASS12'), ownSoft: cntO('SOFT') + cntO('PASS12'), few: cnt('FEW') };
-out.rows = rows;
+out.rows = (mode === 'sig' || mode === 'vol') ? rows.map(r => ({ id: r.id, fam: r.fam, dir: r.dir, panel: r.panel, H: r.H, own: r.own, adds: r.adds, grade: r.grade, gradeOwn: r.gradeOwn })) : rows;   // luck runs: keep only what report.js reads
 fs.writeFileSync(path.join(L.OUT, name + '.json'), JSON.stringify(out));
 console.log(`${name}: markets etf ${out.panels.etf} stock ${out.panels.stock}, last bar ${out.lastBar}, tests ${rows.length} | ADDS pass ${out.counts.addsPass} soft-or-better ${out.counts.addsSoft} | OWN pass ${out.counts.ownPass} soft-or-better ${out.counts.ownSoft} | too few events ${out.counts.few}`);
 if (out.periods.length === 2) for (const r of rows.filter(r => r.grade === 'PASS12' || r.grade === 'SOFT').sort((a, b) => Math.abs(b.adds[0].t) - Math.abs(a.adds[0].t)).slice(0, 30))

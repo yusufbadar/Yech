@@ -1,0 +1,186 @@
+Splits from 1994 to 2016 in the two panels with usable volume either side: 179
+At split dates   : n 179, median ratio 0.83, middle half 0.70 to 1.01, 5% to 95% 0.55 to 1.32, share outside 0.5-2 3.9%
+At control dates : n 356, median ratio 1.01, middle half 0.85 to 1.18, 5% to 95% 0.65 to 1.59, share outside 0.5-2 1.7%
+Splits 1994-2000 : n 119, median ratio 0.84, middle half 0.70 to 1.03, 5% to 95% 0.55 to 1.31, share outside 0.5-2 3.4%
+Splits 2001-2016 : n 60, median ratio 0.79, middle half 0.69 to 1.01, 5% to 95% 0.59 to 1.80, share outside 0.5-2 5.0%
+Ratio within 25% of the split factor (or of 1/factor): 31 of 179 splits (17.3%), against 54 of 356 control dates (15.2%)
+
+QQQ    20000320 split   2.000  volume after/before   0.96 
+IWM    20050609 split   2.000  volume after/before   0.88 
+EFA    20050609 split   3.000  volume after/before   0.78 
+EEM    20050609 split   3.000  volume after/before   0.71 
+EEM    20080724 split   3.000  volume after/before   0.51 
+EWJ    20161107 split   0.250  volume after/before   1.80 
+FXI    20080724 split   3.000  volume after/before   0.69 
+XLF    20160919 split   1.231  volume after/before   0.86  <- size of the split factor
+XBI    20150911 split   3.000  volume after/before   1.31 
+SLV    20080724 split  10.000  volume after/before   0.60 
+AAPL   20000621 split   2.000  volume after/before   0.73 
+AAPL   20050228 split   2.000  volume after/before   0.53  <- size of the split factor
+AAPL   20140609 split   7.000  volume after/before   0.60 
+MSFT   19940523 split   2.000  volume after/before   0.96 
+MSFT   19961209 split   2.000  volume after/before   0.65 
+MSFT   19980223 split   2.000  volume after/before   0.70 
+MSFT   19990329 split   2.000  volume after/before   0.84 
+MSFT   20030218 split   2.000  volume after/before   0.66 
+NVDA   20000627 split   2.000  volume after/before   0.75 
+NVDA   20010912 split   2.000  volume after/before   0.72 
+NVDA   20060407 split   2.000  volume after/before   0.76 
+NVDA   20070911 split   1.500  volume after/before   0.61  <- size of the split factor
+AMZN   19980602 split   2.000  volume after/before   3.93 
+AMZN   19990105 split   3.000  volume after/before   0.98 
+AMZN   19990902 split   2.000  volume after/before   0.48  <- size of the split factor
+GOOGL  20140403 split   1.998  volume after/before   0.73 
+AMD    20000822 split   2.000  volume after/before   0.53  <- size of the split factor
+INTC   19950619 split   2.000  volume after/before   0.77 
+INTC   19970714 split   2.000  volume after/before   0.86 
+INTC   19990412 split   2.000  volume after/before   0.69 
+INTC   20000731 split   2.000  volume after/before   0.73 
+CSCO   19940321 split   2.000  volume after/before   1.37 
+CSCO   19960220 split   2.000  volume after/before   0.71 
+CSCO   19971217 split   1.500  volume after/before   0.80  <- size of the split factor
+CSCO   19980916 split   1.500  volume after/before   0.89 
+CSCO   19990622 split   2.000  volume after/before   0.81 
+CSCO   20000323 split   2.000  volume after/before   1.14 
+ORCL   19950223 split   1.500  volume after/before   0.82  <- size of the split factor
+ORCL   19960417 split   1.500  volume after/before   0.61  <- size of the split factor
+ORCL   19970818 split   1.500  volume after/before   0.93 
+ORCL   19990301 split   1.500  volume after/before   0.92 
+ORCL   20000119 split   2.000  volume after/before   0.79 
+ORCL   20001013 split   2.000  volume after/before   0.82 
+IBM    19970528 split   2.000  volume after/before   0.67 
+IBM    19990527 split   2.000  volume after/before   0.68 
+QCOM   19940224 split   2.000  volume after/before   0.96 
+QCOM   19990511 split   2.000  volume after/before   0.59  <- size of the split factor
+QCOM   19991231 split   4.000  volume after/before   0.98 
+QCOM   20040816 split   2.000  volume after/before   0.69 
+MU     19940419 split   2.500  volume after/before   0.39  <- size of the split factor
+MU     19950523 split   2.000  volume after/before   0.79 
+MU     20000502 split   2.000  volume after/before   0.55  <- size of the split factor
+TXN    19950821 split   2.000  volume after/before   1.27 
+TXN    19971124 split   2.000  volume after/before   0.67 
+TXN    19990817 split   2.000  volume after/before   0.77 
+TXN    20000523 split   2.000  volume after/before   0.73 
+ADBE   19991027 split   2.000  volume after/before   0.94 
+ADBE   20001025 split   2.000  volume after/before   0.66 
+ADBE   20050524 split   2.000  volume after/before   0.80 
+CRM    20130418 split   4.000  volume after/before   0.73 
+NFLX   20040212 split   2.000  volume after/before   0.68 
+NFLX   20150715 split   7.000  volume after/before   0.84 
+JPM    19980615 split   2.000  volume after/before   0.96 
+JPM    20000612 split   1.500  volume after/before   0.87 
+BAC    19970228 split   2.000  volume after/before   0.89 
+BAC    20040830 split   2.000  volume after/before   0.88 
+C      19960528 split   1.500  volume after/before   0.61  <- size of the split factor
+C      19961125 split   1.333  volume after/before   0.78  <- size of the split factor
+C      19971120 split   1.500  volume after/before   0.95 
+C      19990601 split   1.500  volume after/before   0.58  <- size of the split factor
+C      20000828 split   1.333  volume after/before   1.12  <- size of the split factor
+C      20110509 split   0.100  volume after/before   1.10 
+WFC    19971014 split   2.000  volume after/before   0.69 
+WFC    20060814 split   2.000  volume after/before   0.61  <- size of the split factor
+MS     19970115 split   2.000  volume after/before   1.23 
+MS     20000127 split   2.000  volume after/before   0.72 
+AIG    19950731 split   1.500  volume after/before   0.91 
+AIG    19970728 split   1.500  volume after/before   0.91 
+AIG    19980803 split   1.500  volume after/before   1.27  <- size of the split factor
+AIG    19990802 split   1.250  volume after/before   1.08  <- size of the split factor
+AIG    20000731 split   1.500  volume after/before   0.71  <- size of the split factor
+AIG    20090701 split   0.050  volume after/before   8.81 
+XOM    19970414 split   2.000  volume after/before   0.83 
+XOM    20010719 split   2.000  volume after/before   0.79 
+CVX    19940613 split   2.000  volume after/before   1.03 
+CVX    20040913 split   2.000  volume after/before   0.95 
+SLB    19970714 split   2.000  volume after/before   0.69 
+SLB    20060410 split   2.000  volume after/before   0.85 
+OXY    20060816 split   2.000  volume after/before   0.64  <- size of the split factor
+HAL    19970722 split   2.000  volume after/before   0.57  <- size of the split factor
+HAL    20060717 split   2.000  volume after/before   1.06 
+PFE    19950703 split   2.000  volume after/before   1.31 
+PFE    19970701 split   2.000  volume after/before   1.15 
+PFE    19990701 split   3.000  volume after/before   0.56 
+MRK    19990217 split   2.000  volume after/before   0.88 
+JNJ    19960612 split   2.000  volume after/before   0.87 
+JNJ    20010613 split   2.000  volume after/before   0.97 
+ABT    19980601 split   2.000  volume after/before   1.03 
+ABT    20130102 split   2.084  volume after/before   1.05 
+BMY    19970303 split   2.000  volume after/before   0.77 
+BMY    19990301 split   2.000  volume after/before   1.13 
+GILD   20010222 split   2.000  volume after/before   0.79 
+GILD   20020308 split   2.000  volume after/before   0.44  <- size of the split factor
+GILD   20040907 split   2.000  volume after/before   0.59  <- size of the split factor
+GILD   20070625 split   2.000  volume after/before   0.97 
+GILD   20130128 split   2.000  volume after/before   1.12 
+UNH    19940311 split   2.000  volume after/before   1.01 
+UNH    20001226 split   2.000  volume after/before   0.80 
+UNH    20030619 split   2.000  volume after/before   0.70 
+UNH    20050531 split   2.000  volume after/before   0.76 
+CVS    19980616 split   2.000  volume after/before   0.98 
+CVS    20050607 split   2.000  volume after/before   0.82 
+WMT    19990420 split   2.000  volume after/before   1.08 
+TGT    19960718 split   3.000  volume after/before   0.63 
+TGT    19980501 split   2.000  volume after/before   0.82 
+TGT    20000720 split   2.000  volume after/before   0.55  <- size of the split factor
+COST   20000114 split   2.000  volume after/before   0.84 
+HD     19970707 split   1.500  volume after/before   0.96 
+HD     19980706 split   2.000  volume after/before   1.02 
+HD     19991231 split   1.500  volume after/before   1.13 
+LOW    19940404 split   2.000  volume after/before   0.66 
+LOW    19980629 split   2.000  volume after/before   1.07 
+LOW    20010702 split   2.000  volume after/before   0.73 
+LOW    20060703 split   2.000  volume after/before   1.10 
+MCD    19940627 split   2.000  volume after/before   1.10 
+MCD    19990308 split   2.000  volume after/before   0.74 
+SBUX   19951204 split   2.000  volume after/before   0.66 
+SBUX   19990322 split   2.000  volume after/before   0.55  <- size of the split factor
+SBUX   20010430 split   2.000  volume after/before   0.72 
+SBUX   20051024 split   2.000  volume after/before   0.96 
+SBUX   20150409 split   2.000  volume after/before   0.94 
+NKE    19951031 split   2.000  volume after/before   0.83 
+NKE    19961024 split   2.000  volume after/before   1.70  <- size of the split factor
+NKE    20070403 split   2.000  volume after/before   0.77 
+NKE    20121226 split   2.000  volume after/before   0.78 
+NKE    20151224 split   2.000  volume after/before   1.32 
+DIS    19980710 split   3.000  volume after/before   0.88 
+CMCSA  19940203 split   1.500  volume after/before   0.94 
+CMCSA  19990506 split   2.000  volume after/before   0.38 
+CMCSA  20070222 split   1.500  volume after/before   1.17  <- size of the split factor
+T      19980320 split   2.000  volume after/before   1.17 
+VZ     19980630 split   2.000  volume after/before   1.30 
+F      19940706 split   2.000  volume after/before   0.83 
+F      19980408 split   1.506  volume after/before   1.04 
+F      20000803 split   1.748  volume after/before   1.57  <- size of the split factor
+GE     19940516 split   2.000  volume after/before   0.70 
+GE     19970512 split   2.000  volume after/before   0.81 
+GE     20000508 split   3.000  volume after/before   0.64 
+BA     19970609 split   2.000  volume after/before   0.98 
+CAT    19940906 split   2.000  volume after/before   0.77 
+CAT    19970714 split   2.000  volume after/before   1.13 
+CAT    20050714 split   2.000  volume after/before   0.78 
+DE     19951129 split   3.000  volume after/before   0.95 
+DE     20071204 split   2.000  volume after/before   0.61  <- size of the split factor
+MMM    19940411 split   2.000  volume after/before   0.84 
+MMM    20030930 split   2.000  volume after/before   0.67 
+HON    19940315 split   2.000  volume after/before   1.07 
+HON    19970916 split   2.000  volume after/before   1.07 
+FDX    19961105 split   2.000  volume after/before   0.72 
+FDX    19990507 split   2.000  volume after/before   0.75 
+KO     19960513 split   2.000  volume after/before   1.18 
+KO     20120813 split   2.000  volume after/before   1.08 
+PEP    19960529 split   2.000  volume after/before   0.79 
+PG     19970922 split   2.000  volume after/before   0.56  <- size of the split factor
+PG     20040621 split   2.000  volume after/before   0.93 
+CL     19970516 split   2.000  volume after/before   0.96 
+CL     19990701 split   2.000  volume after/before   0.70 
+CL     20130516 split   2.000  volume after/before   1.01 
+MO     19970411 split   3.000  volume after/before   1.04 
+M      20060612 split   2.000  volume after/before   0.65 
+KSS    19960430 split   2.000  volume after/before   1.60  <- size of the split factor
+KSS    19980428 split   2.000  volume after/before   0.83 
+KSS    20000425 split   2.000  volume after/before   0.68 
+GME    20070319 split   2.000  volume after/before   1.01 
+LLY    19951221 split   2.000  volume after/before   1.07 
+LLY    19971016 split   2.000  volume after/before   1.03 
+V      20150319 split   4.000  volume after/before   0.70 
+MA     20140122 split  10.000  volume after/before   1.07 
+BRK-B  20100121 split  50.000  volume after/before   8.73 
