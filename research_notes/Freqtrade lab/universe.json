@@ -1,0 +1,160 @@
+{
+ "exchange": "okx",
+ "pairs": [
+  "BTC/USDT",
+  "ETH/USDT",
+  "BCH/USDT",
+  "ETC/USDT",
+  "OKB/USDT",
+  "XRP/USDT",
+  "TRX/USDT",
+  "XTZ/USDT",
+  "NEO/USDT",
+  "MANA/USDT",
+  "ONT/USDT",
+  "CRO/USDT"
+ ],
+ "rule": "PLAN.md amendment 1",
+ "ranking": [
+  {
+   "base": "BTC",
+   "first_candle": "2018-01-11",
+   "last_candle": "2023-12-30",
+   "candles": 2180,
+   "traded_value_2020Q1_usdt": 33851102452.116707
+  },
+  {
+   "base": "ETH",
+   "first_candle": "2018-01-11",
+   "last_candle": "2023-12-30",
+   "candles": 2180,
+   "traded_value_2020Q1_usdt": 9577091866.05916
+  },
+  {
+   "base": "BCH",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 7528929437.17155
+  },
+  {
+   "base": "ETC",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 5311725033.418797
+  },
+  {
+   "base": "OKB",
+   "first_candle": "2018-03-23",
+   "last_candle": "2023-12-30",
+   "candles": 2109,
+   "traded_value_2020Q1_usdt": 5105141757.114116
+  },
+  {
+   "base": "XRP",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 2065162021.1999602
+  },
+  {
+   "base": "TRX",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 1670081288.818938
+  },
+  {
+   "base": "XTZ",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 1202108744.6308963
+  },
+  {
+   "base": "NEO",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 689784600.6418122
+  },
+  {
+   "base": "MANA",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 450503363.5089562
+  },
+  {
+   "base": "ONT",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 346768029.42169327
+  },
+  {
+   "base": "CRO",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 325002923.33354014
+  },
+  {
+   "base": "QTUM",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 310360238.82176024
+  },
+  {
+   "base": "LINK",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 304912525.9500013
+  },
+  {
+   "base": "KNC",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 258710793.8740055
+  },
+  {
+   "base": "IOTA",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 192257428.66174495
+  },
+  {
+   "base": "ATOM",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 189346733.58833915
+  },
+  {
+   "base": "IOST",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 174946360.54652575
+  },
+  {
+   "base": "HBAR",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 148788517.6076036
+  },
+  {
+   "base": "SWFTC",
+   "first_candle": "2020-01-01",
+   "last_candle": "2023-12-30",
+   "candles": 1460,
+   "traded_value_2020Q1_usdt": 146936186.47150737
+  }
+ ]
+}

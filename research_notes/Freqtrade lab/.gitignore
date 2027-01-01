@@ -11,3 +11,6 @@ user_data/hyperopts/
 *.feather
 *.sqlite
 __pycache__/
+user_data/strategies/sample_strategy.py
+user_data/strategies/GeneratedMinimal.py
+user_data/hyperopt.lock

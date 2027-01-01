@@ -218,3 +218,14 @@ with its signals slid by 97, 193, 293, 397 and 499 days, i.e. on signals that ca
 "strategy" from each meaningless run is then run on CONFIRM like the real one. This shows how good a result the tuner
 manufactures from noise, which is the yardstick for the real tuned result. Nothing from these runs can pass anything.
 Hyperopt uses data set H, 4 worker processes, `--min-trades 20`.
+
+## 14. Note, 2027-01-01 (after all runs, before the write-up): one fix and one extra check, no new ideas
+
+- **Fix.** Freqtrade requires a profit-target table. The "no target" placeholder was +10,000% (`minimal_roi = {"0": 100}`). On the
+  Bitfinex long-history check Bitcoin really did rise that much from 2013 to 2017, so the `HoldAll` benchmark sold and rebought once.
+  Found by comparing my drawdown figures with freqtrade's wallet figures. Placeholder raised to +100,000,000% in all lab strategies and
+  EVERYTHING rerun from scratch with `run_all.sh`. Only the Bitfinex discovery rows changed (holding +80.3% to +89.7% a year; trend t
+  +1.38 to +1.47; dip -0.72 to -0.88; trend-or-dip +0.92 to +0.88). No OKX figure changed. No pass mark is affected.
+- **Extra check of the tool, not of a rule.** `verify_trades.py` rebuilds the trade lists of rules (a) and (b) on CONFIRM in plain
+  pandas and compares them with freqtrade's, trade by trade. Adds no backtest to the count.
+- `run_locked.py` was tested only on unlocked dates: the CONFIRM range on local candles, and a download test on 2023-03-01 to 2023-11-15.

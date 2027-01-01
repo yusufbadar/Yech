@@ -1,0 +1,4 @@
+# data downloads as run (each into a memory folder under /dev/shm, then through trim_guard.py; see download.sh)
+freqtrade download-data -c config.json --userdir /dev/shm/ftq --pairs '.*/USDT' -t 1d --timerange 20170606-20231231
+freqtrade download-data -c config.json --userdir /dev/shm/fth --pairs BTC/USDT ETH/USDT BCH/USDT ETC/USDT OKB/USDT XRP/USDT TRX/USDT XTZ/USDT NEO/USDT MANA/USDT ONT/USDT CRO/USDT -t 1h --timerange 20171223-20231231
+freqtrade download-data -c config_bitfinex.json --userdir /dev/shm/ftb --pairs BTC/USD LTC/USD -t 1d --timerange 19960816-20231231

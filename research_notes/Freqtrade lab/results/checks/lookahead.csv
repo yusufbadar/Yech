@@ -1,0 +1,9 @@
+filename,strategy,has_bias,total_signals,biased_entry_signals,biased_exit_signals,biased_indicators
+trend_sma.py,TrendSma,False,20,0,0,
+dip_trade.py,DipTrade,False,20,0,0,
+trend_or_dip.py,TrendOrDip,False,20,0,0,
+washout.py,Washout,False,20,0,0,
+sample_strategy.py,SampleStrategy,False,20,0,0,
+GeneratedMinimal.py,GeneratedMinimal,False,20,0,0,
+controls.py,PeekControl,True,20,0,0,"tomorrow,want,enter_long,exit_long"
+controls.py,WholeSampleControl,True,20,18,19,"all_time_mean,want,enter_long,exit_long"

@@ -1,0 +1,2 @@
+rule (a): pandas 215 trades, freqtrade 215 trades, identical (pair, dates, prices): 215, only pandas: 0, only freqtrade: 0
+rule (b): pandas 616 trades, freqtrade 616 trades, identical (pair, dates, prices): 616, only pandas: 0, only freqtrade: 0
