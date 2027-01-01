@@ -454,7 +454,28 @@ Same-risk = 1x at the constant leverage that matches the rule's volatility over 
 | STEP2 | 19           | 18                            | 17                           |
 | STEP3 | 19           | 15                            | 10                           |
 
-The same bear market seen through four correlated indexes is not four events: 1987, 1990, 1998, 2000-02 and 2007-09 are five; MKT adds 1929-32, 1937-38 if listed, 1968-70 and 1973-74.
+### Worst drop of the rule against the worst drop of its same-risk benchmark, over the 11 series-periods of section A3
+
+| Rule  | Series-periods | Rule's worst drop was shallower | Shallower in DISCOVERY and CONFIRMATION on (of SPX, NDX, R2K, SOX) | Average worst drop: rule | Average worst drop: same-risk |
+|-------|----------------|---------------------------------|--------------------------------------------------------------------|--------------------------|-------------------------------|
+| T2c   | 11             | 9                               | 2 (SPX, NDX)                                                       | -60.8%                   | -72.8%                        |
+| T3c   | 11             | 10                              | 3 (SPX, NDX, SOX)                                                  | -76.5%                   | -87.0%                        |
+| T2h   | 11             | 9                               | 2 (SPX, NDX)                                                       | -73.7%                   | -78.5%                        |
+| T3h   | 11             | 9                               | 2 (SPX, NDX)                                                       | -82.3%                   | -89.1%                        |
+| V2c   | 11             | 8                               | 2 (NDX, SOX)                                                       | -56.8%                   | -60.7%                        |
+| V3c   | 11             | 9                               | 2 (NDX, SOX)                                                       | -72.1%                   | -77.0%                        |
+| V2h   | 11             | 9                               | 3 (NDX, R2K, SOX)                                                  | -68.4%                   | -72.9%                        |
+| V3h   | 11             | 9                               | 3 (NDX, R2K, SOX)                                                  | -74.0%                   | -82.5%                        |
+| B2c   | 11             | 11                              | 4 (SPX, NDX, R2K, SOX)                                             | -44.2%                   | -55.2%                        |
+| B3c   | 11             | 11                              | 4 (SPX, NDX, R2K, SOX)                                             | -59.8%                   | -72.4%                        |
+| B2h   | 11             | 11                              | 4 (SPX, NDX, R2K, SOX)                                             | -65.2%                   | -71.1%                        |
+| B3h   | 11             | 11                              | 4 (SPX, NDX, R2K, SOX)                                             | -68.7%                   | -80.2%                        |
+| STEP2 | 11             | 10                              | 3 (NDX, R2K, SOX)                                                  | -48.4%                   | -62.7%                        |
+| STEP3 | 11             | 11                              | 4 (SPX, NDX, R2K, SOX)                                             | -66.5%                   | -81.6%                        |
+| KLAG  | 11             | 1                               | 0                                                                  | -95.2%                   | -90.3%                        |
+
+
+The same bear market seen through several correlated indexes is not several events. The 19 rows are about nine separate bear markets: 1929-32, 1968-70, 1973-74, 1987, 1990, 1995-96 (semiconductors), 1997-98, 2000-02 and 2007-09.
 
 ## G. All scored days of each series: sitting in the fund against each rule (descriptive, no pass mark)
 

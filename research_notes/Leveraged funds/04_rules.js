@@ -106,7 +106,14 @@ console.log('Same-risk = 1x at the constant leverage that matches the rule\'s vo
       rows.push(row); }
     console.log(`### ${k}\n`); console.log(table(['1x peak to trough', '1x', '2x fund', '3x fund', ...SHOW.map(r => `${r} vs same-risk`)], rows) + '\n'); }
   console.log(table(['Rule', 'Bear markets', 'Rule lost less than same-risk', 'Rule lost less than plain 1x'], SHOW.map(r => [r, tally[r][0], tally[r][1], tally[r][2]])));
-  console.log('\nThe same bear market seen through four correlated indexes is not four events: 1987, 1990, 1998, 2000-02 and 2007-09 are five; MKT adds 1929-32, 1937-38 if listed, 1968-70 and 1973-74.');
+  // the weaker claim of PLAN section 6: is the rule's worst drop shallower than the same-risk benchmark's, period by period?
+  { const cells = []; for (const k in SER) for (const pn of Object.keys(PER[k]).filter(p => p !== 'Dx' && p !== 'Fx')) cells.push([k, pn]);
+    console.log('\n### Worst drop of the rule against the worst drop of its same-risk benchmark, over the ' + cells.length + ' series-periods of section A3\n');
+    console.log(table(['Rule', 'Series-periods', 'Rule\'s worst drop was shallower', 'Shallower in DISCOVERY and CONFIRMATION on (of SPX, NDX, R2K, SOX)', 'Average worst drop: rule', 'Average worst drop: same-risk'],
+      RULES.filter(r => r[0] !== 'H').map(r => { let n = 0, a = 0, b = 0; for (const [k, pn] of cells) { const j = BASE[r][k][pn]; if (j.st.maxdd > j.bs.maxdd) n++; a += j.st.maxdd; b += j.bs.maxdd; }
+        const both = L.YAHOO4.filter(k => ['D', 'F'].every(pn => BASE[r][k][pn].st.maxdd > BASE[r][k][pn].bs.maxdd));
+        return [r, cells.length, n, both.length + (both.length ? ' (' + both.join(', ') + ')' : ''), pct(a / cells.length), pct(b / cells.length)]; })) + '\n'); }
+  console.log('\nThe same bear market seen through several correlated indexes is not several events. The 19 rows are about nine separate bear markets: 1929-32, 1968-70, 1973-74, 1987, 1990, 1995-96 (semiconductors), 1997-98, 2000-02 and 2007-09.');
 }
 // ---------------------------------------------------------------- G. for someone who would otherwise sit in the leveraged fund all the time (descriptive)
 console.log('\n## G. All scored days of each series: sitting in the fund against each rule (descriptive, no pass mark)\n');
