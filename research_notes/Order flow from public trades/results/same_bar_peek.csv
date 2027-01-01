@@ -1,0 +1,9 @@
+,"mean move of the signal bar itself, signal direction"
+delta|k=2.0 1m,0.00106266
+delta|k=2.0 5m,0.00234206
+burst|k=2.0 1m,0.00218793
+burst|k=2.0 5m,0.00474263
+large|q=0.5 1m,0.00065533
+large|q=0.5 5m,0.00138985
+count|k=2.0 1m,0.00183633
+count|k=2.0 5m,0.00412273
