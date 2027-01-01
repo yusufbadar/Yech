@@ -6,10 +6,11 @@ console.log('candidates that fail: ' + U.CANDIDATES.filter(c => !keep.includes(c
 const P = Q.panel('bitfinex'), D = Q.mask(P, Q.PER.DISC), C = Q.mask(P, Q.PER.CONF);
 console.log(`\ncalendar: ${P.T} UTC days, ${P.cal[0]} to ${P.cal[P.T - 1]}, 7 days a week`);
 console.log('\nper coin (bitfinex daily). "filled" = days with no trade, filled flat. HOLDING figures are for SURVIVORS picked from memory: nobody could have picked this basket in advance.');
-console.log('coin   first     scored from last      bars  filled  days |move|>40%  | hold DISCOVER: %/y  vol  worst drop | hold CONFIRM: %/y  vol  worst drop');
-for (const c of P.coins) { let n = 0, fill = 0, big = 0; for (let t = c.first; t <= c.last; t++) { if (c.ok[t]) n++; else fill++; if (t > c.first && Math.abs(c.c[t] / c.c[t - 1] - 1) > .4) big++; }
+console.log('"gap>2%" = days on which the first trade of the day is more than 2% away from the previous close (a sign of a thin market).');
+console.log('coin   first     scored from last      bars  filled  days |move|>40%  gap>2% | hold DISCOVER: %/y  vol  worst drop | hold CONFIRM: %/y  vol  worst drop');
+for (const c of P.coins) { let n = 0, fill = 0, big = 0, gap = 0; for (let t = c.first; t <= c.last; t++) { if (c.ok[t]) n++; else fill++; if (t > c.first && Math.abs(c.c[t] / c.c[t - 1] - 1) > .4) big++; if (t > c.first && c.ok[t] && c.ok[t - 1] && Math.abs(c.o[t] / c.c[t - 1] - 1) > .02) gap++; }
   const h = Q.panelRun(P, P.coins.map(() => new Float64Array(P.T).fill(1)), { cost: 0, coins: [P.ix[c.s]] }).h, a = Q.stats(h, D), b = Q.stats(h, C), g = s => s.n >= 30 ? `${Q.lpad(Q.f1(s.cagr), 8)} ${Q.lpad(s.vol.toFixed(0), 4)} ${Q.lpad(s.maxdd.toFixed(0), 6)}` : '   (too short)     ';
-  console.log(`${Q.pad(c.s, 6)} ${P.cal[c.first]}  ${P.cal[Math.min(c.start, P.T - 1)]}    ${P.cal[c.last]}  ${Q.lpad(n, 5)} ${Q.lpad(fill, 6)} ${Q.lpad(big, 8)}          | ${g(a)}                 | ${g(b)}`); }
+  console.log(`${Q.pad(c.s, 6)} ${P.cal[c.first]}  ${P.cal[Math.min(c.start, P.T - 1)]}    ${P.cal[c.last]}  ${Q.lpad(n, 5)} ${Q.lpad(fill, 6)} ${Q.lpad(big, 8)}      ${Q.lpad(gap, 6)} | ${g(a)}                 | ${g(b)}`); }
 { const x = Q.panelRun(P, P.coins.map(() => new Float64Array(P.T).fill(1)), { cost: 0 }), a = Q.stats(x.h, D), b = Q.stats(x.h, C); let k0 = 0, k1 = 0, n0 = 0, n1 = 0; for (let t = 0; t < P.T; t++) if (x.k[t]) { if (D[t]) { k0 += x.k[t]; n0++; } if (C[t]) { k1 += x.k[t]; n1++; } }
   console.log(`\nequal-weight basket of the scored coins (the benchmark every rule is measured against; a survivor basket, not an achievable return):`);
   console.log(`  DISCOVER ${n0} days (first scored day ${P.cal[x.k.findIndex(v => v > 0)]}), average ${(k0 / n0).toFixed(1)} coins: ${Q.f1(a.cagr)}% a year, volatility ${a.vol.toFixed(0)}%, Sharpe ${a.sharpe.toFixed(2)}, worst drop ${a.maxdd.toFixed(0)}%`);

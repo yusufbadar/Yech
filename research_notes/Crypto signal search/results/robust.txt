@@ -1,0 +1,38 @@
+rules evaluated: 82; positive after-cost alpha in both periods: 30
+checks: a 1% cost | b without 2017 | c without 2021 | d neighbours | e one day late | f 08:00 and 16:00 closes | g equal volatility | h BTC alone and ETH alone (BTC-filter rules: ETH alone)
+rule                                                       D t    C t    sum   a b c d e f g h  failed  grade
+L4 hold coin while BTC > its 50d avg                       +1.64  +2.20  +3.84   y y y y y y y y     0    WEAK
+T2 20-day breakout                                         +3.10  +0.56  +3.66   y y - y y y y -     2    FAIL
+T2 28-day breakout                                         +2.70  +0.71  +3.41   y y y y y y y y     0    WEAK
+L2 BTC 7-day return in its top 20%, hold 3d                +1.56  +1.76  +3.32   y y y y y y y -     1    WEAK
+D5 1-day fall > 2 sd + above 100d avg, hold 3d             +1.57  +1.64  +3.20   y y y - - - - -     5    FAIL
+T2 70-day breakout                                         +2.50  +0.58  +3.07   y y y y y y y y     0    WEAK
+L4 hold coin while BTC > its 100d avg                      +1.19  +1.78  +2.97   y - y y y y y y     1    WEAK
+T2 40-day breakout                                         +2.47  +0.49  +2.96   y y - y y y - y     2    FAIL
+L2 BTC 7-day return in its top 20%, hold 7d                +2.01  +0.95  +2.95   y y y y y y y -     1    WEAK
+T2 10-day breakout                                         +2.68  +0.20  +2.88   - y - y y y - -     4    FAIL
+T2 14-day breakout                                         +2.30  +0.55  +2.85   - y - y y y y -     3    FAIL
+T2 50-day breakout                                         +2.44  +0.23  +2.67   y y - y y y - -     3    FAIL
+T1 close > 50-day average                                  +2.02  +0.52  +2.53   - y - y y y y y     2    FAIL
+T3 30-day momentum                                         +1.25  +1.26  +2.51   y y - - y y y y     2    FAIL
+L4 BTC and coin both > 100d avg                            +1.26  +1.13  +2.39   y y - y y y y y     1    WEAK
+T3 270-day momentum                                        +1.02  +1.05  +2.07   y - - y y y y y     2    FAIL
+T1 close > 35-day average                                  +1.51  +0.49  +2.01   - y - - y y y y     3    FAIL
+T2 100-day breakout                                        +1.80  +0.18  +1.98   y y - y y y - y     2    FAIL
+L4 hold coin while BTC > its 200d avg                      +1.34  +0.63  +1.97   y - y y y y y y     1    WEAK
+T1 close > 140-day average                                 +1.80  +0.08  +1.88   - y - - y y - y     4    FAIL
+T1 close > 70-day average                                  +1.41  +0.29  +1.70   - y - y y y - y     3    FAIL
+V2 T1(100) x vol 60% (20d)                                 +1.62  +0.05  +1.67   - y - y y y - -     4    FAIL
+T1 close > 100-day average                                 +1.52  +0.06  +1.57   - y - y y y - -     4    FAIL
+T3 180-day momentum                                        +1.24  +0.25  +1.50   - - - - y y - -     6    FAIL
+T2 140-day breakout                                        +0.84  +0.51  +1.34   y - y y y y - y     2    FAIL
+T1 close > 280-day average                                 +1.12  +0.17  +1.29   - - - - y y - -     6    FAIL
+T3 365-day momentum                                        +0.25  +1.00  +1.25   y - y y y - - y     3    FAIL
+T3 60-day momentum                                         +1.05  +0.05  +1.10   - - - - y y - y     5    FAIL
+V1 vol target 40% (60d)                                    +0.37  +0.41  +0.78   y y y - y - - y     3    FAIL
+D5 1-day fall > 2 sd, hold 3d                              +0.02  +0.10  +0.12   - - y - - - - -     7    FAIL
+
+PASS: 0 | WEAK: 8 | positive in both periods but 2+ checks failed: 22
+frozen by the rule in PLAN.md (best D t + C t, one per family, at most 3):
+  L4 hold coin while BTC > its 50d avg  [WEAK, not proven]  D t +1.64, C t +2.20
+  T2 28-day breakout  [WEAK, not proven]  D t +2.70, C t +0.71
