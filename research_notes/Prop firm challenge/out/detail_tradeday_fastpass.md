@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Fast Pass 50K | 0.05 | 3.4% | 191 | 29.1 | $7,222 | 47.9% | $181 | -$7,041 | -$242 |
 | TradeDay Fast Pass 50K | 0.10 | 10.9% | 56 | 9.2 | $2,274 | 51.3% | $285 | -$1,989 | -$217 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Fast Pass 50K | 0.05 | 25.9% | 223 | 3.9 | $959 | 73.1% | $351 | -$608 | -$157 |
 | TradeDay Fast Pass 50K | 0.10 | 26.6% | 59 | 3.8 | $931 | 30.5% | $470 | -$461 | -$123 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Fast Pass 50K | 0.05 | 68.9% | 191 | 1.5 | $360 | 63.5% | $833 | $473 | $326 |
 | TradeDay Fast Pass 50K | 0.10 | 49.4% | 56 | 2.0 | $502 | 52.0% | $1,011 | $509 | $252 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Fast Pass 50K | 0.05 | 92.6% | 137 | 1.1 | $268 | 90.5% | $1,535 | $1,268 | $1,174 |
 | TradeDay Fast Pass 50K | 0.10 | 70.9% | 50 | 1.4 | $350 | 72.5% | $1,634 | $1,284 | $911 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Fast Pass 50K | 0.05 | 99.8% | 75 | 1.0 | $248 | 99.8% | $2,024 | $1,776 | $1,772 |
 | TradeDay Fast Pass 50K | 0.10 | 93.8% | 35 | 1.1 | $264 | 93.8% | $2,353 | $2,089 | $1,959 |

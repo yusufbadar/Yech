@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Apex Intraday Trail 50K | 0.05 | 0.0% | n/a | n/a | n/a | 4.4% | $41 | n/a | -$890 |
 | Apex Intraday Trail 50K | 0.10 | 0.9% | 17 | 113.0 | $100,565 | 13.2% | $196 | -$100,369 | -$888 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Apex Intraday Trail 50K | 0.05 | 0.0% | n/a | n/a | n/a | 22.6% | $303 | n/a | -$890 |
 | Apex Intraday Trail 50K | 0.10 | 2.0% | 17 | 50.8 | $45,178 | 27.9% | $611 | -$44,566 | -$878 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Apex Intraday Trail 50K | 0.05 | 0.0% | n/a | n/a | n/a | 59.0% | $1,186 | n/a | -$890 |
 | Apex Intraday Trail 50K | 0.10 | 3.9% | 17 | 25.5 | $22,716 | 48.1% | $1,496 | -$21,220 | -$831 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Apex Intraday Trail 50K | 0.05 | 0.0% | 20 | 50000.0 | $44,500,000 | 88.4% | $2,588 | -$44,497,412 | -$890 |
 | Apex Intraday Trail 50K | 0.10 | 7.5% | 17 | 13.3 | $11,879 | 68.1% | $2,667 | -$9,212 | -$690 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Apex Intraday Trail 50K | 0.05 | 0.0% | 20 | 3030.3 | $2,696,970 | 99.7% | $4,027 | -$2,692,943 | -$889 |
 | Apex Intraday Trail 50K | 0.10 | 20.7% | 17 | 4.8 | $4,301 | 92.0% | $4,297 | -$4 | -$1 |

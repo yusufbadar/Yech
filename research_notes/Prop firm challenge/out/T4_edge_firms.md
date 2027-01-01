@@ -1,4 +1,4 @@
-| Rule set | Average trade (risk units) | Risk 0.10: chance of passing | Fees paid per pass | Cost per funded account | Average 12-month payout per funded account | Expected value per attempt | Best risk (challenge / funded) | Best risk: chance of passing | Cost per funded account | Average 12-month payout | Expected value per attempt |
+| Rule set | Average trade (risk units) | Risk 0.10: chance of passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account | Average 12-month payout per funded account | Expected value per attempt | Best risk (challenge / funded) | Best risk: chance of passing | Cost per funded account | Average 12-month payout | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | TYPICAL static limit | +0.05 | 68.8% | 5.7 | $669 | $3,524 | $1,965 | 0.10 / 0.10 | 68.8% | $669 | $3,524 | $1,965 |
 | TYPICAL static limit | +0.10 | 87.2% | 3.8 | $479 | $6,586 | $5,325 | 0.05 / 1.00 | 98.2% | $856 | $7,163 | $6,194 |

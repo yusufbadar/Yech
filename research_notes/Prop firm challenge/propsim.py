@@ -45,8 +45,9 @@ class Binary:
 class Dist:
     kind = "dist"
 
-    def __init__(self, sampler, per_day=1.0):
-        self.sampler, self.per_day = sampler, per_day
+    def __init__(self, sampler, per_day=1.0, sigma=None):
+        # sigma: dollar spread of one trade; used to sample the lowest and highest point reached inside the trade
+        self.sampler, self.per_day, self.sigma = sampler, per_day, sigma
 
 
 def _cap_at(seq_or_val, k):
@@ -170,18 +171,28 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 if mode == "eval":
                     act &= eq < T_eff - EPS
                 pnl = model.sampler(rng, m)
+                room_f = eq - floor
+                room = np.minimum(room_f, dll + day_pnl) if dll else room_f
+                if model.sigma:
+                    # lowest point inside the trade, given where it ends (Brownian bridge): a trade that ends fine
+                    # can still have touched the loss limit or the daily limit on the way
+                    sq = np.sqrt(pnl * pnl - 2.0 * model.sigma ** 2 * np.log(np.maximum(rng.random(m), 1e-300)))
+                    low = 0.5 * (pnl - sq)
+                    high = 0.5 * (pnl + np.sqrt(pnl * pnl - 2.0 * model.sigma ** 2 * np.log(np.maximum(rng.random(m), 1e-300))))
+                else:
+                    low, high = np.minimum(pnl, 0.0), np.maximum(pnl, 0.0)
+                hit = act & (low <= -room)
+                pnl = np.where(hit, -room, pnl)
                 if dll:
-                    room = dll + day_pnl
-                    hit = act & (pnl <= -room)
-                    pnl = np.where(hit, -room, pnl)
+                    by_dll = hit & (room < room_f - EPS)
                     if dll_fail:
-                        dead |= hit
+                        dead |= by_dll
                     else:
-                        paused |= hit
+                        paused |= by_dll
                 pnl = np.where(act, pnl, 0.0)
-                eq = eq + pnl
                 if dd == "intraday":
-                    peak = np.maximum(peak, eq)
+                    peak = np.maximum(peak, eq + np.where(act & ~hit, high, 0.0))
+                eq = eq + pnl
             if dd == "intraday":
                 floor = peak - L
                 if mode == "funded":

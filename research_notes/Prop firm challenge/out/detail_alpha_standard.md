@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Alpha Futures Standard 50K | 0.05 | 3.4% | 191 | 180.1 | $26,267 | 31.5% | $273 | -$25,994 | -$888 |
 | Alpha Futures Standard 50K | 0.10 | 10.9% | 55 | 21.4 | $3,031 | 47.0% | $491 | -$2,540 | -$276 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Alpha Futures Standard 50K | 0.05 | 25.7% | 224 | 34.0 | $5,013 | 60.7% | $830 | -$4,182 | -$1,074 |
 | Alpha Futures Standard 50K | 0.10 | 26.6% | 58 | 10.0 | $1,432 | 63.0% | $923 | -$509 | -$135 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Alpha Futures Standard 50K | 0.05 | 69.0% | 192 | 13.1 | $1,937 | 85.9% | $2,007 | $71 | $49 |
 | Alpha Futures Standard 50K | 0.10 | 49.1% | 56 | 5.7 | $834 | 52.3% | $1,939 | $1,105 | $542 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Alpha Futures Standard 50K | 0.05 | 92.6% | 137 | 7.5 | $1,116 | 96.8% | $3,769 | $2,653 | $2,456 |
 | Alpha Futures Standard 50K | 0.10 | 70.6% | 49 | 3.8 | $559 | 72.5% | $4,349 | $3,790 | $2,676 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Alpha Futures Standard 50K | 0.05 | 99.8% | 75 | 4.0 | $603 | 99.9% | $8,085 | $7,482 | $7,467 |
 | Alpha Futures Standard 50K | 0.10 | 93.9% | 35 | 2.3 | $337 | 93.9% | $11,501 | $11,164 | $10,483 |

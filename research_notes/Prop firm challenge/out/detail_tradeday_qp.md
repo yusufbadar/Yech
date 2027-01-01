@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Quick Pay intraday 50K | 0.05 | 3.3% | 183 | 30.5 | $3,776 | 62.8% | $324 | -$3,452 | -$113 |
 | TradeDay Quick Pay intraday 50K | 0.10 | 10.2% | 53 | 9.8 | $1,217 | 73.1% | $522 | -$695 | -$71 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Quick Pay intraday 50K | 0.05 | 24.4% | 216 | 4.1 | $508 | 81.9% | $723 | $215 | $52 |
 | TradeDay Quick Pay intraday 50K | 0.10 | 24.5% | 54 | 4.1 | $506 | 81.9% | $873 | $367 | $90 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Quick Pay intraday 50K | 0.05 | 66.5% | 186 | 1.5 | $186 | 93.9% | $1,557 | $1,371 | $912 |
 | TradeDay Quick Pay intraday 50K | 0.10 | 45.5% | 53 | 2.2 | $273 | 89.1% | $1,530 | $1,258 | $572 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Quick Pay intraday 50K | 0.05 | 91.4% | 136 | 1.1 | $136 | 98.6% | $2,976 | $2,841 | $2,597 |
 | TradeDay Quick Pay intraday 50K | 0.10 | 66.7% | 47 | 1.5 | $186 | 94.0% | $2,587 | $2,401 | $1,602 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TradeDay Quick Pay intraday 50K | 0.05 | 99.8% | 75 | 1.0 | $124 | 100.0% | $6,108 | $5,984 | $5,969 |
 | TradeDay Quick Pay intraday 50K | 0.10 | 91.9% | 35 | 1.1 | $135 | 92.3% | $5,517 | $5,382 | $4,944 |

@@ -52,6 +52,35 @@ def label(sid):
     return SETS[sid]["label"]
 
 
+def _first(v):
+    return v[0] if isinstance(v, list) else v
+
+
+def min_days_eval(s):
+    """fewest trading days in which the challenge rules allow a pass (minimum-days rule and best-day rule)"""
+    e = s["eval"]
+    c = e.get("consistency")
+    return max(int(e.get("min_days", 1) or 1), math.ceil(1 / c - 1e-9) if c else 1)
+
+
+def loss_rule(s):
+    e = s["eval"]
+    kind = {"static": "fixed", "eod": "trails the end-of-day balance", "intraday": "trails intraday, open profit counts"}[e["dd"]]
+    t = f"${e['max_loss']:,.0f} {kind}; target ${e['target']:,.0f}"
+    if e.get("dll"):
+        t += f"; daily limit ${e['dll']:,.0f}" + (" (fails)" if e.get("dll_mode") == "fail" else "")
+    if e.get("max_days"):
+        t += f"; {e['max_days']} trading days allowed"
+    return t
+
+
+def min_days_funded(s):
+    """fewest funded trading days before the first payout can be requested"""
+    p = s["funded"]["payout"]
+    c = p.get("consistency")
+    return max(int(p.get("min_days", 1) or 1), int(_first(p.get("win_days", 0)) or 0), math.ceil(1 / c - 1e-9) if c else 1)
+
+
 # ---------------------------------------------------------------------------------------------------------
 # helpers that fetch cells
 # ---------------------------------------------------------------------------------------------------------
@@ -171,7 +200,7 @@ def main():
                 rows.append([label(sid), f"{r:.2f}", pct(es["P"]), num(es["days_pass"], 0), num(es["fees_paid"], 1), usd(m["cost_pass"]),
                              pct(fs["p_any_payout"]), usd(fs["pay_mean"]), usd(m["ev_pass"]), usd(m["ev_attempt"])])
         return rows
-    hdr = ["Rule set", "Risk per trade", "Chance of passing", "Trading days when passing", "Fees paid per pass",
+    hdr = ["Rule set", "Risk per trade", "Chance of passing", "Trading days when passing", "Fee payments per pass (first fee, renewals, retries)",
            "Cost per funded account (fees + activation)", "Funded accounts that get any payout",
            "Average payout per funded account, 12 months", "Expected value per funded account", "Expected value per attempt"]
     out = []
@@ -190,7 +219,7 @@ def main():
                              usd(m["ev_attempt"]), f"{bv[1]:.2f} / {bv[2]:.2f}", pct(bv[3]["P"]), usd(bv[5]["cost_pass"]),
                              usd(bv[4]["pay_mean"]), usd(bv[0])])
         return rows
-    hdr3 = ["Rule set", "Average trade (risk units)", "Risk 0.10: chance of passing", "Fees paid per pass", "Cost per funded account",
+    hdr3 = ["Rule set", "Average trade (risk units)", "Risk 0.10: chance of passing", "Fee payments per pass (first fee, renewals, retries)", "Cost per funded account",
             "Average 12-month payout per funded account", "Expected value per attempt",
             "Best risk (challenge / funded)", "Best risk: chance of passing", "Cost per funded account", "Average 12-month payout",
             "Expected value per attempt"]
@@ -239,12 +268,16 @@ def main():
         for e in EDGES:
             for r in (0.10, 0.20):
                 f = fu(sid, B(e), r, 1.0)
+                g = fu(sid, B(e), r, 0.0)
                 rows.append([label(sid), f"{e:+.2f}", f"{r:.2f}", pct(f["alive_1m"]), pct(f["alive_3m"]), pct(f["alive_6m"]), pct(f["alive_12m"]),
-                             num(f["life_median"], 0) if f["alive_12m"] < 0.5 else "over 252", pct(f["p_any_payout"]),
-                             num(f["first_pay_day"], 0), num(f["npay"], 1), usd(f["pay_mean"]), usd(f["pay_median"])])
+                             num(f["life_median"], 0) if f["alive_12m"] < 0.5 else "over 252", pct(f["p_breached"]), pct(f["p_concluded"]), pct(f["p_any_payout"]),
+                             num(f["first_pay_day"], 0), num(f["npay"], 1), usd(f["pay_mean"]), usd(f["pay_median"]),
+                             pct(g["p_any_payout"]), usd(g["pay_mean"]), usd(g["pay_median"]), pct(g["alive_3m"])])
     write("T6_funded_survival", table(["Rule set", "Average trade", "Risk per trade", "Alive after 1 month", "3 months", "6 months", "12 months",
-                                       "Median life (trading days)", "Ever paid", "Average day of first payout", "Average number of payouts in 12 months",
-                                       "Average total payout", "Median total payout"], rows))
+                                       "Median life (trading days)", "Closed by a rule breach within 12 months",
+                                       "Closed by the payout limit or moved to live", "Ever paid", "Average day of first payout", "Average number of payouts in 12 months",
+                                       "Average total payout", "Median total payout", "If every payout is taken at once instead: ever paid",
+                                       "Average total payout", "Median total payout", "Alive after 3 months"], rows))
 
     # ---- T7: break-even edge ----
     def ev_best(sid, e, n=N_SWEEP, risks=RISKS):
@@ -268,8 +301,10 @@ def main():
             else: lo = mid
         return f"{math.ceil(hi * 100 - 1e-9) / 100:+.2f}"
     rows = []
+    BE = {}
     for sid in IDS:
         rows.append([label(sid), breakeven(sid), breakeven(sid, [0.10]), breakeven(sid, [0.05])])
+        BE[sid] = rows[-1][2]
         print("breakeven", sid, rows[-1][1:], f"{time.time() - t0:.0f}s", flush=True)
     write("T7_breakeven", table(["Rule set", "Break-even average trade, best risk sizes", "Break-even at risk 0.10 in both phases",
                                  "Break-even at risk 0.05 in both phases"], rows))
@@ -303,9 +338,9 @@ def main():
             _, _, m, _ = cell(sid, B(e), 1.0)
             es2, fs2, m2, _ = cell(sid, B(e), 1.0, 0.10)
             rows.append([label(sid), f"{e:+.2f}", pct(es["P"]), num(es["days_pass"], 0), usd(m["cost_pass"]), pct(f["p_any_payout"]),
-                         pct(f["alive_1m"]), usd(f["pay_mean"]), usd(m["ev_attempt"]), usd(m2["ev_attempt"])])
+                         pct(es["P"] * f["p_any_payout"]), pct(f["alive_1m"]), usd(f["pay_mean"]), usd(m["ev_attempt"]), usd(m2["ev_attempt"])])
     write("T9_bet_big", table(["Rule set", "Average trade", "Chance of passing at risk 1.00", "Trading days when passing", "Cost per funded account",
-                               "Funded accounts ever paid (same bet size)", "Funded alive after 1 month", "Average payout per funded account",
+                               "Funded accounts ever paid (same bet size)", "Chance that one attempt ends with any payout at all", "Funded alive after 1 month", "Average payout per funded account",
                                "Expected value per attempt", "Expected value per attempt if funded risk drops to 0.10"], rows))
 
     # ---- T10: the repository's Nasdaq rule ----
@@ -334,7 +369,7 @@ def main():
                 rows.append(row)
         tag = f"{v}{'_half' if s != 1.0 else ''}"
         write("T10_nq_" + tag, [f"**{vname}**", ""] + table(
-            ["Rule set", "MNQ contracts", "Chance of passing", "Trading days when passing", "Fees paid per pass", "Cost per funded account",
+            ["Rule set", "MNQ contracts", "Chance of passing", "Trading days when passing", "Fee payments per pass (first fee, monthly renewals, retries)", "Cost per funded account",
              "Funded alive after 6 months", "12 months", "Funded accounts ever paid", "Average 12-month payout", "Expected value per attempt"], rows))
     # compact: best size per set
     rows = []
@@ -355,9 +390,12 @@ def main():
         s = SETS[sid]; f = s["fees"]
         es, fs, m, k = cell(sid, B(0.0), 0.10)
         f1 = fu(sid, B(0.0), 0.10, 0.0)
-        rows.append({"sid": sid, "list_cost": f["price"] + f.get("activation", 0), "min_days": s.get("min_days_eval", 1) + s.get("min_days_first_payout", 0),
+        rows.append({"sid": sid, "list_cost": f["price"] + f.get("activation", 0), "min_eval": min_days_eval(s), "min_funded": min_days_funded(s),
+                     "min_days": min_days_eval(s) + min_days_funded(s),
                      "P": es["P"], "cost_pass": m["cost_pass"], "cost_first_payout": m["cost_pass"] / f1["p_any_payout"] if f1["p_any_payout"] > 0 else float("inf"),
-                     "p_pay": f1["p_any_payout"]})
+                     "p_pay": f1["p_any_payout"], "P33": ev(sid, B(0.0), 0.33)["P"], "Pbest": max(ev(sid, B(0.0), r)["P"] for r in RISKS),
+                     "sim_days": es["days_pass"] + f1["first_pay_day"] if f1["p_any_payout"] > 0 else float("nan"),
+                     "loss_rule": loss_rule(s)})
     json.dump(rows, open(os.path.join(OUT, "rankings.json"), "w"), indent=1)
     a = sorted(rows, key=lambda x: x["list_cost"])
     b = sorted(rows, key=lambda x: x["min_days"])
@@ -367,12 +405,117 @@ def main():
          "Simulated cost per account that reaches a payout, no edge, risk 0.10"],
         [[i + 1, label(x["sid"]), usd(x["list_cost"]), usd(x["cost_pass"]), usd(x["cost_first_payout"])] for i, x in enumerate(a)])
     out += ["", "**Shortest minimum time to a first payout**", ""] + table(
-        ["Rank", "Rule set", "Minimum trading days (challenge + funded before a payout request)"],
-        [[i + 1, label(x["sid"]), x["min_days"]] for i, x in enumerate(b)])
+        ["Rank", "Rule set", "Minimum trading days in the challenge", "Minimum trading days funded before a payout request", "Total",
+         "Simulated average, no edge, risk 0.10: days in a passed challenge + funded days to the first payout (accounts that get one)"],
+        [[i + 1, label(x["sid"]), x["min_eval"], x["min_funded"], x["min_days"], num(x["sim_days"], 0)] for i, x in enumerate(b)])
     out += ["", "**Most forgiving loss rules**", ""] + table(
-        ["Rank", "Rule set", "Simulated chance of passing, no edge, risk 0.10, 2 trades a day"],
-        [[i + 1, label(x["sid"]), pct(x["P"])] for i, x in enumerate(c)])
+        ["Rank", "Rule set", "Challenge loss rule", "Simulated chance of passing, no edge, risk 0.10, 2 trades a day", "Same at risk 0.33",
+         "Highest at any risk size tried"],
+        [[i + 1, label(x["sid"]), x["loss_rule"], pct(x["P"]), pct(x["P33"]), pct(x["Pbest"])] for i, x in enumerate(c)])
     write("T11_rankings", out)
+    # ---- T12: head count for the verdict ----
+    def count(e, mode):
+        pos = 0
+        for sid in FIRMS:
+            v = cell(sid, B(e), 0.10)[2]["ev_attempt"] if mode == "r10" else (cell(sid, B(e), 0.05)[2]["ev_attempt"] if mode == "r05" else best_r(sid, B(e))[0])
+            pos += v > 0
+        return pos
+    def rng_(e, mode):
+        vals = [cell(sid, B(e), 0.10)[2]["ev_attempt"] if mode == "r10" else (cell(sid, B(e), 0.05)[2]["ev_attempt"] if mode == "r05" else best_r(sid, B(e))[0]) for sid in FIRMS]
+        vals.sort()
+        return usd(vals[0]) + " to " + usd(vals[-1]) + ", median " + usd(vals[len(vals) // 2])
+    rows = []
+    for e, nm in [(-0.05, "No edge after costs (-0.05)"), (0.0, "No edge (0)"), (0.05, "+0.05"), (0.10, "+0.10"), (0.20, "+0.20")]:
+        rows.append([nm] + [f"{count(e, md)} of {len(FIRMS)} ({rng_(e, md)})" for md in ("r05", "r10", "best")])
+    write("T12_headcount", table(["Average trade (risk units)", "Plans with positive expected value per attempt at risk 0.05 (range)",
+                                  "At risk 0.10 (range)", "At the best risk pair (range)"], rows))
+
+    # ---- T13: simulator next to the pass and payout rates the firms publish ----
+    claims = RULES.get("claims", [])
+    rows = []
+    for cl in claims:
+        sid = cl["set"]
+        a = [ev(sid, B(e), r)["P"] for e in (-0.05, 0.0) for r in (0.10,)]
+        bb = [best_r(sid, B(e))[3]["P"] for e in (-0.05, 0.0)]
+        pa = [fu(sid, B(e), 0.10, 0.0)["p_any_payout"] for e in (-0.05, 0.0)]
+        rows.append([label(sid), cl["pass_claim"], pct(a[0]), pct(a[1]), pct(bb[0]), pct(bb[1]), cl.get("paid_claim", "none found"), pct(pa[0]), pct(pa[1])])
+    write("T13_claims", table(["Rule set", "Firm's published pass rate per challenge (a claim)", "Simulated: no edge after costs, risk 0.10",
+                               "Simulated: no edge, risk 0.10", "Simulated: no edge after costs, best risk", "Simulated: no edge, best risk",
+                               "Firm's published share of funded traders ever paid (a claim)", "Simulated share of funded accounts ever paid: no edge after costs, risk 0.10",
+                               "Simulated: no edge, risk 0.10"], rows))
+    # ---- T0: scoreboard, one row per firm plan ----
+    rows = []
+    for x in sorted(FIRMS, key=lambda s_: SETS[s_]["fees"]["price"] + SETS[s_]["fees"].get("activation", 0)):
+        f = SETS[x]["fees"]
+        c0, cc, c1 = cell(x, B(0.0), 0.10), cell(x, B(-0.05), 0.10), cell(x, B(0.10), 0.10)
+        nq = cell(x, NQ("B", 1, 1.0), 0.0)
+        rows.append([label(x).replace(" 50K", ""), usd(f["price"] + f.get("activation", 0)), pct(c0[0]["P"], 0), pct(cc[0]["P"], 0),
+                     usd(c0[2]["ev_attempt"]), usd(cc[2]["ev_attempt"]), usd(c1[2]["ev_attempt"]), BE[x],
+                     pct(nq[0]["P"], 0) + " / " + usd(nq[2]["ev_attempt"]), SETS[x].get("bots", "not found")])
+    write("T0_scoreboard", table(["Plan (50K size)", "One attempt at list price (fee + activation)", "Chance of passing, no edge",
+                                  "Chance of passing, no edge after costs", "Expected value per attempt, no edge",
+                                  "Expected value per attempt, no edge after costs", "Expected value per attempt with a real edge of +0.10",
+                                  "Average trade needed to break even", "Repository's Nasdaq rule at 1 MNQ: chance of passing / expected value per attempt",
+                                  "Automated trading"], rows))
+
+    # ---- T14: how many trades it takes to tell an edge from luck (arithmetic, not simulation) ----
+    rows = []
+    for e in (0.05, 0.10, 0.20):
+        sd = math.sqrt(1 - e * e)  # a trade that wins or loses 1 risk unit with average e
+        n2 = math.ceil((2 * sd / e) ** 2)
+        rows.append([f"{e:+.2f}", f"{(1 + e) / 2:.1%}", f"{n2:,}", f"{n2 / 2 / 21:.0f}"])
+    write("T14_sample_size", table(["True average trade (risk units)", "Win rate that goes with it (equal-sized wins and losses)",
+                                    "Trades before the average stands 2 standard errors above zero", "Months at 2 trades a day"], rows))
+
+    # ---- values used in the prose of RESULTS.md ----
+    V = {}
+    notime = [s_ for s_ in FIRMS if not SETS[s_]["eval"].get("max_days")]
+    timed = [s_ for s_ in FIRMS if SETS[s_]["eval"].get("max_days")]
+    def rng_p(ids, e, r):
+        v = sorted(ev(s_, B(e), r)["P"] for s_ in ids)
+        return f"{100 * v[0]:.0f}% to {100 * v[-1]:.0f}%"
+    def evs(e, mode):
+        return sorted(cell(s_, B(e), 0.10)[2]["ev_attempt"] if mode == "r10" else best_r(s_, B(e))[0] for s_ in FIRMS)
+    V["n_firms"] = len(set(SETS[s_]["firm"] for s_ in FIRMS)) if all("firm" in SETS[s_] for s_ in FIRMS) else None
+    V["n_plans"] = len(FIRMS)
+    V["n_notime"], V["n_timed"] = len(notime), len(timed)
+    V["timed_names"] = ", ".join(label(s_).replace(" 50K", "") for s_ in timed)
+    V["pass_r10_e0_notime"] = rng_p(notime, 0.0, 0.10)
+    V["pass_r10_cost_notime"] = rng_p(notime, -0.05, 0.10)
+    V["pass_r10_e0_timed"] = rng_p(timed, 0.0, 0.10)
+    V["pass_r100_e0"] = rng_p(FIRMS, 0.0, 1.00)
+    V["pass_r100_cost"] = rng_p(FIRMS, -0.05, 1.00)
+    for e, nm in [(0.0, "e0"), (-0.05, "cost"), (0.05, "e05"), (0.10, "e10"), (0.20, "e20")]:
+        for md in ("r10", "best"):
+            v = evs(e, md)
+            V[f"ev_{nm}_{md}_pos"] = sum(x > 0 for x in v)
+            V[f"ev_{nm}_{md}_min"], V[f"ev_{nm}_{md}_max"], V[f"ev_{nm}_{md}_med"] = usd(v[0]), usd(v[-1]), usd(v[len(v) // 2])
+    anyp = sorted(ev(s_, B(0.0), 1.0)["P"] * fu(s_, B(0.0), 1.0, 0.0)["p_any_payout"] for s_ in FIRMS)
+    V["anypay_r100_e0"] = f"{100 * anyp[0]:.0f}% to {100 * anyp[-1]:.0f}%"
+    anyp = sorted(ev(s_, B(0.0), 0.10)["P"] * fu(s_, B(0.0), 0.10, 0.0)["p_any_payout"] for s_ in notime)
+    V["anypay_r10_e0_notime"] = f"{100 * anyp[0]:.0f}% to {100 * anyp[-1]:.0f}%"
+    anyp = sorted(ev(s_, B(-0.05), 0.10)["P"] * fu(s_, B(-0.05), 0.10, 0.0)["p_any_payout"] for s_ in notime)
+    V["anypay_r10_cost_notime"] = f"{100 * anyp[0]:.0f}% to {100 * anyp[-1]:.0f}%"
+    # barrier
+    V["static_sim"] = pct(ev("typ_static", B(0.0), 0.10)["P"]); V["static_formula"] = pct(static_no_edge(3000, 2000))
+    V["eod_sim"] = pct(ev("typ_eod", B(0.0), 0.10)["P"]); V["intraday_sim"] = pct(ev("typ_intraday", B(0.0), 0.10)["P"])
+    V["trail_formula"] = pct(trailing_no_edge(3000, 2000, lock=0))
+    # Nasdaq rule, 1 MNQ
+    def nqv(ids, scale, f):
+        v = sorted(f(cell(s_, NQ("B", 1, scale), 0.0)) for s_ in ids)
+        return v
+    for scale, nm in [(1.0, "full"), (0.5, "half")]:
+        p = nqv(notime, scale, lambda c: c[0]["P"]); d = nqv(notime, scale, lambda c: c[0]["days_pass"]); x = nqv(notime, scale, lambda c: c[2]["ev_attempt"])
+        V[f"nq_{nm}_pass"] = f"{100 * p[0]:.0f}% to {100 * p[-1]:.0f}%"
+        V[f"nq_{nm}_days"] = f"{d[0]:.0f} to {d[-1]:.0f}"
+        V[f"nq_{nm}_ev"] = f"{usd(x[0])} to {usd(x[-1])}"
+        V[f"nq_{nm}_ev_med"] = usd(x[len(x) // 2])
+        V[f"nq_{nm}_pos"] = sum(cell(s_, NQ("B", 1, scale), 0.0)[2]["ev_attempt"] > 0 for s_ in FIRMS)
+    cal = nq_approx.load()
+    V["nq_edge"] = f"{cal['B']['edge_in_avg_losses']:+.2f}" if "edge_in_avg_losses" in cal["B"] else None
+    dd_usd = 0.13 * nq_approx.MNQ_NOTIONAL  # documented worst drop of the in-and-out version, on one MNQ
+    V["nq_dd_usd"] = usd(dd_usd); V["nq_dd_x"] = f"{dd_usd / 2000:.1f}"
+    json.dump(V, open(os.path.join(OUT, "values.json"), "w"), indent=1)
     print(f"all tables written in {time.time() - t0:.0f}s; {len(R.cache)} cells")
 
 

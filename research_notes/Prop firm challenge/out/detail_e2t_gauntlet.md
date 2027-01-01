@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Earn2Trade Gauntlet Mini 50K | 0.05 | 0.0% | 39 | 6250.0 | $1,031,394 | 5.8% | $111 | -$1,031,283 | -$165 |
 | Earn2Trade Gauntlet Mini 50K | 0.10 | 4.4% | 29 | 22.5 | $3,861 | 14.2% | $296 | -$3,565 | -$158 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Earn2Trade Gauntlet Mini 50K | 0.05 | 0.1% | 36 | 925.9 | $152,922 | 26.2% | $503 | -$152,418 | -$165 |
 | Earn2Trade Gauntlet Mini 50K | 0.10 | 10.0% | 29 | 10.0 | $1,798 | 30.8% | $640 | -$1,158 | -$116 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Earn2Trade Gauntlet Mini 50K | 0.05 | 0.4% | 37 | 235.3 | $38,968 | 63.5% | $1,219 | -$37,749 | -$160 |
 | Earn2Trade Gauntlet Mini 50K | 0.10 | 19.9% | 29 | 5.0 | $973 | 41.4% | $1,358 | $385 | $77 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Earn2Trade Gauntlet Mini 50K | 0.05 | 1.4% | 37 | 70.2 | $11,723 | 82.8% | $2,401 | -$9,322 | -$133 |
 | Earn2Trade Gauntlet Mini 50K | 0.10 | 33.8% | 29 | 3.0 | $632 | 67.3% | $2,488 | $1,856 | $628 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Earn2Trade Gauntlet Mini 50K | 0.05 | 10.0% | 36 | 10.0 | $1,793 | 99.7% | $3,770 | $1,977 | $198 |
 | Earn2Trade Gauntlet Mini 50K | 0.10 | 68.4% | 27 | 1.5 | $385 | 93.4% | $3,705 | $3,319 | $2,270 |

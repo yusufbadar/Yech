@@ -29,8 +29,10 @@ def _model(m):
     if _CAL is None:
         _CAL = nq_approx.load()
     if m["variant"] == "B":
-        return Dist(nq_approx.sampler_B(_CAL["B"], m["contracts"], m.get("edge_scale", 1.0)), _CAL["B"]["trades_per_day"])
-    return Dist(nq_approx.sampler_A(_CAL["A"], m["contracts"], m.get("edge_scale", 1.0)), 1.0)
+        return Dist(nq_approx.sampler_B(_CAL["B"], m["contracts"], m.get("edge_scale", 1.0)), _CAL["B"]["trades_per_day"],
+                    sigma=_CAL["B"]["sd_trade_pct"] / 100 * nq_approx.MNQ_NOTIONAL * m["contracts"])
+    return Dist(nq_approx.sampler_A(_CAL["A"], m["contracts"], m.get("edge_scale", 1.0)), 1.0,
+                sigma=_CAL["A"]["sd_day_pct"] / 100 * nq_approx.MNQ_NOTIONAL * m["contracts"])
 
 
 def run_cell(spec):

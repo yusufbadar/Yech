@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.05 | 0.0% | 20 | 20000.0 | $1,560,245 | 2.6% | $38 | -$1,560,207 | -$78 |
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.10 | 3.5% | 16 | 28.9 | $2,497 | 8.9% | $199 | -$2,298 | -$80 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.05 | 0.0% | 19 | 7142.9 | $557,388 | 17.0% | $308 | -$557,080 | -$78 |
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.10 | 6.6% | 16 | 15.1 | $1,420 | 22.8% | $764 | -$656 | -$44 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.05 | 0.1% | 20 | 1666.7 | $130,245 | 52.4% | $1,346 | -$128,899 | -$77 |
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.10 | 11.7% | 16 | 8.6 | $913 | 44.1% | $2,409 | $1,496 | $175 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.05 | 0.1% | 19 | 671.1 | $52,594 | 85.6% | $3,403 | -$49,191 | -$73 |
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.10 | 18.9% | 16 | 5.3 | $658 | 65.9% | $5,881 | $5,223 | $986 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.05 | 1.1% | 19 | 92.7 | $7,474 | 99.7% | $8,790 | $1,316 | $14 |
 | Bulenox Qualification 50K, trailing (funded rules third-party) | 0.10 | 40.2% | 15 | 2.5 | $439 | 91.5% | $17,597 | $17,158 | $6,896 |

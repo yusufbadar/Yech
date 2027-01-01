@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Growth Gauntlet 50K | 0.05 | 3.3% | 189 | 29.9 | $2,843 | 2.7% | $40 | -$2,803 | -$94 |
 | Tradeify Growth Gauntlet 50K | 0.10 | 11.0% | 55 | 9.1 | $861 | 9.7% | $192 | -$669 | -$74 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Growth Gauntlet 50K | 0.05 | 25.2% | 220 | 4.0 | $377 | 17.2% | $298 | -$79 | -$20 |
 | Tradeify Growth Gauntlet 50K | 0.10 | 26.7% | 57 | 3.7 | $355 | 24.9% | $666 | $311 | $83 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Growth Gauntlet 50K | 0.05 | 68.2% | 190 | 1.5 | $139 | 53.1% | $1,193 | $1,054 | $719 |
 | Tradeify Growth Gauntlet 50K | 0.10 | 48.9% | 55 | 2.0 | $194 | 47.8% | $1,761 | $1,567 | $766 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Growth Gauntlet 50K | 0.05 | 92.5% | 137 | 1.1 | $103 | 86.4% | $2,863 | $2,761 | $2,553 |
 | Tradeify Growth Gauntlet 50K | 0.10 | 70.6% | 49 | 1.4 | $135 | 69.9% | $3,375 | $3,241 | $2,288 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Growth Gauntlet 50K | 0.05 | 99.8% | 75 | 1.0 | $95 | 99.8% | $6,190 | $6,095 | $6,083 |
 | Tradeify Growth Gauntlet 50K | 0.10 | 93.7% | 35 | 1.1 | $101 | 93.6% | $5,840 | $5,739 | $5,378 |

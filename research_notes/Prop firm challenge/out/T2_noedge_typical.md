@@ -1,6 +1,6 @@
 **No edge (average trade = 0)**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL static limit | 0.05 | 39.9% | 350 | 37.0 | $3,802 | 75.9% | $1,296 | -$2,506 | -$999 |
 | TYPICAL static limit | 0.10 | 40.0% | 88 | 10.2 | $1,116 | 70.7% | $1,784 | $668 | $267 |
@@ -23,7 +23,7 @@
 
 **No edge after costs (average trade = -0.05 risk units)**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL static limit | 0.05 | 4.3% | 242 | 206.8 | $20,784 | 50.8% | $538 | -$20,246 | -$875 |
 | TYPICAL static limit | 0.10 | 15.3% | 79 | 22.3 | $2,335 | 54.9% | $911 | -$1,424 | -$218 |

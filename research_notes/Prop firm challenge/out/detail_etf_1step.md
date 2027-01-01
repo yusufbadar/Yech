@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Elite Trader Funding 1 Step 50K | 0.05 | 3.3% | 184 | 178.3 | $32,337 | 0.0% | $0 | -$32,337 | -$1,056 |
 | Elite Trader Funding 1 Step 50K | 0.10 | 10.1% | 52 | 21.2 | $3,129 | 14.8% | $162 | -$2,967 | -$298 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Elite Trader Funding 1 Step 50K | 0.05 | 24.3% | 212 | 33.8 | $6,682 | 0.0% | $0 | -$6,682 | -$1,622 |
 | Elite Trader Funding 1 Step 50K | 0.10 | 24.3% | 54 | 10.0 | $1,749 | 29.9% | $638 | -$1,110 | -$269 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Elite Trader Funding 1 Step 50K | 0.05 | 66.1% | 185 | 13.0 | $2,792 | 0.0% | $0 | -$2,792 | -$1,845 |
 | Elite Trader Funding 1 Step 50K | 0.10 | 45.0% | 52 | 5.8 | $1,175 | 49.8% | $2,074 | $899 | $404 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Elite Trader Funding 1 Step 50K | 0.05 | 91.2% | 135 | 7.5 | $1,709 | 0.0% | $0 | -$1,709 | -$1,559 |
 | Elite Trader Funding 1 Step 50K | 0.10 | 66.3% | 47 | 3.8 | $888 | 69.3% | $5,069 | $4,181 | $2,772 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Elite Trader Funding 1 Step 50K | 0.05 | 99.8% | 75 | 4.0 | $1,013 | 0.0% | $0 | -$1,013 | -$1,010 |
 | Elite Trader Funding 1 Step 50K | 0.10 | 91.6% | 35 | 2.3 | $634 | 92.1% | $13,192 | $12,558 | $11,505 |

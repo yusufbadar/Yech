@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Select 50K, Daily payouts | 0.05 | 3.4% | 192 | 29.6 | $3,576 | 5.8% | $45 | -$3,531 | -$119 |
 | Tradeify Select 50K, Daily payouts | 0.10 | 10.8% | 55 | 9.2 | $1,156 | 16.6% | $215 | -$940 | -$102 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Select 50K, Daily payouts | 0.05 | 25.5% | 222 | 3.9 | $521 | 26.5% | $306 | -$215 | -$55 |
 | Tradeify Select 50K, Daily payouts | 0.10 | 26.2% | 57 | 3.8 | $509 | 33.3% | $689 | $179 | $47 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Select 50K, Daily payouts | 0.05 | 68.3% | 190 | 1.5 | $229 | 63.3% | $1,203 | $974 | $666 |
 | Tradeify Select 50K, Daily payouts | 0.10 | 48.6% | 55 | 2.1 | $300 | 54.7% | $1,900 | $1,600 | $777 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Select 50K, Daily payouts | 0.05 | 92.4% | 137 | 1.1 | $184 | 90.3% | $2,890 | $2,706 | $2,499 |
 | Tradeify Select 50K, Daily payouts | 0.10 | 70.3% | 49 | 1.4 | $224 | 74.0% | $4,382 | $4,158 | $2,921 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Tradeify Select 50K, Daily payouts | 0.05 | 99.8% | 75 | 1.0 | $174 | 99.8% | $7,222 | $7,048 | $7,034 |
 | Tradeify Select 50K, Daily payouts | 0.10 | 93.6% | 35 | 1.1 | $182 | 94.2% | $13,427 | $13,245 | $12,397 |

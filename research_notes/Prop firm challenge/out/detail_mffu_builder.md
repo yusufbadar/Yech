@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Builder 50K | 0.05 | 3.5% | 189 | 28.8 | $4,408 | 4.6% | $35 | -$4,373 | -$152 |
 | MFFU Builder 50K | 0.10 | 11.1% | 55 | 9.0 | $1,380 | 12.6% | $164 | -$1,216 | -$135 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Builder 50K | 0.05 | 25.5% | 220 | 3.9 | $600 | 23.0% | $240 | -$360 | -$92 |
 | MFFU Builder 50K | 0.10 | 26.8% | 57 | 3.7 | $571 | 28.7% | $501 | -$69 | -$19 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Builder 50K | 0.05 | 68.5% | 189 | 1.5 | $223 | 60.1% | $884 | $661 | $453 |
 | MFFU Builder 50K | 0.10 | 49.2% | 55 | 2.0 | $311 | 50.7% | $1,137 | $826 | $407 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Builder 50K | 0.05 | 92.5% | 136 | 1.1 | $165 | 89.2% | $1,745 | $1,580 | $1,462 |
 | MFFU Builder 50K | 0.10 | 70.7% | 49 | 1.4 | $216 | 71.7% | $1,901 | $1,685 | $1,191 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Builder 50K | 0.05 | 99.8% | 75 | 1.0 | $153 | 99.8% | $2,310 | $2,156 | $2,152 |
 | MFFU Builder 50K | 0.10 | 93.9% | 35 | 1.1 | $163 | 93.9% | $2,849 | $2,686 | $2,521 |

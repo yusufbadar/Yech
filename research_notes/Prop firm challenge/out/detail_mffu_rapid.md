@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Rapid 50K | 0.05 | 3.4% | 194 | 29.5 | $6,171 | 4.4% | $39 | -$6,132 | -$208 |
 | MFFU Rapid 50K | 0.10 | 10.8% | 55 | 9.2 | $1,927 | 11.3% | $178 | -$1,749 | -$190 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Rapid 50K | 0.05 | 25.4% | 222 | 3.9 | $821 | 22.6% | $279 | -$542 | -$138 |
 | MFFU Rapid 50K | 0.10 | 26.6% | 58 | 3.8 | $786 | 26.0% | $616 | -$170 | -$45 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Rapid 50K | 0.05 | 68.3% | 190 | 1.5 | $306 | 58.7% | $1,136 | $830 | $567 |
 | MFFU Rapid 50K | 0.10 | 48.9% | 55 | 2.0 | $428 | 46.4% | $1,821 | $1,393 | $681 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Rapid 50K | 0.05 | 92.3% | 137 | 1.1 | $226 | 88.3% | $2,805 | $2,579 | $2,381 |
 | MFFU Rapid 50K | 0.10 | 70.5% | 49 | 1.4 | $297 | 66.9% | $4,392 | $4,095 | $2,885 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | MFFU Rapid 50K | 0.05 | 99.8% | 75 | 1.0 | $209 | 99.7% | $7,142 | $6,932 | $6,917 |
 | MFFU Rapid 50K | 0.10 | 93.7% | 35 | 1.1 | $223 | 91.8% | $13,710 | $13,487 | $12,633 |

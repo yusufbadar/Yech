@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Rapid Pro 50K | 0.05 | 3.4% | 193 | 29.5 | $5,231 | 50.3% | $272 | -$4,960 | -$168 |
 | FundedNext Futures Rapid Pro 50K | 0.10 | 10.9% | 55 | 9.2 | $1,717 | 40.4% | $389 | -$1,328 | -$144 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Rapid Pro 50K | 0.05 | 25.3% | 221 | 4.0 | $812 | 74.6% | $403 | -$409 | -$103 |
 | FundedNext Futures Rapid Pro 50K | 0.10 | 26.5% | 57 | 3.8 | $781 | 57.7% | $571 | -$210 | -$55 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Rapid Pro 50K | 0.05 | 68.2% | 190 | 1.5 | $381 | 63.6% | $967 | $586 | $399 |
 | FundedNext Futures Rapid Pro 50K | 0.10 | 48.9% | 55 | 2.0 | $481 | 55.0% | $1,456 | $975 | $477 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Rapid Pro 50K | 0.05 | 92.6% | 137 | 1.1 | $314 | 90.4% | $1,866 | $1,552 | $1,436 |
 | FundedNext Futures Rapid Pro 50K | 0.10 | 70.4% | 49 | 1.4 | $373 | 74.2% | $2,595 | $2,223 | $1,565 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Rapid Pro 50K | 0.05 | 99.8% | 75 | 1.0 | $300 | 99.8% | $2,419 | $2,119 | $2,115 |
 | FundedNext Futures Rapid Pro 50K | 0.10 | 93.8% | 35 | 1.1 | $311 | 94.4% | $3,965 | $3,654 | $3,426 |

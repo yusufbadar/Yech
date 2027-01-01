@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader Intraday 50K | 0.05 | 3.4% | 186 | 173.1 | $24,348 | 5.8% | $45 | -$24,303 | -$822 |
 | Take Profit Trader Intraday 50K | 0.10 | 10.0% | 53 | 21.3 | $2,780 | 15.4% | $189 | -$2,592 | -$260 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader Intraday 50K | 0.05 | 24.5% | 216 | 33.7 | $4,998 | 25.9% | $288 | -$4,710 | -$1,154 |
 | Take Profit Trader Intraday 50K | 0.10 | 24.5% | 55 | 10.0 | $1,436 | 30.7% | $582 | -$854 | -$210 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader Intraday 50K | 0.05 | 66.7% | 186 | 13.0 | $2,044 | 62.5% | $1,107 | -$938 | -$626 |
 | Take Profit Trader Intraday 50K | 0.10 | 45.2% | 53 | 5.7 | $917 | 50.8% | $1,604 | $687 | $311 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader Intraday 50K | 0.05 | 91.5% | 136 | 7.5 | $1,247 | 89.8% | $2,629 | $1,382 | $1,265 |
 | Take Profit Trader Intraday 50K | 0.10 | 66.7% | 47 | 3.8 | $675 | 70.1% | $3,757 | $3,082 | $2,056 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader Intraday 50K | 0.05 | 99.7% | 75 | 4.0 | $737 | 99.8% | $6,504 | $5,767 | $5,752 |
 | Take Profit Trader Intraday 50K | 0.10 | 91.9% | 35 | 2.3 | $467 | 92.4% | $11,797 | $11,330 | $10,409 |

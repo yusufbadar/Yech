@@ -1083,5 +1083,32 @@
    "bots": "not allowed",
    "source": "sources/digest_group4.md"
   }
+ ],
+ "claims": [
+  {
+   "set": "topstep",
+   "pass_claim": "16.8% of Combines started in 2025 (topstep.com/risk-disclosure)",
+   "paid_claim": "33.3% of funded individuals, 2025 (same page)"
+  },
+  {
+   "set": "tradeify_flex",
+   "pass_claim": "17.2% of evaluations started, Aug 2025 to Jul 2026 (firm disclaimer as quoted by third parties)",
+   "paid_claim": "28.5% of funded traders (same)"
+  },
+  {
+   "set": "tpt_intraday",
+   "pass_claim": "16.86% in 2024 (attributed to the firm by third-party pages)",
+   "paid_claim": "none found"
+  },
+  {
+   "set": "e2t_gauntlet",
+   "pass_claim": "8.89% in 2025 (earn2trade.com blog; exact page unconfirmed)",
+   "paid_claim": "none found"
+  },
+  {
+   "set": "tradeday_qp",
+   "pass_claim": "36% of evaluations, Jan to Sep 2026 (tradeday.com/rules-and-fees)",
+   "paid_claim": "none found"
+  }
  ]
 }

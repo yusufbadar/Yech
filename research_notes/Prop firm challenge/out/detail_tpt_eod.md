@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader EOD 50K | 0.05 | 3.4% | 191 | 178.9 | $34,717 | 5.8% | $44 | -$34,673 | -$1,196 |
 | Take Profit Trader EOD 50K | 0.10 | 11.2% | 55 | 20.9 | $3,694 | 16.5% | $203 | -$3,491 | -$389 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader EOD 50K | 0.05 | 25.6% | 223 | 34.2 | $6,986 | 26.6% | $291 | -$6,695 | -$1,712 |
 | Take Profit Trader EOD 50K | 0.10 | 27.0% | 58 | 9.9 | $1,921 | 33.6% | $635 | -$1,286 | -$347 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader EOD 50K | 0.05 | 68.7% | 191 | 13.1 | $2,814 | 63.5% | $1,119 | -$1,695 | -$1,164 |
 | Take Profit Trader EOD 50K | 0.10 | 49.6% | 56 | 5.7 | $1,212 | 54.9% | $1,736 | $524 | $260 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader EOD 50K | 0.05 | 92.6% | 137 | 7.5 | $1,688 | 90.5% | $2,645 | $958 | $887 |
 | Take Profit Trader EOD 50K | 0.10 | 71.0% | 49 | 3.8 | $881 | 74.1% | $3,952 | $3,071 | $2,180 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Take Profit Trader EOD 50K | 0.05 | 99.8% | 75 | 4.0 | $975 | 99.8% | $6,505 | $5,530 | $5,519 |
 | Take Profit Trader EOD 50K | 0.10 | 94.0% | 35 | 2.3 | $596 | 94.3% | $12,003 | $11,406 | $10,718 |

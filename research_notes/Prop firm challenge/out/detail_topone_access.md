@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Top One Futures Elite ACCESS Intraday 50K | 0.05 | 0.0% | n/a | n/a | n/a | 0.0% | $0 | n/a | -$39 |
 | Top One Futures Elite ACCESS Intraday 50K | 0.10 | 0.9% | 17 | 115.1 | $4,221 | 11.4% | $153 | -$4,067 | -$35 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Top One Futures Elite ACCESS Intraday 50K | 0.05 | 0.0% | n/a | n/a | n/a | 0.0% | $0 | n/a | -$39 |
 | Top One Futures Elite ACCESS Intraday 50K | 0.10 | 2.0% | 17 | 50.0 | $1,942 | 26.0% | $466 | -$1,476 | -$30 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Top One Futures Elite ACCESS Intraday 50K | 0.05 | 0.0% | 20 | 50000.0 | $1,750,193 | 0.0% | $0 | -$1,750,193 | -$35 |
 | Top One Futures Elite ACCESS Intraday 50K | 0.10 | 3.9% | 17 | 25.6 | $1,090 | 46.7% | $1,066 | -$24 | -$1 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Top One Futures Elite ACCESS Intraday 50K | 0.05 | 0.0% | 21 | 33333.3 | $1,166,860 | 0.0% | $0 | -$1,166,860 | -$35 |
 | Top One Futures Elite ACCESS Intraday 50K | 0.10 | 7.4% | 17 | 13.5 | $664 | 67.3% | $1,795 | $1,131 | $84 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Top One Futures Elite ACCESS Intraday 50K | 0.05 | 0.0% | 20 | 3125.0 | $109,568 | 0.0% | $0 | -$109,568 | -$35 |
 | Top One Futures Elite ACCESS Intraday 50K | 0.10 | 20.6% | 17 | 4.9 | $363 | 91.7% | $2,819 | $2,455 | $505 |

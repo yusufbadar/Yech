@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Flex 50K | 0.05 | 2.3% | 214 | 43.0 | $3,625 | 0.0% | $0 | -$3,625 | -$84 |
 | FundedNext Futures Flex 50K | 0.10 | 8.8% | 63 | 11.4 | $1,001 | 45.6% | $231 | -$770 | -$68 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Flex 50K | 0.05 | 22.3% | 253 | 4.5 | $431 | 0.0% | $0 | -$431 | -$96 |
 | FundedNext Futures Flex 50K | 0.10 | 23.7% | 66 | 4.2 | $410 | 28.6% | $460 | $50 | $12 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Flex 50K | 0.05 | 66.7% | 216 | 1.5 | $183 | 0.0% | $0 | -$183 | -$122 |
 | FundedNext Futures Flex 50K | 0.10 | 46.5% | 63 | 2.2 | $238 | 50.5% | $1,161 | $924 | $429 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Flex 50K | 0.05 | 92.2% | 154 | 1.1 | $149 | 0.0% | $0 | -$149 | -$137 |
 | FundedNext Futures Flex 50K | 0.10 | 69.1% | 56 | 1.4 | $179 | 71.3% | $2,133 | $1,954 | $1,351 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | FundedNext Futures Flex 50K | 0.05 | 99.8% | 84 | 1.0 | $142 | 0.0% | $0 | -$142 | -$142 |
 | FundedNext Futures Flex 50K | 0.10 | 93.5% | 40 | 1.1 | $148 | 93.8% | $3,747 | $3,600 | $3,366 |

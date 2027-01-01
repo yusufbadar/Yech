@@ -115,4 +115,35 @@ models for the main grid (about 800 cells), plus sweeps. Every cell that is run 
 
 ## Appended later
 
-(dated additions go here, before the run they concern)
+Dated additions. Items 1 to 5 were decided while building the simulator, before the first full table run.
+Items 6 to 9 were made after looking at that first run, and are marked so.
+
+2026-12-31
+
+1. Firm facts. Direct page downloads stayed blocked all session. Facts were gathered through the web search tool's
+   summaries of the firms' own pages, each with the page address the tool gave. They are labelled as search summaries
+   everywhere. 13 firms, 21 plans at the 50K size, were turned into rule sets (`rules.json`); plans whose funded-stage
+   rules were not found are listed in `FIRMS.md` but not simulated.
+2. Payout behaviour. Three withdrawal policies are simulated for every funded cell: keep nothing above the minimum the
+   rules demand, keep half the loss limit as a cushion, keep the whole loss limit as a cushion. The tables use the one
+   that pays the trader most. This favours the trader.
+3. While a firm still demands "winning days", the simulated trader stops for the day once the day qualifies. This also
+   favours the trader.
+4. A funded account withdrawn down to its loss limit counts as closed. A funded account that reaches the firm's payout
+   count or payout total limit counts as "closed by the payout limit or moved to live"; nothing after that is counted.
+5. Break-even edge (table 4e) is found by bisection on the edge rather than a fixed 0.01 grid, 7 steps between -0.30
+   and +0.50, 20,000 paths per step.
+
+2027-01-01, after the first full run
+
+6. FIX. Fixed-size trades (the Nasdaq rule) were only checked against the loss limit at the end of each trade, and a
+   daily loss limit cut losses while leaving wins whole. That made large position sizes look far too good (10 MNQ came
+   out "best"). Now the lowest and highest point inside each trade are drawn (Brownian bridge given the trade's result
+   and its dollar spread) and the account is closed at the nearer of the loss limit and the daily limit. All Nasdaq
+   tables were regenerated. The win/lose (binary) tables never had this problem: their losses are exactly one risk unit.
+7. FIX. The "minimum trading days" ranking printed 1 for every plan (a field was never filled). It is now computed
+   from the rules: challenge = larger of the minimum-days rule and the days the best-day rule forces; funded = larger
+   of the payout waiting days, the required winning days and the days the funded best-day rule forces.
+8. Added tables: T12 (how many plans have a positive expected value), T13 (simulator next to the pass rates firms
+   publish), T14 (trades needed to tell an edge from luck; arithmetic), and extra columns in the rankings.
+9. Not done: the 504-day funded horizon check. Payout figures are for 252 trading days (12 months) only.

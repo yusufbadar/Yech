@@ -1,4 +1,4 @@
-| Rule set | Average trade (risk units) | Risk 0.10: chance of passing | Fees paid per pass | Cost per funded account | Average 12-month payout per funded account | Expected value per attempt | Best risk (challenge / funded) | Best risk: chance of passing | Cost per funded account | Average 12-month payout | Expected value per attempt |
+| Rule set | Average trade (risk units) | Risk 0.10: chance of passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account | Average 12-month payout per funded account | Expected value per attempt | Best risk (challenge / funded) | Best risk: chance of passing | Cost per funded account | Average 12-month payout | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | +0.00 | 26.8% | 9.9 | $634 | $688 | $14 | 1.00 / 0.50 | 32.6% | $299 | $792 | $161 |
 | Topstep Trading Combine 50K | -0.05 | 10.9% | 21.4 | $1,196 | $302 | -$97 | 1.00 / 0.33 | 29.2% | $317 | $513 | $57 |

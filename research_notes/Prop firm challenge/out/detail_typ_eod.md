@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL end-of-day trailing | 0.05 | 3.3% | 194 | 184.9 | $18,591 | 50.0% | $508 | -$18,082 | -$604 |
 | TYPICAL end-of-day trailing | 0.10 | 10.9% | 55 | 21.3 | $2,233 | 53.1% | $723 | -$1,511 | -$165 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL end-of-day trailing | 0.05 | 25.6% | 224 | 34.2 | $3,517 | 74.4% | $1,176 | -$2,340 | -$599 |
 | TYPICAL end-of-day trailing | 0.10 | 26.9% | 58 | 9.9 | $1,092 | 68.1% | $1,181 | $90 | $24 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL end-of-day trailing | 0.05 | 68.7% | 191 | 13.1 | $1,406 | 91.6% | $2,454 | $1,048 | $720 |
 | TYPICAL end-of-day trailing | 0.10 | 49.3% | 55 | 5.7 | $667 | 50.9% | $2,053 | $1,386 | $683 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL end-of-day trailing | 0.05 | 92.7% | 137 | 7.5 | $849 | 98.1% | $4,322 | $3,473 | $3,218 |
 | TYPICAL end-of-day trailing | 0.10 | 70.9% | 50 | 3.8 | $480 | 71.7% | $4,796 | $4,316 | $3,060 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | TYPICAL end-of-day trailing | 0.05 | 99.8% | 75 | 4.0 | $504 | 100.0% | $8,843 | $8,339 | $8,323 |
 | TYPICAL end-of-day trailing | 0.10 | 93.7% | 35 | 2.3 | $327 | 93.9% | $14,093 | $13,766 | $12,904 |

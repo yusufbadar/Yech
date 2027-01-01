@@ -2,7 +2,7 @@
 
 **Average trade -0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | 0.05 | 3.4% | 194 | 180.1 | $8,972 | 56.5% | $192 | -$8,780 | -$301 |
 | Topstep Trading Combine 50K | 0.10 | 10.9% | 55 | 21.4 | $1,196 | 59.4% | $302 | -$893 | -$97 |
@@ -13,7 +13,7 @@
 
 **Average trade +0.00 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | 0.05 | 25.5% | 224 | 34.4 | $1,836 | 78.6% | $347 | -$1,489 | -$379 |
 | Topstep Trading Combine 50K | 0.10 | 26.8% | 58 | 9.9 | $634 | 36.3% | $688 | $53 | $14 |
@@ -24,7 +24,7 @@
 
 **Average trade +0.05 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | 0.05 | 68.8% | 191 | 13.1 | $789 | 67.1% | $1,221 | $432 | $297 |
 | Topstep Trading Combine 50K | 0.10 | 49.4% | 56 | 5.7 | $428 | 57.1% | $1,856 | $1,428 | $705 |
@@ -35,7 +35,7 @@
 
 **Average trade +0.10 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | 0.05 | 92.5% | 137 | 7.5 | $516 | 91.8% | $2,899 | $2,383 | $2,204 |
 | Topstep Trading Combine 50K | 0.10 | 70.8% | 49 | 3.8 | $335 | 75.2% | $4,013 | $3,678 | $2,605 |
@@ -46,7 +46,7 @@
 
 **Average trade +0.20 risk units**
 
-| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fees paid per pass | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
+| Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
 | Topstep Trading Combine 50K | 0.05 | 99.8% | 75 | 4.0 | $347 | 99.8% | $7,190 | $6,843 | $6,830 |
 | Topstep Trading Combine 50K | 0.10 | 93.8% | 35 | 2.3 | $260 | 94.5% | $10,511 | $10,251 | $9,619 |
