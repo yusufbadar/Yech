@@ -73,13 +73,17 @@ trend and rotation tests that use `VFINX`, `NAESX` or `VTRIX` as stand-ins befor
 The two findings listed as "already known" in `START_HERE.md` (washout bounce, lagging stock pops) were measured on SPY,
 sector ETFs and stocks from the 1990s on and do not depend on these funds.
 
-## Open decision for the owner
+## Decision: `yq.js` stays as it is (owner, 2027-01-01)
 
-`yq.js` is the shared engine and earlier results were produced with it as it is. Two ways forward:
+The owner chose option 1 below. `yq.js` is not repaired; the warning in `START_HERE.md` is the fix. Earlier figures stay
+reproducible as they were handed in, and the long-history fund tests listed above keep the caveat that their pre-1989
+fund returns are too low.
+
+`yq.js` is the shared engine and earlier results were produced with it as it is. The two ways forward that were weighed:
 
 1. Leave `yq.js` alone and keep the warning in `START_HERE.md` (done). Old numbers stay reproducible; each new session
    repairs in its own code or starts fund tests in 1989.
 2. Put the `VFINX` repair into `yq.js` `load()`. Cleaner for everyone from then on, but every earlier figure that used
    `VFINX` before 1987 changes, so those would have to be re-run and the change announced.
 
-The macro session recommends 1 for now, and 2 only together with a re-run of the long-history trend and seasonal tests.
+The macro session recommended 1, and 2 only together with a re-run of the long-history trend and seasonal tests.
