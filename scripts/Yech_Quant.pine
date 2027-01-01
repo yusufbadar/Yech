@@ -2,7 +2,7 @@
 // Yech Quant: the "sell-off day" rule.
 // When most of the 9 big sector funds close near their day's low, buy at the next open and hold 3 days.
 // Found on 1999-2016, then checked ONCE on 2017-2026, years it had never seen. No promise it keeps working.
-strategy("Yech Quant", shorttitle = "Yech Quant", overlay = true, initial_capital = 10000,
+strategy("Yech Quant", shorttitle = "Yech Quant", overlay = true, initial_capital = 100000,
      default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
      commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 0,
      process_orders_on_close = false, calc_on_every_tick = false, margin_long = 50, margin_short = 50,
@@ -62,12 +62,15 @@ int cnt = s1 + s2 + s3 + s4 + s5 + s6 + s7 + s8 + s9
 bool wash = cnt >= needN
 plot(cnt, "Sectors near low (of 9)", display = display.data_window)
 
-bool newDay = isD ? true : timeframe.change("D")
+// The day clock follows the SECTOR FUNDS' trading days, not the chart's. So extended hours, futures sessions and crypto weekends
+// cannot start a "new day" early, repeat Friday's signal on Saturday, or count a weekend as a holding day.
+int secT = request.security("AMEX:XLF", "D", time, lookahead = barmerge.lookahead_on)
+bool newDay = not na(secT) and not na(secT[1]) and secT != secT[1]
 var int dayCount = 0
 if newDay
     dayCount += 1
 
-bool buyEvt = okTF and inWin and wash and (isD ? barstate.isconfirmed : newDay)
+bool buyEvt = okTF and inWin and wash and newDay and (not isD or barstate.isconfirmed)
 
 // ───────── Trades: buy at the next open, hold N days, sell at the open after that
 var int anchor = na
@@ -75,7 +78,9 @@ if buyEvt
     anchor := dayCount
     if strategy.position_size == 0
         strategy.entry("BUY", strategy.long, comment = "BUY " + str.tostring(cnt) + "/9")
-bool timeUp = not na(anchor) and dayCount - anchor >= holdDays and (isD or newDay)
+        if stopPct > 0
+            strategy.exit("STOP", "BUY", stop = close * (1 - stopPct / 100.0))
+bool timeUp = not na(anchor) and dayCount - anchor >= holdDays and newDay
 bool sellEvt = strategy.position_size > 0 and ((timeUp and not buyEvt) or not inWin)
 if sellEvt
     strategy.close("BUY", comment = "OUT")
@@ -126,7 +131,9 @@ var float eqDD = 0.0
 var float hdDD = 0.0
 var int   winBars = 0
 var int   inBars = 0
-if inWin and okTF
+var float cEnd = na
+if inWin and okTF and not na(secT)
+    cEnd := close
     if na(c0)
         c0 := close
         hdPeak := close
@@ -142,12 +149,12 @@ if inWin and okTF
 // ───────── The box (top right)
 var table box = table.new(position.top_right, 3, 8, bgcolor = color.new(chart.bg_color, 0), frame_color = color.new(C_DIM, 60), frame_width = 1, border_color = color.new(C_DIM, 85), border_width = 1)
 f_pct(float v) => (v >= 0 ? "+" : "") + str.tostring(v * 100, "#") + "%"
-if showBox and barstate.islast
+if showBox and (barstate.islast or barstate.islastconfirmedhistory)
     bool holding = strategy.position_size > 0
     string big = not okTF ? "USE 1D" : holding ? "IN TRADE" : buyEvt ? "BUY" : "WAIT"
     color bigC = not okTF ? C_DIM : holding ? C_BUY : buyEvt ? C_BUY : C_DIM
     int dayN = na(anchor) ? 0 : math.min(holdDays, dayCount - anchor + (isD ? 0 : 1))
-    string why = not okTF ? "This rule works on daily bars" : holding ? "Day " + str.tostring(math.max(dayN, 1)) + " of " + str.tostring(holdDays) + ", then sell at the open" : buyEvt ? "Sell-off day: rule buys at the next open" : "No sell-off day, nothing to do"
+    string why = not okTF ? "This rule works on daily bars" : holding ? "Day " + str.tostring(math.max(dayN, 1)) + " of " + str.tostring(holdDays) + ", then sell at the open" : buyEvt ? (isD ? "Sell-off day: rule buys at the next open" : "Sell-off yesterday: rule buys now") : "No sell-off day, nothing to do"
     table.cell(box, 0, 0, big, text_color = color.white, bgcolor = bigC, text_size = size.large)
     table.merge_cells(box, 0, 0, 2, 0)
     table.cell(box, 0, 1, why, text_color = chart.fg_color, text_size = size.small)
@@ -159,7 +166,7 @@ if showBox and barstate.islast
     table.cell(box, 1, 3, "Rule", text_color = C_DIM, text_size = size.small)
     table.cell(box, 2, 3, "Holding", text_color = C_DIM, text_size = size.small)
     float ruleRet = strategy.equity / strategy.initial_capital - 1
-    float holdRet = na(c0) ? 0.0 : close / c0 - 1
+    float holdRet = na(c0) or na(cEnd) ? 0.0 : cEnd / c0 - 1
     table.cell(box, 0, 4, "Return", text_color = C_DIM, text_size = size.small, text_halign = text.align_left)
     table.cell(box, 1, 4, f_pct(ruleRet), text_color = ruleRet >= 0 ? C_BUY : C_OUT, text_size = size.small)
     table.cell(box, 2, 4, f_pct(holdRet), text_color = holdRet >= 0 ? C_BUY : C_OUT, text_size = size.small)
@@ -174,9 +181,12 @@ if showBox and barstate.islast
     table.cell(box, 2, 7, "100%", text_color = C_DIM, text_size = size.small)
 
 // ───────── Alerts (create one alert on this strategy with "alert() function calls only")
+string whenTxt = isD ? "at the next open" : "now (the first bar of the day just closed)"
 if buyEvt and strategy.position_size == 0
-    alert("Yech Quant BUY " + syminfo.ticker + ": sell-off day, " + str.tostring(cnt) + " of 9 sectors closed near their lows. The rule buys at the next open and holds " + str.tostring(holdDays) + " days.", alert.freq_once_per_bar_close)
+    alert("Yech Quant BUY " + syminfo.ticker + ": sell-off day, " + str.tostring(cnt) + " of 9 sectors closed near their lows. The rule buys " + whenTxt + " and holds " + str.tostring(holdDays) + " days.", alert.freq_once_per_bar_close)
+if buyEvt and strategy.position_size > 0
+    alert("Yech Quant HOLD " + syminfo.ticker + ": another sell-off day. The " + str.tostring(holdDays) + "-day clock starts again, keep holding.", alert.freq_once_per_bar_close)
 if sellEvt
-    alert("Yech Quant SELL " + syminfo.ticker + ": the " + str.tostring(holdDays) + " days are up. The rule sells at the next open.", alert.freq_once_per_bar_close)
+    alert("Yech Quant SELL " + syminfo.ticker + ": the " + str.tostring(holdDays) + " days are up. The rule sells " + whenTxt + ".", alert.freq_once_per_bar_close)
 if chase and showChase
     alert("Yech Quant DON'T CHASE " + syminfo.ticker + ": lagged the market for a month, then jumped today. These did worse than normal the next day.", alert.freq_once_per_bar_close)
