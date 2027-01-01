@@ -49,6 +49,8 @@ r = run([[100, 103, 100, 102], [102, 104, 102, 104], [104, 104, 97, 98], [97, 98
   const sink = new Float64Array(M.T), cs = new Float64Array(M.T); M.c[e0] = 95; L.finish(M); const rr = L.simulate(M, e0 + 1, L.compile({ id: 't', cap: 250, ma: { n: 5, dir: 'below' } }), 1, false, 1, sink, cs); eq('average exit waits to be armed', rr[1], 6); }
 // 18 first close above the 5-day average
 r = run([[95, 96, 94, 95], [95, 96, 94, 95], [95, 102, 95, 101], [103, 103, 103, 103]], { ma: { n: 5, dir: 'above' }, cap: 20 }); eq('first close above average', r.ret, 103 / 95 - 1, 1e-12);
+// 18b close-only stop: the low goes through 95 on bar 1 but the close does not -> no exit; close below on bar 2 -> sold at the open of bar 3
+r = run([[100, 101, 99, 100], [99, 99.5, 94, 96], [96, 97, 93, 94], [93.5, 94, 93, 93], [93, 93, 93, 93]], { stop: { t: 'p', v: 5, close: true } }); eq('close-only stop', r.ret, -0.065); eq('close-only stop days', r.days, 3);
 // 19 costs: 0.1% per side on entry and on exit value
 r = run([[100, 101, 99, 100], [100, 100, 100, 100], [110, 110, 110, 110]], { cap: 2 }, { cost: 0.001 }); eq('costs', r.ret, 0.10 - 0.001 - 0.001 * 1.10);
 // 20 T-bill charge only while held: 2 closes held at 0.01% a day

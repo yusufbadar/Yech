@@ -42,13 +42,14 @@ function slide(MK, sig, k) { return MK.map((M, i) => { let lo = 0; while (lo < M
   return sig[i].map(t => lo + ((t - lo + k) % n + n) % n).filter(t => M.ok[t]).sort((a, b) => a - b); }); }
 
 // ---------- one trade under one exit design. Returns [net return of the trade on its stake, days held]; adds the daily profit over T-bills to sink.
-function compile(d) { return { id: d.id, cap: d.cap, stT: d.stop ? (d.stop.t === 'p' ? 1 : 2) : 0, stV: d.stop ? d.stop.v : 0, trT: d.trail ? ({ p: 1, a: 2, c: 3 })[d.trail.t] : 0, trV: d.trail ? d.trail.v : 0,
+function compile(d) { return { id: d.id, cap: d.cap, stT: d.stop ? (d.stop.t === 'p' ? 1 : 2) : 0, stV: d.stop ? d.stop.v : 0, stC: d.stop && d.stop.close ? 1 : 0, trT: d.trail ? ({ p: 1, a: 2, c: 3 })[d.trail.t] : 0, trV: d.trail ? d.trail.v : 0,
   tgt: d.tgt || 0, half: d.half || 0, be: d.be || 0, beH: d.beAfterHalf ? 1 : 0, maN: d.ma ? d.ma.n : 0, maDir: d.ma ? (d.ma.dir === 'below' ? 1 : 2) : 0 }; }
 const OUT = [0, 0];
 function simulate(M, e, d, cm, optim, stake, sink, cs) {
   const o = M.o, h = M.h, l = M.l, c = M.c, last = M.last, E = o[e], a14 = M.atr14[e - 1], a22 = M.atr22[e - 1], cost = M.cost * cm;
   let stop = -Infinity, R = 2 * a14;
   if (d.stT === 1) { stop = E * (1 - d.stV / 100); R = E - stop; } else if (d.stT === 2) { stop = E - d.stV * a14; R = E - stop; }
+  let cstop = -Infinity; if (d.stC) { cstop = stop; stop = -Infinity; }                                   // close-only stop (plan, appendix A1): checked at the close, sold at the next open
   if (d.trT === 1) stop = Math.max(stop, E * (1 - d.trV / 100)); else if (d.trT === 2) stop = Math.max(stop, E - d.trV * a14); else if (d.trT === 3) stop = Math.max(stop, E - d.trV * a22);
   const tg = d.tgt ? E + d.tgt * R : Infinity, beL = d.be ? E + d.be * R : Infinity, sm = d.maN ? M.sma[d.maN] : null;
   let th = d.half ? E + d.half * R : Infinity, halfSold = false, armed = sm ? c[e - 1] >= sm[e - 1] : false;
@@ -73,6 +74,7 @@ function simulate(M, e, d, cm, optim, stake, sink, cs) {
     if (d.beH && halfSold && E > stop) stop = E;
     if (d.trT) { const lv = d.trT === 1 ? hh * (1 - d.trV / 100) : d.trT === 2 ? Cl - d.trV * M.atr14[t] : hh - d.trV * M.atr22[t]; if (lv > stop) stop = lv; }
     if (sm) { if (d.maDir === 1) { if (Cl >= sm[t]) armed = true; else if (armed) xo = true; } else if (Cl > sm[t]) xo = true; }
+    if (Cl <= cstop) xo = true;
     if (t - e + 1 >= d.cap) xo = true;
   }
   OUT[0] = ret; OUT[1] = t - e + (atOpen ? 0 : 1); return OUT;
