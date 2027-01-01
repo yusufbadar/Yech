@@ -1,0 +1,34 @@
+calendar 19800102 to 20161230 (9333 days). last bar must be 20161230 or earlier: OK
+candidates 328; no price file: 7 (BK MMC EQR AVB CTRA HOLX IPG); history starts 2005 or later, dropped: 0 (-)
+PANEL: 321 stocks (survivors: all still listed today). By sector: XLK 50, XLF 46, XLE 21, XLV 39, XLI 47, XLP 28, XLY 47, XLU 22, XLB 21
+stocks with history by 1 January of: 1994: 244, 1996: 262, 1998: 277, 2000: 295, 2002: 314, 2004: 319, 2005: 321
+  note TYL: 3.6% of bars have high = low, 12.1% have open = close
+  note HBAN: 0.0% of bars have high = low, 5.5% have open = close
+  note MTB: 2.9% of bars have high = low, 5.1% have open = close
+  note MCO: 0.4% of bars have high = low, 6.8% have open = close
+  note PSA: 0.1% of bars have high = low, 5.1% have open = close
+  note WELL: 0.0% of bars have high = low, 6.0% have open = close
+  note O: 0.0% of bars have high = low, 5.7% have open = close
+  note RRC: 0.1% of bars have high = low, 7.3% have open = close
+  note LH: 0.0% of bars have high = low, 8.9% have open = close
+  note RMD: 1.7% of bars have high = low, 5.7% have open = close
+  note AME: 0.1% of bars have high = low, 5.1% have open = close
+  note ODFL: 14.7% of bars have high = low, 17.5% have open = close
+  note CPRT: 0.8% of bars have high = low, 5.2% have open = close
+  note SJM: 0.6% of bars have high = low, 7.0% have open = close
+  note TSN: 0.0% of bars have high = low, 5.0% have open = close
+  note MNST: 7.2% of bars have high = low, 13.5% have open = close
+  note ORLY: 0.9% of bars have high = low, 6.0% have open = close
+  note DHI: 0.9% of bars have high = low, 5.3% have open = close
+  note NVR: 1.9% of bars have high = low, 7.0% have open = close
+  note TOL: 0.0% of bars have high = low, 5.0% have open = close
+  note PVH: 0.1% of bars have high = low, 5.7% have open = close
+  note TSCO: 3.9% of bars have high = low, 7.8% have open = close
+  note SO: 0.0% of bars have high = low, 5.6% have open = close
+  note EIX: 0.0% of bars have high = low, 6.0% have open = close
+  note WEC: 0.0% of bars have high = low, 5.1% have open = close
+  note ES: 0.0% of bars have high = low, 6.6% have open = close
+  note PPL: 0.0% of bars have high = low, 5.8% have open = close
+  note CMS: 0.0% of bars have high = low, 5.1% have open = close
+bars since 1994: 1769075; high = low in 0.15%; open = close in 2.93%
+one-day moves above 50% (possible bad ticks or real events): 29: AAPL 20000929 -52%; AMD 20160422 52%; ON 20020103 56%; C 20081124 58%; MS 20081013 87%; AIG 20080915 -61%; AIG 20090316 66%; AIG 20090805 63%; STT 20090120 -59%; HIG 20081030 -52%; HIG 20081103 58%; HIG 20081205 102%; KEY 20081014 54%; FITB 20090206 60%; FITB 20090508 59%; HBAN 20081014 50%; WMB 20020722 -61%; WMB 20020729 101%; RRC 19981019 53%; REGN 19970513 51%; REGN 20000223 75%; REGN 20030331 -57%; VRTX 20120507 55%; VRTX 20130419 62%; IDXX 19970324 -63%; DHR 20160705 61%; PWR 20020702 -68%; TSCO 19940218 225%; CNP 20020725 63%

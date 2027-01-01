@@ -1,0 +1,24 @@
+settings: bottom/top 15%, ranking window 250 days
+   1. own d50 HIGH + own new52 HIGH (3d): A t -4.3 (-8.2 bp/day, 3216 days) | B t -3.7 (-8.0 bp/day, 2343 days)
+   2. own volburst HIGH + own shock DOWN + mkt vix LOW (1d): A t -2.7 (-14.4 bp/day, 718 days) | B t -4.1 (-16.7 bp/day, 530 days)
+   3. own new52 HIGH (3d): A t -2.7 (-4.7 bp/day, 3251 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   4. own shock DOWN (1d): A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   5. own r20 HIGH + own m60 HIGH + own new52 HIGH (3d): A t -5.0 (-12.2 bp/day, 3071 days) | B t -4.3 (-10.5 bp/day, 2168 days)
+settings: bottom/top 25%, ranking window 250 days
+   1. own d50 HIGH + own new52 HIGH (3d): A t -4.0 (-7.1 bp/day, 3235 days) | B t -3.3 (-7.3 bp/day, 2390 days)
+   2. own volburst HIGH + own shock DOWN + mkt vix LOW (1d): A t -4.5 (-19.5 bp/day, 992 days) | B t -3.0 (-12.1 bp/day, 790 days)
+   3. own new52 HIGH (3d): A t -2.7 (-4.7 bp/day, 3251 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   4. own shock DOWN (1d): A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   5. own r20 HIGH + own m60 HIGH + own new52 HIGH (3d): A t -4.1 (-8.8 bp/day, 3176 days) | B t -4.6 (-9.9 bp/day, 2294 days)
+settings: bottom/top 20%, ranking window 200 days
+   1. own d50 HIGH + own new52 HIGH (3d): A t -4.0 (-7.4 bp/day, 3231 days) | B t -3.5 (-7.8 bp/day, 2380 days)
+   2. own volburst HIGH + own shock DOWN + mkt vix LOW (1d): A t -4.6 (-22.4 bp/day, 857 days) | B t -2.1 (-11.6 bp/day, 700 days)
+   3. own new52 HIGH (3d): A t -2.7 (-4.7 bp/day, 3251 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   4. own shock DOWN (1d): A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   5. own r20 HIGH + own m60 HIGH + own new52 HIGH (3d): A t -4.7 (-10.6 bp/day, 3143 days) | B t -4.6 (-10.4 bp/day, 2234 days)
+settings: bottom/top 20%, ranking window 300 days
+   1. own d50 HIGH + own new52 HIGH (3d): A t -4.1 (-7.6 bp/day, 3228 days) | B t -3.6 (-8.0 bp/day, 2373 days)
+   2. own volburst HIGH + own shock DOWN + mkt vix LOW (1d): A t -4.3 (-21.0 bp/day, 866 days) | B t -4.4 (-15.9 bp/day, 631 days)
+   3. own new52 HIGH (3d): A t -2.7 (-4.7 bp/day, 3251 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   4. own shock DOWN (1d): A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   5. own r20 HIGH + own m60 HIGH + own new52 HIGH (3d): A t -4.6 (-10.4 bp/day, 3140 days) | B t -4.6 (-10.3 bp/day, 2251 days)

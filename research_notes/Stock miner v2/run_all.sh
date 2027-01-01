@@ -1,5 +1,6 @@
 #!/bin/bash
 # One command to rerun everything:   ./run_all.sh [data folder]     (default ./data, never committed)
+# (./selftest.sh separately reruns the made-up-data self-test, about 15 minutes.)
 # Needs network access to query1.finance.yahoo.com for the download; everything after that is offline. About 1 to 2 hours on 4 cores.
 set -e
 cd "$(dirname "$0")"
@@ -26,5 +27,14 @@ node summary.js | tee out/summary.txt
 echo "== 5. the strongest families' leaders, every check"
 node eval2.js | tee out/eval_top.txt
 ( for Q in 0.15 0.25; do M_Q=$Q M_BRIEF=1 node eval2.js; done; for W in 200 300; do M_WIN=$W M_BRIEF=1 node eval2.js; done ) | tee out/eval_neighbours.txt
+echo "== 5b. every single condition; the freeze candidates, the 3 strict buys and the first miner's rules; the same on random walks (bias)"
+node singles.js > out/singles.txt
+node eval2.js @named_rules.json > out/eval_named.txt
+node -e "require('fs').writeFileSync('out/.n5.json',JSON.stringify(require('./named_rules.json').slice(0,5)))"
+( for Q in 0.15 0.25; do M_Q=$Q M_BRIEF=1 node eval2.js @out/.n5.json; done; for W in 200 300; do M_WIN=$W M_BRIEF=1 node eval2.js @out/.n5.json; done ) > out/eval_named_neighbours.txt
+node synth.js "$PWD/data_synth" > /dev/null
+YQ_DATA="$PWD/data_synth" node eval2.js @named_rules.json > out/eval_named_randomwalk.txt
+node byyear.js > out/byyear.txt
+node themes.js | tee out/themes.txt
 echo "== 6. frozen rules on the two open periods (the locked years are the coordinator's to open)"
 ( node run_locked.js 19940103 20061231; node run_locked.js 20070101 20161231 ) | tee out/frozen_dev.txt

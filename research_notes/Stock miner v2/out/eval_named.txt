@@ -1,0 +1,364 @@
+
+1. own d50 HIGH + own new52 HIGH   hold 3 days   [F1 candidate: strongest strict pair of new family 1]
+   In words: at the close, the stock is unusually far above its 50-day average; AND the stock closed at a new 250-day high today. (This is a warning, not a buy:) the stock does worse than normal from the next open for 3 trading days.
+   daily numbers          : A t -4.1 (-7.5 bp/day, 3227 days) | B t -3.6 (-7.9 bp/day, 2374 days)
+   per trade              : A 16808 trades, -0.43% extra each, 4.8 days, 40% above normal | B 13426 trades, -0.30% extra each, 4.9 days, 41% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: SELL
+   against the list held equally (market taken out): A t -4.9 (-7.3 bp/day, 3227 days) | B t -4.1 (-6.7 bp/day, 2374 days)
+   NO own normal: raw return minus the list's raw return: A t -4.8 (-7.1 bp/day, 3227 days) | B t -3.8 (-6.2 bp/day, 2374 days)
+   20 biggest market days of 1994-2016 removed      : A t -4.2 (-7.5 bp/day, 3223 days) | B t -3.5 (-7.3 bp/day, 2370 days)
+   20 biggest days of EACH period removed           : A t -3.6 (-6.5 bp/day, 3209 days) | B t -3.7 (-7.8 bp/day, 2369 days)
+   ... and signals fired on those days ignored      : A t -4.2 (-7.5 bp/day, 3223 days) | B t -3.5 (-7.4 bp/day, 2369 days)
+   one bar late (buy at the open of day t+2)        : A t -3.3 (-6.0 bp/day, 3226 days) | B t -2.6 (-5.8 bp/day, 2374 days)
+   stock-days that moved over 50% removed           : A t -4.2 (-7.7 bp/day, 3227 days) | B t -3.6 (-7.8 bp/day, 2374 days)
+   period A starting in 2000 instead of 1994        : A t -2.9 (-7.5 bp/day, 1727 days) | B t -3.6 (-7.9 bp/day, 2374 days)
+   neighbour hold  2 days                           : A t -4.2 (-8.2 bp/day, 3201 days) | B t -4.6 (-9.3 bp/day, 2312 days)
+   neighbour hold  4 days                           : A t -3.6 (-6.3 bp/day, 3243 days) | B t -2.6 (-5.8 bp/day, 2406 days)
+   neighbour hold  5 days                           : A t -3.2 (-5.6 bp/day, 3254 days) | B t -2.2 (-5.1 bp/day, 2426 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+2. own volburst HIGH + own shock DOWN + mkt vix LOW   hold 1 day   [F2 candidate: leader of new family 5]
+   In words: at the close, the stock was unusually jumpy over the last 5 days (against its 60-day volatility); AND the stock had a big down day on heavy volume within the last 10 days; AND the VIX is unusually low. (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -4.3 (-21.0 bp/day, 848 days) | B t -4.1 (-16.0 bp/day, 661 days)
+   per trade              : A 4082 trades, -0.18% extra each, 1.0 days, 45% above normal | B 3782 trades, -0.16% extra each, 1.0 days, 45% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: NO | label: SELL
+   against the list held equally (market taken out): A t -3.8 (-17.1 bp/day, 848 days) | B t -4.0 (-14.6 bp/day, 661 days)
+   NO own normal: raw return minus the list's raw return: A t -3.7 (-16.5 bp/day, 848 days) | B t -3.9 (-14.0 bp/day, 661 days)
+   20 biggest market days of 1994-2016 removed      : A t -4.4 (-21.3 bp/day, 848 days) | B t -4.3 (-16.7 bp/day, 661 days)
+   20 biggest days of EACH period removed           : A t -4.2 (-20.3 bp/day, 848 days) | B t -4.4 (-17.1 bp/day, 661 days)
+   ... and signals fired on those days ignored      : A t -4.4 (-21.3 bp/day, 848 days) | B t -4.3 (-16.7 bp/day, 661 days)
+   one bar late (buy at the open of day t+2)        : A t -3.8 (-17.8 bp/day, 847 days) | B t -3.0 (-11.0 bp/day, 662 days)
+   stock-days that moved over 50% removed           : A t -4.3 (-21.0 bp/day, 848 days) | B t -4.1 (-16.0 bp/day, 661 days)
+   period A starting in 2000 instead of 1994        : A t -3.9 (-20.8 bp/day, 647 days) | B t -4.1 (-16.0 bp/day, 661 days)
+   neighbour hold  2 days                           : A t -3.2 (-14.6 bp/day, 1000 days) | B t -2.7 (-11.8 bp/day, 775 days)
+   neighbour hold  3 days                           : A t -2.7 (-11.3 bp/day, 1115 days) | B t -3.2 (-13.2 bp/day, 855 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+3. own new52 HIGH   hold 3 days   [the bare new measurement]
+   In words: at the close, the stock closed at a new 250-day high today. (This is a warning, not a buy:) the stock does worse than normal from the next open for 3 trading days.
+   daily numbers          : A t -2.7 (-4.7 bp/day, 3251 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   per trade              : A 22411 trades, -0.30% extra each, 5.0 days, 41% above normal | B 20141 trades, -0.27% extra each, 5.0 days, 42% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: SELL
+   against the list held equally (market taken out): A t -3.0 (-4.1 bp/day, 3251 days) | B t -4.1 (-7.0 bp/day, 2406 days)
+   NO own normal: raw return minus the list's raw return: A t -2.7 (-3.8 bp/day, 3251 days) | B t -3.7 (-6.3 bp/day, 2406 days)
+   20 biggest market days of 1994-2016 removed      : A t -2.7 (-4.7 bp/day, 3247 days) | B t -3.1 (-6.7 bp/day, 2401 days)
+   20 biggest days of EACH period removed           : A t -2.1 (-3.7 bp/day, 3233 days) | B t -3.3 (-7.2 bp/day, 2400 days)
+   ... and signals fired on those days ignored      : A t -2.8 (-4.8 bp/day, 3246 days) | B t -3.1 (-6.7 bp/day, 2400 days)
+   one bar late (buy at the open of day t+2)        : A t -2.2 (-3.9 bp/day, 3250 days) | B t -2.4 (-5.4 bp/day, 2406 days)
+   stock-days that moved over 50% removed           : A t -2.8 (-4.8 bp/day, 3251 days) | B t -3.3 (-7.5 bp/day, 2406 days)
+   period A starting in 2000 instead of 1994        : A t -2.2 (-5.5 bp/day, 1743 days) | B t -3.3 (-7.6 bp/day, 2406 days)
+   neighbour hold  2 days                           : A t -2.9 (-5.4 bp/day, 3230 days) | B t -4.3 (-9.4 bp/day, 2361 days)
+   neighbour hold  4 days                           : A t -2.2 (-3.8 bp/day, 3260 days) | B t -2.4 (-5.6 bp/day, 2429 days)
+   neighbour hold  5 days                           : A t -2.0 (-3.3 bp/day, 3265 days) | B t -2.3 (-5.3 bp/day, 2444 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+4. own shock DOWN   hold 1 day   [the bare new measurement]
+   In words: at the close, the stock had a big down day on heavy volume within the last 10 days. (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   per trade              : A 29180 trades, -0.08% extra each, 1.0 days, 47% above normal | B 33306 trades, -0.04% extra each, 1.0 days, 49% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -7.7 (-15.4 bp/day, 3234 days) | B t -3.2 (-5.7 bp/day, 2492 days)
+   NO own normal: raw return minus the list's raw return: A t -7.6 (-15.1 bp/day, 3234 days) | B t -3.0 (-5.3 bp/day, 2492 days)
+   20 biggest market days of 1994-2016 removed      : A t -6.2 (-15.5 bp/day, 3230 days) | B t -2.2 (-6.0 bp/day, 2476 days)
+   20 biggest days of EACH period removed           : A t -6.3 (-15.4 bp/day, 3214 days) | B t -2.3 (-6.1 bp/day, 2472 days)
+   ... and signals fired on those days ignored      : A t -6.5 (-16.2 bp/day, 3226 days) | B t -2.5 (-6.7 bp/day, 2463 days)
+   one bar late (buy at the open of day t+2)        : A t -5.3 (-13.1 bp/day, 3233 days) | B t -1.8 (-5.4 bp/day, 2492 days)
+   stock-days that moved over 50% removed           : A t -6.1 (-15.6 bp/day, 3234 days) | B t -2.2 (-6.2 bp/day, 2492 days)
+   period A starting in 2000 instead of 1994        : A t -3.1 (-10.6 bp/day, 1748 days) | B t -2.2 (-6.1 bp/day, 2492 days)
+   neighbour hold  2 days                           : A t -2.2 (-6.0 bp/day, 3245 days) | B t -0.3 (-0.9 bp/day, 2501 days)
+   neighbour hold  3 days                           : A t -1.7 (-4.5 bp/day, 3253 days) | B t -0.5 (-1.5 bp/day, 2510 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+5. own r20 HIGH + own m60 HIGH + own new52 HIGH   hold 3 days   [strongest chart-only triple of new family 1]
+   In words: at the close, the stock has an unusually high 20-day return; AND the stock has an unusually high 60-day return; AND the stock closed at a new 250-day high today. (This is a warning, not a buy:) the stock does worse than normal from the next open for 3 trading days.
+   daily numbers          : A t -4.5 (-10.0 bp/day, 3142 days) | B t -4.4 (-9.9 bp/day, 2236 days)
+   per trade              : A 10231 trades, -0.51% extra each, 4.5 days, 40% above normal | B 8094 trades, -0.32% extra each, 4.6 days, 42% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: SELL
+   against the list held equally (market taken out): A t -4.8 (-9.5 bp/day, 3142 days) | B t -4.8 (-8.4 bp/day, 2236 days)
+   NO own normal: raw return minus the list's raw return: A t -4.7 (-9.2 bp/day, 3142 days) | B t -4.6 (-8.0 bp/day, 2236 days)
+   20 biggest market days of 1994-2016 removed      : A t -4.4 (-9.7 bp/day, 3138 days) | B t -4.5 (-9.9 bp/day, 2234 days)
+   20 biggest days of EACH period removed           : A t -4.0 (-8.7 bp/day, 3126 days) | B t -4.7 (-10.4 bp/day, 2234 days)
+   ... and signals fired on those days ignored      : A t -4.4 (-9.7 bp/day, 3138 days) | B t -4.5 (-9.9 bp/day, 2233 days)
+   one bar late (buy at the open of day t+2)        : A t -3.1 (-7.0 bp/day, 3141 days) | B t -2.4 (-5.7 bp/day, 2236 days)
+   stock-days that moved over 50% removed           : A t -4.6 (-10.2 bp/day, 3142 days) | B t -4.4 (-9.9 bp/day, 2236 days)
+   period A starting in 2000 instead of 1994        : A t -3.0 (-9.1 bp/day, 1663 days) | B t -4.4 (-9.9 bp/day, 2236 days)
+   neighbour hold  2 days                           : A t -4.2 (-10.2 bp/day, 3077 days) | B t -4.6 (-10.1 bp/day, 2149 days)
+   neighbour hold  4 days                           : A t -3.8 (-8.0 bp/day, 3174 days) | B t -3.4 (-7.7 bp/day, 2290 days)
+   neighbour hold  5 days                           : A t -3.3 (-6.8 bp/day, 3194 days) | B t -3.0 (-7.1 bp/day, 2325 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+6. own r5 LOW + own r20 HIGH + own d10 LOW   hold 1 day   [strict buy 1 of 3 (buy side is not above luck)]
+   In words: at the close, the stock has an unusually low 5-day return; AND the stock has an unusually high 20-day return; AND the stock is unusually far below its 10-day average. Buy from the next open for 1 trading day, sell at that close.
+   daily numbers          : A t +4.4 (+25.1 bp/day, 1457 days) | B t +2.6 (+13.7 bp/day, 848 days)
+   per trade              : A 3028 trades, +0.27% extra each, 1.0 days, 54% above normal | B 2017 trades, +0.14% extra each, 1.0 days, 54% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: NO | label: BUY
+   against the list held equally (market taken out): A t +4.6 (+25.3 bp/day, 1457 days) | B t +1.7 (+7.4 bp/day, 848 days)
+   NO own normal: raw return minus the list's raw return: A t +4.7 (+25.9 bp/day, 1457 days) | B t +1.8 (+7.8 bp/day, 848 days)
+   20 biggest market days of 1994-2016 removed      : A t +4.4 (+25.5 bp/day, 1456 days) | B t +2.1 (+9.8 bp/day, 846 days)
+   20 biggest days of EACH period removed           : A t +4.6 (+26.2 bp/day, 1451 days) | B t +1.9 (+9.1 bp/day, 845 days)
+   ... and signals fired on those days ignored      : A t +4.4 (+25.1 bp/day, 1454 days) | B t +2.0 (+9.5 bp/day, 845 days)
+   one bar late (buy at the open of day t+2)        : A t +3.6 (+18.9 bp/day, 1457 days) | B t -0.1 (-0.3 bp/day, 847 days)
+   stock-days that moved over 50% removed           : A t +4.4 (+25.1 bp/day, 1457 days) | B t +2.6 (+13.7 bp/day, 848 days)
+   period A starting in 2000 instead of 1994        : A t +3.4 (+25.8 bp/day, 719 days) | B t +2.6 (+13.7 bp/day, 848 days)
+   neighbour hold  2 days                           : A t +4.2 (+21.4 bp/day, 1947 days) | B t +1.4 (+6.7 bp/day, 1175 days)
+   neighbour hold  3 days                           : A t +3.9 (+19.0 bp/day, 2255 days) | B t +1.2 (+5.5 bp/day, 1396 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; FAIL one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+7. own r20 HIGH + own d10 LOW + own vs-market 20d HIGH   hold 1 day   [strict buy 2 of 3]
+   In words: at the close, the stock has an unusually high 20-day return; AND the stock is unusually far below its 10-day average; AND the stock has beaten SPY by unusually much over 20 days. Buy from the next open for 1 trading day, sell at that close.
+   daily numbers          : A t +4.0 (+29.7 bp/day, 1043 days) | B t +2.6 (+15.4 bp/day, 688 days)
+   per trade              : A 2013 trades, +0.25% extra each, 1.0 days, 52% above normal | B 1579 trades, +0.12% extra each, 1.0 days, 53% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: NO | label: BUY
+   against the list held equally (market taken out): A t +4.5 (+30.8 bp/day, 1043 days) | B t +2.6 (+12.0 bp/day, 688 days)
+   NO own normal: raw return minus the list's raw return: A t +4.5 (+31.2 bp/day, 1043 days) | B t +2.6 (+12.2 bp/day, 688 days)
+   20 biggest market days of 1994-2016 removed      : A t +4.2 (+30.8 bp/day, 1041 days) | B t +2.0 (+11.6 bp/day, 684 days)
+   20 biggest days of EACH period removed           : A t +4.2 (+30.9 bp/day, 1036 days) | B t +1.9 (+10.9 bp/day, 683 days)
+   ... and signals fired on those days ignored      : A t +4.2 (+30.4 bp/day, 1039 days) | B t +2.0 (+11.3 bp/day, 681 days)
+   one bar late (buy at the open of day t+2)        : A t +3.2 (+21.4 bp/day, 1043 days) | B t -1.2 (-7.9 bp/day, 688 days)
+   stock-days that moved over 50% removed           : A t +4.0 (+29.7 bp/day, 1043 days) | B t +2.6 (+15.4 bp/day, 688 days)
+   period A starting in 2000 instead of 1994        : A t +4.3 (+42.8 bp/day, 517 days) | B t +2.6 (+15.4 bp/day, 688 days)
+   neighbour hold  2 days                           : A t +4.1 (+29.7 bp/day, 1433 days) | B t +0.4 (+2.2 bp/day, 980 days)
+   neighbour hold  3 days                           : A t +4.2 (+24.2 bp/day, 1705 days) | B t +1.1 (+6.1 bp/day, 1173 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; FAIL one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+8. own volume HIGH + own volburst LOW + own updays20 LOW   hold 1 day   [strict buy 3 of 3]
+   In words: at the close, the stock traded unusually heavy volume today; AND the stock was unusually calm over the last 5 days (against its 60-day volatility); AND the stock had unusually few up days in the last 20. Buy from the next open for 1 trading day, sell at that close.
+   daily numbers          : A t +4.0 (+14.5 bp/day, 2595 days) | B t +2.8 (+11.9 bp/day, 1650 days)
+   per trade              : A 7954 trades, +0.08% extra each, 1.0 days, 49% above normal | B 5335 trades, +0.05% extra each, 1.0 days, 51% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: BUY TIMING ONLY
+   against the list held equally (market taken out): A t +4.6 (+14.7 bp/day, 2595 days) | B t +3.9 (+12.6 bp/day, 1650 days)
+   NO own normal: raw return minus the list's raw return: A t +4.6 (+14.6 bp/day, 2595 days) | B t +3.9 (+12.7 bp/day, 1650 days)
+   20 biggest market days of 1994-2016 removed      : A t +4.0 (+14.5 bp/day, 2591 days) | B t +2.9 (+11.8 bp/day, 1638 days)
+   20 biggest days of EACH period removed           : A t +4.3 (+15.2 bp/day, 2580 days) | B t +3.0 (+12.0 bp/day, 1634 days)
+   ... and signals fired on those days ignored      : A t +4.0 (+14.3 bp/day, 2588 days) | B t +2.8 (+11.2 bp/day, 1632 days)
+   one bar late (buy at the open of day t+2)        : A t +3.1 (+10.1 bp/day, 2594 days) | B t +0.0 (+0.1 bp/day, 1651 days)
+   stock-days that moved over 50% removed           : A t +4.0 (+14.5 bp/day, 2595 days) | B t +2.8 (+11.9 bp/day, 1650 days)
+   period A starting in 2000 instead of 1994        : A t +2.3 (+12.2 bp/day, 1342 days) | B t +2.8 (+11.9 bp/day, 1650 days)
+   neighbour hold  2 days                           : A t +4.5 (+13.3 bp/day, 3015 days) | B t +2.3 (+9.0 bp/day, 2045 days)
+   neighbour hold  3 days                           : A t +3.6 (+9.6 bp/day, 3161 days) | B t +1.7 (+6.2 bp/day, 2235 days)
+   checks: PASS strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; FAIL BUY clears 0.10% (or it is a warning rule)
+
+9. own r1 HIGH + own vs-market 20d LOW   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock had an unusually good day; AND the stock has lagged SPY unusually badly over 20 days. (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -1.2 (-3.7 bp/day, 2707 days) | B t -2.9 (-9.4 bp/day, 2001 days)
+   per trade              : A 30511 trades, +0.01% extra each, 1.0 days, 47% above normal | B 24786 trades, -0.04% extra each, 1.0 days, 49% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: MIXED SIGN
+   against the list held equally (market taken out): A t -1.6 (-4.4 bp/day, 2707 days) | B t -3.5 (-8.2 bp/day, 2001 days)
+   NO own normal: raw return minus the list's raw return: A t -1.6 (-4.3 bp/day, 2707 days) | B t -3.5 (-8.3 bp/day, 2001 days)
+   20 biggest market days of 1994-2016 removed      : A t -1.2 (-3.9 bp/day, 2706 days) | B t -3.0 (-9.5 bp/day, 1993 days)
+   20 biggest days of EACH period removed           : A t -1.6 (-4.7 bp/day, 2697 days) | B t -2.9 (-9.0 bp/day, 1990 days)
+   ... and signals fired on those days ignored      : A t -1.2 (-3.9 bp/day, 2705 days) | B t -2.9 (-9.2 bp/day, 1987 days)
+   one bar late (buy at the open of day t+2)        : A t -1.7 (-5.4 bp/day, 2706 days) | B t -0.6 (-2.1 bp/day, 2001 days)
+   stock-days that moved over 50% removed           : A t -1.2 (-3.7 bp/day, 2707 days) | B t -3.0 (-9.5 bp/day, 2001 days)
+   period A starting in 2000 instead of 1994        : A t -1.2 (-5.8 bp/day, 1462 days) | B t -2.9 (-9.4 bp/day, 2001 days)
+   neighbour hold  2 days                           : A t -0.2 (-0.5 bp/day, 3018 days) | B t -1.4 (-4.6 bp/day, 2343 days)
+   neighbour hold  3 days                           : A t -0.6 (-1.6 bp/day, 3125 days) | B t -0.9 (-2.7 bp/day, 2446 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+10. own r3 HIGH + own r10 LOW   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock has an unusually high 3-day return; AND the stock has an unusually low 10-day return. (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -2.9 (-12.0 bp/day, 2236 days) | B t -2.6 (-11.4 bp/day, 1376 days)
+   per trade              : A 9496 trades, -0.10% extra each, 1.0 days, 45% above normal | B 9032 trades, -0.31% extra each, 1.0 days, 46% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -3.5 (-13.2 bp/day, 2236 days) | B t -2.1 (-7.3 bp/day, 1376 days)
+   NO own normal: raw return minus the list's raw return: A t -3.3 (-12.5 bp/day, 2236 days) | B t -1.9 (-6.8 bp/day, 1376 days)
+   20 biggest market days of 1994-2016 removed      : A t -2.9 (-11.7 bp/day, 2234 days) | B t -2.4 (-10.2 bp/day, 1368 days)
+   20 biggest days of EACH period removed           : A t -3.3 (-13.2 bp/day, 2223 days) | B t -2.5 (-10.5 bp/day, 1367 days)
+   ... and signals fired on those days ignored      : A t -2.9 (-11.8 bp/day, 2233 days) | B t -2.2 (-8.9 bp/day, 1361 days)
+   one bar late (buy at the open of day t+2)        : A t -3.6 (-14.1 bp/day, 2235 days) | B t -0.6 (-2.5 bp/day, 1377 days)
+   stock-days that moved over 50% removed           : A t -2.9 (-11.9 bp/day, 2236 days) | B t -2.6 (-11.4 bp/day, 1376 days)
+   period A starting in 2000 instead of 1994        : A t -1.8 (-9.7 bp/day, 1179 days) | B t -2.6 (-11.4 bp/day, 1376 days)
+   neighbour hold  2 days                           : A t -3.2 (-11.1 bp/day, 2743 days) | B t -1.2 (-4.6 bp/day, 1757 days)
+   neighbour hold  3 days                           : A t -2.4 (-7.1 bp/day, 2975 days) | B t -1.3 (-4.8 bp/day, 1990 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+11. own r5 LOW + own volburst HIGH   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock has an unusually low 5-day return; AND the stock was unusually jumpy over the last 5 days (against its 60-day volatility). (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -3.0 (-7.3 bp/day, 3245 days) | B t -1.0 (-3.2 bp/day, 2457 days)
+   per trade              : A 47315 trades, +0.01% extra each, 1.0 days, 48% above normal | B 51368 trades, -0.04% extra each, 1.0 days, 50% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: MIXED SIGN
+   against the list held equally (market taken out): A t -4.1 (-7.4 bp/day, 3245 days) | B t -1.6 (-3.4 bp/day, 2457 days)
+   NO own normal: raw return minus the list's raw return: A t -3.9 (-7.1 bp/day, 3245 days) | B t -1.5 (-3.1 bp/day, 2457 days)
+   20 biggest market days of 1994-2016 removed      : A t -3.0 (-7.1 bp/day, 3241 days) | B t -1.0 (-3.0 bp/day, 2441 days)
+   20 biggest days of EACH period removed           : A t -3.1 (-7.2 bp/day, 3225 days) | B t -1.1 (-3.1 bp/day, 2437 days)
+   ... and signals fired on those days ignored      : A t -3.3 (-7.7 bp/day, 3237 days) | B t -1.2 (-3.4 bp/day, 2428 days)
+   one bar late (buy at the open of day t+2)        : A t -2.8 (-6.3 bp/day, 3244 days) | B t -1.4 (-3.8 bp/day, 2457 days)
+   stock-days that moved over 50% removed           : A t -3.0 (-7.2 bp/day, 3245 days) | B t -1.2 (-3.4 bp/day, 2457 days)
+   period A starting in 2000 instead of 1994        : A t -1.4 (-4.8 bp/day, 1744 days) | B t -1.0 (-3.2 bp/day, 2457 days)
+   neighbour hold  2 days                           : A t +0.1 (+0.3 bp/day, 3265 days) | B t -0.3 (-1.0 bp/day, 2499 days)
+   neighbour hold  3 days                           : A t -0.2 (-0.4 bp/day, 3272 days) | B t +0.2 (+0.5 bp/day, 2511 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; FAIL neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+12. own r20 LOW + own volburst HIGH   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock has an unusually low 20-day return; AND the stock was unusually jumpy over the last 5 days (against its 60-day volatility). (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -2.0 (-5.3 bp/day, 3214 days) | B t -2.5 (-8.1 bp/day, 2312 days)
+   per trade              : A 52766 trades, -0.01% extra each, 1.0 days, 48% above normal | B 55802 trades, -0.06% extra each, 1.0 days, 50% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -2.3 (-5.2 bp/day, 3214 days) | B t -3.3 (-7.2 bp/day, 2312 days)
+   NO own normal: raw return minus the list's raw return: A t -2.3 (-5.1 bp/day, 3214 days) | B t -3.3 (-7.1 bp/day, 2312 days)
+   20 biggest market days of 1994-2016 removed      : A t -1.9 (-5.2 bp/day, 3210 days) | B t -2.6 (-8.1 bp/day, 2296 days)
+   20 biggest days of EACH period removed           : A t -2.0 (-5.4 bp/day, 3194 days) | B t -2.6 (-8.1 bp/day, 2292 days)
+   ... and signals fired on those days ignored      : A t -2.2 (-5.9 bp/day, 3206 days) | B t -2.8 (-8.6 bp/day, 2283 days)
+   one bar late (buy at the open of day t+2)        : A t -3.1 (-7.9 bp/day, 3213 days) | B t -1.8 (-5.6 bp/day, 2312 days)
+   stock-days that moved over 50% removed           : A t -1.9 (-5.3 bp/day, 3214 days) | B t -2.5 (-8.1 bp/day, 2312 days)
+   period A starting in 2000 instead of 1994        : A t -2.4 (-8.8 bp/day, 1728 days) | B t -2.5 (-8.1 bp/day, 2312 days)
+   neighbour hold  2 days                           : A t -0.5 (-1.3 bp/day, 3251 days) | B t -1.4 (-4.6 bp/day, 2400 days)
+   neighbour hold  3 days                           : A t -0.5 (-1.4 bp/day, 3263 days) | B t -0.7 (-2.4 bp/day, 2438 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+13. own d50 LOW + own volburst HIGH   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock is unusually far below its 50-day average; AND the stock was unusually jumpy over the last 5 days (against its 60-day volatility). (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -1.9 (-5.2 bp/day, 3227 days) | B t -1.7 (-5.3 bp/day, 2346 days)
+   per trade              : A 54402 trades, -0.01% extra each, 1.0 days, 47% above normal | B 57288 trades, -0.06% extra each, 1.0 days, 50% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -2.4 (-5.1 bp/day, 3227 days) | B t -2.5 (-5.2 bp/day, 2346 days)
+   NO own normal: raw return minus the list's raw return: A t -2.3 (-4.9 bp/day, 3227 days) | B t -2.5 (-5.1 bp/day, 2346 days)
+   20 biggest market days of 1994-2016 removed      : A t -1.9 (-5.0 bp/day, 3223 days) | B t -1.7 (-5.1 bp/day, 2330 days)
+   20 biggest days of EACH period removed           : A t -2.0 (-5.3 bp/day, 3207 days) | B t -1.7 (-5.1 bp/day, 2326 days)
+   ... and signals fired on those days ignored      : A t -2.2 (-5.7 bp/day, 3219 days) | B t -1.8 (-5.4 bp/day, 2317 days)
+   one bar late (buy at the open of day t+2)        : A t -2.4 (-6.6 bp/day, 3226 days) | B t -1.8 (-5.4 bp/day, 2346 days)
+   stock-days that moved over 50% removed           : A t -1.9 (-5.1 bp/day, 3227 days) | B t -1.7 (-5.3 bp/day, 2346 days)
+   period A starting in 2000 instead of 1994        : A t -1.7 (-6.3 bp/day, 1733 days) | B t -1.7 (-5.3 bp/day, 2346 days)
+   neighbour hold  2 days                           : A t -0.2 (-0.6 bp/day, 3259 days) | B t -1.1 (-3.8 bp/day, 2394 days)
+   neighbour hold  3 days                           : A t +0.2 (+0.5 bp/day, 3270 days) | B t -0.8 (-2.6 bp/day, 2413 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; FAIL neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+14. own pos20 LOW + own volburst HIGH   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock sits unusually low in its 20-day range; AND the stock was unusually jumpy over the last 5 days (against its 60-day volatility). (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -2.0 (-5.3 bp/day, 3219 days) | B t -1.5 (-4.6 bp/day, 2399 days)
+   per trade              : A 42075 trades, +0.01% extra each, 1.0 days, 48% above normal | B 46918 trades, -0.01% extra each, 1.0 days, 50% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: MIXED SIGN
+   against the list held equally (market taken out): A t -2.4 (-5.0 bp/day, 3219 days) | B t -2.8 (-5.9 bp/day, 2399 days)
+   NO own normal: raw return minus the list's raw return: A t -2.3 (-4.8 bp/day, 3219 days) | B t -2.7 (-5.7 bp/day, 2399 days)
+   20 biggest market days of 1994-2016 removed      : A t -2.0 (-5.1 bp/day, 3215 days) | B t -1.5 (-4.3 bp/day, 2383 days)
+   20 biggest days of EACH period removed           : A t -2.0 (-5.2 bp/day, 3199 days) | B t -1.6 (-4.5 bp/day, 2380 days)
+   ... and signals fired on those days ignored      : A t -2.2 (-5.7 bp/day, 3211 days) | B t -1.7 (-4.9 bp/day, 2370 days)
+   one bar late (buy at the open of day t+2)        : A t -2.7 (-7.3 bp/day, 3218 days) | B t -2.0 (-5.6 bp/day, 2399 days)
+   stock-days that moved over 50% removed           : A t -2.0 (-5.1 bp/day, 3219 days) | B t -1.6 (-4.9 bp/day, 2399 days)
+   period A starting in 2000 instead of 1994        : A t -0.7 (-2.6 bp/day, 1735 days) | B t -1.5 (-4.6 bp/day, 2399 days)
+   neighbour hold  2 days                           : A t +0.8 (+2.0 bp/day, 3254 days) | B t -1.1 (-3.4 bp/day, 2473 days)
+   neighbour hold  3 days                           : A t +0.3 (+0.7 bp/day, 3265 days) | B t -0.5 (-1.6 bp/day, 2501 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; FAIL neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+15. own pos250 LOW + own volburst HIGH   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock sits unusually low in its 250-day range; AND the stock was unusually jumpy over the last 5 days (against its 60-day volatility). (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -3.2 (-7.9 bp/day, 3226 days) | B t -2.4 (-6.9 bp/day, 2338 days)
+   per trade              : A 55897 trades, -0.01% extra each, 1.0 days, 47% above normal | B 50620 trades, -0.05% extra each, 1.0 days, 50% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -4.2 (-7.7 bp/day, 3226 days) | B t -3.8 (-6.8 bp/day, 2338 days)
+   NO own normal: raw return minus the list's raw return: A t -4.2 (-7.6 bp/day, 3226 days) | B t -3.8 (-6.7 bp/day, 2338 days)
+   20 biggest market days of 1994-2016 removed      : A t -3.2 (-7.8 bp/day, 3222 days) | B t -2.5 (-6.8 bp/day, 2322 days)
+   20 biggest days of EACH period removed           : A t -3.4 (-8.2 bp/day, 3206 days) | B t -2.5 (-6.8 bp/day, 2318 days)
+   ... and signals fired on those days ignored      : A t -3.4 (-8.3 bp/day, 3218 days) | B t -2.6 (-7.2 bp/day, 2309 days)
+   one bar late (buy at the open of day t+2)        : A t -3.1 (-7.6 bp/day, 3225 days) | B t -1.9 (-5.4 bp/day, 2338 days)
+   stock-days that moved over 50% removed           : A t -3.2 (-7.9 bp/day, 3226 days) | B t -2.4 (-6.8 bp/day, 2338 days)
+   period A starting in 2000 instead of 1994        : A t -2.4 (-8.7 bp/day, 1722 days) | B t -2.4 (-6.9 bp/day, 2338 days)
+   neighbour hold  2 days                           : A t -1.2 (-3.1 bp/day, 3251 days) | B t -1.4 (-4.4 bp/day, 2379 days)
+   neighbour hold  3 days                           : A t -0.9 (-2.1 bp/day, 3263 days) | B t -0.3 (-1.1 bp/day, 2402 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+16. own volburst HIGH + own vs-market 20d LOW   hold 1 day   [first miner, known family 2]
+   In words: at the close, the stock was unusually jumpy over the last 5 days (against its 60-day volatility); AND the stock has lagged SPY unusually badly over 20 days. (This is a warning, not a buy:) the stock does worse than normal from the next open for 1 trading day.
+   daily numbers          : A t -2.2 (-6.7 bp/day, 3128 days) | B t -1.3 (-4.1 bp/day, 2427 days)
+   per trade              : A 40434 trades, -0.04% extra each, 1.0 days, 47% above normal | B 32263 trades, -0.09% extra each, 1.0 days, 48% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: STAY OUT
+   against the list held equally (market taken out): A t -2.7 (-6.7 bp/day, 3128 days) | B t -2.1 (-4.3 bp/day, 2427 days)
+   NO own normal: raw return minus the list's raw return: A t -2.7 (-6.7 bp/day, 3128 days) | B t -2.1 (-4.4 bp/day, 2427 days)
+   20 biggest market days of 1994-2016 removed      : A t -2.2 (-6.4 bp/day, 3124 days) | B t -1.4 (-4.0 bp/day, 2411 days)
+   20 biggest days of EACH period removed           : A t -2.2 (-6.5 bp/day, 3109 days) | B t -1.4 (-4.1 bp/day, 2407 days)
+   ... and signals fired on those days ignored      : A t -2.3 (-6.9 bp/day, 3120 days) | B t -1.5 (-4.4 bp/day, 2398 days)
+   one bar late (buy at the open of day t+2)        : A t -2.6 (-7.6 bp/day, 3127 days) | B t -1.2 (-3.5 bp/day, 2427 days)
+   stock-days that moved over 50% removed           : A t -2.2 (-6.7 bp/day, 3128 days) | B t -1.3 (-4.0 bp/day, 2427 days)
+   period A starting in 2000 instead of 1994        : A t -2.5 (-10.5 bp/day, 1706 days) | B t -1.3 (-4.1 bp/day, 2427 days)
+   neighbour hold  2 days                           : A t -0.5 (-1.5 bp/day, 3199 days) | B t -0.7 (-2.3 bp/day, 2478 days)
+   neighbour hold  3 days                           : A t -0.3 (-1.0 bp/day, 3229 days) | B t -0.5 (-1.6 bp/day, 2496 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+17. own streak LOW + mkt spy_ibs LOW   hold 3 days   [first miner, known family 1 (washout buy)]
+   In words: at the close, the stock is on an unusually long losing streak; AND SPY closed near the bottom of its day range. Buy from the next open for 3 trading days, sell at that close.
+   daily numbers          : A t +2.4 (+6.7 bp/day, 1593 days) | B t +2.1 (+8.6 bp/day, 1208 days)
+   per trade              : A 61367 trades, +0.23% extra each, 3.3 days, 53% above normal | B 56636 trades, +0.31% extra each, 3.5 days, 55% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: BUY
+   against the list held equally (market taken out): A t +2.8 (+2.1 bp/day, 1593 days) | B t +1.9 (+1.6 bp/day, 1208 days)
+   NO own normal: raw return minus the list's raw return: A t +2.7 (+2.1 bp/day, 1593 days) | B t +1.9 (+1.6 bp/day, 1208 days)
+   20 biggest market days of 1994-2016 removed      : A t +2.7 (+7.2 bp/day, 1589 days) | B t +2.1 (+8.1 bp/day, 1198 days)
+   20 biggest days of EACH period removed           : A t +2.7 (+6.8 bp/day, 1578 days) | B t +2.0 (+7.4 bp/day, 1197 days)
+   ... and signals fired on those days ignored      : A t +2.8 (+7.3 bp/day, 1587 days) | B t +2.1 (+7.9 bp/day, 1186 days)
+   one bar late (buy at the open of day t+2)        : A t +1.9 (+5.1 bp/day, 1593 days) | B t +0.8 (+3.6 bp/day, 1207 days)
+   stock-days that moved over 50% removed           : A t +2.5 (+6.7 bp/day, 1593 days) | B t +2.0 (+8.5 bp/day, 1208 days)
+   period A starting in 2000 instead of 1994        : A t +2.1 (+8.5 bp/day, 849 days) | B t +2.1 (+8.6 bp/day, 1208 days)
+   neighbour hold  2 days                           : A t +1.8 (+6.1 bp/day, 1177 days) | B t +2.1 (+10.3 bp/day, 897 days)
+   neighbour hold  4 days                           : A t +1.8 (+4.5 bp/day, 1937 days) | B t +1.4 (+5.4 bp/day, 1452 days)
+   neighbour hold  5 days                           : A t +1.9 (+4.2 bp/day, 2202 days) | B t +1.2 (+4.6 bp/day, 1640 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+18. own range HIGH + mkt spy_ibs LOW   hold 3 days   [first miner, known family 1 (washout buy)]
+   In words: at the close, the stock had an unusually wide high-low range today; AND SPY closed near the bottom of its day range. Buy from the next open for 3 trading days, sell at that close.
+   daily numbers          : A t +2.8 (+7.8 bp/day, 1593 days) | B t +2.4 (+10.3 bp/day, 1207 days)
+   per trade              : A 36237 trades, +0.24% extra each, 3.2 days, 52% above normal | B 34718 trades, +0.27% extra each, 3.3 days, 53% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: BUY
+   against the list held equally (market taken out): A t +3.4 (+3.1 bp/day, 1593 days) | B t +2.2 (+2.6 bp/day, 1207 days)
+   NO own normal: raw return minus the list's raw return: A t +3.4 (+3.0 bp/day, 1593 days) | B t +2.1 (+2.6 bp/day, 1207 days)
+   20 biggest market days of 1994-2016 removed      : A t +3.1 (+8.2 bp/day, 1589 days) | B t +2.4 (+9.4 bp/day, 1197 days)
+   20 biggest days of EACH period removed           : A t +3.0 (+7.5 bp/day, 1578 days) | B t +2.2 (+8.7 bp/day, 1196 days)
+   ... and signals fired on those days ignored      : A t +3.2 (+8.3 bp/day, 1587 days) | B t +2.3 (+8.9 bp/day, 1185 days)
+   one bar late (buy at the open of day t+2)        : A t +1.8 (+4.9 bp/day, 1593 days) | B t +0.8 (+3.4 bp/day, 1206 days)
+   stock-days that moved over 50% removed           : A t +2.8 (+7.8 bp/day, 1593 days) | B t +2.4 (+10.3 bp/day, 1207 days)
+   period A starting in 2000 instead of 1994        : A t +2.1 (+8.5 bp/day, 849 days) | B t +2.4 (+10.3 bp/day, 1207 days)
+   neighbour hold  2 days                           : A t +2.2 (+7.3 bp/day, 1177 days) | B t +2.6 (+12.9 bp/day, 895 days)
+   neighbour hold  4 days                           : A t +2.2 (+5.5 bp/day, 1937 days) | B t +1.7 (+6.5 bp/day, 1451 days)
+   neighbour hold  5 days                           : A t +2.0 (+4.5 bp/day, 2202 days) | B t +1.4 (+5.1 bp/day, 1639 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+19. own rsi2 LOW + mkt spy_ibs LOW   hold 3 days   [first miner, known family 1 (washout buy)]
+   In words: at the close, the stock has an unusually low 2-day RSI; AND SPY closed near the bottom of its day range. Buy from the next open for 3 trading days, sell at that close.
+   daily numbers          : A t +3.1 (+9.3 bp/day, 1593 days) | B t +1.9 (+8.3 bp/day, 1208 days)
+   per trade              : A 44572 trades, +0.34% extra each, 3.4 days, 54% above normal | B 44461 trades, +0.39% extra each, 3.5 days, 56% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: YES | label: BUY
+   against the list held equally (market taken out): A t +3.9 (+4.7 bp/day, 1593 days) | B t +0.6 (+0.7 bp/day, 1208 days)
+   NO own normal: raw return minus the list's raw return: A t +3.8 (+4.7 bp/day, 1593 days) | B t +0.6 (+0.7 bp/day, 1208 days)
+   20 biggest market days of 1994-2016 removed      : A t +3.4 (+9.8 bp/day, 1589 days) | B t +2.1 (+7.8 bp/day, 1198 days)
+   20 biggest days of EACH period removed           : A t +3.4 (+9.2 bp/day, 1578 days) | B t +1.9 (+7.2 bp/day, 1197 days)
+   ... and signals fired on those days ignored      : A t +3.5 (+10.0 bp/day, 1587 days) | B t +2.1 (+7.7 bp/day, 1186 days)
+   one bar late (buy at the open of day t+2)        : A t +2.4 (+7.1 bp/day, 1593 days) | B t +0.8 (+3.5 bp/day, 1207 days)
+   stock-days that moved over 50% removed           : A t +3.1 (+9.4 bp/day, 1593 days) | B t +1.9 (+8.1 bp/day, 1208 days)
+   period A starting in 2000 instead of 1994        : A t +2.1 (+9.5 bp/day, 849 days) | B t +1.9 (+8.3 bp/day, 1208 days)
+   neighbour hold  2 days                           : A t +2.5 (+8.9 bp/day, 1177 days) | B t +1.8 (+8.8 bp/day, 897 days)
+   neighbour hold  4 days                           : A t +2.4 (+6.6 bp/day, 1937 days) | B t +1.4 (+5.4 bp/day, 1452 days)
+   neighbour hold  5 days                           : A t +2.4 (+6.0 bp/day, 2202 days) | B t +1.1 (+4.0 bp/day, 1640 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; PASS big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; PASS against the list: same sign in both ; PASS no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+20. mkt spy_ibs LOW + mkt sect_above10 LOW   hold 1 day   [first miner, known family 1 (washout, whole list)]
+   In words: at the close, SPY closed near the bottom of its day range; AND unusually few sector funds are above their 10-day average. Buy from the next open for 1 trading day, sell at that close.
+   daily numbers          : A t +1.7 (+14.6 bp/day, 162 days) | B t +2.3 (+21.7 bp/day, 249 days)
+   per trade              : A 51027 trades, +0.14% extra each, 1.0 days, 51% above normal | B 79929 trades, +0.22% extra each, 1.0 days, 54% above normal
+   clears a 0.10% round trip in both periods: YES | clears 0.20%: NO | label: BUY
+   against the list held equally (market taken out): A t -0.6 (-0.0 bp/day, 162 days) | B t +2.1 (+0.0 bp/day, 249 days)
+   NO own normal: raw return minus the list's raw return: A t -0.2 (-0.0 bp/day, 162 days) | B t -0.1 (-0.0 bp/day, 249 days)
+   20 biggest market days of 1994-2016 removed      : A t +1.4 (+9.9 bp/day, 161 days) | B t +2.9 (+22.9 bp/day, 245 days)
+   20 biggest days of EACH period removed           : A t +1.5 (+10.9 bp/day, 161 days) | B t +2.8 (+21.7 bp/day, 244 days)
+   ... and signals fired on those days ignored      : A t +1.4 (+9.9 bp/day, 161 days) | B t +2.2 (+16.9 bp/day, 239 days)
+   one bar late (buy at the open of day t+2)        : A t +2.0 (+16.7 bp/day, 162 days) | B t -0.7 (-7.0 bp/day, 249 days)
+   stock-days that moved over 50% removed           : A t +1.8 (+14.7 bp/day, 162 days) | B t +2.3 (+21.7 bp/day, 249 days)
+   period A starting in 2000 instead of 1994        : A t +1.8 (+14.7 bp/day, 161 days) | B t +2.3 (+21.7 bp/day, 249 days)
+   neighbour hold  2 days                           : A t +2.5 (+18.9 bp/day, 294 days) | B t +1.4 (+11.3 bp/day, 449 days)
+   neighbour hold  3 days                           : A t +2.0 (+12.0 bp/day, 400 days) | B t +0.9 (+6.2 bp/day, 604 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; FAIL one bar late: same sign in both ; PASS neighbour holds: same sign in both ; FAIL against the list: same sign in both ; FAIL no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; PASS BUY clears 0.10% (or it is a warning rule)
+
+21. mkt washout   hold 3 days   [first miner, known family 1 (washout, whole list)]
+   In words: at the close, at least 7 of the 9 sector funds closed in the bottom 20% of their day range. Buy from the next open for 3 trading days, sell at that close.
+   daily numbers          : A t +0.3 (+1.7 bp/day, 473 days) | B t +1.9 (+12.3 bp/day, 662 days)
+   per trade              : A 44931 trades, +0.06% extra each, 3.3 days, 52% above normal | B 63237 trades, +0.41% extra each, 3.4 days, 56% above normal
+   clears a 0.10% round trip in both periods: NO | clears 0.20%: NO | label: BUY TIMING ONLY
+   against the list held equally (market taken out): A t -1.2 (-0.0 bp/day, 473 days) | B t +0.6 (+0.0 bp/day, 662 days)
+   NO own normal: raw return minus the list's raw return: A t -0.8 (-0.0 bp/day, 473 days) | B t +0.6 (+0.0 bp/day, 662 days)
+   20 biggest market days of 1994-2016 removed      : A t -0.0 (-0.1 bp/day, 472 days) | B t +2.2 (+12.0 bp/day, 653 days)
+   20 biggest days of EACH period removed           : A t +0.1 (+0.3 bp/day, 468 days) | B t +2.1 (+11.6 bp/day, 653 days)
+   ... and signals fired on those days ignored      : A t -0.0 (-0.1 bp/day, 472 days) | B t +2.2 (+11.5 bp/day, 644 days)
+   one bar late (buy at the open of day t+2)        : A t +1.2 (+6.7 bp/day, 473 days) | B t +1.5 (+9.7 bp/day, 661 days)
+   stock-days that moved over 50% removed           : A t +0.3 (+1.7 bp/day, 473 days) | B t +1.9 (+12.2 bp/day, 662 days)
+   period A starting in 2000 instead of 1994        : A t +0.2 (+1.3 bp/day, 416 days) | B t +1.9 (+12.3 bp/day, 662 days)
+   neighbour hold  2 days                           : A t +0.2 (+1.1 bp/day, 330 days) | B t +2.0 (+14.9 bp/day, 466 days)
+   neighbour hold  4 days                           : A t +0.6 (+3.1 bp/day, 597 days) | B t +1.5 (+8.4 bp/day, 831 days)
+   neighbour hold  5 days                           : A t +0.6 (+2.8 bp/day, 705 days) | B t +1.2 (+6.2 bp/day, 980 days)
+   checks: FAIL strict bar (A |t|>=4, B same sign |t|>=2.5) ; FAIL big days removed: A |t|>=3, B |t|>=2, same sign ; PASS one bar late: same sign in both ; PASS neighbour holds: same sign in both ; FAIL against the list: same sign in both ; FAIL no own normal (raw minus list): same sign in both ; PASS data checks (50% moves out; A from 2000): same sign ; FAIL BUY clears 0.10% (or it is a warning rule)

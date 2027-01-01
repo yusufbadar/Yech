@@ -1,0 +1,127 @@
+FAMILIES (all days): 321 strict survivors, 321 clustered into 39 families (34 new).
+  survivors in NEW families: 313 | in known 1 (washout bounce): 0 | in known 2 (lagging stock pops, then sags): 8
+  by name tag alone, all survivors: untagged 310, washout 0, lag-pop 11
+
+The 25 strongest families (strength = the smaller of |t| in A and |t| in B of the leader):
+  1. [NEW] loses, 220 members (1/2/3 conditions: 0/4/216), holds 1d:4 3d:201 5d:15
+      leader: own d50 HIGH + own close-position vs group HIGH + own new52 HIGH  hold 3d | A: t -4.9, -10.2 bp/day, 3150 days | B: t -4.7, -10.6 bp/day, 2251 days
+      most common conditions: own new52 HIGH 66%, own xs hi52 HIGH 29%, own d50 HIGH 24%, own close-position vs group HIGH 15%, own r20 HIGH 12%, own nightday LOW 11%
+  2. [NEW] loses, 4 members (1/2/3 conditions: 0/0/4), holds 3d:4
+      leader: own xs hi52 HIGH + mkt spy_r1 HIGH + mkt spy_r20 HIGH  hold 3d | A: t -4.3, -13.1 bp/day, 460 days | B: t -4.4, -19.2 bp/day, 277 days
+      most common conditions: mkt spy_r20 HIGH 100%, own xs hi52 HIGH 50%, mkt spy_r1 HIGH 50%, own new52 HIGH 50%, own intraday HIGH 25%, own d50 HIGH 25%
+  3. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 1d:2
+      leader: own rsi2 HIGH + own streak HIGH + own close-position vs group LOW  hold 1d | A: t -4.1, -16.5 bp/day, 1666 days | B: t -4.1, -15.1 bp/day, 1402 days
+      most common conditions: own streak HIGH 100%, own close-position vs group LOW 100%, own rsi2 HIGH 50%, own d50 HIGH 50%
+  4. [NEW] loses, 9 members (1/2/3 conditions: 0/0/9), holds 1d:8 3d:1
+      leader: own d50 HIGH + own rsi2 HIGH + own xs mom HIGH  hold 1d | A: t -4.1, -15.5 bp/day, 2588 days | B: t -4.8, -14.3 bp/day, 1812 days
+      most common conditions: own xs mom HIGH 100%, own d50 HIGH 56%, own r5 HIGH 33%, own r20 HIGH 22%, own d10 HIGH 22%, own d200 HIGH 22%
+  5. [NEW] loses, 5 members (1/2/3 conditions: 0/0/5), holds 1d:5
+      leader: own volburst HIGH + own shock DOWN + mkt vix LOW  hold 1d | A: t -4.3, -21.0 bp/day, 848 days | B: t -4.1, -16.0 bp/day, 661 days
+      most common conditions: mkt vix LOW 100%, own volburst HIGH 60%, own shock DOWN 60%, own r20 LOW 20%, own vs-market 5d LOW 20%, own r5 LOW 20%
+  6. [known 2 (lagging stock pops, then sags)] loses, 1 members (1/2/3 conditions: 0/0/1), holds 1d:1
+      leader: own r3 HIGH + own r20 LOW + own gap HIGH  hold 1d | A: t -4.7, -24.2 bp/day, 1715 days | B: t -3.8, -22.6 bp/day, 909 days
+      most common conditions: own r3 HIGH 100%, own r20 LOW 100%, own gap HIGH 100%
+  7. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:1 5d:1
+      leader: own r5 HIGH + own maxret20 LOW + own new52 HIGH  hold 3d | A: t -4.3, -15.3 bp/day, 2081 days | B: t -3.6, -10.6 bp/day, 1424 days
+      most common conditions: own r5 HIGH 100%, own maxret20 LOW 100%, own new52 HIGH 100%
+  8. [NEW] loses, 4 members (1/2/3 conditions: 0/0/4), holds 1d:4
+      leader: own rsi2 HIGH + own updays20 HIGH + own new52 HIGH  hold 1d | A: t -4.0, -10.6 bp/day, 2880 days | B: t -3.6, -8.5 bp/day, 1864 days
+      most common conditions: own new52 HIGH 100%, own vs-market 20d HIGH 75%, own rsi2 HIGH 25%, own updays20 HIGH 25%, own vs-market 5d HIGH 25%, own r5 HIGH 25%
+  9. [NEW] loses, 3 members (1/2/3 conditions: 0/0/3), holds 3d:3
+      leader: own close-position vs group HIGH + own new52 HIGH + mkt friday  hold 3d | A: t -4.3, -14.9 bp/day, 1740 days | B: t -3.6, -10.7 bp/day, 1221 days
+      most common conditions: own new52 HIGH 100%, mkt friday 100%, own close-position vs group HIGH 33%, own updays20 HIGH 33%, own ibs HIGH 33%
+ 10. [NEW] loses, 14 members (1/2/3 conditions: 0/1/13), holds 1d:14
+      leader: own d200 LOW + own volburst HIGH + mkt friday  hold 1d | A: t -4.2, -22.9 bp/day, 642 days | B: t -3.5, -23.4 bp/day, 464 days
+      most common conditions: mkt friday 100%, own shock DOWN 71%, own volburst HIGH 29%, own d200 LOW 14%, own pos250 LOW 14%, own xs r20 LOW 14%
+ 11. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:2
+      leader: own r5 HIGH + own d200 LOW + own vs-market 20d LOW  hold 3d | A: t -4.4, -19.0 bp/day, 2245 days | B: t -3.4, -15.0 bp/day, 1564 days
+      most common conditions: own r5 HIGH 100%, own vs-market 20d LOW 100%, own d200 LOW 50%, own nightday HIGH 50%
+ 12. [NEW] loses, 1 members (1/2/3 conditions: 0/0/1), holds 3d:1
+      leader: own volume HIGH + own gapfollow LOW + own new52 HIGH  hold 3d | A: t -4.2, -11.6 bp/day, 2883 days | B: t -3.2, -8.5 bp/day, 1953 days
+      most common conditions: own volume HIGH 100%, own gapfollow LOW 100%, own new52 HIGH 100%
+ 13. [NEW] loses, 3 members (1/2/3 conditions: 0/0/3), holds 3d:2 5d:1
+      leader: own vs-market 20d HIGH + own new52 HIGH + mkt spy_r5 HIGH  hold 3d | A: t -4.6, -15.9 bp/day, 1092 days | B: t -3.2, -9.9 bp/day, 779 days
+      most common conditions: own vs-market 20d HIGH 100%, mkt spy_r5 HIGH 100%, own xs hi52 HIGH 67%, own new52 HIGH 33%
+ 14. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 1d:2
+      leader: own d200 HIGH + own vs-market 5d HIGH + own xs mom HIGH  hold 1d | A: t -4.1, -15.7 bp/day, 2593 days | B: t -3.2, -9.9 bp/day, 2034 days
+      most common conditions: own vs-market 5d HIGH 100%, own xs mom HIGH 100%, own d200 HIGH 50%, own r20 HIGH 50%
+ 15. [NEW] loses, 5 members (1/2/3 conditions: 0/0/5), holds 3d:5
+      leader: own r5 HIGH + own new52 HIGH + mkt spy_r20 HIGH  hold 3d | A: t -4.0, -13.3 bp/day, 947 days | B: t -3.1, -10.3 bp/day, 704 days
+      most common conditions: own new52 HIGH 100%, mkt spy_r20 HIGH 100%, own r5 HIGH 20%, mkt spy_r5 HIGH 20%, own streak HIGH 20%, mkt spy_d200 HIGH 20%
+ 16. [NEW] loses, 8 members (1/2/3 conditions: 0/1/7), holds 1d:8
+      leader: own r3 LOW + own volburst HIGH + own shock DOWN  hold 1d | A: t -5.7, -22.4 bp/day, 2740 days | B: t -3.1, -12.6 bp/day, 2125 days
+      most common conditions: own shock DOWN 100%, own volburst HIGH 75%, own r3 LOW 25%, own d10 LOW 25%, own rsi2 LOW 13%, own vs-market 20d LOW 13%
+ 17. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:2
+      leader: own d50 HIGH + own streak HIGH + mkt europe1 HIGH  hold 3d | A: t -4.4, -12.7 bp/day, 1568 days | B: t -3.1, -12.7 bp/day, 1176 days
+      most common conditions: own d50 HIGH 100%, mkt europe1 HIGH 100%, own streak HIGH 50%, own new52 HIGH 50%
+ 18. [known 2 (lagging stock pops, then sags)] loses, 2 members (1/2/3 conditions: 0/0/2), holds 1d:2
+      leader: own r3 HIGH + own gap HIGH + own vs-sector 20d LOW  hold 1d | A: t -5.5, -31.8 bp/day, 1093 days | B: t -3.0, -19.9 bp/day, 1144 days
+      most common conditions: own gap HIGH 100%, own vs-sector 20d LOW 100%, own r3 HIGH 50%, own streak HIGH 50%
+ 19. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 5d:2
+      leader: own r5 HIGH + own d200 LOW + own rvol HIGH  hold 5d | A: t -4.2, -14.7 bp/day, 2847 days | B: t -3.0, -15.4 bp/day, 1873 days
+      most common conditions: own rvol HIGH 100%, own r5 HIGH 50%, own d200 LOW 50%, own rsi2 HIGH 50%, own pos250 LOW 50%
+ 20. [NEW] loses, 1 members (1/2/3 conditions: 0/0/1), holds 5d:1
+      leader: own maxret20 LOW + own new52 HIGH + mkt friday  hold 5d | A: t -4.1, -15.5 bp/day, 2014 days | B: t -3.0, -9.0 bp/day, 1416 days
+      most common conditions: own maxret20 LOW 100%, own new52 HIGH 100%, mkt friday 100%
+ 21. [NEW] loses, 4 members (1/2/3 conditions: 0/0/4), holds 3d:1 5d:3
+      leader: own d10 HIGH + own volburst LOW + own xs mom HIGH  hold 5d | A: t -5.2, -17.6 bp/day, 2827 days | B: t -3.0, -9.7 bp/day, 2063 days
+      most common conditions: own volburst LOW 100%, own d10 HIGH 75%, own xs mom HIGH 75%, own new52 HIGH 25%, own r3 HIGH 25%
+ 22. [NEW] loses, 1 members (1/2/3 conditions: 0/0/1), holds 3d:1
+      leader: own m60 HIGH + own d10 HIGH + own voldry LOW  hold 3d | A: t -4.8, -14.2 bp/day, 2503 days | B: t -3.0, -11.2 bp/day, 1742 days
+      most common conditions: own m60 HIGH 100%, own d10 HIGH 100%, own voldry LOW 100%
+ 23. [known 2 (lagging stock pops, then sags)] loses, 3 members (1/2/3 conditions: 0/0/3), holds 1d:3
+      leader: own gap HIGH + own vs-sector 20d LOW + mkt vix LOW  hold 1d | A: t -5.0, -19.4 bp/day, 675 days | B: t -3.0, -10.7 bp/day, 615 days
+      most common conditions: own gap HIGH 100%, mkt vix LOW 100%, own vs-sector 20d LOW 33%, own r5 LOW 33%, own xs r20 LOW 33%
+ 24. [NEW] loses, 1 members (1/2/3 conditions: 0/0/1), holds 1d:1
+      leader: own volume LOW + own nightday HIGH + mkt curve HIGH  hold 1d | A: t -4.0, -16.9 bp/day, 751 days | B: t -2.9, -21.9 bp/day, 689 days
+      most common conditions: own volume LOW 100%, own nightday HIGH 100%, mkt curve HIGH 100%
+ 25. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:2
+      leader: own r3 HIGH + own gapabs LOW + own new52 HIGH  hold 3d | A: t -4.3, -11.2 bp/day, 2965 days | B: t -2.9, -7.4 bp/day, 1983 days
+      most common conditions: own gapabs LOW 100%, own new52 HIGH 100%, own r3 HIGH 50%, own r1 HIGH 50%
+
+The 15 strongest NEW families:
+  1. [NEW] loses, 220 members (1/2/3 conditions: 0/4/216), holds 1d:4 3d:201 5d:15
+      leader: own d50 HIGH + own close-position vs group HIGH + own new52 HIGH  hold 3d | A: t -4.9, -10.2 bp/day, 3150 days | B: t -4.7, -10.6 bp/day, 2251 days
+      most common conditions: own new52 HIGH 66%, own xs hi52 HIGH 29%, own d50 HIGH 24%, own close-position vs group HIGH 15%, own r20 HIGH 12%, own nightday LOW 11%
+  2. [NEW] loses, 4 members (1/2/3 conditions: 0/0/4), holds 3d:4
+      leader: own xs hi52 HIGH + mkt spy_r1 HIGH + mkt spy_r20 HIGH  hold 3d | A: t -4.3, -13.1 bp/day, 460 days | B: t -4.4, -19.2 bp/day, 277 days
+      most common conditions: mkt spy_r20 HIGH 100%, own xs hi52 HIGH 50%, mkt spy_r1 HIGH 50%, own new52 HIGH 50%, own intraday HIGH 25%, own d50 HIGH 25%
+  3. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 1d:2
+      leader: own rsi2 HIGH + own streak HIGH + own close-position vs group LOW  hold 1d | A: t -4.1, -16.5 bp/day, 1666 days | B: t -4.1, -15.1 bp/day, 1402 days
+      most common conditions: own streak HIGH 100%, own close-position vs group LOW 100%, own rsi2 HIGH 50%, own d50 HIGH 50%
+  4. [NEW] loses, 9 members (1/2/3 conditions: 0/0/9), holds 1d:8 3d:1
+      leader: own d50 HIGH + own rsi2 HIGH + own xs mom HIGH  hold 1d | A: t -4.1, -15.5 bp/day, 2588 days | B: t -4.8, -14.3 bp/day, 1812 days
+      most common conditions: own xs mom HIGH 100%, own d50 HIGH 56%, own r5 HIGH 33%, own r20 HIGH 22%, own d10 HIGH 22%, own d200 HIGH 22%
+  5. [NEW] loses, 5 members (1/2/3 conditions: 0/0/5), holds 1d:5
+      leader: own volburst HIGH + own shock DOWN + mkt vix LOW  hold 1d | A: t -4.3, -21.0 bp/day, 848 days | B: t -4.1, -16.0 bp/day, 661 days
+      most common conditions: mkt vix LOW 100%, own volburst HIGH 60%, own shock DOWN 60%, own r20 LOW 20%, own vs-market 5d LOW 20%, own r5 LOW 20%
+  6. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:1 5d:1
+      leader: own r5 HIGH + own maxret20 LOW + own new52 HIGH  hold 3d | A: t -4.3, -15.3 bp/day, 2081 days | B: t -3.6, -10.6 bp/day, 1424 days
+      most common conditions: own r5 HIGH 100%, own maxret20 LOW 100%, own new52 HIGH 100%
+  7. [NEW] loses, 4 members (1/2/3 conditions: 0/0/4), holds 1d:4
+      leader: own rsi2 HIGH + own updays20 HIGH + own new52 HIGH  hold 1d | A: t -4.0, -10.6 bp/day, 2880 days | B: t -3.6, -8.5 bp/day, 1864 days
+      most common conditions: own new52 HIGH 100%, own vs-market 20d HIGH 75%, own rsi2 HIGH 25%, own updays20 HIGH 25%, own vs-market 5d HIGH 25%, own r5 HIGH 25%
+  8. [NEW] loses, 3 members (1/2/3 conditions: 0/0/3), holds 3d:3
+      leader: own close-position vs group HIGH + own new52 HIGH + mkt friday  hold 3d | A: t -4.3, -14.9 bp/day, 1740 days | B: t -3.6, -10.7 bp/day, 1221 days
+      most common conditions: own new52 HIGH 100%, mkt friday 100%, own close-position vs group HIGH 33%, own updays20 HIGH 33%, own ibs HIGH 33%
+  9. [NEW] loses, 14 members (1/2/3 conditions: 0/1/13), holds 1d:14
+      leader: own d200 LOW + own volburst HIGH + mkt friday  hold 1d | A: t -4.2, -22.9 bp/day, 642 days | B: t -3.5, -23.4 bp/day, 464 days
+      most common conditions: mkt friday 100%, own shock DOWN 71%, own volburst HIGH 29%, own d200 LOW 14%, own pos250 LOW 14%, own xs r20 LOW 14%
+ 10. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 3d:2
+      leader: own r5 HIGH + own d200 LOW + own vs-market 20d LOW  hold 3d | A: t -4.4, -19.0 bp/day, 2245 days | B: t -3.4, -15.0 bp/day, 1564 days
+      most common conditions: own r5 HIGH 100%, own vs-market 20d LOW 100%, own d200 LOW 50%, own nightday HIGH 50%
+ 11. [NEW] loses, 1 members (1/2/3 conditions: 0/0/1), holds 3d:1
+      leader: own volume HIGH + own gapfollow LOW + own new52 HIGH  hold 3d | A: t -4.2, -11.6 bp/day, 2883 days | B: t -3.2, -8.5 bp/day, 1953 days
+      most common conditions: own volume HIGH 100%, own gapfollow LOW 100%, own new52 HIGH 100%
+ 12. [NEW] loses, 3 members (1/2/3 conditions: 0/0/3), holds 3d:2 5d:1
+      leader: own vs-market 20d HIGH + own new52 HIGH + mkt spy_r5 HIGH  hold 3d | A: t -4.6, -15.9 bp/day, 1092 days | B: t -3.2, -9.9 bp/day, 779 days
+      most common conditions: own vs-market 20d HIGH 100%, mkt spy_r5 HIGH 100%, own xs hi52 HIGH 67%, own new52 HIGH 33%
+ 13. [NEW] loses, 2 members (1/2/3 conditions: 0/0/2), holds 1d:2
+      leader: own d200 HIGH + own vs-market 5d HIGH + own xs mom HIGH  hold 1d | A: t -4.1, -15.7 bp/day, 2593 days | B: t -3.2, -9.9 bp/day, 2034 days
+      most common conditions: own vs-market 5d HIGH 100%, own xs mom HIGH 100%, own d200 HIGH 50%, own r20 HIGH 50%
+ 14. [NEW] loses, 5 members (1/2/3 conditions: 0/0/5), holds 3d:5
+      leader: own r5 HIGH + own new52 HIGH + mkt spy_r20 HIGH  hold 3d | A: t -4.0, -13.3 bp/day, 947 days | B: t -3.1, -10.3 bp/day, 704 days
+      most common conditions: own new52 HIGH 100%, mkt spy_r20 HIGH 100%, own r5 HIGH 20%, mkt spy_r5 HIGH 20%, own streak HIGH 20%, mkt spy_d200 HIGH 20%
+ 15. [NEW] loses, 8 members (1/2/3 conditions: 0/1/7), holds 1d:8
+      leader: own r3 LOW + own volburst HIGH + own shock DOWN  hold 1d | A: t -5.7, -22.4 bp/day, 2740 days | B: t -3.1, -12.6 bp/day, 2125 days
+      most common conditions: own shock DOWN 100%, own volburst HIGH 75%, own r3 LOW 25%, own d10 LOW 25%, own rsi2 LOW 13%, own vs-market 20d LOW 13%

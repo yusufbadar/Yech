@@ -1,0 +1,62 @@
+frozen rules on 19940103 to 20061229 (3274 trading days), data mode: dev
+pass mark written before the locked years were opened: a frozen rule counts as confirmed in the locked years only if 'against the list' has t of -2 or lower AND 'raw return minus the list's raw return' is negative; anything else is a failure
+panel: 321 stocks (survivors)
+
+F1 new-high sag [STAY OUT]: own d50 HIGH + own new52 HIGH, hold 3 days
+  against its own normal : t -4.1, -7.5 bp/day extra, 3227 days in a position
+  per trade              : 16808 trades, -0.43% extra each, 4.8 days each, 40% above normal
+  against the list       : t -4.9, -7.3 bp/day extra, 3227 days in a position
+  raw return minus the list's raw return (no own normal): t -4.8, -7.1 bp/day extra, 3227 days in a position; per trade -0.36%
+  20 biggest days removed: t -3.6, -6.5 bp/day extra, 3209 days in a position
+  one bar late           : t -3.3, -6.0 bp/day extra, 3226 days in a position
+  as a portfolio, cost x1 (0.05% a side): 23.94%/yr vol 14.92 Sharpe 1.255 maxDD -29% t 4.52 (13y) | invested 91% of the time-weighted account, turnover 7.5x a year
+     same list held equally: 23.63%/yr vol 15.58 Sharpe 1.192 maxDD -29.4% t 4.3 (13y)
+     SPY held              : 10.89%/yr vol 17.4 Sharpe 0.459 maxDD -47.3% t 1.66 (13y)
+     alpha against the list: 0.98%/yr (t 3.13, beta 0.96) | against SPY: 12.51%/yr (t 7.16, beta 0.78)
+  as a portfolio, cost x2 (0.1% a side): 23.48%/yr vol 14.92 Sharpe 1.23 maxDD -29% t 4.43 (13y) | invested 91% of the time-weighted account, turnover 7.5x a year
+     alpha against the list: 0.61%/yr (t 1.94, beta 0.96) | against SPY: 12.14%/yr (t 6.94, beta 0.78)
+
+F2 bad-news drift [STAY OUT]: own volburst HIGH + own shock DOWN + mkt vix LOW, hold 1 days
+  against its own normal : t -4.3, -21.0 bp/day extra, 848 days in a position
+  per trade              : 4082 trades, -0.18% extra each, 1.0 days each, 45% above normal
+  against the list       : t -3.8, -17.1 bp/day extra, 848 days in a position
+  raw return minus the list's raw return (no own normal): t -3.7, -16.5 bp/day extra, 848 days in a position; per trade -0.13%
+  20 biggest days removed: t -4.2, -20.3 bp/day extra, 848 days in a position
+  one bar late           : t -3.8, -17.8 bp/day extra, 847 days in a position
+  as a portfolio, cost x1 (0.05% a side): 23.68%/yr vol 15.55 Sharpe 1.197 maxDD -29.4% t 4.31 (13y) | invested 100% of the time-weighted account, turnover 0.7x a year
+     same list held equally: 23.63%/yr vol 15.58 Sharpe 1.192 maxDD -29.4% t 4.3 (13y)
+     SPY held              : 10.89%/yr vol 17.4 Sharpe 0.459 maxDD -47.3% t 1.66 (13y)
+     alpha against the list: 0.07%/yr (t 1.36, beta 1) | against SPY: 12.11%/yr (t 6.8, beta 0.81)
+  as a portfolio, cost x2 (0.1% a side): 23.64%/yr vol 15.55 Sharpe 1.194 maxDD -29.4% t 4.31 (13y) | invested 100% of the time-weighted account, turnover 0.7x a year
+     alpha against the list: 0.04%/yr (t 0.71, beta 1) | against SPY: 12.07%/yr (t 6.78, beta 0.81)
+frozen rules on 20070103 to 20161230 (2518 trading days), data mode: dev
+pass mark written before the locked years were opened: a frozen rule counts as confirmed in the locked years only if 'against the list' has t of -2 or lower AND 'raw return minus the list's raw return' is negative; anything else is a failure
+panel: 321 stocks (survivors)
+
+F1 new-high sag [STAY OUT]: own d50 HIGH + own new52 HIGH, hold 3 days
+  against its own normal : t -3.6, -7.9 bp/day extra, 2374 days in a position
+  per trade              : 13430 trades, -0.30% extra each, 4.9 days each, 41% above normal
+  against the list       : t -4.1, -6.8 bp/day extra, 2374 days in a position
+  raw return minus the list's raw return (no own normal): t -3.8, -6.2 bp/day extra, 2374 days in a position; per trade -0.08%
+  20 biggest days removed: t -3.7, -7.8 bp/day extra, 2369 days in a position
+  one bar late           : t -2.6, -5.8 bp/day extra, 2373 days in a position
+  as a portfolio, cost x1 (0.05% a side): 13.46%/yr vol 21.74 Sharpe 0.66 maxDD -47.2% t 2.09 (10y) | invested 92% of the time-weighted account, turnover 6.9x a year
+     same list held equally: 13.69%/yr vol 22.27 Sharpe 0.659 maxDD -48.3% t 2.08 (10y)
+     SPY held              : 6.75%/yr vol 20.8 Sharpe 0.387 maxDD -55.4% t 1.22 (10y)
+     alpha against the list: 0.05%/yr (t 0.13, beta 0.97) | against SPY: 6.12%/yr (t 4.25, beta 1.02)
+  as a portfolio, cost x2 (0.1% a side): 13.07%/yr vol 21.74 Sharpe 0.644 maxDD -47.2% t 2.04 (10y) | invested 92% of the time-weighted account, turnover 6.9x a year
+     alpha against the list: -0.3%/yr (t -0.83, beta 0.97) | against SPY: 5.77%/yr (t 4, beta 1.02)
+
+F2 bad-news drift [STAY OUT]: own volburst HIGH + own shock DOWN + mkt vix LOW, hold 1 days
+  against its own normal : t -4.1, -16.0 bp/day extra, 661 days in a position
+  per trade              : 3782 trades, -0.16% extra each, 1.0 days each, 45% above normal
+  against the list       : t -4.0, -14.6 bp/day extra, 661 days in a position
+  raw return minus the list's raw return (no own normal): t -3.9, -14.0 bp/day extra, 661 days in a position; per trade -0.11%
+  20 biggest days removed: t -4.4, -17.1 bp/day extra, 661 days in a position
+  one bar late           : t -3.1, -11.1 bp/day extra, 661 days in a position
+  as a portfolio, cost x1 (0.05% a side): 13.74%/yr vol 22.24 Sharpe 0.661 maxDD -48.3% t 2.09 (10y) | invested 100% of the time-weighted account, turnover 0.9x a year
+     same list held equally: 13.69%/yr vol 22.27 Sharpe 0.659 maxDD -48.3% t 2.08 (10y)
+     SPY held              : 6.75%/yr vol 20.8 Sharpe 0.387 maxDD -55.4% t 1.22 (10y)
+     alpha against the list: 0.06%/yr (t 1.07, beta 1) | against SPY: 6.28%/yr (t 4.39, beta 1.05)
+  as a portfolio, cost x2 (0.1% a side): 13.69%/yr vol 22.24 Sharpe 0.659 maxDD -48.3% t 2.08 (10y) | invested 100% of the time-weighted account, turnover 0.9x a year
+     alpha against the list: 0.02%/yr (t 0.3, beta 1) | against SPY: 6.24%/yr (t 4.36, beta 1.05)

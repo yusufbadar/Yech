@@ -6,7 +6,7 @@ const L=require('./lib2.js');const{T,Q}=L;
 function context(B,periods){let lo=T,hi=0;for(const[u,w]of periods){if(u<lo)lo=u;if(w>hi)hi=w;}
  const none=new Uint8Array(T),x20=L.bigDays(20,lo,hi),x20pp=new Uint8Array(T);for(const[u,w]of periods){const m=L.bigDays(20,u,w);for(let t=u;t<w;t++)if(m[t])x20pp[t]=1;}
  const V={base:{excl:none,R:L.returns(B,periods,none,false)},panel:{excl:none,R:L.returns(B,periods,none,true)},
-  x20:{excl:x20,R:L.returns(B,periods,x20,false)},x20pp:{excl:x20pp,R:L.returns(B,periods,x20pp,false)}};
+  x20:{excl:x20,R:L.returns(B,periods,x20,false)},x20pp:{excl:x20pp,R:L.returns(B,periods,x20pp,false)},clean:{excl:none,R:L.returns(B,periods,none,false,.5)},rawlist:{excl:none,R:L.returns(B,periods,none,true,Infinity,true)}};
  return{periods,lo,hi,V};}
 
 const kOf=(B,names)=>names.map(n=>{const k=B.CN.indexOf(n);if(k<0)throw new Error('unknown condition: '+n);return k;});
@@ -30,13 +30,14 @@ function label(tr){const g=tr.every(z=>z.pct>0),l=tr.every(z=>z.pct<0),mn=Math.m
 
 // ---------- against holding: the rule as a small portfolio, through the shared engine yq.run (next-open trades, costs, T-bill on idle cash).
 // side 'buy': each stock in a position gets 1/max(number of positions, 10) of the account (never more than 10% in one stock).
-// side 'avoid': hold the whole list equally EXCEPT the stocks the rule flags. Benchmarks: the same list held equally, and SPY.
+// side 'avoid': hold the whole list equally, but SELL a stock while the rule flags it and keep that slice in cash (T-bills) until the flag
+// is off, then buy it back. Every sale and re-purchase pays costs. Benchmarks: the same list held equally, and SPY.
 function portfolio(B,ks,h,from,to,side,costMult=1){const lo=L.idx(from),hi=Math.min(T,L.idx(to+1)),ev=L.ruleEvents(B,ks,Math.max(B.F0-8,lo-h),hi+1,0,null),inpos=B.P.map(()=>new Uint8Array(T));
  for(let i=0;i<B.N;i++)for(const s of ev[i])for(let t=s;t<s+h&&t<T;t++)inpos[i][t]=1;       // wanted at the close of t (bought next open)
  const W={},EW={};for(const p of B.P){W[p.s]=new Float64Array(T);EW[p.s]=new Float64Array(T);}
  for(let t=Math.max(lo-h-2,1);t<hi;t++){let av=0,k=0;for(let i=0;i<B.N;i++){const a=B.own[i].a;if(a.ok[t]&&a.x[t]>0){av++;if(inpos[i][t])k++;}}if(!av)continue;
   for(let i=0;i<B.N;i++){const a=B.own[i].a;if(!(a.ok[t]&&a.x[t]>0))continue;EW[B.P[i].s][t]=1/av;
-   if(side==='buy'){if(inpos[i][t])W[B.P[i].s][t]=1/Math.max(k,10);}else if(!inpos[i][t]&&av-k>0)W[B.P[i].s][t]=1/(av-k);}}
+   if(side==='buy'){if(inpos[i][t])W[B.P[i].s][t]=1/Math.max(k,10);}else if(!inpos[i][t])W[B.P[i].s][t]=1/av;}}
  const o={from,to,costMult},r=Q.run(W,o),e=Q.run(EW,o),s=Q.hold('SPY',o);
  return{rule:Q.stats(r),exposure:r.exposure,turnover:r.turnover,list:Q.stats(e),spy:Q.stats(s),alphaList:Q.alpha(r,e),alphaSpy:Q.alpha(r,s)};}
 

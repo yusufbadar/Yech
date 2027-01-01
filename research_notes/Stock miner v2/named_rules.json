@@ -1,0 +1,23 @@
+[
+ {"tag":"F1 candidate: strongest strict pair of new family 1","conditions":["own d50 HIGH","own new52 HIGH"],"hold":3},
+ {"tag":"F2 candidate: leader of new family 5","conditions":["own volburst HIGH","own shock DOWN","mkt vix LOW"],"hold":1},
+ {"tag":"the bare new measurement","conditions":["own new52 HIGH"],"hold":3},
+ {"tag":"the bare new measurement","conditions":["own shock DOWN"],"hold":1},
+ {"tag":"strongest chart-only triple of new family 1","conditions":["own r20 HIGH","own m60 HIGH","own new52 HIGH"],"hold":3},
+ {"tag":"strict buy 1 of 3 (buy side is not above luck)","conditions":["own r5 LOW","own r20 HIGH","own d10 LOW"],"hold":1},
+ {"tag":"strict buy 2 of 3","conditions":["own r20 HIGH","own d10 LOW","own vs-market 20d HIGH"],"hold":1},
+ {"tag":"strict buy 3 of 3","conditions":["own volume HIGH","own volburst LOW","own updays20 LOW"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own r1 HIGH","own vs-market 20d LOW"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own r3 HIGH","own r10 LOW"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own r5 LOW","own volburst HIGH"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own r20 LOW","own volburst HIGH"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own d50 LOW","own volburst HIGH"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own pos20 LOW","own volburst HIGH"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own pos250 LOW","own volburst HIGH"],"hold":1},
+ {"tag":"first miner, known family 2","conditions":["own volburst HIGH","own vs-market 20d LOW"],"hold":1},
+ {"tag":"first miner, known family 1 (washout buy)","conditions":["own streak LOW","mkt spy_ibs LOW"],"hold":3},
+ {"tag":"first miner, known family 1 (washout buy)","conditions":["own range HIGH","mkt spy_ibs LOW"],"hold":3},
+ {"tag":"first miner, known family 1 (washout buy)","conditions":["own rsi2 LOW","mkt spy_ibs LOW"],"hold":3},
+ {"tag":"first miner, known family 1 (washout, whole list)","conditions":["mkt spy_ibs LOW","mkt sect_above10 LOW"],"hold":1},
+ {"tag":"first miner, known family 1 (washout, whole list)","conditions":["mkt washout"],"hold":3}
+]

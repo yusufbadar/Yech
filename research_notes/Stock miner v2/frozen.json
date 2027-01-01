@@ -1,1 +1,6 @@
-{"note":"written before any result: nothing is frozen until the search has been run and judged against PLAN.md","rules":[]}
+{"note":"frozen 2027-01-01 after the search, the leader checks and PLAN.md appendices 2 and 3; both are warnings (the stock does worse than normal), nothing is frozen on the buy side",
+ "pass_mark":"a frozen rule counts as confirmed in the locked years only if 'against the list' has t of -2 or lower AND 'raw return minus the list's raw return' is negative; anything else is a failure",
+ "rules":[
+  {"name":"F1 new-high sag","signal":"STAY OUT","side":"avoid","conditions":["own d50 HIGH","own new52 HIGH"],"hold":3},
+  {"name":"F2 bad-news drift","signal":"STAY OUT","side":"avoid","conditions":["own volburst HIGH","own shock DOWN","mkt vix LOW"],"hold":1}
+ ]}

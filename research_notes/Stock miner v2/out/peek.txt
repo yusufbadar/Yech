@@ -1,0 +1,2 @@
+peek test: 147 conditions x 321 stocks x 6 cuts (19970610, 20001116, 20040507, 20071019, 20110401, 20140915): 483679052 flags compared, mismatches 0
+a deliberately cheating flag (tomorrow's close above today's) is caught: 3 mismatches (must be above 0)
