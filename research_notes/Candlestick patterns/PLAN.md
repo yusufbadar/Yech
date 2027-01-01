@@ -218,3 +218,25 @@ Extra stale rule, applied to every class from now on: the market is also stale i
 ending today have a body of at most 5% of their range (B <= 0.05R). Real markets show about 5%.
 Consequence expected: forex loses most bars after mid-2010, so its confirmation period is short and its results
 are weak evidence either way. Nothing else in the plan changes.
+
+## Addendum 2 (2027-01-01, written AFTER the first full run, before running what it describes)
+
+First full run: no test is REAL under the plan. Strict passes: 0 on ETF, STOCK, VOLRATE, FUTURE, FOREX; 3 C-passes on
+INDEX (all hold 1, all gone one bar late). Soft passes: 3 on STOCK. Nothing below changes a pass mark or a verdict;
+it is added so the "nothing here" verdict can be checked from more than one side, and so the INDEX passes are explained
+rather than just dismissed.
+
+1. More counts in the luck table (same tests, same runs, descriptive only): how many tests have |t| >= 2 in A, and
+   how many have |t| >= 2 with the same sign in both A and B, real against the 20 slid runs. If candles carried even a
+   weak edge spread over many patterns, real would sit above slid here even with no single test at the bar.
+2. Textbook tally: of the directional textbook tests (section 5), how many have the sign the books claim in both
+   periods. Pure chance gives one in four.
+3. INDEX diagnosis. Suspicion to test: the INDEX class mixes Asian, European and US indexes under one calendar date.
+   A US index that rallies on date d is compared on d+1 with Asian and European indexes that closed BEFORE that rally
+   and catch up on d+1, so tC would show a fake "reversal". Check: rerun the search on US-hours indexes only
+   (^GSPC ^NDX ^DJI ^RUT) and on the non-US ones only (^FTSE ^GDAXI ^N225 ^HSI), and read the same tests on the ETF
+   class, where every market shares one clock. If the passes are real they survive inside one time zone; if they are
+   a clock effect they do not.
+4. Neighbours of the three STOCK soft passes (other holds, other contexts, size thresholds x 0.8 and x 1.25), for
+   the record. They stay fails.
+5. `run_locked.js` gets the 3 nearest misses on STOCK (plan section 4), and the 3 INDEX strict C-passes, all labelled FAIL.
