@@ -136,9 +136,10 @@ function bigDays(n,u,w){const m=new Uint8Array(T);if(!n)return m;const x=A('^GSP
 // ---------- returns: each stock's day minus its own normal day of the same kind in the same period (like with like).
 // xo = open-to-close (entry day), xc = close-to-close (later days); 0 where there is no valid bar, ok = 1 where valid.
 // vsPanel: additionally subtract the average of the whole panel that day (measures stock picking, with the market taken out).
-function returns(B,periods,excl,vsPanel){const N=B.N,xo=[],xc=[],ok=[];
+// maxMove: stock-days that moved more than this (close to close) are treated as missing (data-error check, PLAN appendix 1).
+function returns(B,periods,excl,vsPanel,maxMove=Infinity){const N=B.N,xo=[],xc=[],ok=[];
  for(const o of B.own){const a=o.a,oc=new Float64Array(T),cc=new Float64Array(T),k=new Uint8Array(T);
-  for(const[u,w]of periods){let s=0,n=0,s2=0;for(let t=Math.max(u,1);t<w;t++){const c=o.r[t],d=a.x[t]/a.o[t]-1;if(a.ok[t]&&isFinite(c)&&isFinite(d)){k[t]=1;cc[t]=c;oc[t]=d;if(!excl[t]){s+=c;s2+=d;n++;}}}
+  for(const[u,w]of periods){let s=0,n=0,s2=0;for(let t=Math.max(u,1);t<w;t++){const c=o.r[t],d=a.x[t]/a.o[t]-1;if(a.ok[t]&&isFinite(c)&&isFinite(d)&&Math.abs(c)<=maxMove){k[t]=1;cc[t]=c;oc[t]=d;if(!excl[t]){s+=c;s2+=d;n++;}}}
    const m=n?s/n:0,m2=n?s2/n:0;for(let t=Math.max(u,1);t<w;t++)if(k[t]){cc[t]-=m;oc[t]-=m2;}}
   xo.push(oc);xc.push(cc);ok.push(k);}
  if(vsPanel)for(let t=0;t<T;t++){let s=0,s2=0,n=0;for(let i=0;i<N;i++)if(ok[i][t]){s+=xc[i][t];s2+=xo[i][t];n++;}if(n<2)continue;s/=n;s2/=n;for(let i=0;i<N;i++)if(ok[i][t]){xc[i][t]-=s;xo[i][t]-=s2;}}
