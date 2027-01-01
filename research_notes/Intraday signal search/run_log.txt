@@ -1,0 +1,56 @@
+days loaded 1762 20160104 .. 20221230  (nothing from 2023 on is in memory)
+half days dropped for every market (13): 20161125 20170703 20171124 20180703 20181123 20181224 20190703 20191129 20191224 20201127 20201224 20211126 20221125
+days dropped because SPY has a hole (5): 20160202 20200309 20200312 20200316 20200318
+usable days 1744  usable market-days 76712  market-days dropped for holes on usable days 24
+
+=== SELF-CHECKS ===
+leak  funds  10:00 -> 16:00  discover t=39.8 (985 days, avg 0.401%)  confirm t=29.0 (avg 0.638%)  counted as winner: true   | always-on rule t: discover 0.01 confirm -0.00
+leak  funds  11:00 -> 16:00  discover t=33.9 (973 days, avg 0.335%)  confirm t=27.0 (avg 0.532%)  counted as winner: true   | always-on rule t: discover 0.01 confirm 0.00
+leak  funds  13:00 -> 16:00  discover t=35.2 (970 days, avg 0.247%)  confirm t=25.8 (avg 0.403%)  counted as winner: true   | always-on rule t: discover 0.01 confirm -0.00
+leak  funds  15:00 -> 16:00  discover t=31.6 (972 days, avg 0.151%)  confirm t=21.3 (avg 0.266%)  counted as winner: true   | always-on rule t: discover -0.00 confirm -0.00
+leak  funds  15:30 -> 16:00  discover t=36.3 (968 days, avg 0.118%)  confirm t=20.5 (avg 0.212%)  counted as winner: true   | always-on rule t: discover 0.01 confirm -0.00
+leak  stocks 10:00 -> 16:00  discover t=52.2 (974 days, avg 0.702%)  confirm t=36.9 (avg 0.993%)  counted as winner: true   | always-on rule t: discover 0.00 confirm -0.00
+leak  stocks 11:00 -> 16:00  discover t=44.5 (975 days, avg 0.562%)  confirm t=33.7 (avg 0.792%)  counted as winner: true   | always-on rule t: discover 0.01 confirm 0.00
+leak  stocks 13:00 -> 16:00  discover t=46.2 (963 days, avg 0.415%)  confirm t=30.2 (avg 0.575%)  counted as winner: true   | always-on rule t: discover -0.00 confirm -0.00
+leak  stocks 15:00 -> 16:00  discover t=42.6 (958 days, avg 0.248%)  confirm t=24.7 (avg 0.381%)  counted as winner: true   | always-on rule t: discover 0.00 confirm 0.00
+leak  stocks 15:30 -> 16:00  discover t=47.7 (954 days, avg 0.197%)  confirm t=23.0 (avg 0.299%)  counted as winner: true   | always-on rule t: discover 0.01 confirm 0.00
+random features, seed 11:  funds tested 10104 with>=150 days 7584 spread-of-t 0.88 biggest|t| 3.70 |t|>=3: 15 pass-discovery 0 pass-confirm 0 winners 0 | stocks tested 10104 with>=150 days 7584 spread-of-t 0.89 biggest|t| 3.35 |t|>=3: 10 pass-discovery 0 pass-confirm 0 winners 0
+random features, seed 22:  funds tested 10104 with>=150 days 7584 spread-of-t 0.87 biggest|t| 3.28 |t|>=3: 6 pass-discovery 0 pass-confirm 0 winners 0 | stocks tested 10104 with>=150 days 7584 spread-of-t 0.89 biggest|t| 3.82 |t|>=3: 9 pass-discovery 0 pass-confirm 0 winners 0
+random features, seed 33:  funds tested 10104 with>=150 days 7584 spread-of-t 0.91 biggest|t| 3.10 |t|>=3: 4 pass-discovery 0 pass-confirm 0 winners 0 | stocks tested 10104 with>=150 days 7584 spread-of-t 0.92 biggest|t| 3.27 |t|>=3: 6 pass-discovery 0 pass-confirm 0 winners 0
+random features, seed 44:  funds tested 10104 with>=150 days 7584 spread-of-t 0.93 biggest|t| 3.37 |t|>=3: 13 pass-discovery 0 pass-confirm 0 winners 0 | stocks tested 10104 with>=150 days 7584 spread-of-t 0.88 biggest|t| 3.53 |t|>=3: 2 pass-discovery 0 pass-confirm 0 winners 0
+random features, seed 55:  funds tested 10104 with>=150 days 7583 spread-of-t 0.85 biggest|t| 3.53 |t|>=3: 8 pass-discovery 0 pass-confirm 0 winners 0 | stocks tested 10104 with>=150 days 7584 spread-of-t 0.87 biggest|t| 3.31 |t|>=3: 9 pass-discovery 0 pass-confirm 0 winners 0
+SELF-CHECKS PASSED: the leaked feature lights up everywhere, the always-on rule earns nothing, random features produce no winner.
+
+=== REAL SEARCH ===
+funds: rules tested 10104 (each read both ways, long or short = 20208 ideas)  with>=150 discovery days 4492  spread-of-t 0.98  biggest|t| 3.72  |t|>=3: 7  pass discovery 0  also pass confirm 0  also clear 1x costs 0  WINNERS (clear 2x costs) 0
+stocks: rules tested 10104 (each read both ways, long or short = 20208 ideas)  with>=150 discovery days 5658  spread-of-t 1.03  biggest|t| 4.38  |t|>=3: 28  pass discovery 3  also pass confirm 0  also clear 1x costs 0  WINNERS (clear 2x costs) 0
+
+=== LUCK CHECK (signals slid in time, whole pipeline rerun) ===
+slide 100 days:  funds spread-of-t 0.96 biggest|t| 3.67 |t|>=3: 5 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.94 biggest|t| 3.17 |t|>=3: 5 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 200 days:  funds spread-of-t 0.94 biggest|t| 3.43 |t|>=3: 6 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.96 biggest|t| 4.00 |t|>=3: 19 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 300 days:  funds spread-of-t 1.00 biggest|t| 3.66 |t|>=3: 6 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.91 biggest|t| 3.54 |t|>=3: 5 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 400 days:  funds spread-of-t 0.97 biggest|t| 3.46 |t|>=3: 9 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.91 biggest|t| 3.86 |t|>=3: 4 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 500 days:  funds spread-of-t 0.88 biggest|t| 3.28 |t|>=3: 3 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.88 biggest|t| 4.00 |t|>=3: 8 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 600 days:  funds spread-of-t 0.90 biggest|t| 3.57 |t|>=3: 4 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 0.86 biggest|t| 3.31 |t|>=3: 2 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+slide 700 days:  funds spread-of-t 1.00 biggest|t| 3.61 |t|>=3: 17 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |  stocks spread-of-t 1.00 biggest|t| 3.85 |t|>=3: 12 pass-discovery 0 pass-confirm 0 clear-1x 0 winners 0 |
+funds: luck average over 7 slides: |t|>=3: 7.1 (max 17), pass-discovery 0.0 (max 0), pass-confirm 0.0 (max 0), winners 0.0 (max 0)   vs REAL: 7 / 0 / 0 / 0
+stocks: luck average over 7 slides: |t|>=3: 7.9 (max 19), pass-discovery 0.0 (max 0), pass-confirm 0.0 (max 0), winners 0.0 (max 0)   vs REAL: 28 / 3 / 0 / 0
+
+=== WINNERS (discover/confirm shown as D/C) ===
+none
+
+=== NEAR MISSES: passed discovery and confirm, best 12 per panel by the weaker period's average after 1x costs ===
+funds: none
+stocks: none
+
+=== STRONGEST IN DISCOVERY (top 12 per panel by |t| in 2016-2019; shown so you can see how they did in confirm) ===
+funds  13:00->+30 min LONG  days  214/ 146  t   3.72/ -0.79  avg before costs 0.027%/-0.014%  after 1x costs -0.013%/-0.054%  after 2x -0.053%/-0.094%  raw(no baseline) 0.020%/-0.017%  mkts/day 2.2/2.2  gapHi & rvolLo
+stocks 11:00->+60 min LONG  days  266/ 212  t   4.38/  1.57  avg before costs 0.069%/0.045%  after 1x costs -0.011%/-0.035%  after 2x -0.091%/-0.115%  raw(no baseline) 0.085%/0.066%  mkts/day 6.9/7.6  vwapHi & SPY.aboveYHigh
+stocks 15:30->16:00   LONG  days  210/ 207  t   4.11/  1.03  avg before costs 0.073%/0.032%  after 1x costs -0.007%/-0.048%  after 2x -0.087%/-0.128%  raw(no baseline) 0.072%/0.031%  mkts/day 7.7/6.0  gapLo & SPY.posHi
+stocks 11:00->+60 min LONG  days  456/ 338  t   4.10/  2.47  avg before costs 0.087%/0.108%  after 1x costs 0.007%/0.028%  after 2x -0.073%/-0.052%  raw(no baseline) 0.103%/0.130%  mkts/day 2.7/3.1  gapHi & posHi
+stocks 11:00->+60 min LONG  days  284/ 215  t   3.98/  1.39  avg before costs 0.067%/0.044%  after 1x costs -0.013%/-0.036%  after 2x -0.093%/-0.116%  raw(no baseline) 0.082%/0.066%  mkts/day 9.0/9.0  posHi & SPY.aboveYHigh
+stocks 11:00->+60 min LONG  days  253/ 211  t   3.91/  0.33  avg before costs 0.090%/0.011%  after 1x costs 0.010%/-0.069%  after 2x -0.070%/-0.149%  raw(no baseline) 0.106%/0.033%  mkts/day 5.7/5.7  vwapHi & SPY.yPosHi
+stocks 15:30->16:00   LONG  days  380/ 303  t   3.64/  0.45  avg before costs 0.047%/0.012%  after 1x costs -0.033%/-0.068%  after 2x -0.113%/-0.148%  raw(no baseline) 0.044%/0.008%  mkts/day 3.4/3.4  gapLo & posHi
+stocks 11:00->+60 min LONG  days  293/ 226  t   3.57/  0.47  avg before costs 0.063%/0.014%  after 1x costs -0.017%/-0.066%  after 2x -0.097%/-0.146%  raw(no baseline) 0.079%/0.036%  mkts/day 9.4/8.8  abovePmHigh & SPY.yPosHi
+
+wrote out/summary.json and out/singles.tsv

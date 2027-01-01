@@ -114,6 +114,7 @@ I then ran each frozen rule **once** on 2017-2026. Full write-ups are in `resear
 | Crypto, long or cash | Nothing beat holding after retail fees |
 | Order flow from public trades (delta, absorption, volume profile) | A real effect, about 0.01% per trade against a 0.10% cost. Real and useless for a retail trader |
 | Overnight only, daytime only | Both lose after costs |
+| Day trading on 5-minute bars (opening range, gaps, VWAP, volume bursts, sector breadth; 40,416 ideas on 44 markets) | No. Zero winners. The closest miss made 0.09% per trade against 0.16% of costs |
 | Copying hedge fund filings | Not tested (data blocked). Filings arrive about 45 days late |
 | Renaissance | By its own sworn statements: right only slightly more often than not, tens of millions of trades a year, 12 to 20 times borrowed money. Not something a small account can copy |
 

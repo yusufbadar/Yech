@@ -1,0 +1,712 @@
+{
+ "command": "node mine_intraday.js",
+ "days": 1762,
+ "firstDay": 20160104,
+ "lastDay": 20221230,
+ "usableDays": 1744,
+ "droppedHalf": [
+  20161125,
+  20170703,
+  20171124,
+  20180703,
+  20181123,
+  20181224,
+  20190703,
+  20191129,
+  20191224,
+  20201127,
+  20201224,
+  20211126,
+  20221125
+ ],
+ "droppedSpy": [
+  20160202,
+  20200309,
+  20200312,
+  20200316,
+  20200318
+ ],
+ "panels": {
+  "funds": {
+   "real": {
+    "tested": 10104,
+    "enoughDays": 4492,
+    "t3": 7,
+    "dpass": 0,
+    "cpass": 0,
+    "clear1": 0,
+    "winners": 0,
+    "maxAbsT": 3.720560160011962,
+    "sdT": 0.9775113945931736
+   },
+   "luck": [
+    {
+     "slide": 100,
+     "tested": 10104,
+     "enoughDays": 5005,
+     "t3": 5,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.668195637689047,
+     "sdT": 0.9628475841996907
+    },
+    {
+     "slide": 200,
+     "tested": 10104,
+     "enoughDays": 4906,
+     "t3": 6,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.4327029750086355,
+     "sdT": 0.9399731668717989
+    },
+    {
+     "slide": 300,
+     "tested": 10104,
+     "enoughDays": 4854,
+     "t3": 6,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.6645634278235804,
+     "sdT": 0.9953372863530443
+    },
+    {
+     "slide": 400,
+     "tested": 10104,
+     "enoughDays": 4846,
+     "t3": 9,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.455189067760648,
+     "sdT": 0.9739155477679464
+    },
+    {
+     "slide": 500,
+     "tested": 10104,
+     "enoughDays": 4940,
+     "t3": 3,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.2808171012075382,
+     "sdT": 0.8825322281098974
+    },
+    {
+     "slide": 600,
+     "tested": 10104,
+     "enoughDays": 4985,
+     "t3": 4,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.5651468415325156,
+     "sdT": 0.9044479499179496
+    },
+    {
+     "slide": 700,
+     "tested": 10104,
+     "enoughDays": 4847,
+     "t3": 17,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.612781574262121,
+     "sdT": 1.0046781014302444
+    }
+   ]
+  },
+  "stocks": {
+   "real": {
+    "tested": 10104,
+    "enoughDays": 5658,
+    "t3": 28,
+    "dpass": 3,
+    "cpass": 0,
+    "clear1": 0,
+    "winners": 0,
+    "maxAbsT": 4.381575733786521,
+    "sdT": 1.0260094000020408
+   },
+   "luck": [
+    {
+     "slide": 100,
+     "tested": 10104,
+     "enoughDays": 5941,
+     "t3": 5,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.17426648269464,
+     "sdT": 0.9427435416614272
+    },
+    {
+     "slide": 200,
+     "tested": 10104,
+     "enoughDays": 5904,
+     "t3": 19,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.9972685703419475,
+     "sdT": 0.9640264463807201
+    },
+    {
+     "slide": 300,
+     "tested": 10104,
+     "enoughDays": 5887,
+     "t3": 5,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.5398607501608788,
+     "sdT": 0.9122925109068273
+    },
+    {
+     "slide": 400,
+     "tested": 10104,
+     "enoughDays": 5883,
+     "t3": 4,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.857362858070814,
+     "sdT": 0.909435779290524
+    },
+    {
+     "slide": 500,
+     "tested": 10104,
+     "enoughDays": 5934,
+     "t3": 8,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.9969873522058506,
+     "sdT": 0.88007789769172
+    },
+    {
+     "slide": 600,
+     "tested": 10104,
+     "enoughDays": 6011,
+     "t3": 2,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.3111710016576272,
+     "sdT": 0.8638977436464808
+    },
+    {
+     "slide": 700,
+     "tested": 10104,
+     "enoughDays": 5989,
+     "t3": 12,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.8548320133947835,
+     "sdT": 1.0009219654817827
+    }
+   ]
+  }
+ },
+ "self": {
+  "leak": [
+   {
+    "panel": "funds",
+    "time": "10:00",
+    "tD": 39.8492042354005,
+    "tC": 28.9825260004996,
+    "winner": true
+   },
+   {
+    "panel": "funds",
+    "time": "11:00",
+    "tD": 33.8637722927746,
+    "tC": 26.99277232081988,
+    "winner": true
+   },
+   {
+    "panel": "funds",
+    "time": "13:00",
+    "tD": 35.21953400936055,
+    "tC": 25.821117855475205,
+    "winner": true
+   },
+   {
+    "panel": "funds",
+    "time": "15:00",
+    "tD": 31.644318177919033,
+    "tC": 21.27159926167486,
+    "winner": true
+   },
+   {
+    "panel": "funds",
+    "time": "15:30",
+    "tD": 36.27721202893749,
+    "tC": 20.45252974941257,
+    "winner": true
+   },
+   {
+    "panel": "stocks",
+    "time": "10:00",
+    "tD": 52.21589215910952,
+    "tC": 36.928047654189776,
+    "winner": true
+   },
+   {
+    "panel": "stocks",
+    "time": "11:00",
+    "tD": 44.5425035100607,
+    "tC": 33.653060706267546,
+    "winner": true
+   },
+   {
+    "panel": "stocks",
+    "time": "13:00",
+    "tD": 46.241874789798004,
+    "tC": 30.223878592042933,
+    "winner": true
+   },
+   {
+    "panel": "stocks",
+    "time": "15:00",
+    "tD": 42.58202825741181,
+    "tC": 24.665691756842254,
+    "winner": true
+   },
+   {
+    "panel": "stocks",
+    "time": "15:30",
+    "tD": 47.65551056729461,
+    "tC": 22.989736395065105,
+    "winner": true
+   }
+  ],
+  "always": [
+   {
+    "panel": "funds",
+    "time": "10:00",
+    "tD": 0.007226041493102207,
+    "tC": -1.4586007938013855e-15
+   },
+   {
+    "panel": "funds",
+    "time": "11:00",
+    "tD": 0.009498936262959657,
+    "tC": 2.6335207670579232e-15
+   },
+   {
+    "panel": "funds",
+    "time": "13:00",
+    "tD": 0.012065899630483004,
+    "tC": -9.225176374561554e-16
+   },
+   {
+    "panel": "funds",
+    "time": "15:00",
+    "tD": -0.001751330571055709,
+    "tC": -2.2405660390362105e-16
+   },
+   {
+    "panel": "funds",
+    "time": "15:30",
+    "tD": 0.008089203860634315,
+    "tC": -1.800277784436011e-15
+   },
+   {
+    "panel": "stocks",
+    "time": "10:00",
+    "tD": 0.0032137723967793877,
+    "tC": -0.0006145640450386489
+   },
+   {
+    "panel": "stocks",
+    "time": "11:00",
+    "tD": 0.005810139606727031,
+    "tC": 0.0006582914259962176
+   },
+   {
+    "panel": "stocks",
+    "time": "13:00",
+    "tD": -0.00019171750697521628,
+    "tC": -0.0030384012061276467
+   },
+   {
+    "panel": "stocks",
+    "time": "15:00",
+    "tD": 0.00010104391647586043,
+    "tC": 0.0015373472875737718
+   },
+   {
+    "panel": "stocks",
+    "time": "15:30",
+    "tD": 0.006163027456070319,
+    "tC": 0.0035154309003821247
+   }
+  ],
+  "random": [
+   {
+    "seed": 11,
+    "funds": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 15,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.6966685328481206,
+     "sdT": 0.8773793645648006
+    },
+    "stocks": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 10,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.3532913810025646,
+     "sdT": 0.8945082874676701
+    }
+   },
+   {
+    "seed": 22,
+    "funds": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 6,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.276890771905029,
+     "sdT": 0.8716065568342994
+    },
+    "stocks": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 9,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.817400648187413,
+     "sdT": 0.8946397383534851
+    }
+   },
+   {
+    "seed": 33,
+    "funds": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 4,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.1011997164039125,
+     "sdT": 0.9133233010877093
+    },
+    "stocks": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 6,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.2702457758272607,
+     "sdT": 0.9165080580858475
+    }
+   },
+   {
+    "seed": 44,
+    "funds": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 13,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.371825411354088,
+     "sdT": 0.9288220555248564
+    },
+    "stocks": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 2,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.5328833850317514,
+     "sdT": 0.8779198098431493
+    }
+   },
+   {
+    "seed": 55,
+    "funds": {
+     "tested": 10104,
+     "enoughDays": 7583,
+     "t3": 8,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.5347895816563324,
+     "sdT": 0.8535536856848696
+    },
+    "stocks": {
+     "tested": 10104,
+     "enoughDays": 7584,
+     "t3": 9,
+     "dpass": 0,
+     "cpass": 0,
+     "clear1": 0,
+     "winners": 0,
+     "maxAbsT": 3.3136021464360494,
+     "sdT": 0.868937823348251
+    }
+   }
+  ],
+  "ok": true
+ },
+ "winners": [],
+ "strongest": [
+  {
+   "panel": "funds",
+   "time": "13:00",
+   "exit": "+30 min",
+   "a": "gapHi",
+   "b": "rvolLo",
+   "side": "LONG",
+   "D": {
+    "days": 214,
+    "mean": 0.00027366801116683376,
+    "t": 3.720560160011962,
+    "rawMean": 0.0001989149619965082,
+    "trades": 478
+   },
+   "C": {
+    "days": 146,
+    "mean": -0.00013708372366568987,
+    "t": -0.7923080186270804,
+    "rawMean": -0.0001666953042164203,
+    "trades": 324
+   },
+   "dpass": false,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 13:00 New York, if [this market: overnight gap is HIGH] AND [this market: volume so far is under 0.7x normal], go LONG at the open of the next 5-minute bar, exit at +30 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "11:00",
+   "exit": "+60 min",
+   "a": "gapHi",
+   "b": "posHi",
+   "side": "LONG",
+   "D": {
+    "days": 456,
+    "mean": 0.0008698777929997332,
+    "t": 4.09900726731755,
+    "rawMean": 0.0010291087865858444,
+    "trades": 1228
+   },
+   "C": {
+    "days": 338,
+    "mean": 0.0010752219294625264,
+    "t": 2.46657054068332,
+    "rawMean": 0.001295171930802313,
+    "trades": 1043
+   },
+   "dpass": true,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 11:00 New York, if [this market: overnight gap is HIGH] AND [this market: price is in the top 20% of today's range so far], go LONG at the open of the next 5-minute bar, exit at +60 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "11:00",
+   "exit": "+60 min",
+   "a": "posHi",
+   "b": "SPY.aboveYHigh",
+   "side": "LONG",
+   "D": {
+    "days": 284,
+    "mean": 0.0006712429306057532,
+    "t": 3.975379833875947,
+    "rawMean": 0.0008246843781967239,
+    "trades": 2550
+   },
+   "C": {
+    "days": 215,
+    "mean": 0.0004432544363530063,
+    "t": 1.3868388614689293,
+    "rawMean": 0.0006574185989770434,
+    "trades": 1942
+   },
+   "dpass": false,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 11:00 New York, if [this market: price is in the top 20% of today's range so far] AND [SPY: price is above yesterday's high], go LONG at the open of the next 5-minute bar, exit at +60 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "11:00",
+   "exit": "+60 min",
+   "a": "vwapHi",
+   "b": "SPY.aboveYHigh",
+   "side": "LONG",
+   "D": {
+    "days": 266,
+    "mean": 0.0006911285474697594,
+    "t": 4.381575733786521,
+    "rawMean": 0.0008476929614702572,
+    "trades": 1848
+   },
+   "C": {
+    "days": 212,
+    "mean": 0.00045130845968213674,
+    "t": 1.5743781572361217,
+    "rawMean": 0.0006615814661336607,
+    "trades": 1613
+   },
+   "dpass": true,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 11:00 New York, if [this market: price is unusually far ABOVE today's average traded price (VWAP)] AND [SPY: price is above yesterday's high], go LONG at the open of the next 5-minute bar, exit at +60 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "11:00",
+   "exit": "+60 min",
+   "a": "vwapHi",
+   "b": "SPY.yPosHi",
+   "side": "LONG",
+   "D": {
+    "days": 253,
+    "mean": 0.0009000158548557433,
+    "t": 3.9086347715790772,
+    "rawMean": 0.0010557634628465594,
+    "trades": 1450
+   },
+   "C": {
+    "days": 211,
+    "mean": 0.00011088026959120363,
+    "t": 0.33495312081448897,
+    "rawMean": 0.0003250151734033251,
+    "trades": 1208
+   },
+   "dpass": false,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 11:00 New York, if [this market: price is unusually far ABOVE today's average traded price (VWAP)] AND [SPY: yesterday closed in the top 20% of its range], go LONG at the open of the next 5-minute bar, exit at +60 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "11:00",
+   "exit": "+60 min",
+   "a": "abovePmHigh",
+   "b": "SPY.yPosHi",
+   "side": "LONG",
+   "D": {
+    "days": 293,
+    "mean": 0.0006331695830006404,
+    "t": 3.570093697002972,
+    "rawMean": 0.0007913882037751747,
+    "trades": 2760
+   },
+   "C": {
+    "days": 226,
+    "mean": 0.0001428146336393088,
+    "t": 0.4736677483650175,
+    "rawMean": 0.00035820264433797594,
+    "trades": 1996
+   },
+   "dpass": false,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 11:00 New York, if [this market: price is above the pre-market high] AND [SPY: yesterday closed in the top 20% of its range], go LONG at the open of the next 5-minute bar, exit at +60 min after entry (bar close)."
+  },
+  {
+   "panel": "stocks",
+   "time": "15:30",
+   "exit": "16:00",
+   "a": "gapLo",
+   "b": "posHi",
+   "side": "LONG",
+   "D": {
+    "days": 380,
+    "mean": 0.0004740537971475498,
+    "t": 3.6380377673545197,
+    "rawMean": 0.0004391145109534583,
+    "trades": 1299
+   },
+   "C": {
+    "days": 303,
+    "mean": 0.00011835914447870604,
+    "t": 0.44900200015346525,
+    "rawMean": 0.00007773817302027113,
+    "trades": 1020
+   },
+   "dpass": false,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 15:30 New York, if [this market: overnight gap is LOW] AND [this market: price is in the top 20% of today's range so far], go LONG at the open of the next 5-minute bar, exit at the 16:00 close."
+  },
+  {
+   "panel": "stocks",
+   "time": "15:30",
+   "exit": "16:00",
+   "a": "gapLo",
+   "b": "SPY.posHi",
+   "side": "LONG",
+   "D": {
+    "days": 210,
+    "mean": 0.0007302050017430812,
+    "t": 4.1113513675391085,
+    "rawMean": 0.0007183864199588027,
+    "trades": 1613
+   },
+   "C": {
+    "days": 207,
+    "mean": 0.0003163659247572505,
+    "t": 1.0328068229590022,
+    "rawMean": 0.0003057481041658744,
+    "trades": 1233
+   },
+   "dpass": true,
+   "cpass": false,
+   "c1": false,
+   "c2": false,
+   "rule": "At 15:30 New York, if [this market: overnight gap is LOW] AND [SPY: price is in the top 20% of today's range so far], go LONG at the open of the next 5-minute bar, exit at the 16:00 close."
+  }
+ ]
+}
