@@ -1,0 +1,4 @@
+frozen rules on 19940103 to 20061229 (3274 trading days), data mode: dev
+No rule is frozen: written before any result: nothing is frozen until the search has been run and judged against PLAN.md
+frozen rules on 20070103 to 20161230 (2518 trading days), data mode: dev
+No rule is frozen: written before any result: nothing is frozen until the search has been run and judged against PLAN.md

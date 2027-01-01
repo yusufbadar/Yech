@@ -1,0 +1,45 @@
+REAL: 321 stocks, 147 conditions, ideas 289358 (single 882, pair 63972, triple 224504 from 1290 promising pairs), 327s (pairs 115s)
+   |t| in A >= 3: 23304 (s 2, p 678, t 22624) | confirmed in B (same sign, |t|>=2): 2674 (s 1, p 72, t 2601) | of those buys: 191
+   |t| in A >= 3.5: 8960 (s 1, p 220, t 8739) | confirmed in B (same sign, |t|>=2): 1347 (s 1, p 32, t 1314) | of those buys: 80
+   |t| in A >= 4: 2837 (s 1, p 72, t 2764) | confirmed in B (same sign, |t|>=2): 558 (s 1, p 17, t 540) | of those buys: 22
+   STRICT (A |t|>=4, B same sign |t|>=2.5): 321 (s 0, p 7, t 314), buys 3 | biggest |t| in A: s 6.12 p 6.2 t 6.13
+   own d50 HIGH + own close-position vs group HIGH + own new52 HIGH                     k3  A: t -4.9 -10.2bp/day n3150 | B: t -4.7 -10.6bp/day n2251
+   own d10 HIGH + own close-position vs group HIGH + own new52 HIGH                     k3  A: t -4.6 -9.5bp/day n3156 | B: t -4.6 -10.1bp/day n2270
+   own r20 HIGH + own m60 HIGH + own new52 HIGH                                         k3  A: t -4.5 -10.0bp/day n3142 | B: t -4.4 -9.9bp/day n2236
+   own r20 HIGH + own close-position vs group HIGH + own new52 HIGH                     k3  A: t -5.1 -11.1bp/day n3112 | B: t -4.3 -10.1bp/day n2187
+   own xs hi52 HIGH + mkt spy_r1 HIGH + mkt spy_r20 HIGH                                k3  A: t -4.3 -13.1bp/day n460 | B: t -4.4 -19.2bp/day n277
+   own m60 HIGH + own close-position vs group HIGH + own new52 HIGH                     k3  A: t -4.6 -10.8bp/day n3078 | B: t -4.3 -9.9bp/day n2201
+   own r5 HIGH + own xs r20 HIGH + own new52 HIGH                                       k1  A: t -4.1 -10.9bp/day n3023 | B: t -4.4 -10.1bp/day n2044
+   own rsi2 HIGH + own streak HIGH + own close-position vs group LOW                    k1  A: t -4.1 -16.5bp/day n1666 | B: t -4.1 -15.1bp/day n1402
+   own d10 HIGH + own d50 HIGH + own new52 HIGH                                         k3  A: t -4.2 -8.0bp/day n3211 | B: t -4.1 -8.9bp/day n2340
+   own d50 HIGH + own rsi2 HIGH + own xs mom HIGH                                       k1  A: t -4.1 -15.5bp/day n2588 | B: t -4.8 -14.3bp/day n1812
+   own volburst HIGH + own shock DOWN + mkt vix LOW                                     k1  A: t -4.3 -21.0bp/day n848 | B: t -4.1 -16.0bp/day n661
+   own ibs HIGH + own d10 HIGH + own new52 HIGH                                         k3  A: t -4.3 -9.3bp/day n3149 | B: t -4.1 -9.5bp/day n2273
+   own new52 HIGH + mkt spy_r1 HIGH + mkt spy_r20 HIGH                                  k3  A: t -4.1 -15.2bp/day n460 | B: t -4.3 -25.3bp/day n268
+   own d50 HIGH + own nightday LOW + own new52 HIGH                                     k3  A: t -4.5 -10.1bp/day n3116 | B: t -4.0 -9.6bp/day n2171
+   own r20 HIGH + own d50 HIGH + own new52 HIGH                                         k3  A: t -4.0 -8.1bp/day n3194 | B: t -4.2 -9.4bp/day n2308
+   own r5 HIGH + own d50 HIGH + own new52 HIGH                                          k3  A: t -4.4 -8.8bp/day n3196 | B: t -4.0 -8.8bp/day n2290
+   own d50 HIGH + own vs-market 5d HIGH + own new52 HIGH                                k3  A: t -4.5 -9.7bp/day n3143 | B: t -4.0 -8.8bp/day n2294
+   own d50 HIGH + own xs mom HIGH + own xs hi52 HIGH                                    k1  A: t -4.3 -12.3bp/day n3024 | B: t -3.9 -9.7bp/day n2262
+   own r20 HIGH + own d10 HIGH + own xs mom HIGH                                        k1  A: t -4.0 -16.2bp/day n2551 | B: t -3.9 -11.8bp/day n1825
+   own ibs HIGH + own d50 HIGH + own new52 HIGH                                         k3  A: t -4.7 -10.2bp/day n3137 | B: t -3.9 -9.0bp/day n2271
+   own d50 HIGH + own volume HIGH + own new52 HIGH                                      k3  A: t -4.2 -9.4bp/day n3159 | B: t -3.9 -8.6bp/day n2226
+   own streak HIGH + own gapfollow HIGH + own xs hi52 HIGH                              k3  A: t -4.3 -10.3bp/day n3189 | B: t -3.8 -10.5bp/day n2257
+   own r3 HIGH + own r20 LOW + own gap HIGH                                             k1  A: t -4.7 -24.2bp/day n1715 | B: t -3.8 -22.6bp/day n909
+   own r1 HIGH + own close-position vs group HIGH + own new52 HIGH                      k3  A: t -4.1 -8.9bp/day n3136 | B: t -3.8 -8.5bp/day n2246
+   own d50 HIGH + own pos20 HIGH + own new52 HIGH                                       k3  A: t -4.2 -7.8bp/day n3222 | B: t -3.8 -8.5bp/day n2353
+   own d50 HIGH + own range HIGH + own new52 HIGH                                       k3  A: t -4.2 -9.1bp/day n3143 | B: t -3.8 -8.5bp/day n2241
+   own r5 HIGH + own d50 HIGH + own xs mom HIGH                                         k3  A: t -4.9 -15.7bp/day n3014 | B: t -3.8 -10.8bp/day n2209
+   own r20 HIGH + own pos20 HIGH + own new52 HIGH                                       k3  A: t -4.0 -8.2bp/day n3205 | B: t -3.8 -8.7bp/day n2310
+   own d50 HIGH + own pos250 HIGH + own new52 HIGH                                      k3  A: t -4.1 -7.4bp/day n3222 | B: t -3.8 -8.2bp/day n2370
+   own m250 HIGH + own close-position vs group HIGH + own new52 HIGH                    k3  A: t -4.0 -9.1bp/day n3105 | B: t -3.7 -8.6bp/day n2206
+   own d50 HIGH + own d200 HIGH + own new52 HIGH                                        k3  A: t -4.5 -8.7bp/day n3193 | B: t -3.7 -8.4bp/day n2356
+   own r5 HIGH + own m60 HIGH + own new52 HIGH                                          k3  A: t -4.2 -9.8bp/day n3145 | B: t -3.7 -8.3bp/day n2237
+   own r20 HIGH + own nightday LOW + own new52 HIGH                                     k3  A: t -4.4 -10.0bp/day n3101 | B: t -3.7 -9.0bp/day n2136
+   own r1 HIGH + own d50 HIGH + own new52 HIGH                                          k3  A: t -4.1 -8.1bp/day n3196 | B: t -3.7 -8.0bp/day n2322
+   own ibs HIGH + own m60 HIGH + own new52 HIGH                                         k3  A: t -4.2 -10.2bp/day n3068 | B: t -3.7 -8.7bp/day n2214
+   own r3 HIGH + own d50 HIGH + own new52 HIGH                                          k3  A: t -4.1 -8.2bp/day n3192 | B: t -3.7 -8.5bp/day n2306
+   own upvolume HIGH + own nightday LOW + own new52 HIGH                                k3  A: t -4.4 -10.6bp/day n3054 | B: t -3.7 -9.2bp/day n2107
+   own r20 HIGH + own rsi2 HIGH + own new52 HIGH                                        k3  A: t -4.8 -9.6bp/day n3194 | B: t -3.7 -8.3bp/day n2275
+   own r5 HIGH + own close-position vs group HIGH + own new52 HIGH                      k3  A: t -4.3 -9.2bp/day n3137 | B: t -3.7 -8.3bp/day n2216
+   own r1 HIGH + own nightday LOW + own new52 HIGH                                      k3  A: t -4.2 -10.2bp/day n3071 | B: t -3.7 -8.9bp/day n2118

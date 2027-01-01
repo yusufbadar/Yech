@@ -6,7 +6,7 @@ const L=require('./lib2.js');const{T,Q}=L;
 function context(B,periods){let lo=T,hi=0;for(const[u,w]of periods){if(u<lo)lo=u;if(w>hi)hi=w;}
  const none=new Uint8Array(T),x20=L.bigDays(20,lo,hi),x20pp=new Uint8Array(T);for(const[u,w]of periods){const m=L.bigDays(20,u,w);for(let t=u;t<w;t++)if(m[t])x20pp[t]=1;}
  const V={base:{excl:none,R:L.returns(B,periods,none,false)},panel:{excl:none,R:L.returns(B,periods,none,true)},
-  x20:{excl:x20,R:L.returns(B,periods,x20,false)},x20pp:{excl:x20pp,R:L.returns(B,periods,x20pp,false)},clean:{excl:none,R:L.returns(B,periods,none,false,.5)}};
+  x20:{excl:x20,R:L.returns(B,periods,x20,false)},x20pp:{excl:x20pp,R:L.returns(B,periods,x20pp,false)},clean:{excl:none,R:L.returns(B,periods,none,false,.5)},rawlist:{excl:none,R:L.returns(B,periods,none,true,Infinity,true)}};
  return{periods,lo,hi,V};}
 
 const kOf=(B,names)=>names.map(n=>{const k=B.CN.indexOf(n);if(k<0)throw new Error('unknown condition: '+n);return k;});

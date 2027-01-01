@@ -1,0 +1,84 @@
+
+=== ALL DAYS: 321 stocks, 147 conditions ===
+ideas tested, real run: 289358 (single 882, pair 63972, triple 224504 from 1290 promising pairs)
+ideas tested, luck runs (shifts 377, 611, 987, 1291, 1597, 2113, 2584, 2971): 79173, 80454, 77619, 90471, 78800, 99596, 89296, 79418  | promising pairs: 90, 97, 78, 152, 79, 175, 133, 84
+ single:
+  |t| in A >= 3                                              real       2 | luck 0, 0, 0, 0, 0, 2, 0, 0 (max 2) | not clearly above luck
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 3.5                                            real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 4                                              real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+     of the STRICT ones, buy side                            real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ pair:
+  |t| in A >= 3                                              real     678 | luck 19, 23, 13, 29, 14, 109, 29, 12 (max 109) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real      72 | luck 0, 0, 0, 0, 0, 1, 1, 1 (max 1) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real     220 | luck 6, 5, 0, 2, 1, 28, 4, 1 (max 28) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real      32 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real      72 | luck 0, 0, 0, 0, 0, 3, 1, 0 (max 3) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real      17 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real       7 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+     of the STRICT ones, buy side                            real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ triple:
+  |t| in A >= 3                                              real   22624 | luck 1082, 923, 729, 1345, 829, 3088, 1486, 789 (max 3088) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real    2601 | luck 5, 4, 2, 14, 1, 48, 68, 12 (max 68) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real    8739 | luck 230, 170, 165, 213, 95, 804, 319, 114 (max 804) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real    1314 | luck 1, 0, 0, 1, 0, 5, 19, 0 (max 19) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real    2764 | luck 26, 25, 29, 24, 10, 160, 67, 9 (max 160) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real     540 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real     314 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | CLEARLY ABOVE LUCK
+     of the STRICT ones, buy side                            real       3 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | not clearly above luck
+ total:
+  |t| in A >= 3                                              real   23304 | luck 1101, 946, 742, 1374, 843, 3199, 1515, 801 (max 3199) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real    2674 | luck 5, 4, 2, 14, 1, 49, 69, 13 (max 69) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real    8960 | luck 236, 175, 165, 215, 96, 832, 323, 115 (max 832) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real    1347 | luck 1, 0, 0, 1, 0, 5, 19, 0 (max 19) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real    2837 | luck 26, 25, 29, 24, 10, 163, 68, 9 (max 163) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real     558 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real     321 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | CLEARLY ABOVE LUCK
+     of the STRICT ones, buy side                            real       3 | luck 0, 0, 0, 0, 0, 0, 1, 0 (max 1) | not clearly above luck
+ families: 321 strict survivors, 321 clustered into 39 families, 34 of them new
+  survivors in NEW families: 313 against ALL luck survivors 0, 0, 0, 0, 0, 0, 1, 0 -> CLEARLY ABOVE LUCK
+
+=== THE 20 BIGGEST S&P 500 MOVE DAYS OF 1994-2016 REMOVED: 321 stocks, 147 conditions ===
+ideas tested, real run: 313287 (single 882, pair 63972, triple 248433 from 1423 promising pairs)
+ideas tested, luck runs (shifts 377, 611, 987, 1291, 1597, 2113, 2584, 2971): 84293, 82430, 79174, 90271, 82716, 108238, 93184, 80545  | promising pairs: 119, 108, 86, 147, 103, 216, 153, 89
+ single:
+  |t| in A >= 3                                              real       2 | luck 0, 0, 0, 0, 0, 2, 0, 0 (max 2) | not clearly above luck
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 3.5                                            real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 4                                              real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real       1 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+     of the STRICT ones, buy side                            real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ pair:
+  |t| in A >= 3                                              real     781 | luck 27, 25, 13, 28, 18, 159, 29, 15 (max 159) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real      74 | luck 0, 0, 0, 0, 0, 2, 1, 0 (max 2) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real     263 | luck 6, 3, 0, 2, 2, 56, 6, 0 (max 56) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real      33 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real      82 | luck 1, 0, 0, 0, 0, 7, 2, 0 (max 7) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real      16 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real       6 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+     of the STRICT ones, buy side                            real       0 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ triple:
+  |t| in A >= 3                                              real   25685 | luck 1532, 979, 794, 1382, 950, 4373, 1650, 948 (max 4373) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real    2737 | luck 5, 5, 2, 6, 1, 49, 77, 10 (max 77) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real    9919 | luck 428, 184, 163, 216, 105, 1462, 381, 130 (max 1462) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real    1388 | luck 2, 0, 0, 0, 1, 7, 22, 0 (max 22) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real    3204 | luck 112, 37, 31, 24, 8, 282, 80, 10 (max 282) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real     584 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real     316 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+     of the STRICT ones, buy side                            real       6 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ total:
+  |t| in A >= 3                                              real   26468 | luck 1559, 1004, 807, 1410, 968, 4534, 1679, 963 (max 4534) | CLEARLY ABOVE LUCK
+  |t| in A >= 3, confirmed in B (same sign, |t|>=2)          real    2812 | luck 5, 5, 2, 6, 1, 51, 78, 10 (max 78) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5                                            real   10183 | luck 434, 187, 163, 218, 107, 1518, 387, 130 (max 1518) | CLEARLY ABOVE LUCK
+  |t| in A >= 3.5, confirmed in B (same sign, |t|>=2)        real    1422 | luck 2, 0, 0, 0, 1, 7, 22, 0 (max 22) | CLEARLY ABOVE LUCK
+  |t| in A >= 4                                              real    3287 | luck 113, 37, 31, 24, 8, 289, 82, 10 (max 289) | CLEARLY ABOVE LUCK
+  |t| in A >= 4, confirmed in B (same sign, |t|>=2)          real     601 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+  STRICT: |t| in A >= 4 and B same sign |t| >= 2.5           real     322 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | CLEARLY ABOVE LUCK
+     of the STRICT ones, buy side                            real       6 | luck 0, 0, 0, 0, 0, 0, 0, 0 (max 0) | not clearly above luck
+ families: 322 strict survivors, 322 clustered into 45 families, 38 of them new
+  survivors in NEW families: 311 against ALL luck survivors 0, 0, 0, 0, 0, 0, 0, 0 -> CLEARLY ABOVE LUCK

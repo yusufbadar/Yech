@@ -159,3 +159,28 @@ No trading, no keys, no logins. Nothing written outside this folder. No price fi
   chosen after looking would be one more knob. Added check for the leaders only: every leader is re-measured with all stock-days
   that moved more than 50% removed, and with the years before 2000 removed from period A (where the missing opens sit).
   A leader whose sign flips in either check is not frozen.
+
+## Appendix 2 (2027-01-01 UTC, after the 18 search runs and the leader checks, before anything below was run)
+
+What the runs showed (all in `out/`): 321 strict survivors against 0,0,0,0,0,0,1,0 by luck; 322 against 0 with the 20 biggest
+market days removed; nearly all on the losing side; one big new family around "the stock closed at a new 250-day high".
+
+Added attacks on my own result, written before running them:
+1. BIAS IN "NORMAL". A stock's normal return is its average over the whole period, and that average contains the run-up that
+   produced the signal. So any signal that follows a rise is measured against a "normal" that is slightly too high, and looks
+   like a loser even on pure random walks (and a signal that follows a fall looks like a winner). The luck check cannot see this.
+   Two measurements:
+   a. the same rules on made-up random walks (`synth.js`, no real prices): whatever they show there is pure bias;
+   b. a version with NO "normal" at all: the flagged stocks' raw return minus the raw average return of the whole list on the
+      same day (entry day open-to-close against the list's open-to-close). On a survivor list this leans the other way (stocks
+      at new highs are the list's winners), so a losing rule that still loses here is not made by the bias.
+   A losing rule is frozen only if it still loses in both periods in (b).
+2. REPLICATION. The eight confirmed rules of the first miner and its best washout buys are re-measured on this 321-stock panel
+   (no new ideas: they are part of the search already).
+3. WHICH MEMBER IS FROZEN. The rulebook wants rules that can be coded on the chart symbol. Conditions ranked across the 321-stock
+   list (`xs ...`, `close-position vs group`) cannot. So from a family I freeze its strongest member (same strength measure)
+   that uses only the chart symbol plus at most a few named other symbols; and where a strict PAIR exists in the family, the
+   strongest such pair is preferred over a triple, because it has one knob less. Candidates fixed now:
+   - F1: `own d50 HIGH + own new52 HIGH`, hold 3 (strongest strict pair of new family 1).
+   - F2: `own volburst HIGH + own shock DOWN + mkt vix LOW`, hold 1 (leader of new family 5, needs ^VIX).
+   Nothing is frozen from the buy side: 3 strict buys against 0 to 1 by luck is not clearly above luck.

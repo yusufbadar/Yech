@@ -1,0 +1,5 @@
+LUCK shift 611: 321 stocks, 147 conditions, ideas 80454 (single 882, pair 63972, triple 15600 from 97 promising pairs), 134s (pairs 117s)
+   |t| in A >= 3: 946 (s 0, p 23, t 923) | confirmed in B (same sign, |t|>=2): 4 (s 0, p 0, t 4) | of those buys: 1
+   |t| in A >= 3.5: 175 (s 0, p 5, t 170) | confirmed in B (same sign, |t|>=2): 0 (s 0, p 0, t 0) | of those buys: 0
+   |t| in A >= 4: 25 (s 0, p 0, t 25) | confirmed in B (same sign, |t|>=2): 0 (s 0, p 0, t 0) | of those buys: 0
+   STRICT (A |t|>=4, B same sign |t|>=2.5): 0 (s 0, p 0, t 0), buys 0 | biggest |t| in A: s 2.35 p 3.7 t 4.55
