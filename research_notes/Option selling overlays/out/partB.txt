@@ -1,0 +1,188 @@
+=== PART B: timing ===
+
+Option cycles: 383, first roll day 19850118, last roll day 20161216. Betas for the hedged targets (first half of each sample): BXM 0.67, PUT 0.52.
+  T1 BXM - SPTR   cycles 176 from 20020419; average -2.45%/yr (t -1.20) over all its cycles
+  T2 BXMD - SPTR  cycles 347 from 19880115; average 0.30%/yr (t 0.32) over all its cycles
+  T3 PUT - SPTR   cycles 244 from 19960816; average -0.44%/yr (t -0.21) over all its cycles
+  T4 PUT - T-bill cycles 244 from 19960816; average 6.87%/yr (t 2.67) over all its cycles
+  T5 hedged BXM   cycles 176 from 20020419; average -0.12%/yr (t -0.09) over all its cycles
+  T6 hedged PUT   cycles 244 from 19960816; average 3.07%/yr (t 2.36) over all its cycles
+
+B-1. Signals: cycles with a defined value, first one, share of cycles in which the signal is ON
+id                                                               signal  cycles     first   on
+---  ----  ------------------------------------------------------------  ------  --------  ---
+B1   MAIN                        VIX in top third of its last 1260 days     299  19920117  34%
+B1a                                                             top 40%     299  19920117  38%
+B1b                                                             top 25%     299  19920117  30%
+B1c                                                     window 756 days     299  19920117  34%
+B1d                                                    window 2520 days     299  19920117  34%
+B1e                                                            VIX > 20     323  19900119  37%
+B1f                                                            VIX > 25     323  19900119  19%
+B2   MAIN  VIX minus 21-day realised vol in top third of last 1260 days     299  19920117  29%
+B2a                                               realised over 10 days     299  19920117  28%
+B2b                                               realised over 63 days     299  19920117  29%
+B2c                                                             top 40%     299  19920117  34%
+B2d                                                             top 25%     299  19920117  22%
+B2e                                       ratio VIX/realised, top third     299  19920117  31%
+B2f                                               VIX > 1.25 x realised     323  19900119  65%
+B3   MAIN                  washout day (7 of 9 sectors) in last 10 days     215  19990115  55%
+B3a                                                         last 5 days     215  19990115  34%
+B3b                                                        last 21 days     214  19990219  81%
+B3c                                              two or more in 10 days     215  19990115  25%
+B3d                                                      6 of 9 sectors     215  19990115  69%
+B4   MAIN                     VIX in bottom tenth of its last 1260 days     299  19920117  26%
+B4a                                                           bottom 5%     299  19920117  19%
+B4b                                                          bottom 20%     299  19920117  36%
+B4c                                                     window 756 days     299  19920117  26%
+B4d                                                    window 2520 days     299  19920117  15%
+B4e                                                            VIX < 12     323  19900119  11%
+B4f                                                            VIX < 14     323  19900119  26%
+
+B-2. The 24 main tests. Mean of the target per cycle when the signal is ON against OFF. "difference %/yr" = (on - off) x 12. Halves split at the midpoint of each test's own cycles ("2nd half from").
+     Pass needs |t| >= 3.5 on the whole sample, same sign in both halves, all neighbours same sign. "(n)" = cycles with the signal on in that half. "late" = every return measured one trading day later.
+signal        target      from  2nd half from   on  off  mean on %  mean off %  difference %/yr  t all  t 1st half (on)  t 2nd half (on)  t all, late  neighbours agree  verdict
+------  ------------  --------  -------------  ---  ---  ---------  ----------  ---------------  -----  ---------------  ---------------  -----------  ----------------  -------
+B1        BXM - SPTR  20020419       20090821   51  125      0.088      -0.323             4.93   0.90        1.16 (32)       -0.27 (19)         0.88               6/6     FAIL
+B1       BXMD - SPTR  19920117       20040618  103  196      0.052      -0.011             0.75   0.32       -0.69 (61)        0.92 (42)         0.40               5/6     FAIL
+B1        PUT - SPTR  19960816       20061020   97  147     -0.215       0.081            -3.56  -0.77       -1.91 (55)        0.80 (42)        -0.64               5/6     FAIL
+B1      PUT - T-bill  19960816       20061020   97  147      1.293       0.097            14.35   2.63        3.34 (55)        0.74 (42)         2.46               6/6     FAIL
+B1        hedged BXM  20020419       20090821   51  125      0.290      -0.132             5.07   1.42        1.02 (32)        0.86 (19)         1.39               6/6     FAIL
+B1        hedged PUT  19960816       20061020   97  147      0.508       0.089             5.03   1.77        0.98 (55)        1.32 (42)         1.74               6/6     FAIL
+B2        BXM - SPTR  20020419       20090821   47  129     -0.391      -0.136            -3.06  -0.64       -0.24 (19)       -0.42 (28)        -1.05               6/6     FAIL
+B2       BXMD - SPTR  19920117       20040618   87  212      0.098      -0.025             1.47   0.68        0.23 (48)        0.61 (39)         0.56               3/6     FAIL
+B2        PUT - SPTR  19960816       20061020   75  169     -0.199       0.035            -2.82  -0.64       -0.54 (38)       -0.36 (37)        -0.67               4/6     FAIL
+B2      PUT - T-bill  19960816       20061020   75  169      0.972       0.395             6.93   1.22        0.24 (38)        1.56 (37)         1.35               5/6     FAIL
+B2        hedged BXM  20020419       20090821   47  129      0.092      -0.047             1.67   0.54        0.93 (19)       -0.06 (28)         0.47               4/6     FAIL
+B2        hedged PUT  19960816       20061020   75  169      0.363       0.208             1.86   0.63       -0.20 (38)        1.13 (37)         0.76               4/6     FAIL
+B3        BXM - SPTR  20020419       20090821  104   72     -0.143      -0.292             1.79   0.45        0.64 (52)       -0.06 (52)        -0.36               2/4     FAIL
+B3       BXMD - SPTR  19990115       20071221  118   97     -0.111       0.204            -3.78  -1.69       -1.63 (54)       -0.62 (64)        -2.20               4/4     FAIL
+B3        PUT - SPTR  19990115       20071221  118   97     -0.116       0.253            -4.43  -1.06       -1.36 (54)        0.09 (64)        -1.59               4/4     FAIL
+B3      PUT - T-bill  19990115       20071221  118   97      0.326       0.648            -3.86  -0.70        0.32 (54)       -1.28 (64)        -0.25               2/4     FAIL
+B3        hedged BXM  20020419       20090821  104   72     -0.007      -0.014             0.08   0.03       -0.04 (52)        0.10 (52)        -0.54               1/4     FAIL
+B3        hedged PUT  19990115       20071221  118   97      0.096       0.443            -4.16  -1.53       -0.88 (54)       -1.17 (64)        -1.49               4/4     FAIL
+B4        BXM - SPTR  20020419       20090821   56  120     -0.003      -0.298             3.54   0.96        0.20 (35)        0.79 (21)         1.25               6/6     FAIL
+B4       BXMD - SPTR  19920117       20040618   78  221      0.173      -0.046             2.63   1.61        1.19 (33)        1.26 (45)         1.43               6/6     FAIL
+B4        PUT - SPTR  19960816       20061020   57  187      0.262      -0.128             4.68   1.25        1.41 (31)        0.20 (26)         1.22               6/6     FAIL
+B4      PUT - T-bill  19960816       20061020   57  187      0.043       0.734            -8.29  -1.81       -1.36 (31)       -1.23 (26)        -1.86               6/6     FAIL
+B4        hedged BXM  20020419       20090821   56  120     -0.055       0.011            -0.80  -0.35       -0.25 (35)       -0.55 (21)         0.06               2/6     FAIL
+B4        hedged PUT  19960816       20061020   57  187      0.157       0.286            -1.54  -0.70        0.01 (31)       -1.12 (26)        -0.81               5/6     FAIL
+
+B-3. Every setting: t on the whole sample, then the sign of the effect in the discovery half and in the confirmation half
+id                                                             signal  T1 BXM - SPTR  T2 BXMD - SPTR  T3 PUT - SPTR  T4 PUT - T-bill  T5 hedged BXM  T6 hedged PUT
+-------  ------------------------------------------------------------  -------------  --------------  -------------  ---------------  -------------  -------------
+B1 MAIN                        VIX in top third of its last 1260 days        0.90 +-         0.32 -+       -0.77 -+          2.63 ++        1.42 ++        1.77 ++
+B1a                                                           top 40%        1.05 +-         0.68 -+       -0.16 -+          2.40 ++        1.60 ++        2.12 ++
+B1b                                                           top 25%        0.57 +-         0.05 -+       -0.57 -+          1.98 ++        1.03 ++        1.35 ++
+B1c                                                   window 756 days        1.39 ++        -0.07 -+       -0.62 -+          1.40 +-        1.31 ++        0.79 ++
+B1d                                                  window 2520 days        0.10 +-         0.75 ++       -0.19 +-          2.12 ++        1.10 ++        1.81 ++
+B1e                                                          VIX > 20        0.12 +-         1.09 ++        0.77 +-          1.43 ++        0.91 ++        2.00 ++
+B1f                                                          VIX > 25        0.52 +-         0.17 -+       -0.06 --          1.40 ++        1.19 ++        1.29 ++
+B2 MAIN  VIX minus 21-day realised vol in top third of last 1260 days       -0.64 --         0.68 ++       -0.64 --          1.22 ++        0.54 +-        0.63 -+
+B2a                                             realised over 10 days       -1.25 --         1.60 ++        0.13 +-          1.94 ++        0.73 ++        1.87 ++
+B2b                                             realised over 63 days       -2.89 --        -2.41 --       -2.64 --          1.16 ++       -2.40 --       -0.98 --
+B2c                                                           top 40%       -0.38 +-         0.33 -+       -0.73 --          0.82 -+        0.73 +-        0.20 -+
+B2d                                                           top 25%       -1.37 --         0.38 ++       -1.05 --          3.50 ++        0.40 +-        1.93 ++
+B2e                                     ratio VIX/realised, top third       -1.34 --        -0.57 --       -1.15 --         -0.30 -+       -0.86 +-       -1.16 --
+B2f                                             VIX > 1.25 x realised       -0.02 +-        -0.26 --        0.10 +-          0.12 -+        0.60 +-        0.20 -+
+B3 MAIN                  washout day (7 of 9 sectors) in last 10 days        0.45 +-        -1.69 --       -1.06 -+         -0.70 +-        0.03 -+       -1.53 --
+B3a                                                       last 5 days        0.14 +-        -0.96 --       -0.78 -+         -0.81 --       -0.23 -+       -1.38 --
+B3b                                                      last 21 days        1.01 ++        -1.01 -+       -0.62 -+          0.27 +-        0.98 ++       -0.28 -+
+B3c                                            two or more in 10 days       -0.38 +-        -0.72 --       -0.71 --         -0.63 --       -1.09 --       -1.19 --
+B3d                                                    6 of 9 sectors       -0.83 --        -2.77 --       -2.27 --          0.71 +-       -0.33 +-       -1.06 --
+B4 MAIN                     VIX in bottom tenth of its last 1260 days        0.96 ++         1.61 ++        1.25 ++         -1.81 --       -0.35 --       -0.70 +-
+B4a                                                         bottom 5%        1.30 ++         2.36 ++        1.35 ++         -1.66 --       -0.05 +-       -0.61 +-
+B4b                                                        bottom 20%        0.71 -+         0.78 ++        0.56 ++         -0.96 --        0.30 -+       -0.44 --
+B4c                                                   window 756 days        1.07 ++         2.02 ++        1.41 ++         -2.46 --       -0.64 --       -1.27 +-
+B4d                                                  window 2520 days        1.34 ++         3.34 ++        0.97 ++         -0.89 --        1.00 ++       -0.03 --
+B4e                                                          VIX < 12        1.18 -+         2.12 ++        0.92 ++         -0.66 --        0.90 ++        0.17 +-
+B4f                                                          VIX < 14        0.94 ++         0.33 -+        0.48 ++         -0.81 --        0.65 ++       -0.39 --
+
+B-4. The 12 slope tests: target regressed on the reading at decision time. Slope = %/yr of target per one point of the reading. Halves at the midpoint.
+reading                       target  cycles   slope      t  t(NW)  t 1st half  t 2nd half
+----------------------  ------------  ------  ------  -----  -----  ----------  ----------
+VIX level                 BXM - SPTR     176   0.002   0.01   0.01        0.06       -0.73
+VIX level                BXMD - SPTR     323   0.074   0.64   0.78        0.06        0.70
+VIX level                 PUT - SPTR     244  -0.117  -0.51  -0.57       -1.03        0.06
+VIX level               PUT - T-bill     244   0.448   1.57   0.87        2.17        0.61
+VIX level                 hedged BXM     176   0.090   0.70   0.47       -0.01        1.36
+VIX level                 hedged PUT     244   0.154   1.07   0.66        0.97        0.65
+VIX minus realised 21d    BXM - SPTR     176  -0.688  -1.59  -1.36       -1.44       -0.39
+VIX minus realised 21d   BXMD - SPTR     323  -0.238  -1.07  -1.13       -1.29       -0.40
+VIX minus realised 21d    PUT - SPTR     244  -0.944  -2.21  -1.94       -1.69       -1.53
+VIX minus realised 21d  PUT - T-bill     244   1.122   2.11   1.58        1.35        1.58
+VIX minus realised 21d    hedged BXM     176   0.150   0.55   0.69        0.90       -0.24
+VIX minus realised 21d    hedged PUT     244   0.047   0.17   0.17       -0.34        0.44
+
+B-5. Luck check. "winner" = |t| >= 2 on the whole sample and the same sign in both halves. Signals slid in time must not produce as many.
+run                 main tests  winners  |t|>=3.5  all tests  winners  |t|>=3.5
+------------------  ----------  -------  --------  ---------  -------  --------
+REAL                        24        1         0        156       16         1
+slid by 7 cycles            24        1         0        156        9         0
+slid by 19 cycles           24        0         0        156        1         0
+slid by 37 cycles           24        0         0        156        1         0
+slid by 61 cycles           24        3         0        156       18         2
+slid by 97 cycles           24        2         0        156        7         0
+slid by 139 cycles          24        4         0        156       27         2
+
+B-6. Picture only (no new test): average target in %/yr (x12) by where the reading stood in its own last 1260 days
+reading                        bucket  BXM - SPTR  BXMD - SPTR  PUT - SPTR  PUT - T-bill  hedged BXM  hedged PUT  SPTR - T-bill  cycles
+-----------------------  ------------  ----------  -----------  ----------  ------------  ----------  ----------  -------------  ------
+VIX rank                 bottom tenth        -0.0          2.1         3.1           0.5        -0.7         1.9           -1.2      57
+VIX rank                 bottom third        -3.8         -0.6        -1.2           4.6        -1.3         1.6            6.4      96
+VIX rank                 middle third        -4.2          1.0         5.1          -5.2        -2.3         0.1           -6.3      51
+VIX rank                    top third         1.1          0.6        -2.6          15.5         3.5         6.1           17.2      97
+VIX rank                    top tenth         0.1          0.6        -7.4          16.6         3.5         4.1           24.5      43
+VIX-minus-realised rank  bottom tenth        11.6          3.7        15.5         -12.7        -1.6         1.9          -16.7      29
+VIX-minus-realised rank  bottom third        -1.5          0.3         0.8           4.3        -1.5         2.5            4.6      91
+VIX-minus-realised rank  middle third        -1.8         -1.0        -0.0           5.2         0.4         2.5            5.8      78
+VIX-minus-realised rank     top third        -4.7          1.2        -2.4          11.7         1.1         4.4           13.6      75
+VIX-minus-realised rank     top tenth       -11.7         -1.0        -8.7          25.3         0.3         7.6           31.1      29
+
+B-7. Tradable versions. Costs: base = 0.10% per cycle with an option sold, plus 0.03% per side when a rule moves between stock and T-bills; double = twice both.
+     "late" = base costs, every switch one trading day after the roll day. "scaled" = at SPTR volatility (scale from the whole sample; borrowing at T-bill + 0.5%).
+rule                                           cycles      from  option sold  %/yr no cost  base  double  late    vol  Sharpe  worst drop %  alpha %/yr (t)  scaled %/yr  %/yr 1st half  %/yr 2nd half
+---------------------------------------------  ------  --------  -----------  ------------  ----  ------  ----  -----  ------  ------------  --------------  -----------  -------------  -------------
+[B1] hold SPTR (cycles of the BXMD rules)         299  19920117           0%          9.19  9.19    9.19  9.23  16.01   0.476         -47.9                         9.19          10.52           7.89
+[B1] always sell the call (BXMD)                  299  19920117         100%          9.73  8.43    7.15  8.46  13.52   0.484         -41.2      0.37 (0.5)         9.21          10.96           5.97
+[B1] BXMD call only when B1, else just hold       299  19920117          34%          9.64  9.19    8.75  9.25  14.71   0.504         -42.4      0.60 (0.9)         9.63          10.23           8.17
+[B1] hold SPTR (cycles of the BXM rules)          176  20020419           0%          7.03  7.03    7.03  7.15  16.92   0.419         -47.9                         7.03           0.72          13.73
+[B1] always sell the call (BXM)                   176  20020419         100%          5.22  3.97    2.73  4.05  11.87   0.289         -35.6    -1.10 (-0.9)         4.42           1.31           6.70
+[B1] BXM call only when B1, else just hold        176  20020419          29%          7.78  7.40    7.03  7.42  14.47   0.487         -37.4      1.30 (1.1)         8.15           3.19          11.79
+[B1] hold SPTR (cycles of the PUT rules)          244  19960816           0%          8.21  8.21    8.21  8.20  17.36   0.421         -47.9                         8.21           9.09           7.33
+[B1] always sell the put (PUT)                    244  19960816         100%          8.62  7.33    6.06  7.34  11.60   0.489         -33.3      1.43 (1.1)         9.05           9.74           4.98
+[B1] put only when B1, else T-bills               244  19960816          40%          8.21  7.70    7.20  7.47   8.52   0.668         -31.4      3.37 (2.3)        11.98          11.96           3.61
+[B1] put only when B1, else hold SPTR             244  19960816          40%          7.64  7.07    6.51  7.24  14.11   0.407         -43.5      0.35 (0.3)         7.76           6.20           7.95
+[B2] hold SPTR (cycles of the BXMD rules)         299  19920117           0%          9.19  9.19    9.19  9.23  16.01   0.476         -47.9                         9.19          10.52           7.89
+[B2] always sell the call (BXMD)                  299  19920117         100%          9.73  8.43    7.15  8.46  13.52   0.484         -41.2      0.37 (0.5)         9.21          10.96           5.97
+[B2] BXMD call only when B2, else just hold       299  19920117          29%          9.66  9.28    8.91  9.27  15.42   0.493         -46.8      0.37 (0.7)         9.47          10.82           7.78
+[B2] hold SPTR (cycles of the BXM rules)          176  20020419           0%          7.03  7.03    7.03  7.15  16.92   0.419         -47.9                         7.03           0.72          13.73
+[B2] always sell the call (BXM)                   176  20020419         100%          5.22  3.97    2.73  4.05  11.87   0.289         -35.6    -1.10 (-0.9)         4.42           1.31           6.70
+[B2] BXM call only when B2, else just hold        176  20020419          27%          5.90  5.56    5.23  5.36  15.74   0.350         -47.5    -0.87 (-0.8)         5.74           0.54          10.84
+[B2] hold SPTR (cycles of the PUT rules)          244  19960816           0%          8.21  8.21    8.21  8.20  17.36   0.421         -47.9                         8.21           9.09           7.33
+[B2] always sell the put (PUT)                    244  19960816         100%          8.62  7.33    6.06  7.34  11.60   0.489         -33.3      1.43 (1.1)         9.05           9.74           4.98
+[B2] put only when B2, else T-bills               244  19960816          31%          5.63  5.25    4.87  5.43   6.79   0.474         -17.3      1.88 (1.4)         8.10           5.81           4.69
+[B2] put only when B2, else hold SPTR             244  19960816          31%          7.65  7.11    6.57  7.12  16.04   0.378         -47.4    -0.40 (-0.4)         7.34           8.30           5.92
+[B3] hold SPTR (cycles of the BXMD rules)         215  19990115           0%          5.37  5.37    5.37  5.34  17.59   0.287         -47.9                         5.37           3.67           7.08
+[B3] always sell the call (BXMD)                  215  19990115         100%          6.20  4.94    3.69  4.92  15.01   0.282         -41.2      0.06 (0.1)         5.13           4.97           4.91
+[B3] BXMD call only when B3, else just hold       215  19990115          55%          4.94  4.25    3.56  3.97  15.70   0.233         -45.0    -0.72 (-0.8)         4.29           3.15           5.34
+[B3] hold SPTR (cycles of the BXM rules)          176  20020419           0%          7.03  7.03    7.03  7.15  16.92   0.419         -47.9                         7.03           0.72          13.73
+[B3] always sell the call (BXM)                   176  20020419         100%          5.22  3.97    2.73  4.05  11.87   0.289         -35.6    -1.10 (-0.9)         4.42           1.31           6.70
+[B3] BXM call only when B3, else just hold        176  20020419          59%          6.54  5.79    5.05  5.08  13.35   0.401         -41.9      0.15 (0.1)         6.55           2.17           9.54
+[B3] hold SPTR (cycles of the PUT rules)          215  19990115           0%          5.37  5.37    5.37  5.34  17.59   0.287         -47.9                         5.37           3.67           7.08
+[B3] always sell the put (PUT)                    215  19990115         100%          6.86  5.59    4.34  5.57  12.08   0.369         -33.3      1.41 (1.0)         6.50           6.77           4.44
+[B3] put only when B3, else T-bills               215  19990115          55%          3.37  2.69    2.02  3.31  10.59   0.141         -36.6    -0.83 (-0.5)         2.14           5.55          -0.06
+[B3] put only when B3, else hold SPTR             215  19990115          55%          5.17  4.32    3.48  3.75  13.95   0.249         -41.2    -0.19 (-0.1)         4.47           3.01           5.63
+[B4] hold SPTR (cycles of the BXMD rules)         299  19920117           0%          9.19  9.19    9.19  9.23  16.01   0.476         -47.9                         9.19          10.52           7.89
+[B4] always sell the call (BXMD)                  299  19920117         100%          9.73  8.43    7.15  8.46  13.52   0.484         -41.2      0.37 (0.5)         9.21          10.96           5.97
+[B4] BXMD call except when B4, else just hold     299  19920117          74%          9.10  8.14    7.20  8.24  13.82   0.458         -41.2    -0.00 (-0.0)         8.76          10.38           5.97
+[B4] hold SPTR (cycles of the BXM rules)          176  20020419           0%          7.03  7.03    7.03  7.15  16.92   0.419         -47.9                         7.03           0.72          13.73
+[B4] always sell the call (BXM)                   176  20020419         100%          5.22  3.97    2.73  4.05  11.87   0.289         -35.6    -1.10 (-0.9)         4.42           1.31           6.70
+[B4] BXM call except when B4, else just hold      176  20020419          68%          5.12  4.26    3.42  4.14  12.77   0.300         -35.6    -1.08 (-0.8)         4.68           1.04           7.59
+[B4] hold SPTR (cycles of the PUT rules)          244  19960816           0%          8.21  8.21    8.21  8.20  17.36   0.421         -47.9                         8.21           9.09           7.33
+[B4] always sell the put (PUT)                    244  19960816         100%          8.62  7.33    6.06  7.34  11.60   0.489         -33.3      1.43 (1.1)         9.05           9.74           4.98
+[B4] put except when B4, else T-bills             244  19960816          77%          8.56  7.57    6.59  7.65  11.07   0.527         -33.3      2.00 (1.4)         9.70           9.76           5.42
+[B4] put except when B4, else hold SPTR           244  19960816          77%          7.73  6.68    5.63  6.72  12.38   0.416         -33.6      0.58 (0.4)         7.77           8.06           5.31
+(Each rule runs over the cycles in which its signal and its series exist: BXMD rules from 1992, PUT rules from 1996, BXM rules from 2002. Worst drop on cycle-end values, base costs. Halves = first and second half of each rule's own cycles.)
+
+B-8. Peek test: all 31 signal series rebuilt on data cut at 8 dates: 1169382 values compared, mismatches 0 (must be 0).
+      Control: a signal that deliberately looks one day ahead gives 3 mismatches (must be above 0, proving the test can catch a peek).
