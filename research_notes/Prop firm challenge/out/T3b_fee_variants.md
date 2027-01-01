@@ -24,24 +24,30 @@
 | Take Profit Trader EOD 50K | list price | $209/month | $130 | +0.10 | $881 | $2,180 | 0.10 / 0.10 | $2,180 |
 | Take Profit Trader EOD 50K | code NOFEE40 | $125/month | $0 | +0.00 | $1,192 | -$151 | 0.33 / 1.00 | $166 |
 | Take Profit Trader EOD 50K | code NOFEE40 | $125/month | $0 | +0.10 | $468 | $2,473 | 0.05 / 0.10 | $2,792 |
-| Tradeify Select 50K, Flex payouts | list price | $174 once | $0 | +0.00 | $503 | $40 | 0.33 / 0.50 | $103 |
-| Tradeify Select 50K, Flex payouts | list price | $174 once | $0 | +0.10 | $224 | $2,624 | 0.05 / 0.10 | $3,483 |
-| Tradeify Select 50K, Daily payouts | list price | $174 once | $0 | +0.00 | $509 | $47 | 1.00 / 1.00 | $160 |
-| Tradeify Select 50K, Daily payouts | list price | $174 once | $0 | +0.10 | $224 | $2,921 | 0.05 / 0.10 | $3,877 |
-| Tradeify Growth Gauntlet 50K | list price | $95 once | $0 | +0.00 | $355 | $83 | 1.00 / 0.20 | $159 |
-| Tradeify Growth Gauntlet 50K | list price | $95 once | $0 | +0.10 | $135 | $2,288 | 0.05 / 0.10 | $3,026 |
-| Bulenox Qualification 50K, trailing (funded rules third-party) | list price | $175 once | $148 | +0.00 | $1,420 | -$44 | 1.00 / 1.00 | $267 |
-| Bulenox Qualification 50K, trailing (funded rules third-party) | list price | $175 once | $148 | +0.10 | $658 | $986 | 0.20 / 1.00 | $2,719 |
+| Tradeify Select 50K, Flex payouts | list price | $174 once | $0 | +0.00 | $526 | $32 | 1.00 / 0.50 | $98 |
+| Tradeify Select 50K, Flex payouts | list price | $174 once | $0 | +0.10 | $229 | $2,548 | 0.05 / 0.10 | $3,438 |
+| Tradeify Select 50K, Flex payouts | with the 30% code shown on the homepage until 31 December | $122 once | $0 | +0.00 | $474 | $45 | 1.00 / 0.50 | $113 |
+| Tradeify Select 50K, Flex payouts | with the 30% code shown on the homepage until 31 December | $122 once | $0 | +0.10 | $177 | $2,583 | 0.05 / 0.10 | $3,485 |
+| Tradeify Select 50K, Daily payouts | list price | $174 once | $0 | +0.00 | $531 | $39 | 1.00 / 1.00 | $154 |
+| Tradeify Select 50K, Daily payouts | list price | $174 once | $0 | +0.10 | $230 | $2,832 | 0.05 / 0.10 | $3,831 |
+| Tradeify Select 50K, Daily payouts | with the 30% code shown on the homepage until 31 December | $122 once | $0 | +0.00 | $479 | $52 | 1.00 / 1.00 | $169 |
+| Tradeify Select 50K, Daily payouts | with the 30% code shown on the homepage until 31 December | $122 once | $0 | +0.10 | $178 | $2,867 | 0.05 / 0.10 | $3,878 |
+| Tradeify Growth Gauntlet 50K | list price | $136 once | $0 | +0.00 | $534 | $34 | 1.00 / 0.20 | $117 |
+| Tradeify Growth Gauntlet 50K | list price | $136 once | $0 | +0.10 | $199 | $2,176 | 0.05 / 0.10 | $2,946 |
+| Tradeify Growth Gauntlet 50K | with the 30% code shown until 31 December | $95 once | $0 | +0.00 | $373 | $75 | 1.00 / 0.20 | $158 |
+| Tradeify Growth Gauntlet 50K | with the 30% code shown until 31 December | $95 once | $0 | +0.10 | $139 | $2,217 | 0.05 / 0.10 | $2,987 |
+| Bulenox Qualification 50K, trailing | list price | $175 once | $148 | +0.00 | $1,420 | -$44 | 1.00 / 1.00 | $267 |
+| Bulenox Qualification 50K, trailing | list price | $175 once | $148 | +0.10 | $658 | $986 | 0.20 / 1.00 | $2,719 |
 | Earn2Trade Gauntlet Mini 50K | list price | $170 once | $139 | +0.00 | $1,798 | -$116 | 1.00 / 1.00 | $2 |
 | Earn2Trade Gauntlet Mini 50K | list price | $170 once | $139 | +0.10 | $632 | $628 | 0.20 / 0.10 | $1,070 |
-| Earn2Trade Gauntlet Mini 50K | 'No Activation Fee - Through Dec 31' banner | $170 once | $0 | +0.00 | $1,659 | -$102 | 1.00 / 1.00 | $43 |
-| Earn2Trade Gauntlet Mini 50K | 'No Activation Fee - Through Dec 31' banner | $170 once | $0 | +0.10 | $493 | $675 | 0.20 / 0.10 | $1,143 |
-| Elite Trader Funding 1 Step 50K | list price | $207/month | $177 | +0.00 | $1,749 | -$269 | 1.00 / 0.20 | $73 |
-| Elite Trader Funding 1 Step 50K | list price | $207/month | $177 | +0.10 | $888 | $2,772 | 0.05 / 0.10 | $3,066 |
-| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.00 | $506 | $90 | 0.10 / 0.10 | $90 |
-| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.10 | $186 | $1,602 | 0.05 / 0.05 | $2,597 |
-| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.00 | $200 | $165 | 0.10 / 0.10 | $165 |
-| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.10 | $73 | $1,677 | 0.05 / 0.05 | $2,672 |
+| Elite Trader Funding 1 Step 50K | list price | $207/month | $177 | +0.00 | $1,791 | -$375 | 1.00 / 0.33 | $48 |
+| Elite Trader Funding 1 Step 50K | list price | $207/month | $177 | +0.10 | $898 | $258 | 0.10 / 0.20 | $1,508 |
+| Elite Trader Funding 1 Step 50K | with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size) | $21/month | $177 | +0.00 | $394 | -$60 | 1.00 / 0.33 | $123 |
+| Elite Trader Funding 1 Step 50K | with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size) | $21/month | $177 | +0.10 | $259 | $659 | 0.05 / 0.20 | $2,658 |
+| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.00 | $506 | $77 | 0.10 / 0.10 | $77 |
+| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.10 | $186 | $2,388 | 0.05 / 0.10 | $3,318 |
+| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.00 | $200 | $152 | 0.10 / 0.10 | $152 |
+| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.10 | $73 | $2,463 | 0.05 / 0.10 | $3,393 |
 | TradeDay Fast Pass 50K | list price | $248 once | $0 | +0.00 | $931 | -$123 | 0.33 / 0.20 | -$66 |
 | TradeDay Fast Pass 50K | list price | $248 once | $0 | +0.10 | $350 | $911 | 0.05 / 0.10 | $1,266 |
 | TradeDay Fast Pass 50K | sale price, code SALE60 | $99 once | $0 | +0.00 | $372 | $26 | 0.33 / 0.20 | $83 |
@@ -54,15 +60,15 @@
 | LucidPro 50K | list price | $181 once | $0 | +0.10 | $234 | $1,849 | 0.05 / 0.10 | $2,456 |
 | LucidPro 50K | coupon price on the homepage | $127 once | $0 | +0.00 | $473 | $36 | 1.00 / 0.33 | $152 |
 | LucidPro 50K | coupon price on the homepage | $127 once | $0 | +0.10 | $179 | $1,888 | 0.05 / 0.10 | $2,506 |
-| LucidFlex 50K | list price | $130 once | $0 | +0.00 | $352 | $10 | 0.33 / 0.33 | $114 |
-| LucidFlex 50K | list price | $130 once | $0 | +0.10 | $164 | $761 | 0.05 / 0.20 | $1,334 |
+| LucidFlex 50K | list price | $130 once | $0 | +0.00 | $352 | $43 | 0.33 / 0.33 | $119 |
+| LucidFlex 50K | list price | $130 once | $0 | +0.10 | $164 | $1,164 | 0.05 / 0.05 | $1,800 |
 | FundedNext Futures Flex 50K | list price | $142 once | $0 | +0.00 | $410 | $12 | 0.33 / 0.33 | $54 |
 | FundedNext Futures Flex 50K | list price | $142 once | $0 | +0.10 | $179 | $1,351 | 0.05 / 0.10 | $1,830 |
-| FundedNext Futures Flex 50K | first-purchase price in the firm's table | $75 once | $0 | +0.00 | $317 | $34 | 0.33 / 0.33 | $78 |
-| FundedNext Futures Flex 50K | first-purchase price in the firm's table | $75 once | $0 | +0.10 | $109 | $1,399 | 0.05 / 0.10 | $1,892 |
+| FundedNext Futures Flex 50K | first-purchase price in the firm's table (first two purchases) | $75 once | $0 | +0.00 | $317 | $34 | 0.33 / 0.33 | $78 |
+| FundedNext Futures Flex 50K | first-purchase price in the firm's table (first two purchases) | $75 once | $0 | +0.10 | $109 | $1,399 | 0.05 / 0.10 | $1,892 |
 | FundedNext Futures Rapid Pro 50K | list price | $300 once | $0 | +0.00 | $781 | -$55 | 1.00 / 0.20 | $1 |
 | FundedNext Futures Rapid Pro 50K | list price | $300 once | $0 | +0.10 | $373 | $1,565 | 0.05 / 0.10 | $2,112 |
 | FundedNext Futures Rapid Pro 50K | first-purchase price in the firm's table | $150 once | $0 | +0.00 | $567 | $1 | 1.00 / 0.20 | $71 |
 | FundedNext Futures Rapid Pro 50K | first-purchase price in the firm's table | $150 once | $0 | +0.10 | $213 | $1,678 | 0.05 / 0.10 | $2,252 |
-| Top One Futures Elite ACCESS Intraday 50K | list price | $39 once | $189 | +0.00 | $1,942 | -$30 | 1.00 / 0.10 | $67 |
-| Top One Futures Elite ACCESS Intraday 50K | list price | $39 once | $189 | +0.10 | $664 | $84 | 0.33 / 0.10 | $725 |
+| Top One Futures Elite ACCESS Intraday 50K | list price | $39 once | $123 | +0.00 | $1,876 | -$29 | 1.00 / 0.10 | $85 |
+| Top One Futures Elite ACCESS Intraday 50K | list price | $39 once | $123 | +0.10 | $598 | $85 | 0.33 / 0.10 | $728 |

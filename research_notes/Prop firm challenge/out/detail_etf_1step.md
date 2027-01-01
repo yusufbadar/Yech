@@ -4,54 +4,54 @@
 
 | Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
-| Elite Trader Funding 1 Step 50K | 0.05 | 3.3% | 184 | 178.3 | $32,337 | 0.0% | $0 | -$32,337 | -$1,056 |
-| Elite Trader Funding 1 Step 50K | 0.10 | 10.1% | 52 | 21.2 | $3,129 | 14.8% | $162 | -$2,967 | -$298 |
-| Elite Trader Funding 1 Step 50K | 0.20 | 16.0% | 14 | 6.6 | $713 | 19.9% | $316 | -$397 | -$63 |
-| Elite Trader Funding 1 Step 50K | 0.33 | 18.7% | 7 | 5.3 | $588 | 14.0% | $337 | -$252 | -$47 |
-| Elite Trader Funding 1 Step 50K | 0.50 | 20.3% | 5 | 4.9 | $568 | 9.3% | $282 | -$287 | -$58 |
-| Elite Trader Funding 1 Step 50K | 1.00 | 29.7% | 5 | 3.4 | $495 | 6.7% | $236 | -$260 | -$77 |
+| Elite Trader Funding 1 Step 50K | 0.05 | 3.1% | 177 | 187.4 | $33,917 | 0.0% | $0 | -$33,917 | -$1,040 |
+| Elite Trader Funding 1 Step 50K | 0.10 | 9.3% | 49 | 22.4 | $3,252 | 2.8% | $34 | -$3,218 | -$300 |
+| Elite Trader Funding 1 Step 50K | 0.20 | 14.8% | 13 | 7.1 | $724 | 17.6% | $265 | -$459 | -$68 |
+| Elite Trader Funding 1 Step 50K | 0.33 | 17.2% | 6 | 5.8 | $610 | 14.0% | $299 | -$311 | -$54 |
+| Elite Trader Funding 1 Step 50K | 0.50 | 18.7% | 5 | 5.3 | $588 | 9.3% | $232 | -$356 | -$67 |
+| Elite Trader Funding 1 Step 50K | 1.00 | 27.5% | 5 | 3.6 | $508 | 6.7% | $191 | -$317 | -$87 |
 
 **Average trade +0.00 risk units**
 
 | Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
-| Elite Trader Funding 1 Step 50K | 0.05 | 24.3% | 212 | 33.8 | $6,682 | 0.0% | $0 | -$6,682 | -$1,622 |
-| Elite Trader Funding 1 Step 50K | 0.10 | 24.3% | 54 | 10.0 | $1,749 | 29.9% | $638 | -$1,110 | -$269 |
-| Elite Trader Funding 1 Step 50K | 0.20 | 24.1% | 14 | 4.5 | $598 | 28.1% | $702 | $103 | $25 |
-| Elite Trader Funding 1 Step 50K | 0.33 | 24.2% | 7 | 4.1 | $531 | 19.1% | $686 | $154 | $37 |
-| Elite Trader Funding 1 Step 50K | 0.50 | 24.1% | 5 | 4.1 | $532 | 12.7% | $594 | $62 | $15 |
-| Elite Trader Funding 1 Step 50K | 1.00 | 32.9% | 5 | 3.0 | $480 | 8.9% | $525 | $45 | $15 |
+| Elite Trader Funding 1 Step 50K | 0.05 | 22.5% | 201 | 35.2 | $6,906 | 0.0% | $0 | -$6,906 | -$1,554 |
+| Elite Trader Funding 1 Step 50K | 0.10 | 22.5% | 50 | 10.5 | $1,791 | 5.7% | $127 | -$1,665 | -$375 |
+| Elite Trader Funding 1 Step 50K | 0.20 | 22.2% | 13 | 4.8 | $605 | 24.7% | $603 | -$2 | -$1 |
+| Elite Trader Funding 1 Step 50K | 0.33 | 22.5% | 6 | 4.4 | $546 | 19.2% | $648 | $102 | $23 |
+| Elite Trader Funding 1 Step 50K | 0.50 | 22.3% | 5 | 4.5 | $548 | 12.7% | $525 | -$23 | -$5 |
+| Elite Trader Funding 1 Step 50K | 1.00 | 30.6% | 5 | 3.3 | $491 | 8.9% | $431 | -$60 | -$18 |
 
 **Average trade +0.05 risk units**
 
 | Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
-| Elite Trader Funding 1 Step 50K | 0.05 | 66.1% | 185 | 13.0 | $2,792 | 0.0% | $0 | -$2,792 | -$1,845 |
-| Elite Trader Funding 1 Step 50K | 0.10 | 45.0% | 52 | 5.8 | $1,175 | 49.8% | $2,074 | $899 | $404 |
-| Elite Trader Funding 1 Step 50K | 0.20 | 34.0% | 14 | 3.2 | $530 | 38.3% | $1,567 | $1,038 | $353 |
-| Elite Trader Funding 1 Step 50K | 0.33 | 30.2% | 7 | 3.3 | $493 | 25.4% | $1,475 | $983 | $297 |
-| Elite Trader Funding 1 Step 50K | 0.50 | 28.4% | 5 | 3.5 | $503 | 16.8% | $1,304 | $801 | $227 |
-| Elite Trader Funding 1 Step 50K | 1.00 | 36.4% | 5 | 2.7 | $466 | 11.6% | $1,130 | $664 | $242 |
+| Elite Trader Funding 1 Step 50K | 0.05 | 62.6% | 176 | 13.3 | $2,831 | 0.0% | $0 | -$2,831 | -$1,772 |
+| Elite Trader Funding 1 Step 50K | 0.10 | 41.8% | 49 | 6.0 | $1,197 | 10.2% | $463 | -$734 | -$307 |
+| Elite Trader Funding 1 Step 50K | 0.20 | 31.5% | 13 | 3.4 | $532 | 33.6% | $1,449 | $917 | $289 |
+| Elite Trader Funding 1 Step 50K | 0.33 | 28.0% | 6 | 3.6 | $505 | 25.5% | $1,497 | $992 | $277 |
+| Elite Trader Funding 1 Step 50K | 0.50 | 26.2% | 5 | 3.8 | $517 | 16.8% | $1,203 | $686 | $180 |
+| Elite Trader Funding 1 Step 50K | 1.00 | 33.9% | 5 | 3.0 | $476 | 11.6% | $989 | $514 | $174 |
 
 **Average trade +0.10 risk units**
 
 | Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
-| Elite Trader Funding 1 Step 50K | 0.05 | 91.2% | 135 | 7.5 | $1,709 | 0.0% | $0 | -$1,709 | -$1,559 |
-| Elite Trader Funding 1 Step 50K | 0.10 | 66.3% | 47 | 3.8 | $888 | 69.3% | $5,069 | $4,181 | $2,772 |
-| Elite Trader Funding 1 Step 50K | 0.20 | 45.2% | 14 | 2.4 | $483 | 48.5% | $3,426 | $2,943 | $1,330 |
-| Elite Trader Funding 1 Step 50K | 0.33 | 36.9% | 6 | 2.7 | $464 | 32.2% | $3,084 | $2,620 | $968 |
-| Elite Trader Funding 1 Step 50K | 0.50 | 32.5% | 5 | 3.1 | $482 | 21.6% | $2,652 | $2,170 | $705 |
-| Elite Trader Funding 1 Step 50K | 1.00 | 39.8% | 5 | 2.5 | $455 | 14.7% | $2,152 | $1,697 | $676 |
+| Elite Trader Funding 1 Step 50K | 0.05 | 89.6% | 133 | 7.5 | $1,716 | 0.0% | $0 | -$1,716 | -$1,537 |
+| Elite Trader Funding 1 Step 50K | 0.10 | 62.7% | 45 | 3.9 | $898 | 17.0% | $1,308 | $411 | $258 |
+| Elite Trader Funding 1 Step 50K | 0.20 | 42.1% | 13 | 2.5 | $484 | 43.0% | $3,300 | $2,817 | $1,185 |
+| Elite Trader Funding 1 Step 50K | 0.33 | 34.5% | 6 | 2.9 | $473 | 32.2% | $3,187 | $2,714 | $937 |
+| Elite Trader Funding 1 Step 50K | 0.50 | 30.3% | 5 | 3.3 | $492 | 21.6% | $2,529 | $2,037 | $616 |
+| Elite Trader Funding 1 Step 50K | 1.00 | 37.2% | 5 | 2.7 | $463 | 14.7% | $1,917 | $1,454 | $541 |
 
 **Average trade +0.20 risk units**
 
 | Rule set | Risk per trade | Chance of passing | Trading days when passing | Fee payments per pass (first fee, renewals, retries) | Cost per funded account (fees + activation) | Funded accounts that get any payout | Average payout per funded account, 12 months | Expected value per funded account | Expected value per attempt |
 |---|---|---|---|---|---|---|---|---|---|
-| Elite Trader Funding 1 Step 50K | 0.05 | 99.8% | 75 | 4.0 | $1,013 | 0.0% | $0 | -$1,013 | -$1,010 |
-| Elite Trader Funding 1 Step 50K | 0.10 | 91.6% | 35 | 2.3 | $634 | 92.1% | $13,192 | $12,558 | $11,505 |
-| Elite Trader Funding 1 Step 50K | 0.20 | 67.3% | 12 | 1.6 | $429 | 69.1% | $11,384 | $10,955 | $7,372 |
-| Elite Trader Funding 1 Step 50K | 0.33 | 51.4% | 6 | 1.9 | $429 | 47.7% | $8,729 | $8,301 | $4,264 |
-| Elite Trader Funding 1 Step 50K | 0.50 | 42.2% | 5 | 2.4 | $448 | 32.9% | $6,618 | $6,170 | $2,603 |
-| Elite Trader Funding 1 Step 50K | 1.00 | 46.7% | 5 | 2.1 | $438 | 22.3% | $4,792 | $4,355 | $2,036 |
+| Elite Trader Funding 1 Step 50K | 0.05 | 99.6% | 75 | 4.0 | $1,014 | 0.0% | $0 | -$1,014 | -$1,010 |
+| Elite Trader Funding 1 Step 50K | 0.10 | 90.1% | 34 | 2.3 | $635 | 37.2% | $4,905 | $4,270 | $3,848 |
+| Elite Trader Funding 1 Step 50K | 0.20 | 64.3% | 12 | 1.6 | $428 | 63.3% | $11,018 | $10,590 | $6,804 |
+| Elite Trader Funding 1 Step 50K | 0.33 | 48.5% | 6 | 2.1 | $434 | 47.6% | $8,917 | $8,483 | $4,117 |
+| Elite Trader Funding 1 Step 50K | 0.50 | 39.6% | 5 | 2.5 | $456 | 32.9% | $6,524 | $6,068 | $2,403 |
+| Elite Trader Funding 1 Step 50K | 1.00 | 44.0% | 5 | 2.3 | $444 | 22.3% | $4,620 | $4,176 | $1,836 |
 

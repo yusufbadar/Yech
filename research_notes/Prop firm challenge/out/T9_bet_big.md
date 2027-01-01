@@ -18,20 +18,20 @@
 | Take Profit Trader Intraday 50K | -0.05 | 24.4% | 3 | $556 | 22.7% | 5.5% | 0.0% | $682 | $30 | -$90 |
 | Take Profit Trader EOD 50K | +0.00 | 30.8% | 5 | $584 | 33.3% | 10.2% | 0.0% | $903 | $98 | $16 |
 | Take Profit Trader EOD 50K | -0.05 | 25.7% | 5 | $653 | 29.8% | 7.7% | 0.0% | $730 | $20 | -$116 |
-| Tradeify Select 50K, Flex payouts | +0.00 | 30.3% | 4 | $448 | 11.7% | 3.5% | 4.9% | $771 | $98 | $62 |
-| Tradeify Select 50K, Flex payouts | -0.05 | 26.1% | 4 | $511 | 9.4% | 2.5% | 3.1% | $442 | -$18 | -$81 |
-| Tradeify Select 50K, Daily payouts | +0.00 | 30.7% | 4 | $443 | 33.2% | 10.2% | 3.7% | $946 | $160 | $75 |
-| Tradeify Select 50K, Daily payouts | -0.05 | 26.5% | 4 | $504 | 29.5% | 7.8% | 2.3% | $666 | $45 | -$77 |
-| Tradeify Growth Gauntlet 50K | +0.00 | 37.8% | 2 | $251 | 12.5% | 4.7% | 10.1% | $348 | $37 | $157 |
-| Tradeify Growth Gauntlet 50K | -0.05 | 33.7% | 2 | $282 | 9.0% | 3.1% | 6.8% | $190 | -$31 | -$30 |
-| Bulenox Qualification 50K, trailing (funded rules third-party) | +0.00 | 40.9% | 2 | $436 | 6.8% | 2.8% | 5.9% | $1,037 | $267 | $134 |
-| Bulenox Qualification 50K, trailing (funded rules third-party) | -0.05 | 37.5% | 2 | $453 | 4.6% | 1.7% | 3.7% | $254 | -$69 | -$95 |
+| Tradeify Select 50K, Flex payouts | +0.00 | 29.6% | 4 | $457 | 11.7% | 3.5% | 4.9% | $771 | $93 | $58 |
+| Tradeify Select 50K, Flex payouts | -0.05 | 25.6% | 4 | $521 | 9.4% | 2.4% | 3.1% | $442 | -$20 | -$82 |
+| Tradeify Select 50K, Daily payouts | +0.00 | 30.0% | 4 | $452 | 33.2% | 10.0% | 3.7% | $946 | $154 | $71 |
+| Tradeify Select 50K, Daily payouts | -0.05 | 25.9% | 4 | $514 | 29.5% | 7.7% | 2.3% | $666 | $42 | -$77 |
+| Tradeify Growth Gauntlet 50K | +0.00 | 37.6% | 2 | $361 | 12.5% | 4.7% | 10.1% | $348 | -$5 | $115 |
+| Tradeify Growth Gauntlet 50K | -0.05 | 33.6% | 2 | $405 | 9.0% | 3.0% | 6.8% | $190 | -$72 | -$71 |
+| Bulenox Qualification 50K, trailing | +0.00 | 40.9% | 2 | $436 | 6.8% | 2.8% | 5.9% | $1,037 | $267 | $134 |
+| Bulenox Qualification 50K, trailing | -0.05 | 37.5% | 2 | $453 | 4.6% | 1.7% | 3.7% | $254 | -$69 | -$95 |
 | Earn2Trade Gauntlet Mini 50K | +0.00 | 29.2% | 7 | $710 | 23.1% | 6.7% | 0.0% | $717 | $2 | -$20 |
 | Earn2Trade Gauntlet Mini 50K | -0.05 | 24.0% | 7 | $832 | 19.0% | 4.6% | 0.0% | $587 | -$59 | -$129 |
-| Elite Trader Funding 1 Step 50K | +0.00 | 32.9% | 5 | $480 | 8.8% | 2.9% | 6.7% | $510 | $15 | $52 |
-| Elite Trader Funding 1 Step 50K | -0.05 | 29.7% | 5 | $495 | 6.7% | 2.0% | 4.7% | $236 | -$77 | -$99 |
-| TradeDay Quick Pay intraday 50K | +0.00 | 24.4% | 6 | $508 | 25.1% | 6.1% | 0.0% | $502 | $10 | $89 |
-| TradeDay Quick Pay intraday 50K | -0.05 | 20.4% | 6 | $609 | 22.7% | 4.6% | 0.0% | $454 | -$27 | -$18 |
+| Elite Trader Funding 1 Step 50K | +0.00 | 30.6% | 5 | $491 | 8.8% | 2.7% | 6.8% | $430 | -$18 | -$111 |
+| Elite Trader Funding 1 Step 50K | -0.05 | 27.5% | 5 | $508 | 6.6% | 1.8% | 4.7% | $191 | -$87 | -$130 |
+| TradeDay Quick Pay intraday 50K | +0.00 | 24.4% | 6 | $508 | 25.1% | 6.1% | 0.0% | $502 | $36 | $76 |
+| TradeDay Quick Pay intraday 50K | -0.05 | 20.4% | 6 | $609 | 22.7% | 4.6% | 0.0% | $454 | -$20 | -$20 |
 | TradeDay Fast Pass 50K | +0.00 | 31.6% | 4 | $786 | 11.6% | 3.7% | 6.0% | $269 | -$162 | -$100 |
 | TradeDay Fast Pass 50K | -0.05 | 27.5% | 4 | $901 | 9.4% | 2.6% | 4.1% | $182 | -$198 | -$170 |
 | Alpha Futures Zero 50K | +0.00 | 37.6% | 2 | $416 | 22.0% | 8.3% | 8.9% | $515 | $37 | $193 |
@@ -40,11 +40,11 @@
 | Alpha Futures Standard 50K | -0.05 | 28.6% | 3 | $471 | 17.9% | 5.1% | 4.8% | $467 | $1 | $6 |
 | LucidPro 50K | +0.00 | 37.5% | 1 | $393 | 11.0% | 4.1% | 7.2% | $468 | $28 | $81 |
 | LucidPro 50K | -0.05 | 34.5% | 1 | $423 | 8.1% | 2.8% | 4.6% | $248 | -$60 | -$84 |
-| LucidFlex 50K | +0.00 | 30.6% | 4 | $313 | 11.7% | 3.6% | 5.2% | $478 | $54 | $23 |
-| LucidFlex 50K | -0.05 | 26.3% | 4 | $356 | 9.4% | 2.5% | 3.5% | $330 | -$6 | -$46 |
+| LucidFlex 50K | +0.00 | 30.6% | 4 | $313 | 11.7% | 3.6% | 5.2% | $478 | $54 | $61 |
+| LucidFlex 50K | -0.05 | 26.3% | 4 | $356 | 9.4% | 2.5% | 3.5% | $330 | -$6 | -$8 |
 | FundedNext Futures Flex 50K | +0.00 | 28.0% | 4 | $355 | 11.7% | 3.3% | 5.3% | $386 | $9 | $29 |
 | FundedNext Futures Flex 50K | -0.05 | 24.3% | 4 | $401 | 9.3% | 2.3% | 3.5% | $262 | -$34 | -$41 |
 | FundedNext Futures Rapid Pro 50K | +0.00 | 37.6% | 1 | $588 | 11.1% | 4.2% | 7.8% | $222 | -$136 | -$6 |
 | FundedNext Futures Rapid Pro 50K | -0.05 | 34.4% | 1 | $630 | 8.0% | 2.8% | 4.9% | $117 | -$176 | -$83 |
-| Top One Futures Elite ACCESS Intraday 50K | +0.00 | 37.4% | 1 | $287 | 17.8% | 6.6% | 6.6% | $316 | $11 | $67 |
-| Top One Futures Elite ACCESS Intraday 50K | -0.05 | 34.2% | 1 | $295 | 14.6% | 5.0% | 4.7% | $231 | -$22 | -$49 |
+| Top One Futures Elite ACCESS Intraday 50K | +0.00 | 37.4% | 1 | $221 | 12.2% | 4.6% | 4.1% | $219 | -$1 | $85 |
+| Top One Futures Elite ACCESS Intraday 50K | -0.05 | 34.2% | 1 | $229 | 10.0% | 3.4% | 2.8% | $161 | -$23 | -$27 |

@@ -15,3 +15,7 @@
 | V4 funded, no edge, eod, keep=1.0: mean(withdrawn + final balance - start) | 2.0780 | 0.0000 | 16.5926 | PASS | dollars; must be 0 |
 | V4 funded, no edge, intraday, keep=0.0: mean(withdrawn + final balance - start) | -3.0278 | 0.0000 | 10.8385 | PASS | dollars; must be 0 |
 | V4 funded, no edge, eod, keep=0.0: mean(withdrawn + final balance - start) | 3.2300 | 0.0000 | 12.3617 | PASS | dollars; must be 0 |
+| V5 profit-band split with one band of 80%: largest gap between paid and 0.8 x withdrawn | 0.0000 | 0.0000 | 0.0000 | PASS | dollars; must be 0 |
+| V5 profit-band split 50% up to $4,000 then 80%: overall share paid lies between the two rates | 0.5001 | 0.6500 | 0.1500 | PASS | between 0.50 and 0.80 |
+| V5 funded deadline that is always met changes nothing: gap in total withdrawn | 0.0000 | 0.0000 | 0.0000 | PASS | dollars; must be 0 |
+| V5 funded deadline that cannot be met: longest account life in days | 5.0000 | 5.0000 | 0.0000 | PASS | must be 5 |

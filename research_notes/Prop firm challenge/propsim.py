@@ -102,6 +102,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
         cyc_start = np.zeros(n)
         npay_s = np.zeros(n, dtype=np.int32)
         cum = np.zeros(n)           # gross amount withdrawn so far
+        reached = np.zeros(n, dtype=bool)
         lockv = np.full(n, np.inf if lock is None else float(lock))
         stop_win = binary and bool(np.max(po.get("win_days", 0))) and po.get("win_day_min", 0) > 0
     # results
@@ -224,6 +225,11 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
             res["passed"][orig[done]] = True
             res["days"][orig[fin]] = day
         else:
+            dl = po.get("deadline_days", None)  # the balance must reach deadline_balance by this day or the account ends
+            if dl is not None:
+                reached |= eq >= po.get("deadline_balance", 0.0) - EPS
+                if day >= dl:
+                    dead |= ~reached
             cyc_days += 1
             cyc_win += day_pnl >= po.get("win_day_min", 0.01)
             cyc_best = np.maximum(cyc_best, day_pnl)
@@ -251,7 +257,17 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 o = orig[ok]
                 res["gross"][o] += a[ok]
                 sm = po.get("split_marginal", None)   # [[upper bound of cumulative gross, share], ...]
-                if sm:
+                sp_ = po.get("split_by_profit", None)  # [[upper bound of profit in the account, share], ...]
+                if sp_:
+                    # the withdrawal comes off the top of the account's profit: each slice is paid at the rate of
+                    # the profit band it is taken from
+                    share, lo_b = np.zeros(m), 0.0
+                    for hi_b, rate in sp_:
+                        hi_b = np.inf if hi_b is None else hi_b
+                        share += rate * np.clip(np.minimum(eq, hi_b) - np.maximum(eq - a, lo_b), 0.0, None)
+                        lo_b = hi_b
+                    res["paid"][o] += share[ok]
+                elif sm:
                     share, lo_b = np.zeros(m), 0.0
                     for hi_b, rate in sm:
                         hi_b = np.inf if hi_b is None else hi_b
@@ -301,7 +317,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 reg = reg[keep]
             if mode == "funded":
                 cyc_days, cyc_win, cyc_best, cyc_start = cyc_days[keep], cyc_win[keep], cyc_best[keep], cyc_start[keep]
-                npay_s, lockv, cum = npay_s[keep], lockv[keep], cum[keep]
+                npay_s, lockv, cum, reached = npay_s[keep], lockv[keep], cum[keep], reached[keep]
     return res
 
 
