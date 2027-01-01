@@ -1,0 +1,45 @@
+range 20170101 to 20261231, data mode lock
+
+=== H (BUY): sweep of the 20-day low, then a bullish inverse fair value gap within 4 days; buy next open, hold 5 days
+stock    hold 5: excess over normal 7.5 bp/day, t 1.87, days 2183, trades 2374 | beyond plain dip 8.3 bp/day, t 2.10 | one bar late 3.0 bp/day, t 0.78 | net per trade 30.0 bp, at double cost 20.0 bp
+         against plain twin REV20.L: twin-only -3.1 bp/day (t -0.79); rule minus twin-only 9.4 bp/day, t 2.89 on 2073 shared days
+         against plain twin SW20.L: twin-only 2.1 bp/day (t 0.60); rule minus twin-only 5.1 bp/day, t 1.46 on 2161 shared days
+         against plain twin IFVG.L: twin-only -0.9 bp/day (t -0.38); rule minus twin-only 9.0 bp/day, t 2.74 on 2183 shared days
+eqETF    hold 5: excess over normal 0.3 bp/day, t 0.07, days 1377, trades 812 | beyond plain dip 1.0 bp/day, t 0.27 | one bar late -1.9 bp/day, t -0.51 | net per trade -4.5 bp, at double cost -10.5 bp
+         against plain twin REV20.L: twin-only -3.8 bp/day (t -1.09); rule minus twin-only -1.5 bp/day, t -0.52 on 1100 shared days
+         against plain twin SW20.L: twin-only -2.2 bp/day (t -0.68); rule minus twin-only -1.5 bp/day, t -0.49 on 1196 shared days
+         against plain twin IFVG.L: twin-only 0.0 bp/day (t 0.01); rule minus twin-only -4.1 bp/day, t -1.49 on 1347 shared days
+otherETF hold 5: excess over normal -0.9 bp/day, t -0.28, days 1457, trades 518 | beyond plain dip -0.6 bp/day, t -0.19 | one bar late -3.9 bp/day, t -1.20 | net per trade -10.9 bp, at double cost -16.9 bp
+         against plain twin REV20.L: twin-only -6.2 bp/day (t -1.95); rule minus twin-only -0.8 bp/day, t -0.18 on 1103 shared days
+         against plain twin SW20.L: twin-only 0.3 bp/day (t 0.12); rule minus twin-only -0.4 bp/day, t -0.12 on 1255 shared days
+         against plain twin IFVG.L: twin-only 1.2 bp/day (t 0.74); rule minus twin-only -3.0 bp/day, t -0.87 on 1441 shared days
+stock panel  20170101-20261231 normal         3.08%/yr vol  2.56 Sharpe   0.22 worst drop     -9% invested   6.1% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha  -0.69%/yr t -1.07 | at holding's risk 4.23%/yr over T-bills against 15.75
+stock panel  20170101-20261231 double cost    2.79%/yr vol  2.56 Sharpe  0.108 worst drop   -9.5% invested   6.1% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha  -0.98%/yr t -1.51 | at holding's risk 2.08%/yr over T-bills against 15.75
+stock panel  20170101-20261231 one bar late   3.11%/yr vol  2.55 Sharpe  0.231 worst drop   -7.2% invested   6.1% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha  -0.68%/yr t -1.06 | at holding's risk 4.44%/yr over T-bills against 15.75
+eqETF panel  20170101-20261231 normal         2.79%/yr vol  2.53 Sharpe  0.108 worst drop   -8.7% invested   6.8% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha  -0.52%/yr t -0.76 | at holding's risk 1.95%/yr over T-bills against 10.87
+eqETF panel  20170101-20261231 double cost    2.59%/yr vol  2.53 Sharpe  0.034 worst drop     -9% invested   6.8% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha  -0.71%/yr t -1.03 | at holding's risk 0.61%/yr over T-bills against 10.87
+eqETF panel  20170101-20261231 one bar late   3.52%/yr vol  2.53 Sharpe  0.389 worst drop   -5.7% invested   6.8% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha   0.18%/yr t  0.26 | at holding's risk 7.03%/yr over T-bills against 10.87
+SPY alone    20170101-20261231 normal         0.24%/yr vol  4.19 Sharpe -0.519 worst drop  -19.8% invested   5.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -2.83%/yr t -2.18 | at holding's risk -9.46%/yr over T-bills against 12.47
+SPY alone    20170101-20261231 double cost    0.09%/yr vol   4.2 Sharpe -0.555 worst drop  -20.2% invested   5.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -2.98%/yr t  -2.3 | at holding's risk -10.12%/yr over T-bills against 12.47
+SPY alone    20170101-20261231 one bar late   1.38%/yr vol  4.09 Sharpe -0.258 worst drop  -18.5% invested   5.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -1.67%/yr t -1.32 | at holding's risk -4.7%/yr over T-bills against 12.47
+QQQ alone    20170101-20261231 normal         1.03%/yr vol  5.54 Sharpe  -0.24 worst drop  -18.7% invested   4.2% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha  -2.42%/yr t -1.42 | at holding's risk -5.54%/yr over T-bills against 18.06
+QQQ alone    20170101-20261231 double cost    0.91%/yr vol  5.54 Sharpe -0.261 worst drop  -19.1% invested   4.2% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha  -2.54%/yr t -1.49 | at holding's risk -6.03%/yr over T-bills against 18.06
+QQQ alone    20170101-20261231 one bar late   0.67%/yr vol  5.47 Sharpe -0.307 worst drop  -18.6% invested   4.2% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha  -2.75%/yr t -1.64 | at holding's risk -7.09%/yr over T-bills against 18.06
+
+=== W1 (WATCH, not a rule): the headline signal on stocks with a 3-day hold: was below normal in both test periods (t -2.3 and -2.4)
+stock    hold 3: excess over normal 9.8 bp/day, t 2.03, days 1851, trades 2409 | beyond plain dip 11.1 bp/day, t 2.31 | one bar late 8.3 bp/day, t 1.77 | net per trade 22.1 bp, at double cost 12.1 bp
+         against plain twin REV20.L: twin-only -0.6 bp/day (t -0.15); rule minus twin-only 8.9 bp/day, t 2.32 on 1633 shared days
+         against plain twin SW20.L: twin-only -0.1 bp/day (t -0.03); rule minus twin-only 10.3 bp/day, t 2.34 on 1773 shared days
+         against plain twin IFVG.L: twin-only -1.6 bp/day (t -0.59); rule minus twin-only 12.0 bp/day, t 2.74 on 1847 shared days
+stock panel  20170101-20261231 normal          2.9%/yr vol  1.76 Sharpe  0.212 worst drop   -5.5% invested   3.8% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha  -0.37%/yr t -0.77 | at holding's risk 4.08%/yr over T-bills against 15.75
+stock panel  20170101-20261231 double cost    2.61%/yr vol  1.77 Sharpe  0.047 worst drop     -6% invested   3.8% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha  -0.66%/yr t -1.37 | at holding's risk 0.9%/yr over T-bills against 15.75
+stock panel  20170101-20261231 one bar late    2.9%/yr vol  1.83 Sharpe  0.204 worst drop   -5.6% invested   3.8% | holding  17.82%/yr vol 19.23 Sharpe  0.819 worst drop  -34.7% | alpha   -0.4%/yr t -0.81 | at holding's risk 3.92%/yr over T-bills against 15.75
+eqETF panel  20170101-20261231 normal         2.66%/yr vol  1.95 Sharpe  0.071 worst drop   -5.6% invested   4.3% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha  -0.34%/yr t -0.59 | at holding's risk 1.28%/yr over T-bills against 10.87
+eqETF panel  20170101-20261231 double cost    2.46%/yr vol  1.95 Sharpe -0.027 worst drop     -6% invested   4.3% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha  -0.53%/yr t -0.93 | at holding's risk -0.49%/yr over T-bills against 10.87
+eqETF panel  20170101-20261231 one bar late   2.65%/yr vol  1.92 Sharpe  0.069 worst drop   -5.9% invested   4.3% | holding  12.45%/yr vol 18.08 Sharpe  0.601 worst drop  -35.4% | alpha  -0.38%/yr t  -0.7 | at holding's risk 1.25%/yr over T-bills against 10.87
+SPY alone    20170101-20261231 normal         1.27%/yr vol  3.52 Sharpe -0.335 worst drop   -9.7% invested   3.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -1.61%/yr t -1.46 | at holding's risk -6.11%/yr over T-bills against 12.47
+SPY alone    20170101-20261231 double cost    1.12%/yr vol  3.52 Sharpe -0.377 worst drop    -10% invested   3.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -1.76%/yr t  -1.6 | at holding's risk -6.87%/yr over T-bills against 12.47
+SPY alone    20170101-20261231 one bar late   0.72%/yr vol   3.2 Sharpe -0.541 worst drop    -14% invested   3.2% | holding  14.23%/yr vol 18.23 Sharpe  0.684 worst drop    -34% | alpha  -2.15%/yr t -2.16 | at holding's risk -9.86%/yr over T-bills against 12.47
+QQQ alone    20170101-20261231 normal         2.32%/yr vol   4.3 Sharpe -0.027 worst drop  -12.1% invested   2.6% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha  -0.75%/yr t -0.56 | at holding's risk -0.62%/yr over T-bills against 18.06
+QQQ alone    20170101-20261231 double cost     2.2%/yr vol  4.31 Sharpe -0.055 worst drop  -12.6% invested   2.6% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha  -0.87%/yr t -0.65 | at holding's risk -1.27%/yr over T-bills against 18.06
+QQQ alone    20170101-20261231 one bar late   0.81%/yr vol  4.43 Sharpe  -0.36 worst drop  -17.5% invested   2.6% | holding  19.59%/yr vol 23.09 Sharpe  0.782 worst drop  -35.1% | alpha   -2.3%/yr t -1.67 | at holding's risk -8.31%/yr over T-bills against 18.06

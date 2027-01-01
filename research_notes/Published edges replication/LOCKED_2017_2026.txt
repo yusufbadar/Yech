@@ -1,0 +1,9 @@
+mode lock; data ends 20261231; asked for 20170101 to 20261231
+
+| Rule | Window | Net edge over the list average, % a year (t) | Gross | At double cost | One bar late (t) | Alpha (t), beta | Rule: return, vol, Sharpe, worst drop | List average: return, vol, Sharpe, worst drop | Stocks in list |
+|---|---|---|---|---|---|---|---|---|---|
+| R1 | 20170103-20261231 | -1.73 (-0.4) | +2.21 | -5.67 | -3.48 (-0.8) | -5.43 (-1.3), 1.23 | 13.9%, 27.6, 0.52, -49.8% | 18.1%, 19.6, 0.82, -35.5% | 83 |
+| R1-pine | 20170103-20261231 | -5.12 (-1.3) | -1.13 | -9.11 | -6.55 (-1.7) | -7.07 (-1.8), 1.16 | 7.3%, 23.9, 0.31, -48.7% | 14.3%, 17.8, 0.70, -37.1% | 40 |
+
+R1 = bottom fifth of the universe.js stock list by 5-day return at the last session of each week, bought at the close of the next session, held one week, against the equal-weighted list. R1-pine = the same on the 40 names in frozen.js.
+Pass mark written in RESULTS.md before the locked years were opened: net edge > 0 with t >= 2 for R1, and net edge > 0 for R1-pine.
