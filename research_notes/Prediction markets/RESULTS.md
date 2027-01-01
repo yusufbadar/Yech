@@ -1,8 +1,6 @@
-**BLOCKED: the exchange's market-data source could not be reached from this session, so nothing was measured. Every test below is "not run". No number here comes from market data, and none was filled in from memory.**
+**IN PROGRESS, NOTHING MEASURED YET (status at 2027-01-01 03:30 UTC).** The three hosts were allowed after this file was first written. The terms and fee pages were read as far as an automated reader is let in, the three periods are fixed (`split.json`), and a rate-limited download of a reduced sample is running (plan amendment A6). Every test below is still "not run"; this file is replaced when the download and the tests finish. If you are reading this line, they did not finish.
 
-On 2026-12-31 this session's network settings refused all three official hosts (HTTP 403 from the session proxy, one request each):
-`api.elections.kalshi.com` (public market data), `kalshi.com` (fee schedule and terms) and `docs.kalshi.com` (interface manual and rate limits).
-No other data source was tried, as the brief instructs. No stock, index or futures price was downloaded or used.
+Earlier state, kept for the record: on 2026-12-31 the session's network settings refused `api.elections.kalshi.com`, `kalshi.com` and `docs.kalshi.com` (HTTP 403 from the session proxy). No stock, index or futures price was downloaded or used at any point.
 
 # Prediction markets: are the prices fair after fees?
 
