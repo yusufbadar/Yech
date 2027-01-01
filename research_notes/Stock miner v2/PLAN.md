@@ -143,3 +143,19 @@ Follow-up checks on at most 10 leaders: about 15 variants each. No other search 
 ## 9. Not allowed
 
 No trading, no keys, no logins. Nothing written outside this folder. No price files in git. No number that code here cannot reprint.
+
+## Appendix 1 (2027-01-01 UTC, after the download and the data check, before the first test on real prices)
+
+- Price source: at first the Yahoo host was blocked in this environment; the network setting was then opened and the download
+  worked. No other source was used. Sanity figures match the rulebook (SPY held 2003-2016: 8.95% a year, Sharpe 0.49).
+- Panel: 321 of the 328 candidates have a price file (not available from the source: BK MMC EQR AVB CTRA HOLX IPG).
+  All 321 start before 2005. 244 of them already trade in January 1994.
+- The data check (`out/datacheck.txt`) shows two things I did not plan for:
+  1. 29 one-day moves above 50%. Most are real (banks and insurers in 2008-2009), but at least two look like data errors
+     (DHR +61% on 2016-07-05, the day of its Fortive spin-off; TSCO +225% on 1994-02-18, its first days of trading).
+  2. About 3% of bars since 1994 have open = close (the source has no open for them and the fetcher fills in the close),
+     mostly thinly traded names in the 1990s (ODFL, MNST, TYL).
+- Decision, made now: the search runs exactly as written above, on the data as it is. Nothing is cleaned, because a cleaning rule
+  chosen after looking would be one more knob. Added check for the leaders only: every leader is re-measured with all stock-days
+  that moved more than 50% removed, and with the years before 2000 removed from period A (where the missing opens sit).
+  A leader whose sign flips in either check is not frozen.
