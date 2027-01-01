@@ -93,6 +93,32 @@ By default it only prints what it would do. Read `paper/README.md`. Its sell-off
 - I am not a licensed advisor and this is not advice. It is a tested rule with its test results.
 - TradingView cannot send orders to Robinhood. TradingView connects to Alpaca, Tradier, Interactive Brokers and TradeStation. I do not place real orders for you.
 
+## Everything else that was tested (and what happened)
+
+More than twenty separate studies ran on this repo. Each wrote its plan first, searched old years, and froze at most a few rules.
+I then ran each frozen rule **once** on 2017-2026. Full write-ups are in `research_notes/` (start with its `README.md`).
+
+| Idea | Verdict |
+|---|---|
+| Sell-off day bounce (this script) | **Held up** on unseen years |
+| After 3 lower closes in a row, in an uptrend (close above the 200-day average): buy at the close, not the next open | **Held up**: that first night made +0.16% on SPY and +0.21% on QQQ on unseen years. Too small to be a strategy by itself, useful as a habit: if you buy dips, buy at the close |
+| Breakouts and new highs | No. 600 tests, none passed |
+| Big down-gap in a stock: stay out a day | Passed on old years, weak on unseen years. Not confirmed |
+| ICT: sweeps, fair value gaps, order blocks, sweep + inverse gap, on daily and weekly bars | No. 3,120 tests, none passed |
+| 30 famous published effects (Monday effect, January, turn of month...) | All 18 that could be judged faded or died after they were published |
+| VIX and other fear gauges, as "stay out" or "buy" signals | No. Nine alarms in ten were false alarms |
+| Jobs, interest rates and other economic data | No rule passed (0 of 104) |
+| 2x and 3x leveraged funds with a timing gate | No. Bigger bet, not a better one |
+| Selling options (covered calls, cash-secured puts) | No edge after costs. You trade away the best months for smaller drops |
+| Pairs of related markets | No. The partner adds nothing beyond a plain dip |
+| Crypto, long or cash | Nothing beat holding after retail fees |
+| Order flow from public trades (delta, absorption, volume profile) | A real effect, about 0.01% per trade against a 0.10% cost. Real and useless for a retail trader |
+| Overnight only, daytime only | Both lose after costs |
+| Copying hedge fund filings | Not tested (data blocked). Filings arrive about 45 days late |
+| Renaissance | By its own sworn statements: right only slightly more often than not, tens of millions of trades a year, 12 to 20 times borrowed money. Not something a small account can copy |
+
+The lesson from all of it: **almost everything dies once you count costs and test on years the rule has never seen.** Two things did not.
+
 # Yech v3 (stocks and ETFs)
 
 ## Put it on your chart (2 minutes)
