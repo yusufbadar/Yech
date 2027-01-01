@@ -242,3 +242,10 @@ reach. Changes, all fixed now:
   age limit on snapshots is therefore stricter than it needs to be. It is kept for every verdict; a run without the age
   limit is reported for the pooled tests only, as a sensitivity check and labelled as added afterwards.
 \n
+
+**A10, 2027-01-01 07:00 UTC.** The trade download (S3) finished at 06:57 UTC; the final run is `analyze.py --luck 1000`
+(1,000 luck re-runs instead of 200; more re-runs only make the luck figures steadier) plus the A9 sensitivity run into
+`out_noage/`. No test passed, so `frozen_rules.json` freezes three statements for the locked quarter instead of three trade
+rules: two STAY OUT statements (`C|all|24h|L`, `S1|all|24h`) and the one candidate that failed confirmation
+(`C|all|24h|F`). They were chosen after seeing DISCOVER and CONFIRM, as START_HERE's rule-freezing step intends.
+`RESULTS.md` is written by `make_results.py` from the files in `out/` so that no figure is typed by hand.

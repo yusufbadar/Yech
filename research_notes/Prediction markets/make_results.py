@@ -101,6 +101,7 @@ def cheap_lines():
 
 
 lk = R["luck"]
+esc = lambda tid: tid.replace("|", "\\|")      # a pipe inside a markdown table cell must be escaped
 T = []
 w = T.append
 w("**DATA REACHED AFTER A DELAY, SAMPLE MUCH SMALLER THAN PLANNED.** The exchange's hosts were blocked when this session "
@@ -223,23 +224,26 @@ w("- **Drift in the final hours.** Favourites (quoted 60 or more) moved %s cents
 s3 = "S3|all"
 w("- **Large trades.** Trade prints were read for the first 8 events per category and period. Prints that met the plan's "
   "definition of a large trade (200 contracts or more, 10 times the contract's usual print, moving the price 3 cents): %d in "
-  "DISCOVER and %d in CONFIRM, on %d and %d days. Price coming back within the hour: %s cents (t %s) and %s cents (t %s). "
+  "DISCOVER and %d in CONFIRM, on %d and %d days. Price coming back within the hour (above zero = it came back, below zero = it kept going): %s cents (t %s) and %s cents "
+  "(t %s); trading against the large trade after costs: %s and %s cents. "
   "%s" % ((D[s3].get("large_trades") or 0), (C[s3].get("large_trades") or 0), D[s3]["days"], C[s3]["days"],
-          f(D[s3]["mean"]), f(D[s3]["t"]), f(C[s3]["mean"]), f(C[s3]["t"]),
+          f(D[s3]["mean"]), f(D[s3]["t"]), f(C[s3]["mean"]), f(C[s3]["t"]), f(D[s3].get("net")), f(C[s3].get("net")),
           "Too few to judge." if V[s3].startswith("too few") else "Verdict: %s." % V[s3]))
 w("")
 w("## Costs")
 w("")
-w("- Fee: taker fee per contract = 0.07 x price x (1 - price) x the series' fee multiplier (1 for every series sampled), "
+w("- Fee: taker fee per contract = 0.07 x price x (1 - price) x the series' fee multiplier (%s for every contract sampled; fee types in the sample: %s), "
   "so %s cents at a price of 50 and %s cents at 5 or 95. Source: the series data (`fee_type` quadratic, "
   "`fee_multiplier`) and one worked example in the API manual's fee-rounding page; the fee schedule PDF itself was not "
   "readable. Past fee levels may have differed; today's formula is applied to every period. Results are also shown at double fee."
-  % (f(fee_at(50)), f(fee_at(5))))
+  % (" or ".join(sorted({"%g" % r["fee_mult"] for r in _all})), ", ".join(sorted({str(r["fee_type"]) for r in _all})),
+     f(fee_at(50)), f(fee_at(5))))
 w("- Spread: taken from the data, per contract. For the pooled one-day legs the average fee plus half the quoted spread was "
   "%s cents (cheap YES) and %s cents (dear YES) in DISCOVER." % (
       f((D[L24].get("fee") or 0) + (D[L24].get("half_spread") or 0)), f((D[F24].get("fee") or 0) + (D[F24].get("half_spread") or 0))))
 w("- Hourly bars carry no order size. Every \"after fee\" figure assumes a small order filled at the best quote, which is "
-  "the most favourable assumption; a larger order would do worse.")
+  "the most favourable assumption; a larger order would do worse. Series marked `quadratic_with_maker_fees` also charge "
+  "resting orders a fee that was not read; only taker orders are costed here.")
 w("")
 w("## Frozen rules")
 w("")
@@ -251,13 +255,13 @@ w("| # | Signal | Exact rule | Test id | What it showed here | Holds in the lock
 w("|---|---|---|---|---|---|")
 w("| 1 | STAY OUT | Do not sell cheap contracts: for a contract whose YES mid is 15 cents or less 24 hours before close, "
   "buying NO at 100 minus the bid and holding to settlement, after the fee. All five categories pooled. | `%s` | %s / %s "
-  "cents per contract (D / C) | the after-fee result is zero or negative, or its t is below 2 |" % (L24, f(D[L24]["net"]), f(C[L24]["net"])))
+  "cents per contract (D / C) | the after-fee result is zero or negative, or its t is below 2 |" % (esc(L24), f(D[L24]["net"]), f(C[L24]["net"])))
 w("| 2 | BUY, candidate that FAILED confirmation here | For a contract whose YES mid is 85 or more 24 hours before close, buy "
   "YES at the ask and hold to settlement, after the fee. Pooled. | `%s` | +%s / +%s cents (D / C), CONFIRM t %s | the "
-  "after-fee result is above zero with t of 2 or more. Expect it to fail. |" % (F24, f(D[F24]["net"]), f(C[F24]["net"]), f(C[F24]["t"])))
+  "after-fee result is above zero with t of 2 or more. Expect it to fail. |" % (esc(F24), f(D[F24]["net"]), f(C[F24]["net"]), f(C[F24]["t"])))
 w("| 3 | STAY OUT | Do not trade the whole set: 24 hours before close, selling one of every strike of a mutually exclusive "
   "event at the bid (or buying one of every strike at the ask), after fees. Pooled. | `%s` | locked-in profit in %s / %s of "
-  "events (D / C) | that share stays below 5%% |" % (s1, pct(D[s1]["sell"]["share_pos"]), pct(C[s1]["sell"]["share_pos"])))
+  "events (D / C) | that share stays below 5%% |" % (esc(s1), pct(D[s1]["sell"]["share_pos"]), pct(C[s1]["sell"]["share_pos"])))
 w("")
 w("`python3 run_locked.py START END` (UTC dates, start inclusive, end exclusive; the locked quarter is %s to 2026-12-31) "
   "downloads the same hash-ordered sample for that range into `data_locked/` and prints one line per rule. It was never "

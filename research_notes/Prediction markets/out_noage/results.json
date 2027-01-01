@@ -592,16 +592,16 @@
    }
   },
   "S3|inflation": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -1.639002254833457,
+   "t": -1.5411118552558878,
+   "days": 4,
+   "events": 4,
+   "net": -4.959669754833457,
+   "net2": -6.35117058816679,
+   "large_trades": 18,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -1.484675488077292,
+    "400": -1.7756137744413005
    }
   },
   "C|jobs|1h|L": {
@@ -857,16 +857,16 @@
    }
   },
   "S3|jobs": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": 1.9288268955650931,
+   "t": 0.9312726644793646,
+   "days": 2,
+   "events": 2,
+   "net": -1.086948104434907,
+   "net2": -2.352723104434907,
+   "large_trades": 3,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": 2.144350205509003,
+    "400": 2.5
    }
   },
   "C|index|1h|L": {
@@ -1122,16 +1122,16 @@
    }
   },
   "S3|index": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -1.468762593807713,
+   "t": -0.45906932802250044,
+   "days": 5,
+   "events": 5,
+   "net": -3.228922593807713,
+   "net2": -4.089082593807713,
+   "large_trades": 7,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -1.2485994947159158,
+    "400": 0.5300364927608001
    }
   },
   "C|weather|1h|L": {
@@ -1387,15 +1387,15 @@
    }
   },
   "S3|weather": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -0.8777777777777782,
+   "t": -1.0,
+   "days": 2,
+   "events": 2,
+   "net": -3.0322777777777783,
+   "net2": -3.6867777777777784,
+   "large_trades": 2,
    "neighbours": {
-    "100": null,
+    "100": 1.0590949820788529,
     "400": null
    }
   },
@@ -1652,16 +1652,16 @@
    }
   },
   "S3|all": {
-   "mean": -2.916584969038792,
-   "t": -0.7488381182438082,
-   "days": 2,
-   "events": 2,
-   "net": -8.439613778990454,
-   "net2": -10.188913778990454,
-   "large_trades": 5,
+   "mean": -1.175392912725023,
+   "t": -1.0079558275945442,
+   "days": 15,
+   "events": 15,
+   "net": -3.761525537984873,
+   "net2": -4.8655722046515395,
+   "large_trades": 35,
    "neighbours": {
-    "100": -2.916584969038792,
-    "400": -2.916584969038792
+    "100": -0.8436031747990487,
+    "400": -0.6875552050321186
    }
   }
  },
@@ -1919,16 +1919,16 @@
    }
   },
   "S3|fed": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -0.6575234129072123,
+   "t": -0.4199202041840721,
+   "days": 6,
+   "events": 6,
+   "net": -0.8069943897099082,
+   "net2": -1.0432443897099082,
+   "large_trades": 21,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -0.6575234129072123,
+    "400": -0.96225929633162
    }
   },
   "C|inflation|1h|L": {
@@ -2184,16 +2184,16 @@
    }
   },
   "S3|inflation": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -1.3824041305487869,
+   "t": -2.0458287404479316,
+   "days": 6,
+   "events": 7,
+   "net": -8.603784363106927,
+   "net2": -9.93842902288298,
+   "large_trades": 72,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -1.1419049389154137,
+    "400": -1.7153398612490658
    }
   },
   "C|jobs|1h|L": {
@@ -2449,16 +2449,16 @@
    }
   },
   "S3|jobs": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": 0.22606520932830715,
+   "t": 0.19420443773699794,
+   "days": 5,
+   "events": 6,
+   "net": -4.1571381240050265,
+   "net2": -5.485341457338359,
+   "large_trades": 30,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": 0.22606520932830715,
+    "400": -0.046389281576979836
    }
   },
   "C|index|1h|L": {
@@ -2714,16 +2714,16 @@
    }
   },
   "S3|index": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -2.955872715820591,
+   "t": -1.4117246724767911,
+   "days": 2,
+   "events": 2,
+   "net": -10.869868715820592,
+   "net2": -11.920531382487258,
+   "large_trades": 28,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -1.0968342946437706,
+    "400": 0.5131634825407125
    }
   },
   "C|weather|1h|L": {
@@ -2979,16 +2979,16 @@
    }
   },
   "S3|weather": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -0.17813888261437816,
+   "t": -0.040529586681135675,
+   "days": 4,
+   "events": 4,
+   "net": -6.870713882614378,
+   "net2": -8.188288882614378,
+   "large_trades": 5,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -1.5747509377653848,
+    "400": -7.8969544638230165
    }
   },
   "C|all|1h|L": {
@@ -3244,16 +3244,16 @@
    }
   },
   "S3|all": {
-   "mean": null,
-   "t": null,
-   "days": 0,
-   "events": 0,
-   "net": null,
-   "net2": null,
-   "large_trades": 0,
+   "mean": -0.7710234859214415,
+   "t": -0.8977998933892252,
+   "days": 23,
+   "events": 25,
+   "net": -6.486577817904484,
+   "net2": -7.670420447307449,
+   "large_trades": 156,
    "neighbours": {
-    "100": null,
-    "400": null
+    "100": -0.8222361392670284,
+    "400": -1.4792915864730296
    }
   }
  },
@@ -3335,7 +3335,7 @@
   "runs": 1000,
   "p": {
    "C|fed|1h|L": {
-    "discover": 0.981,
+    "discover": 0.977,
     "confirm": 1.0
    },
    "C|fed|1h|F": {
@@ -3343,28 +3343,28 @@
     "confirm": 1.0
    },
    "C|inflation|1h|L": {
-    "discover": 0.236,
-    "confirm": 0.286
+    "discover": 0.22,
+    "confirm": 0.279
    },
    "C|inflation|1h|F": {
-    "discover": 0.379,
+    "discover": 0.402,
     "confirm": 1.0
    },
    "C|jobs|1h|L": {
-    "discover": 0.585,
-    "confirm": 0.509
+    "discover": 0.562,
+    "confirm": 0.488
    },
    "C|jobs|1h|F": {
-    "discover": 0.404,
-    "confirm": 0.929
+    "discover": 0.417,
+    "confirm": 0.941
    },
    "C|index|1h|L": {
-    "discover": 1.0,
-    "confirm": 0.667
+    "discover": 0.999,
+    "confirm": 0.677
    },
    "C|index|1h|F": {
     "discover": 1.0,
-    "confirm": 0.104
+    "confirm": 0.093
    },
    "C|weather|1h|L": {
     "discover": 1.0,
@@ -3375,72 +3375,72 @@
     "confirm": 1.0
    },
    "C|all|1h|L": {
-    "discover": 0.666,
-    "confirm": 0.99
+    "discover": 0.663,
+    "confirm": 0.988
    },
    "C|all|1h|F": {
-    "discover": 0.352,
-    "confirm": 0.673
+    "discover": 0.401,
+    "confirm": 0.674
    },
    "C|fed|24h|L": {
-    "discover": 0.978,
-    "confirm": 0.958
+    "discover": 0.98,
+    "confirm": 0.959
    },
    "C|fed|24h|F": {
     "discover": 1.0,
     "confirm": 1.0
    },
    "C|inflation|24h|L": {
-    "discover": 0.256,
-    "confirm": 0.821
+    "discover": 0.242,
+    "confirm": 0.849
    },
    "C|inflation|24h|F": {
-    "discover": 0.296,
-    "confirm": 0.776
+    "discover": 0.329,
+    "confirm": 0.766
    },
    "C|jobs|24h|L": {
-    "discover": 0.318,
-    "confirm": 0.421
+    "discover": 0.321,
+    "confirm": 0.416
    },
    "C|jobs|24h|F": {
-    "discover": 0.303,
-    "confirm": 0.387
+    "discover": 0.335,
+    "confirm": 0.39
    },
    "C|index|24h|L": {
-    "discover": 0.302,
-    "confirm": 0.278
+    "discover": 0.292,
+    "confirm": 0.341
    },
    "C|index|24h|F": {
     "discover": 1.0,
     "confirm": 0.0
    },
    "C|weather|24h|L": {
-    "discover": 0.841,
-    "confirm": 0.628
+    "discover": 0.826,
+    "confirm": 0.638
    },
    "C|weather|24h|F": {
     "discover": 0.0,
     "confirm": 0.0
    },
    "C|all|24h|L": {
-    "discover": 0.869,
-    "confirm": 0.823
+    "discover": 0.878,
+    "confirm": 0.828
    },
    "C|all|24h|F": {
-    "discover": 0.071,
-    "confirm": 0.332
+    "discover": 0.077,
+    "confirm": 0.301
    },
    "C|fed|168h|L": {
-    "discover": 0.624,
-    "confirm": 0.873
+    "discover": 0.673,
+    "confirm": 0.887
    },
    "C|fed|168h|F": {
     "discover": 1.0,
-    "confirm": 0.701
+    "confirm": 0.665
    },
    "C|inflation|168h|L": {
     "discover": 0.0,
-    "confirm": 0.698
+    "confirm": 0.704
    },
    "C|inflation|168h|F": {
     "discover": 0.0,
@@ -3448,11 +3448,11 @@
    },
    "C|jobs|168h|L": {
     "discover": 0.0,
-    "confirm": 0.833
+    "confirm": 0.822
    },
    "C|jobs|168h|F": {
     "discover": 1.0,
-    "confirm": 0.144
+    "confirm": 0.151
    },
    "C|index|168h|L": {
     "discover": 0.0,
@@ -3471,22 +3471,22 @@
     "confirm": 0.0
    },
    "C|all|168h|L": {
-    "discover": 0.624,
-    "confirm": 0.865
+    "discover": 0.673,
+    "confirm": 0.848
    },
    "C|all|168h|F": {
-    "discover": 0.968,
-    "confirm": 0.474
+    "discover": 0.967,
+    "confirm": 0.436
    }
   },
   "C": {
    "discovery": {
-    "mean": 0.151,
+    "mean": 0.187,
     "max": 2
    },
    "confirmed": {
-    "mean": 0.015,
-    "max": 1
+    "mean": 0.02,
+    "max": 2
    }
   },
   "S2S3": {

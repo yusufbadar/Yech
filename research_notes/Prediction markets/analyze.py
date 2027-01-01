@@ -474,7 +474,7 @@ def write_outputs(R, out_dir, banner):
         lp = R["luck"].get("p", {}).get(tid)
         lps = "n/a" if not lp or d["mean"] is None else "%s / %s" % (f(lp["discover"]), f(lp["confirm"]) if c["mean"] is not None else "n/a")
         L.append("| %s | %s | %s | %d | %s | %s | %d | %s | %s / %s | %s / %s | %s | %s |" % (
-            tid, f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"], lps,
+            tid.replace("|", "\\|"), f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"], lps,
             f(d.get("net")), f(c.get("net")), f(d.get("net2")), f(c.get("net2")), f(cost), R["verdict"][tid]))
     L += ["", "## S1: does the whole set of an event's strikes cost more (or less) than a sure thing?", "",
           "Events = mutually exclusive events with 3 or more strikes, every strike with a fresh bar, exactly one winner. "
@@ -488,7 +488,7 @@ def write_outputs(R, out_dir, banner):
             continue
         d, c = R["discover"][tid], R["confirm"][tid]
         L.append("| %s | %d / %d | %s / %s | %s / %s | %s / %s | %d / %d | %s / %s | %s / %s | %s |" % (
-            tid, d["sell"]["n"], c["sell"]["n"], f(d["sum_bid_mean"], 1), f(c["sum_bid_mean"], 1),
+            tid.replace("|", "\\|"), d["sell"]["n"], c["sell"]["n"], f(d["sum_bid_mean"], 1), f(c["sum_bid_mean"], 1),
             pct(d["sell"]["share_pos"]), pct(c["sell"]["share_pos"]), pct(d["sell"]["share_pos2"]), pct(c["sell"]["share_pos2"]),
             d["buy"]["n"], c["buy"]["n"], f(d["sum_ask_mean"], 1), f(c["sum_ask_mean"], 1),
             pct(d["buy"]["share_pos"]), pct(c["buy"]["share_pos"]), R["verdict"][tid]))
