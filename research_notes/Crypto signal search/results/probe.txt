@@ -1,0 +1,4 @@
+bitfinex  ok, 5 bars, close on 2019-01-01 = 3963.1
+binance   ok, 5 bars, close on 2019-01-01 = 3797.14
+bitstamp  ok, 1000 bars, close on 2019-01-01 = 422.69
+coinbase  ok, 5 bars, close on 2019-01-01 = 3798.62

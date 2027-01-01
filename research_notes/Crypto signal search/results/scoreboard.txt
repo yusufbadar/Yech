@@ -1,0 +1,3 @@
+Hand-written tests graded: 102. PASS: 0. WEAK (not proven): 8. FAIL: 94. Marks are those of PLAN.md section 6 and note 3.
+PASS: none
+WEAK: T2 28-day breakout (+2.70/+0.71) | T2 70-day breakout (+2.50/+0.58) | L2 BTC 7-day return in its top 20% k3 (+1.88/+1.97) | L2 BTC 7-day return in its top 20% k7 (+1.87/+1.08) | L4 hold coin while BTC > its 50d avg (+1.64/+2.20) | L4 hold coin while BTC > its 100d avg (+1.19/+1.78) | L4 hold coin while BTC > its 200d avg (+1.34/+0.63) | L4 BTC and coin both > 100d avg (+1.26/+1.13)

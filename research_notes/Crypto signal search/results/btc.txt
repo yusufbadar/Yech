@@ -1,0 +1,47 @@
+
+=== btc_lead: events (bitfinex) ===
+bp = average daily return above the coin's own normal day while in the position. t over days (one number per day). n = days with a position.
+traded = the same signal run as long-or-cash with 0.5% a side: t of alpha against holding (D/C).
+L1 BTC 1-day return in its top 20%             k1  D: t  -0.16    -3.9bp n496  | C: t  +0.16    +4.4bp n200  | x17  -1.41 x21  -1.36 | traded  -4.03/ -2.44 a  -59.6/ -46.7%/y
+L1 BTC 1-day return in its bottom 20%          k1  D: t  +0.75   +19.9bp n447  | C: t  +1.98   +78.4bp n213  | x17  +0.95 x21  +0.88 | traded  -3.02/ -0.36 a  -40.8/  -8.5%/y
+L1 BTC 1-day return in its top 20%             k3  D: t  +0.59    +9.2bp n1161 | C: t  +0.85   +15.1bp n500  | x17  -0.48 x21  -0.52 | traded  -0.86/ -0.21 a  -16.9/  -5.4%/y
+L1 BTC 1-day return in its bottom 20%          k3  D: t  -0.36    -5.7bp n1067 | C: t  +0.84   +19.9bp n514  | x17  -0.81 x21  +0.24 | traded  -2.41/ -0.62 a  -40.5/ -13.8%/y
+L2 BTC 7-day return in its top 20%             k3  D: t  +1.88   +40.8bp n742  | C: t  +1.97   +48.2bp n286  | x17  +1.36 x21  +0.79 | traded  +1.56/ +1.76 a  +27.2/ +38.2%/y
+L2 BTC 7-day return in its bottom 20%          k3  D: t  -0.40    -9.7bp n641  | C: t  +0.18    +5.7bp n323  | x17  -1.18 x21  +0.34 | traded  -1.81/ -0.87 a  -30.2/ -20.3%/y
+L2 BTC 7-day return in its top 20%             k7  D: t  +1.87   +32.1bp n1061 | C: t  +1.08   +21.1bp n439  | x17  +1.09 x21  +0.60 | traded  +2.01/ +0.95 a  +35.8/ +25.3%/y
+L2 BTC 7-day return in its bottom 20%          k7  D: t  +0.20    +3.6bp n958  | C: t  +0.03    +0.7bp n491  | x17  -0.19 x21  +0.10 | traded  -0.62/ -0.84 a  -11.5/ -19.9%/y
+L3 BTC up strongly, coin lagged it             k1  D: t  -1.49   -46.0bp n300  | C: t  -1.42   -36.7bp n159  | x17  -1.82 x21  -2.27 | traded  -2.67/ -1.39 a  -26.0/  -9.7%/y
+L3 BTC up strongly, coin lagged it             k3  D: t  -0.21    -4.2bp n726  | C: t  +0.47    +8.3bp n399  | x17  -0.85 x21  -0.46 | traded  -0.65/ +0.89 a   -8.4/ +11.3%/y
+luck check (10 tests): clear the bar (|t|>=3.5 in D, same sign and |t|>=2 in C): real 0, slid 0 0 0 0 0 0 0 0 0 0 | soft bar (2 and 1): real 0, slid 0 0 0 0 0 0 0 0 0 0 | biggest |t| in D: real 1.88, slid 2.09 1.27 1.74 1.02 1.61 1.01 1.64 2.08 1.46 1.53
+
+=== btc_filter: traded rules, ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT (bitfinex) ===
+D = DISCOVER (to 2020), C = CONFIRM (2021-2023). t = t-value of alpha against holding the same coins, after 0.5% a side. a = alpha a year, b = beta.
+x17 / x21 = t without 2017 (D) and without 2021 (C). 1%: t at 1.0% a side (D/C). late: t when traded one day late (D/C).
+eqvol = rule return a year vs holding scaled to the same volatility. in = share of time invested (D). rt/y = round trips a year (D).
+L4 hold coin while BTC > its 50d avg D: t  +1.64 a  +30.8%/y b 0.55 | C: t  +2.20 a  +58.2%/y b 0.40 | x17  +0.88 x21  +0.59 | 1%:  +1.17/ +1.80 late:  +1.32/ +2.12 | eqvol D   +58.3% vs   +34.7% C   +96.5% vs   +26.3% | in 59% rt/y 8.4
+L4 hold coin while BTC > its 100d avg D: t  +1.19 a  +22.6%/y b 0.60 | C: t  +1.78 a  +46.2%/y b 0.45 | x17  -0.04 x21  +0.31 | 1%:  +0.86/ +1.53 late:  +1.65/ +1.75 | eqvol D   +47.9% vs   +34.7% C   +76.5% vs   +26.9% | in 59% rt/y 6.1
+L4 hold coin while BTC > its 200d avg D: t  +1.34 a  +24.4%/y b 0.60 | C: t  +0.63 a  +18.0%/y b 0.52 | x17  -0.15 x21  +0.90 | 1%:  +1.19/ +0.48 late:  +1.53/ +0.98 | eqvol D   +50.3% vs   +34.7% C   +34.3% vs   +27.3% | in 60% rt/y 2.5
+L4 BTC and coin both > 100d avg D: t  +1.26 a  +23.4%/y b 0.48 | C: t  +1.13 a  +27.1%/y b 0.37 | x17  +0.24 x21  -0.30 | 1%:  +0.79/ +0.81 late:  +1.39/ +1.39 | eqvol D   +45.6% vs   +34.1% C   +44.7% vs   +25.4% | in 38% rt/y 8.4
+luck check (4 settings): clear the bar (D t>=3.5, C t>=2): real 0, slid 0 0 0 0 0 0 0 0 0 0 | soft bar (D t>=2, C t>=1): real 0, slid 0 0 0 0 0 0 0 0 0 0 | biggest D t: real 1.64, slid 0.14 0.92 0.16 -1.42 -0.91 1.36 0.37 0.02 -0.28 -1.30
+
+reference, not a new test: the coins' own T1 rules on the same coins (panel without BTC)
+
+=== btc_filter_reference: traded rules, ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT (bitfinex) ===
+D = DISCOVER (to 2020), C = CONFIRM (2021-2023). t = t-value of alpha against holding the same coins, after 0.5% a side. a = alpha a year, b = beta.
+x17 / x21 = t without 2017 (D) and without 2021 (C). 1%: t at 1.0% a side (D/C). late: t when traded one day late (D/C).
+eqvol = rule return a year vs holding scaled to the same volatility. in = share of time invested (D). rt/y = round trips a year (D).
+ref coin > its own 50d avg     D: t  +1.43 a  +25.9%/y b 0.54 | C: t  +0.47 a  +10.0%/y b 0.46 | x17  +0.47 x21  -0.76 | 1%:  +0.70/ -0.08 late:  +1.88/ +0.89 | eqvol D   +53.4% vs   +34.4% C   +26.6% vs   +26.0% | in 45% rt/y 12.9
+ref coin > its own 100d avg    D: t  +1.23 a  +21.8%/y b 0.54 | C: t  +0.00 a   +0.0%/y b 0.50 | x17  +0.28 x21  -0.96 | 1%:  +0.75/ -0.35 late:  +1.10/ +0.31 | eqvol D   +47.1% vs   +34.5% C   +15.0% vs   +26.6% | in 42% rt/y 8.3
+ref coin > its own 200d avg    D: t  +0.96 a  +17.3%/y b 0.58 | C: t  -0.22 a   -5.1%/y b 0.53 | x17  -0.20 x21  -1.22 | 1%:  +0.55/ -0.49 late:  +1.42/ -0.00 | eqvol D   +41.8% vs   +34.7% C   +10.4% vs   +26.7% | in 45% rt/y 7.3
+luck check (3 settings): clear the bar (D t>=3.5, C t>=2): real 0, slid 0 0 0 0 0 0 0 0 0 0 | soft bar (D t>=2, C t>=1): real 0, slid 0 0 0 0 0 0 0 0 0 0 | biggest D t: real 1.43, slid -0.28 -0.29 1.12 -0.87 -0.95 1.35 0.20 0.16 -0.34 0.41
+
+=== btc_hourly: events on 1-hour candles (bitfinex), hours 94249 ===
+bp = average return per hour above the coin's normal hour while in the position; one number per hour. A round trip costs 100 bp.
+L5 BTC 1h return > +2 sd           next 1h  D: t  -0.20   -1.1bp/h n1721  | C: t  +3.68  +15.8bp/h n680
+   slid in time: D t -1.1 0.5 1.6 0.0 0.2 -0.0 -0.5 0.5 1.8 -0.0 | C t 1.4 -0.1 0.2 -1.3 -0.4 -1.7 1.3 0.1 -0.7 0.7
+L5 BTC 1h return > +2 sd           next 4h  D: t  +2.08   +5.4bp/h n6028  | C: t  +1.60   +3.7bp/h n2433
+   slid in time: D t -0.8 1.0 0.4 -0.4 -0.8 1.0 -0.5 0.8 1.2 1.9 | C t 0.7 0.7 1.9 -1.2 -0.9 -1.8 0.9 -1.0 -0.5 -0.3
+L5 BTC 1h return < -2 sd           next 1h  D: t  +1.52  +14.3bp/h n1594  | C: t  +0.44   +3.2bp/h n676
+   slid in time: D t -0.7 1.0 1.3 -0.3 0.3 0.5 -0.8 0.4 0.6 -0.7 | C t -1.1 -1.1 -1.0 -1.2 0.1 0.6 -1.3 -0.1 -1.0 -1.7
+L5 BTC 1h return < -2 sd           next 4h  D: t  +1.31   +5.6bp/h n5510  | C: t  +1.55   +5.1bp/h n2396
+   slid in time: D t 0.1 0.0 1.0 1.0 1.2 0.5 -1.6 0.3 -1.3 -1.6 | C t -0.9 0.9 -0.5 -0.8 -0.9 -1.6 -1.8 0.6 -0.5 -1.0

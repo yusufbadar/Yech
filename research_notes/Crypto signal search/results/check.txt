@@ -1,0 +1,43 @@
+data folder holds no bar after 2023-12-31 (the loader throws otherwise). Sources: bitfinex (primary), binance, bitstamp.
+
+Universe rule on bitfinex (first daily bar by 2018-06-30 and 900+ daily bars to 2020-12-31): 19 coins pass: BTC ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT
+candidates that fail: ADA (first bar 20200806), XEM (not served), LSK (not served), VET (first bar 20180828), XTZ (first bar 20180917)
+
+calendar: 3928 UTC days, 20130331 to 20231231, 7 days a week
+
+per coin (bitfinex daily). "filled" = days with no trade, filled flat. HOLDING figures are for SURVIVORS picked from memory: nobody could have picked this basket in advance.
+"gap>2%" = days on which the first trade of the day is more than 2% away from the previous close (a sign of a thin market).
+coin   first     scored from last      bars  filled  days |move|>40%  gap>2% | hold DISCOVER: %/y  vol  worst drop | hold CONFIRM: %/y  vol  worst drop
+BTC    20130331  20140331    20231231   3921      7        1           3 |    +84.4   74    -83                 |    +13.5   65    -77
+ETH    20160309  20170309    20231231   2847      7        1           1 |   +170.3  110    -94                 |    +45.9   85    -79
+XRP    20170519  20180519    20231231   2418      0        9           0 |    -34.9  102    -80                 |    +41.0  116    -83
+BCH    20170802  20180802    20231231   2343      0        8           3 |    -28.4  117    -90                 |     -8.8  103    -94
+LTC    20130519  20140519    20231231   3868     11        9          90 |    +45.3  113    -93                 |    -16.3   93    -89
+EOS    20170701  20180701    20231231   2375      0        7           1 |    -36.6  103    -80                 |    -31.1  110    -96
+XLM    20180501  20190501    20231231   2071      0        3           6 |    +12.0  110    -77                 |     +0.4  106    -90
+TRX    20180124  20190124    20231231   2168      0        2           1 |     -0.0   98    -78                 |    +59.0   87    -70
+IOTA   20170612  20180612    20231231   2394      0        6           1 |    -46.2  101    -92                 |     +1.5  111    -94
+NEO    20170907  20180907    20231231   2307      0        3           1 |    -14.2  103    -74                 |     -0.8  109    -95
+DASH   20170303  20180303    20231231   2495      0        4           1 |    -47.0  106    -94                 |    -31.7  107    -94
+XMR    20161130  20171130    20231231   2588      0        5           8 |     -2.2  102    -93                 |     +1.9   89    -78
+ETC    20160726  20170726    20231231   2708      7        4           2 |    -24.2  113    -92                 |    +57.0  118    -90
+ZEC    20161029  20171029    20231231   2620      0        4          21 |    -33.2  111    -97                 |    -25.0  108    -92
+QTUM   20171010  20181010    20231231   2259     15        4         244 |    -21.9  109    -81                 |    +18.4  124    -93
+OMG    20170714  20180714    20231231   2362      0       10           4 |    -33.2  128    -95                 |    -30.6  126    -98
+BTG    20171024  20181024    20230711   2083      4        6         192 |    -41.7  106    -85                 |    +18.2  131    -93
+ZRX    20180108  20190108    20231231   2184      0        4          11 |     +3.2  109    -64                 |     +1.7  124    -94
+BAT    20180108  20190108    20231231   2184      0        2         218 |    +19.2  104    -76                 |     +9.2  113    -91
+
+equal-weight basket of the scored coins (the benchmark every rule is measured against; a survivor basket, not an achievable return):
+  DISCOVER 2468 days (first scored day 20140331), average 8.4 coins: +48.6% a year, volatility 86%, Sharpe 0.90, worst drop -92%
+  CONFIRM  1095 days, average 18.8 coins: +25.6% a year, volatility 84%, Sharpe 0.70, worst drop -84%
+  by calendar year (basket, %): 2014: -56.2 (2 coins) | 2015: +46.7 (2 coins) | 2016: +72.0 (2 coins) | 2017: +3476.3 (4 coins) | 2018: -82.6 (10 coins) | 2019: -14.4 (19 coins) | 2020: +148.2 (19 coins) | 2021: +251.6 (19 coins) | 2022: -67.5 (19 coins) | 2023: +73.3 (19 coins)
+
+cross-venue check, daily close-to-close returns on shared days up to 2023-12-31:
+  BTC bitfinex vs binance: 2327 shared days, correlation of daily returns 0.9947, days differing by more than 3 points: 5, average gap between the two closes 0.30%
+  ETH bitfinex vs binance: 2327 shared days, correlation of daily returns 0.9971, days differing by more than 3 points: 6, average gap between the two closes 0.30%
+  LTC bitfinex vs binance: 2209 shared days, correlation of daily returns 0.9975, days differing by more than 3 points: 4, average gap between the two closes 0.31%
+  XRP bitfinex vs binance: 2067 shared days, correlation of daily returns 0.9993, days differing by more than 3 points: 0, average gap between the two closes 0.30%
+  BTC bitfinex vs bitstamp: 3919 shared days, correlation of daily returns 0.9853, days differing by more than 3 points: 27, average gap between the two closes 0.45%
+
+hourly candles: 19 coins. Daily closes rebuilt from hourly candles vs the daily file: 48175 coin-days compared, 15 differ by more than 0.5%

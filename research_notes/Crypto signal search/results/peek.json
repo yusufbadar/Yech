@@ -1,0 +1,423 @@
+{
+ "hand": {
+  "builders": 82,
+  "checked": 3751664,
+  "mismatches": 0
+ },
+ "miner": {
+  "checked": 2186464,
+  "mismatches": 0
+ },
+ "rows": [
+  {
+   "name": "T1 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 35",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 50",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 70",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 100",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 140",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 200",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T1 280",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 10",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 14",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 28",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 40",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 50",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 70",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 100",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T2 140",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 30",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 45",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 60",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 90",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 135",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 180",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 270",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "T3 365",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.4 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.4 60",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.6 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.6 60",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.8 20",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V1 0.8 60",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "V2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D1 + above 100d",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D1 traded k1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D1 traded k3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D1 traded k7",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D2 + above 100d",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D2 traded k1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D2 traded k3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D2 traded k7",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D3 + above 100d",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D3 traded k1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D3 traded k3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D3 traded k7",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D4",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D4 + above 100d",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D4 traded k1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D4 traded k3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D4 traded k7",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D5",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D5 + above 100d",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D5 traded k1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D5 traded k3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "D5 traded k7",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 0",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 1",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 4",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 5",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C1 weekday 6",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C2 weekend",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "C2 weekdays",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L1/L2 r1hi",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L1/L2 r1lo",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L1/L2 r7hi",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L1/L2 r7lo",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L3",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L4 50",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L4 100",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L4 200",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "L4 100 own",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.7 0.2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.6 0.2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.8 0.2",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.7 0.15",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.7 0.25",
+   "checked": 45752,
+   "mismatches": 0
+  },
+  {
+   "name": "W 0.7 0.2 melt-up",
+   "checked": 45752,
+   "mismatches": 0
+  }
+ ]
+}

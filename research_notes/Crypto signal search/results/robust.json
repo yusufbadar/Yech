@@ -1,0 +1,717 @@
+{
+ "rows": [
+  {
+   "fam": "btc",
+   "id": "L4",
+   "name": "hold coin while BTC > its 50d avg",
+   "tD": 1.64,
+   "tC": 2.2,
+   "sum": 3.84,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "20-day breakout",
+   "tD": 3.1,
+   "tC": 0.56,
+   "sum": 3.66,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": false
+   },
+   "failed": [
+    "c",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "28-day breakout",
+   "tD": 2.7,
+   "tC": 0.71,
+   "sum": 3.41,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "btc",
+   "id": "L2",
+   "name": "BTC 7-day return in its top 20%, hold 3d",
+   "tD": 1.56,
+   "tC": 1.76,
+   "sum": 3.32,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": false
+   },
+   "failed": [
+    "h"
+   ],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "dips",
+   "id": "D5",
+   "name": "1-day fall > 2 sd + above 100d avg, hold 3d",
+   "tD": 1.57,
+   "tC": 1.64,
+   "sum": 3.2,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": false,
+    "e": false,
+    "f": false,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "70-day breakout",
+   "tD": 2.5,
+   "tC": 0.58,
+   "sum": 3.07,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "btc",
+   "id": "L4",
+   "name": "hold coin while BTC > its 100d avg",
+   "tD": 1.19,
+   "tC": 1.78,
+   "sum": 2.97,
+   "checks": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "b"
+   ],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "40-day breakout",
+   "tD": 2.47,
+   "tC": 0.49,
+   "sum": 2.96,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "c",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "btc",
+   "id": "L2",
+   "name": "BTC 7-day return in its top 20%, hold 7d",
+   "tD": 2.01,
+   "tC": 0.95,
+   "sum": 2.95,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": false
+   },
+   "failed": [
+    "h"
+   ],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "10-day breakout",
+   "tD": 2.68,
+   "tC": 0.2,
+   "sum": 2.88,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "c",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "14-day breakout",
+   "tD": 2.3,
+   "tC": 0.55,
+   "sum": 2.85,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "c",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "50-day breakout",
+   "tD": 2.44,
+   "tC": 0.23,
+   "sum": 2.67,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "c",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 50-day average",
+   "tD": 2.02,
+   "tC": 0.52,
+   "sum": 2.53,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "a",
+    "c"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T3",
+   "name": "30-day momentum",
+   "tD": 1.25,
+   "tC": 1.26,
+   "sum": 2.51,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "c",
+    "d"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "btc",
+   "id": "L4",
+   "name": "BTC and coin both > 100d avg",
+   "tD": 1.26,
+   "tC": 1.13,
+   "sum": 2.39,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "c"
+   ],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "trend",
+   "id": "T3",
+   "name": "270-day momentum",
+   "tD": 1.02,
+   "tC": 1.05,
+   "sum": 2.07,
+   "checks": {
+    "a": true,
+    "b": false,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "b",
+    "c"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 35-day average",
+   "tD": 1.51,
+   "tC": 0.49,
+   "sum": 2.01,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "a",
+    "c",
+    "d"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "100-day breakout",
+   "tD": 1.8,
+   "tC": 0.18,
+   "sum": 1.98,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "c",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "btc",
+   "id": "L4",
+   "name": "hold coin while BTC > its 200d avg",
+   "tD": 1.34,
+   "tC": 0.63,
+   "sum": 1.97,
+   "checks": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": true,
+    "h": true
+   },
+   "failed": [
+    "b"
+   ],
+   "grade": "WEAK"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 140-day average",
+   "tD": 1.8,
+   "tC": 0.08,
+   "sum": 1.88,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "a",
+    "c",
+    "d",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 70-day average",
+   "tD": 1.41,
+   "tC": 0.29,
+   "sum": 1.7,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "a",
+    "c",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "vol",
+   "id": "V2",
+   "name": "T1(100) x vol 60% (20d)",
+   "tD": 1.62,
+   "tC": 0.05,
+   "sum": 1.67,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "c",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 100-day average",
+   "tD": 1.52,
+   "tC": 0.06,
+   "sum": 1.57,
+   "checks": {
+    "a": false,
+    "b": true,
+    "c": false,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "c",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T3",
+   "name": "180-day momentum",
+   "tD": 1.24,
+   "tC": 0.25,
+   "sum": 1.5,
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T2",
+   "name": "140-day breakout",
+   "tD": 0.84,
+   "tC": 0.51,
+   "sum": 1.34,
+   "checks": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "b",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T1",
+   "name": "close > 280-day average",
+   "tD": 1.12,
+   "tC": 0.17,
+   "sum": 1.29,
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T3",
+   "name": "365-day momentum",
+   "tD": 0.25,
+   "tC": 1,
+   "sum": 1.25,
+   "checks": {
+    "a": true,
+    "b": false,
+    "c": true,
+    "d": true,
+    "e": true,
+    "f": false,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "b",
+    "f",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "trend",
+   "id": "T3",
+   "name": "60-day momentum",
+   "tD": 1.05,
+   "tC": 0.05,
+   "sum": 1.1,
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": false,
+    "d": false,
+    "e": true,
+    "f": true,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "vol",
+   "id": "V1",
+   "name": "vol target 40% (60d)",
+   "tD": 0.37,
+   "tC": 0.41,
+   "sum": 0.78,
+   "checks": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": false,
+    "e": true,
+    "f": false,
+    "g": false,
+    "h": true
+   },
+   "failed": [
+    "d",
+    "f",
+    "g"
+   ],
+   "grade": "FAIL"
+  },
+  {
+   "fam": "dips",
+   "id": "D5",
+   "name": "1-day fall > 2 sd, hold 3d",
+   "tD": 0.02,
+   "tC": 0.1,
+   "sum": 0.12,
+   "checks": {
+    "a": false,
+    "b": false,
+    "c": true,
+    "d": false,
+    "e": false,
+    "f": false,
+    "g": false,
+    "h": false
+   },
+   "failed": [
+    "a",
+    "b",
+    "d",
+    "e",
+    "f",
+    "g",
+    "h"
+   ],
+   "grade": "FAIL"
+  }
+ ],
+ "frozen": [
+  "L4 hold coin while BTC > its 50d avg",
+  "T2 28-day breakout"
+ ]
+}

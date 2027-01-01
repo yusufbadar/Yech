@@ -1,0 +1,42 @@
+frozen rules on 20210101 to 20231231. Data: bitfinex daily, 19 coins (BTC ETH XRP BCH LTC EOS XLM TRX IOTA NEO DASH XMR ETC ZEC QTUM OMG BTG ZRX BAT), calendar ends 20231231.
+Each rule is compared with HOLDING THE SAME COINS over the same days (equal weight, one number per day). Costs are per side.
+The coin list is survivors: the holding figures are a benchmark, not a return anyone could have picked in advance.
+
+F1. BTC filter: hold a coin (not BTC) only while BTC closes above its own 50-day average   [BUY / STAY OUT]
+  panel of 18 coins  (1095 days)
+    rule, 0.5% a side:      +96.5% a year, volatility 55%, Sharpe 1.51, worst drop -65%, invested 50% of the time, 9.0 round trips a year
+    holding:                +25.4% a year, volatility 86%, Sharpe 0.70, worst drop -85%
+    holding at equal vol:   +26.3% a year (coin share 64%, rest cash), worst drop -64%   -> rule minus this: +70.2 points a year
+    alpha against holding:  +58.2% a year, beta 0.40, t +2.20
+    stress: no cost +115.1% a year, alpha t +2.61 | 0.25% +105.6% a year, alpha t +2.40 | 1.0% +79.5% a year, alpha t +1.80 | one day late (0.5%) +94.7% a year, alpha t +2.12
+    by calendar year, rule vs holding (%): 2021: +623.1 vs +262.0 | 2022: -49.2 vs -67.8 | 2023: +106.5 vs +69.1
+  ETH alone  (1095 days)
+    rule, 0.5% a side:      +69.2% a year, volatility 55%, Sharpe 1.23, worst drop -54%, invested 50% of the time, 9.0 round trips a year
+    holding:                +45.9% a year, volatility 85%, Sharpe 0.87, worst drop -79%
+    holding at equal vol:   +38.9% a year (coin share 65%, rest cash), worst drop -62%   -> rule minus this: +30.3 points a year
+    alpha against holding:  +36.3% a year, beta 0.43, t +1.51
+    stress: no cost +85.1% a year, alpha t +1.94 | 0.25% +77.0% a year, alpha t +1.72 | 1.0% +54.5% a year, alpha t +1.10 | one day late (0.5%) +64.2% a year, alpha t +1.27
+  VERDICT on this range (marks fixed in RESULTS.md before the locked years were opened): CONFIRMED: panel alpha t >= 2 and ahead of holding at equal volatility
+
+F2. 28-day breakout: buy at a 28-day high close, sell at a 14-day low close   [BUY / SELL]
+  panel of 19 coins  (1095 days)
+    rule, 0.5% a side:      +26.9% a year, volatility 42%, Sharpe 0.78, worst drop -37%, invested 32% of the time, 5.6 round trips a year
+    holding:                +25.6% a year, volatility 84%, Sharpe 0.70, worst drop -84%
+    holding at equal vol:   +22.8% a year (coin share 50%, rest cash), worst drop -52%   -> rule minus this: +4.1 points a year
+    alpha against holding:  +12.8% a year, beta 0.34, t +0.71
+    stress: no cost +34.1% a year, alpha t +1.03 | 0.25% +30.5% a year, alpha t +0.87 | 1.0% +20.0% a year, alpha t +0.40 | one day late (0.5%) +17.0% a year, alpha t +0.23
+    by calendar year, rule vs holding (%): 2021: +116.3 vs +251.6 | 2022: -13.6 vs -67.5 | 2023: +9.4 vs +73.3
+  BTC alone  (1095 days)
+    rule, 0.5% a side:      +22.0% a year, volatility 38%, Sharpe 0.71, worst drop -40%, invested 37% of the time, 5.7 round trips a year
+    holding:                +13.5% a year, volatility 65%, Sharpe 0.52, worst drop -77%
+    holding at equal vol:   +13.4% a year (coin share 59%, rest cash), worst drop -55%   -> rule minus this: +8.7 points a year
+    alpha against holding:  +15.4% a year, beta 0.35, t +0.92
+    stress: no cost +29.1% a year, alpha t +1.28 | 0.25% +25.5% a year, alpha t +1.09 | 1.0% +15.3% a year, alpha t +0.57 | one day late (0.5%) +11.7% a year, alpha t +0.37
+  ETH alone  (1095 days)
+    rule, 0.5% a side:      +67.3% a year, volatility 57%, Sharpe 1.19, worst drop -42%, invested 39% of the time, 4.7 round trips a year
+    holding:                +45.9% a year, volatility 85%, Sharpe 0.87, worst drop -79%
+    holding at equal vol:   +39.6% a year (coin share 67%, rest cash), worst drop -64%   -> rule minus this: +27.7 points a year
+    alpha against holding:  +34.4% a year, beta 0.45, t +1.47
+    stress: no cost +75.3% a year, alpha t +1.69 | 0.25% +71.3% a year, alpha t +1.58 | 1.0% +59.7% a year, alpha t +1.25 | one day late (0.5%) +60.5% a year, alpha t +1.24
+  VERDICT on this range (marks fixed in RESULTS.md before the locked years were opened): NOT CONFIRMED: right sign, but alpha t below 2
+
