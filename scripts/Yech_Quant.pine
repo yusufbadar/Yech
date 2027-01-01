@@ -4,9 +4,10 @@
 // Found on 1999-2016, then checked ONCE on 2017-2026, years it had never seen. No promise it keeps working.
 strategy("Yech Quant", shorttitle = "Yech Quant", overlay = true, initial_capital = 10000,
      default_qty_type = strategy.percent_of_equity, default_qty_value = 100,
-     commission_type = strategy.commission.percent, commission_value = 0.03, slippage = 1,
+     commission_type = strategy.commission.percent, commission_value = 0.05, slippage = 0,
      process_orders_on_close = false, calc_on_every_tick = false, margin_long = 50, margin_short = 50,
      max_lines_count = 500, max_labels_count = 500)
+// Cost is 0.05% each way. No per-tick slippage: on old split-adjusted prices (NVDA at a few cents) one tick is a quarter of the price.
 // margin_long = 50 is NOT leverage here: orders are still sized at 100% of the account. Without it TradingView silently drops a buy
 // whenever the next open is above the signal day's close, which throws away the best trades and makes the backtest wrong.
 
@@ -38,9 +39,13 @@ bool inWin   = (not useFrom or time >= fromT) and (not useTo or time <= toT)
 
 // ───────── The signal: how many sectors closed in the bottom part of their day's range
 // On the 1D chart this reads today's finished bar. On smaller charts it reads YESTERDAY'S finished day, so nothing changes after the fact.
-int off = isD ? 0 : 1
+// Both days are asked for and the choice is made OUT HERE on the chart. (Choosing inside the request is a trap: in there the
+// timeframe is always "D", so a smaller chart would quietly read today's unfinished day and buy before the sell-off happened.)
 f_low(string sym) =>
-    [h, l, c] = request.security(sym, "D", [high[off], low[off], close[off]], lookahead = barmerge.lookahead_on)
+    [h0, l0, c0, h1, l1, c1] = request.security(sym, "D", [high, low, close, high[1], low[1], close[1]], lookahead = barmerge.lookahead_on)
+    float h = isD ? h0 : h1
+    float l = isD ? l0 : l1
+    float c = isD ? c0 : c1
     float r = h - l
     na(c) ? 0 : (r > 0 and (c - l) / r < nearPct / 100.0) ? 1 : 0
 
@@ -109,7 +114,8 @@ if closed
 if chase and showChase
     label.new(bar_index, high, "DON'T CHASE", yloc = yloc.abovebar, style = label.style_none, textcolor = C_DIM, size = size.tiny)
 
-float ma200 = request.security(syminfo.tickerid, "D", ta.sma(close, 200)[off], lookahead = barmerge.lookahead_on)
+[ma0, ma1] = request.security(syminfo.tickerid, "D", [ta.sma(close, 200), ta.sma(close, 200)[1]], lookahead = barmerge.lookahead_on)
+float ma200 = isD ? ma0 : ma1
 plot(show200 ? ma200 : na, "200-day average", color = color.new(C_DIM, 30), linewidth = 1)
 
 // ───────── Score: this rule against simply holding, inside the test period
