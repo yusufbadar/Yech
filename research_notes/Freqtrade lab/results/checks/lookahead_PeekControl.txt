@@ -1,0 +1,214 @@
+2027-01-01 04:27:33,581 - freqtrade - INFO - freqtrade 2026.12
+2027-01-01 04:27:33,584 - freqtrade - INFO - Using CCXT 4.6.0
+2027-01-01 04:27:33,756 - numexpr.utils - INFO - NumExpr defaulting to 4 threads.
+2027-01-01 04:27:34,718 - freqtrade.configuration.load_config - INFO - Using config: config.json ...
+2027-01-01 04:27:34,720 - freqtrade.loggers - INFO - Enabling colorized output.
+2027-01-01 04:27:34,720 - freqtrade.loggers - INFO - Logfile configured
+2027-01-01 04:27:34,721 - freqtrade.loggers - INFO - Verbosity set to 0
+2027-01-01 04:27:34,721 - freqtrade.configuration.configuration - INFO - Parameter -i/--timeframe detected ... Using timeframe: 1d ...
+2027-01-01 04:27:34,721 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20170606-20201231 ...
+2027-01-01 04:27:34,721 - freqtrade.configuration.configuration - INFO - Using user-data directory: user_data ...
+2027-01-01 04:27:34,722 - freqtrade.configuration.configuration - INFO - Using data directory: user_data/data_h2d/okx ...
+2027-01-01 04:27:34,722 - freqtrade.configuration.configuration - INFO - Saving lookahead analysis results into results/checks/lookahead.csv ...
+2027-01-01 04:27:34,722 - freqtrade.configuration.configuration - INFO - Using pairs ['BTC/USDT', 'ETH/USDT', 'BCH/USDT', 'ETC/USDT', 'OKB/USDT', 'XRP/USDT', 'TRX/USDT', 'XTZ/USDT', 'NEO/USDT', 
+'MANA/USDT', 'ONT/USDT', 'CRO/USDT']
+2027-01-01 04:27:34,722 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20170606-20201231
+2027-01-01 04:27:34,722 - freqtrade.configuration.configuration - INFO - Path to store lookahead-analysis-results: results/checks/lookahead.csv
+2027-01-01 04:27:34,723 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2027-01-01 04:27:34,727 - freqtrade.exchange.check_exchange - INFO - Exchange "okx" is officially supported by the Freqtrade development team.
+2027-01-01 04:27:34,727 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2027-01-01 04:27:34,728 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced order_types to market orders.
+2027-01-01 04:27:34,728 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Forced max_open_trades to -1 (same amount as there are pairs)
+2027-01-01 04:27:34,728 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Dry run wallet was not set to 1 billion, pushing it up there just to avoid false positives
+2027-01-01 04:27:34,728 - freqtrade.optimize.analysis.lookahead_helpers - INFO - fixing stake_amount to 10k
+2027-01-01 04:27:34,749 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Bias test of controls.py started.
+2027-01-01 04:27:34,750 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'aiohttp_trust_env': True}
+2027-01-01 04:27:34,753 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'aiohttp_trust_env': True}
+2027-01-01 04:27:34,755 - freqtrade.exchange.exchange - INFO - Using Exchange "OKX"
+2027-01-01 04:27:35,836 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Okx' ...
+2027-01-01 04:27:35,837 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy PeekControl from '/home/user/Yech/research_notes/Freqtrade lab/user_data/strategies/controls.py'...
+2027-01-01 04:27:35,838 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2027-01-01 04:27:35,838 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 1d.
+2027-01-01 04:27:35,839 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'order_types' with value from the configuration: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 
+'stoploss_on_exchange': False}.
+2027-01-01 04:27:35,839 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2027-01-01 04:27:35,839 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: 10000.
+2027-01-01 04:27:35,839 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: -1.
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 1000000}
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1d
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.99
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2027-01-01 04:27:35,840 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2027-01-01 04:27:35,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2027-01-01 04:27:35,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2027-01-01 04:27:35,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}
+2027-01-01 04:27:35,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2027-01-01 04:27:35,841 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2027-01-01 04:27:35,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: 10000
+2027-01-01 04:27:35,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 30
+2027-01-01 04:27:35,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2027-01-01 04:27:35,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2027-01-01 04:27:35,842 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2027-01-01 04:27:35,843 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: -1
+2027-01-01 04:27:35,844 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2027-01-01 04:27:35,845 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/home/user/Yech/research_notes/Freqtrade 
+lab/.venv/lib/python3.12/site-packages/freqtrade/plugins/pairlist/StaticPairList.py'...
+2027-01-01 04:27:35,850 - freqtrade.optimize.backtesting - INFO - Using fee 0.1500% - worst case fee from exchange (lowest tier).
+2027-01-01 04:27:35,870 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:35,881 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:35,890 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BCH/USDT, spot, 1d, data starts at 2018-11-20 00:00:00
+2027-01-01 04:27:35,899 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:35,908 - freqtrade.data.history.datahandlers.idatahandler - WARNING - OKB/USDT, spot, 1d, data starts at 2018-03-24 00:00:00
+2027-01-01 04:27:35,917 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:35,926 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:35,935 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XTZ/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:35,943 - freqtrade.data.history.datahandlers.idatahandler - WARNING - NEO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:35,952 - freqtrade.data.history.datahandlers.idatahandler - WARNING - MANA/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:35,960 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ONT/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:35,969 - freqtrade.data.history.datahandlers.idatahandler - WARNING - CRO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:35,976 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2020-12-31 00:00:00 (1084 days).
+2027-01-01 04:27:35,976 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,608 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.
+2027-01-01 04:27:37,609 - freqtrade.optimize.analysis.lookahead - INFO - Found 2397 trades, calculating 20 trades.
+2027-01-01 04:27:37,624 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,630 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-13 00:00:00 (32 days).
+2027-01-01 04:27:37,631 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,652 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,658 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-14 00:00:00 (33 days).
+2027-01-01 04:27:37,659 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,676 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column tomorrow. 9457.0 != nan
+2027-01-01 04:27:37,677 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column want. True != False
+2027-01-01 04:27:37,677 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column enter_long. 1.0 != nan
+2027-01-01 04:27:37,678 - freqtrade.optimize.analysis.lookahead - INFO - => found look ahead bias in column exit_long. nan != 1.0
+2027-01-01 04:27:37,692 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,698 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-13 00:00:00 (32 days).
+2027-01-01 04:27:37,698 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,717 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,723 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-14 00:00:00 (33 days).
+2027-01-01 04:27:37,723 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,754 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,760 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-13 00:00:00 (32 days).
+2027-01-01 04:27:37,760 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,780 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,786 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-14 00:00:00 (33 days).
+2027-01-01 04:27:37,786 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,817 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,823 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-13 00:00:00 (32 days).
+2027-01-01 04:27:37,823 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,842 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,848 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-14 00:00:00 (33 days).
+2027-01-01 04:27:37,848 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,879 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,885 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-13 00:00:00 (32 days).
+2027-01-01 04:27:37,885 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,904 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,910 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-16 00:00:00 (35 days).
+2027-01-01 04:27:37,910 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,941 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,947 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-15 00:00:00 (34 days).
+2027-01-01 04:27:37,947 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:37,968 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:37,973 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-16 00:00:00 (35 days).
+2027-01-01 04:27:37,974 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,006 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,012 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-15 00:00:00 (34 days).
+2027-01-01 04:27:38,013 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,033 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,039 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-16 00:00:00 (35 days).
+2027-01-01 04:27:38,039 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,071 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,077 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-15 00:00:00 (34 days).
+2027-01-01 04:27:38,078 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,098 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,103 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-19 00:00:00 (38 days).
+2027-01-01 04:27:38,104 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,135 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,141 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-15 00:00:00 (34 days).
+2027-01-01 04:27:38,141 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,161 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,167 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-19 00:00:00 (38 days).
+2027-01-01 04:27:38,167 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,198 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,204 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-17 00:00:00 (36 days).
+2027-01-01 04:27:38,204 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,225 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,231 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-19 00:00:00 (38 days).
+2027-01-01 04:27:38,231 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,263 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,269 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-17 00:00:00 (36 days).
+2027-01-01 04:27:38,269 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,289 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,295 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-19 00:00:00 (38 days).
+2027-01-01 04:27:38,295 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,328 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,335 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-17 00:00:00 (36 days).
+2027-01-01 04:27:38,335 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,357 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,363 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-19 00:00:00 (38 days).
+2027-01-01 04:27:38,363 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,396 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,403 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-20 00:00:00 (39 days).
+2027-01-01 04:27:38,403 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,425 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,431 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-21 00:00:00 (40 days).
+2027-01-01 04:27:38,431 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,463 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,469 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-20 00:00:00 (39 days).
+2027-01-01 04:27:38,469 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,490 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,496 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-21 00:00:00 (40 days).
+2027-01-01 04:27:38,496 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,529 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,535 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-20 00:00:00 (39 days).
+2027-01-01 04:27:38,536 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,557 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,563 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-21 00:00:00 (40 days).
+2027-01-01 04:27:38,564 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,597 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,602 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-20 00:00:00 (39 days).
+2027-01-01 04:27:38,603 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,624 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,630 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-21 00:00:00 (40 days).
+2027-01-01 04:27:38,630 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,664 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,670 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-20 00:00:00 (39 days).
+2027-01-01 04:27:38,670 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,691 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,697 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-22 00:00:00 (41 days).
+2027-01-01 04:27:38,697 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,729 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,734 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-24 00:00:00 (43 days).
+2027-01-01 04:27:38,735 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,771 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,777 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-25 00:00:00 (44 days).
+2027-01-01 04:27:38,778 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,810 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,816 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-24 00:00:00 (43 days).
+2027-01-01 04:27:38,816 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,838 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,844 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-25 00:00:00 (44 days).
+2027-01-01 04:27:38,844 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,877 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,883 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-24 00:00:00 (43 days).
+2027-01-01 04:27:38,883 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,905 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:38,911 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-02-25 00:00:00 (44 days).
+2027-01-01 04:27:38,911 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:38,937 - freqtrade.optimize.analysis.lookahead - INFO - Found targeted trade amount = 20 signals.
+2027-01-01 04:27:38,938 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.
+2027-01-01 04:27:38,938 - freqtrade.optimize.analysis.lookahead - INFO -  => PeekControl : bias detected!
+2027-01-01 04:27:38,939 - freqtrade.optimize.analysis.lookahead_helpers - INFO - Checking look ahead bias via backtests of controls.py took 4 seconds.
+Analyzing trades ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20/20 100% • 0:00:01 • 0:00:00
+                                                             Lookahead Analysis                                                              
+┏━━━━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃    filename ┃    strategy ┃ has_bias ┃ total_signals ┃ biased_entry_signals ┃ biased_exit_signals ┃                     biased_indicators ┃
+┡━━━━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ controls.py │ PeekControl │      Yes │            20 │                    0 │                   0 │ tomorrow, want, enter_long, exit_long │
+└─────────────┴─────────────┴──────────┴───────────────┴──────────────────────┴─────────────────────┴───────────────────────────────────────┘
+2027-01-01 04:27:38,945 - freqtrade.optimize.analysis.lookahead_helpers - INFO - saving results/checks/lookahead.csv

@@ -1,0 +1,27 @@
+{
+  "strategy_name": "DipTradeS193",
+  "params": {
+    "roi": {
+      "0": 1000000
+    },
+    "stoploss": {
+      "stoploss": -0.99
+    },
+    "trailing": {
+      "trailing_stop": false,
+      "trailing_stop_positive": null,
+      "trailing_stop_positive_offset": 0.0,
+      "trailing_only_offset_is_reached": false
+    },
+    "max_open_trades": {
+      "max_open_trades": 12
+    },
+    "buy": {
+      "buy_range": 0.22,
+      "buy_rsi": 33,
+      "buy_rsi_len": 2
+    }
+  },
+  "ft_stratparam_v": 1,
+  "export_time": "2027-01-01 04:21:00.429323+00:00"
+}

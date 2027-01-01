@@ -1,0 +1,30 @@
+{
+  "strategy_name": "DipTradeH2",
+  "params": {
+    "trailing": {
+      "trailing_stop": false,
+      "trailing_stop_positive": null,
+      "trailing_stop_positive_offset": 0.0,
+      "trailing_only_offset_is_reached": false
+    },
+    "max_open_trades": {
+      "max_open_trades": 12
+    },
+    "buy": {
+      "buy_range": 0.11,
+      "buy_rsi": 8,
+      "buy_rsi_len": 3
+    },
+    "roi": {
+      "0": 0.384,
+      "5034": 0.34,
+      "16647": 0.115,
+      "47994": 0
+    },
+    "stoploss": {
+      "stoploss": -0.346
+    }
+  },
+  "ft_stratparam_v": 1,
+  "export_time": "2027-01-01 04:17:42.736222+00:00"
+}

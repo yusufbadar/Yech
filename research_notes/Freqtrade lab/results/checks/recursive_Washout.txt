@@ -1,0 +1,196 @@
+2027-01-01 04:27:05,840 - freqtrade - INFO - freqtrade 2026.12
+2027-01-01 04:27:05,843 - freqtrade - INFO - Using CCXT 4.6.0
+2027-01-01 04:27:06,021 - numexpr.utils - INFO - NumExpr defaulting to 4 threads.
+2027-01-01 04:27:06,995 - freqtrade.configuration.load_config - INFO - Using config: config.json ...
+2027-01-01 04:27:06,996 - freqtrade.loggers - INFO - Enabling colorized output.
+2027-01-01 04:27:06,997 - freqtrade.loggers - INFO - Logfile configured
+2027-01-01 04:27:06,997 - freqtrade.loggers - INFO - Verbosity set to 0
+2027-01-01 04:27:06,997 - freqtrade.configuration.configuration - INFO - Parameter -i/--timeframe detected ... Using timeframe: 1d ...
+2027-01-01 04:27:06,997 - freqtrade.configuration.configuration - INFO - Parameter --timerange detected: 20180112-20201231 ...
+2027-01-01 04:27:06,998 - freqtrade.configuration.configuration - INFO - Using user-data directory: user_data ...
+2027-01-01 04:27:06,998 - freqtrade.configuration.configuration - INFO - Using data directory: user_data/data_h2d/okx ...
+2027-01-01 04:27:06,998 - freqtrade.configuration.configuration - INFO - Using pairs ['BTC/USDT']
+2027-01-01 04:27:06,998 - freqtrade.configuration.configuration - INFO - Filter trades by timerange: 20180112-20201231
+2027-01-01 04:27:06,999 - freqtrade.configuration.configuration - INFO - Startup candle to be used on recursive analysis: ['30', '100', '199', '400']
+2027-01-01 04:27:06,999 - freqtrade.exchange.check_exchange - INFO - Checking exchange...
+2027-01-01 04:27:07,003 - freqtrade.exchange.check_exchange - INFO - Exchange "okx" is officially supported by the Freqtrade development team.
+2027-01-01 04:27:07,004 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2027-01-01 04:27:07,025 - freqtrade.optimize.analysis.recursive_helpers - INFO - Recursive test of washout.py started.
+2027-01-01 04:27:07,026 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'aiohttp_trust_env': True}
+2027-01-01 04:27:07,028 - freqtrade.exchange.exchange - INFO - Applying additional ccxt config: {'aiohttp_trust_env': True}
+2027-01-01 04:27:07,031 - freqtrade.exchange.exchange - INFO - Using Exchange "OKX"
+2027-01-01 04:27:08,097 - freqtrade.resolvers.exchange_resolver - INFO - Using resolved exchange class 'Okx' ...
+2027-01-01 04:27:08,098 - freqtrade.resolvers.iresolver - INFO - Using resolved strategy Washout from '/home/user/Yech/research_notes/Freqtrade lab/user_data/strategies/washout.py'...
+2027-01-01 04:27:08,099 - freqtrade.strategy.hyper - INFO - Found no parameter file.
+2027-01-01 04:27:08,099 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'timeframe' with value from the configuration: 1d.
+2027-01-01 04:27:08,099 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_currency' with value from the configuration: USDT.
+2027-01-01 04:27:08,100 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'stake_amount' with value from the configuration: unlimited.
+2027-01-01 04:27:08,100 - freqtrade.resolvers.strategy_resolver - INFO - Override strategy 'max_open_trades' with value from the configuration: 12.
+2027-01-01 04:27:08,100 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using minimal_roi: {'0': 1000000}
+2027-01-01 04:27:08,100 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using timeframe: 1d
+2027-01-01 04:27:08,100 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stoploss: -0.99
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop: False
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_stop_positive_offset: 0.0
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using trailing_only_offset_is_reached: False
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_custom_stoploss: False
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using process_only_new_candles: True
+2027-01-01 04:27:08,101 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_types: {'entry': 'market', 'exit': 'market', 'stoploss': 'market', 'stoploss_on_exchange': False}
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using order_time_in_force: {'entry': 'GTC', 'exit': 'GTC'}
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_currency: USDT
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using stake_amount: unlimited
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using startup_candle_count: 30
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using use_exit_signal: True
+2027-01-01 04:27:08,102 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_only: False
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_roi_if_entry_signal: False
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using exit_profit_offset: 0.0
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using disable_dataframe_checks: False
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using ignore_buying_expired_candle_after: 0
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using position_adjustment_enable: False
+2027-01-01 04:27:08,103 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_entry_position_adjustment: -1
+2027-01-01 04:27:08,104 - freqtrade.resolvers.strategy_resolver - INFO - Strategy using max_open_trades: 12
+2027-01-01 04:27:08,104 - freqtrade.configuration.config_validation - INFO - Validating configuration ...
+2027-01-01 04:27:08,105 - freqtrade.resolvers.iresolver - INFO - Using resolved pairlist StaticPairList from '/home/user/Yech/research_notes/Freqtrade 
+lab/.venv/lib/python3.12/site-packages/freqtrade/plugins/pairlist/StaticPairList.py'...
+2027-01-01 04:27:08,109 - freqtrade.optimize.backtesting - INFO - Using fee 0.1500% - worst case fee from exchange (lowest tier).
+2027-01-01 04:27:08,109 - freqtrade.optimize.analysis.recursive - INFO - Using pair BTC/USDT only for recursive analysis. Replacing whitelist.
+2027-01-01 04:27:08,130 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,138 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2020-12-31 00:00:00 (1084 days).
+2027-01-01 04:27:08,139 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:08,149 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,153 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,160 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,164 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,171 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,174 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BCH/USDT, spot, 1d, data starts at 2018-11-20 00:00:00
+2027-01-01 04:27:08,181 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,184 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,191 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,194 - freqtrade.data.history.datahandlers.idatahandler - WARNING - OKB/USDT, spot, 1d, data starts at 2018-03-24 00:00:00
+2027-01-01 04:27:08,201 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,204 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,211 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,214 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,221 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,224 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XTZ/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,231 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,235 - freqtrade.data.history.datahandlers.idatahandler - WARNING - NEO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,241 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,245 - freqtrade.data.history.datahandlers.idatahandler - WARNING - MANA/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,251 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,255 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ONT/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,261 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2017-12-13 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,265 - freqtrade.data.history.datahandlers.idatahandler - WARNING - CRO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,272 - freqtrade.loggers.set_log_levels - INFO - Reducing verbosity for bias tester.
+2027-01-01 04:27:08,273 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators to test lookahead on indicators.
+2027-01-01 04:27:08,282 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,288 - freqtrade.optimize.backtesting - INFO - Loading data from 2018-01-12 00:00:00 up to 2018-01-22 00:00:00 (10 days).
+2027-01-01 04:27:08,288 - freqtrade.configuration.timerange - WARNING - Moving start-date by 30 candles to account for startup time.
+2027-01-01 04:27:08,292 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,295 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BTC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,302 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,305 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETH/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,312 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,317 - freqtrade.data.history.datahandlers.idatahandler - WARNING - BCH/USDT, spot, 1d, data starts at 2018-11-20 00:00:00
+2027-01-01 04:27:08,318 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for BCH/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,319 - freqtrade.data.dataprovider - WARNING - No data found for (BCH/USDT, 1d, ).
+2027-01-01 04:27:08,319 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,322 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ETC/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,328 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,333 - freqtrade.data.history.datahandlers.idatahandler - WARNING - OKB/USDT, spot, 1d, data starts at 2018-03-24 00:00:00
+2027-01-01 04:27:08,334 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for OKB/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,334 - freqtrade.data.dataprovider - WARNING - No data found for (OKB/USDT, 1d, ).
+2027-01-01 04:27:08,335 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,338 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XRP/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,345 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,348 - freqtrade.data.history.datahandlers.idatahandler - WARNING - TRX/USDT, spot, 1d, data starts at 2018-01-12 00:00:00
+2027-01-01 04:27:08,354 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,359 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XTZ/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,360 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for XTZ/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,360 - freqtrade.data.dataprovider - WARNING - No data found for (XTZ/USDT, 1d, ).
+2027-01-01 04:27:08,360 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,364 - freqtrade.data.history.datahandlers.idatahandler - WARNING - NEO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,365 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for NEO/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,366 - freqtrade.data.dataprovider - WARNING - No data found for (NEO/USDT, 1d, ).
+2027-01-01 04:27:08,366 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,370 - freqtrade.data.history.datahandlers.idatahandler - WARNING - MANA/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,371 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for MANA/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,371 - freqtrade.data.dataprovider - WARNING - No data found for (MANA/USDT, 1d, ).
+2027-01-01 04:27:08,371 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,376 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ONT/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,376 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for ONT/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,377 - freqtrade.data.dataprovider - WARNING - No data found for (ONT/USDT, 1d, ).
+2027-01-01 04:27:08,377 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2017-12-13 00:00:00 to 2018-01-22 00:00:00
+2027-01-01 04:27:08,381 - freqtrade.data.history.datahandlers.idatahandler - WARNING - CRO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,382 - freqtrade.data.history.datahandlers.idatahandler - WARNING - No history for CRO/USDT, spot, 1d found. Use `freqtrade download-data` to download the data
+2027-01-01 04:27:08,382 - freqtrade.data.dataprovider - WARNING - No data found for (CRO/USDT, 1d, ).
+2027-01-01 04:27:08,386 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 30.
+2027-01-01 04:27:08,401 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-11-30 00:00:00 up to 2020-12-31 00:00:00 (31 days).
+2027-01-01 04:27:08,405 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,414 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,423 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,432 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,441 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,451 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,460 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,469 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,478 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,487 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,496 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,505 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2020-11-30 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,515 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 100.
+2027-01-01 04:27:08,531 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-09-21 00:00:00 up to 2020-12-31 00:00:00 (101 days).
+2027-01-01 04:27:08,535 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,545 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,555 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,564 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,573 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,582 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,592 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,602 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,611 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,620 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,630 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,639 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2020-09-21 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,651 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 199.
+2027-01-01 04:27:08,666 - freqtrade.optimize.backtesting - INFO - Loading data from 2020-06-14 00:00:00 up to 2020-12-31 00:00:00 (200 days).
+2027-01-01 04:27:08,671 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,680 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,689 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,698 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,707 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,716 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,726 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,735 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,744 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,753 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,763 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,772 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2020-06-14 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,782 - freqtrade.optimize.analysis.recursive - INFO - Calculating indicators using startup candle of 400.
+2027-01-01 04:27:08,788 - freqtrade.exchange.exchange - WARNING - Using 2 calls to get OHLCV. This can result in slower operations for the bot. Please check if you really need 400 candles for your 
+strategy.
+2027-01-01 04:27:08,797 - freqtrade.optimize.backtesting - INFO - Loading data from 2019-11-26 00:00:00 up to 2020-12-31 00:00:00 (401 days).
+2027-01-01 04:27:08,803 - freqtrade.data.dataprovider - INFO - Loading data for BTC/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,812 - freqtrade.data.dataprovider - INFO - Loading data for ETH/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,821 - freqtrade.data.dataprovider - INFO - Loading data for BCH/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,830 - freqtrade.data.dataprovider - INFO - Loading data for ETC/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,839 - freqtrade.data.dataprovider - INFO - Loading data for OKB/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,849 - freqtrade.data.dataprovider - INFO - Loading data for XRP/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,858 - freqtrade.data.dataprovider - INFO - Loading data for TRX/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,867 - freqtrade.data.dataprovider - INFO - Loading data for XTZ/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,870 - freqtrade.data.history.datahandlers.idatahandler - WARNING - XTZ/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,877 - freqtrade.data.dataprovider - INFO - Loading data for NEO/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,880 - freqtrade.data.history.datahandlers.idatahandler - WARNING - NEO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,886 - freqtrade.data.dataprovider - INFO - Loading data for MANA/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,890 - freqtrade.data.history.datahandlers.idatahandler - WARNING - MANA/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,896 - freqtrade.data.dataprovider - INFO - Loading data for ONT/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,899 - freqtrade.data.history.datahandlers.idatahandler - WARNING - ONT/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,905 - freqtrade.data.dataprovider - INFO - Loading data for CRO/USDT 1d from 2019-11-26 00:00:00 to 2020-12-31 00:00:00
+2027-01-01 04:27:08,908 - freqtrade.data.history.datahandlers.idatahandler - WARNING - CRO/USDT, spot, 1d, data starts at 2020-01-02 00:00:00
+2027-01-01 04:27:08,916 - freqtrade.loggers.set_log_levels - INFO - Restoring log verbosity.
+2027-01-01 04:27:08,916 - freqtrade.optimize.analysis.recursive - INFO - Start checking for recursive bias
+2027-01-01 04:27:08,918 - freqtrade.optimize.analysis.recursive - INFO - No variance on indicator(s) found due to recursive formula.
+2027-01-01 04:27:08,918 - freqtrade.optimize.analysis.recursive - INFO - Start checking for lookahead bias on indicators only
+2027-01-01 04:27:08,919 - freqtrade.optimize.analysis.recursive - INFO - Check indicators at 2018-01-22T00:00:00
+2027-01-01 04:27:08,920 - freqtrade.optimize.analysis.recursive - INFO - No lookahead bias on indicators found.
+2027-01-01 04:27:08,920 - freqtrade.optimize.analysis.recursive_helpers - INFO - Checking recursive and indicator-only lookahead bias of indicators of washout.py took 2 seconds.
+Startup candle 400 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4/4 100% • 0:00:00 • 0:00:00

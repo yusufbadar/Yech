@@ -1,0 +1,87 @@
+                                                               Exchanges available for Freqtrade (82 exchanges):                                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃ Exchange Name              ┃ Class Name            ┃ Markets                                    ┃ Reason                                                                     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ Alpaca                     │ alpaca                │ spot                                       │ missing opt: fetchL2OrderBook                                              │
+│ Apex                       │ apex                  │ DEX: spot                                  │                                                                            │
+│ Aster                      │ aster                 │ DEX: spot                                  │                                                                            │
+│ Bequant                    │ bequant               │ spot                                       │                                                                            │
+│ BigONE                     │ bigone                │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Binance (Supported)        │ binance               │ spot, cross futures, isolated futures      │                                                                            │
+│ Binance US (Supported)     │ binanceus             │ spot                                       │                                                                            │
+│ Binance USDⓈ-M (Supported) │ binanceusdm           │ cross futures, isolated futures            │                                                                            │
+│ BingX (Supported)          │ bingx                 │ spot                                       │                                                                            │
+│ Bit2Me                     │ bit2me                │ spot                                       │ missing opt: watchOHLCV                                                    │
+│ bitbank                    │ bitbank               │ spot                                       │ missing opt: fetchTickers, fetchOrders, watchOHLCV, watchOrderBook         │
+│ Bitfinex                   │ bitfinex              │ spot                                       │                                                                            │
+│ Bitget (Supported)         │ bitget                │ spot, isolated futures                     │                                                                            │
+│ Bithumb                    │ bithumb               │ spot                                       │ missing opt: fetchMyTrades, watchOHLCV                                     │
+│ BitoPro                    │ bitopro               │ spot                                       │ missing opt: watchOHLCV                                                    │
+│ Bitrue                     │ bitrue                │ spot                                       │                                                                            │
+│ Bitso                      │ bitso                 │ spot                                       │ missing opt: fetchTickers, fetchOrders, watchOHLCV, watchOrderBook         │
+│ Bitstamp                   │ bitstamp              │ spot                                       │ missing opt: fetchOrders, watchOHLCV                                       │
+│ BIT.TEAM                   │ bitteam               │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ BitTrade                   │ bittrade              │ spot                                       │                                                                            │
+│ Bitvavo                    │ bitvavo               │ spot                                       │                                                                            │
+│ BloFin                     │ blofin                │ spot                                       │                                                                            │
+│ BTC Markets                │ btcmarkets            │ spot                                       │ missing opt: fetchTickers, watchOHLCV, watchOrderBook                      │
+│ Bullish                    │ bullish               │ spot                                       │ missing opt: fetchTickers, watchOHLCV                                      │
+│ Bybit (Supported)          │ bybit                 │ spot, isolated futures                     │                                                                            │
+│ Bybit EU (Supported)       │ bybiteu               │ spot                                       │                                                                            │
+│ Bybit Indonesia            │ bybitid               │ spot                                       │                                                                            │
+│ CEX.IO                     │ cex                   │ spot                                       │ missing opt: fetchMyTrades                                                 │
+│ Coinbase Advanced          │ coinbase              │ spot                                       │                                                                            │
+│ Coinbase Exchange          │ coinbaseexchange      │ spot                                       │ missing opt: watchOHLCV                                                    │
+│ Coinbase International     │ coinbaseinternational │ spot                                       │ missing opt: fetchL2OrderBook, fetchTrades, fetchOrders                    │
+│ Coins.ph                   │ coinsph               │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Crypto.com                 │ cryptocom             │ spot                                       │                                                                            │
+│ DeepCoin                   │ deepcoin              │ spot                                       │ missing opt: fetchTicker                                                   │
+│ Delta Exchange             │ delta                 │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Deribit                    │ deribit               │ spot                                       │                                                                            │
+│ Derive                     │ derive                │ DEX: spot                                  │ missing opt: fetchOrderBook, fetchL2OrderBook, fetchTickers, watchOHLCV    │
+│ DigiFinex                  │ digifinex             │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ dYdX                       │ dydx                  │ DEX: spot                                  │ missing opt: fetchMyTrades, createMarketOrder, fetchTicker, fetchTickers   │
+│ Extended                   │ extended              │ DEX: spot                                  │                                                                            │
+│ FMFW.io                    │ fmfwio                │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Foxbit                     │ foxbit                │ spot                                       │                                                                            │
+│ Gate (Supported)           │ gate                  │ spot, isolated futures                     │                                                                            │
+│ Gate EU (Supported)        │ gateeu                │ spot                                       │                                                                            │
+│ Gemini                     │ gemini                │ spot                                       │ missing opt: createMarketOrder, fetchOrders                                │
+│ GRVT                       │ grvt                  │ DEX: spot                                  │ missing opt: fetchTickers                                                  │
+│ HashKey Global             │ hashkey               │ spot                                       │ missing opt: fetchOrders                                                   │
+│ Hibachi                    │ hibachi               │ DEX: spot                                  │ missing opt: createMarketOrder, fetchTickers, watchOHLCV, watchOrderBook   │
+│ HitBTC                     │ hitbtc                │ spot                                       │                                                                            │
+│ HollaEx                    │ hollaex               │ spot                                       │ missing opt: watchOHLCV                                                    │
+│ HTX (Supported)            │ htx                   │ spot                                       │                                                                            │
+│ Hyperliquid (Supported)    │ hyperliquid           │ DEX: spot, isolated futures, cross futures │ missing opt: fetchTicker                                                   │
+│ INDODAX                    │ indodax               │ spot                                       │ missing opt: fetchMyTrades, watchOHLCV, watchOrderBook                     │
+│ Kraken (Supported)         │ kraken                │ spot                                       │                                                                            │
+│ Kraken Futures (Supported) │ krakenfutures         │ isolated futures                           │ missing opt: watchOHLCV                                                    │
+│ KuCoin                     │ kucoin                │ spot                                       │                                                                            │
+│ LBank                      │ lbank                 │ spot                                       │                                                                            │
+│ Luno                       │ luno                  │ spot                                       │ missing opt: watchOHLCV                                                    │
+│ Mercado Bitcoin            │ mercado               │ spot                                       │ missing opt: fetchMyTrades, fetchTickers, watchOHLCV, watchOrderBook       │
+│ MEXC Global                │ mexc                  │ spot                                       │                                                                            │
+│ Mode Trade                 │ modetrade             │ DEX: spot                                  │                                                                            │
+│ Mudrex                     │ mudrex                │ spot                                       │ missing opt: fetchOrderBook, fetchL2OrderBook, fetchTrades, watchOrderBook │
+│ MyOKX (EEA) (Supported)    │ myokx                 │ spot, isolated futures                     │                                                                            │
+│ Nado                       │ nado                  │ DEX: spot                                  │                                                                            │
+│ NDAX                       │ ndax                  │ spot                                       │                                                                            │
+│ OKX (Supported)            │ okx                   │ spot, isolated futures                     │                                                                            │
+│ OKX (US)                   │ okxus                 │ spot                                       │                                                                            │
+│ One Trading                │ onetrading            │ spot                                       │ missing opt: fetchTrades                                                   │
+│ Pacifica                   │ pacifica              │ DEX: spot                                  │ missing opt: fetchTicker                                                   │
+│ Paradex                    │ paradex               │ DEX: spot                                  │ missing opt: watchOHLCV                                                    │
+│ Phemex                     │ phemex                │ spot                                       │                                                                            │
+│ Polymarket                 │ polymarket            │ DEX: spot                                  │                                                                            │
+│ Revolut X                  │ revolutx              │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Tokocrypto                 │ tokocrypto            │ spot                                       │ missing opt: watchOHLCV, watchOrderBook                                    │
+│ Toobit                     │ toobit                │ spot                                       │ missing opt: fetchTicker                                                   │
+│ Upbit                      │ upbit                 │ spot                                       │ missing opt: fetchMyTrades                                                 │
+│ Weex                       │ weex                  │ spot                                       │ missing opt: fetchL2OrderBook                                              │
+│ WhiteBit                   │ whitebit              │ spot                                       │                                                                            │
+│ WOO X                      │ woo                   │ spot                                       │ missing opt: createMarketOrder                                             │
+│ WOOFI PRO                  │ woofipro              │ DEX: spot                                  │ missing opt: createMarketOrder                                             │
+│ XT                         │ xt                    │ spot                                       │                                                                            │
+│ Zebpay                     │ zebpay                │ spot                                       │ missing opt: fetchOrders, watchOHLCV, watchOrderBook                       │
+└────────────────────────────┴───────────────────────┴────────────────────────────────────────────┴────────────────────────────────────────────────────────────────────────────┘
