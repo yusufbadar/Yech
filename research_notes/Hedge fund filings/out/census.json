@@ -1,4 +1,26 @@
 {
+ "summary": {
+  "A": {
+   "managers": 30,
+   "managers_with_filings": 30,
+   "manager_quarters": 1839,
+   "of_possible": 2160,
+   "median_lag_days": 45,
+   "share_on_time": 0.959,
+   "share_filed_within_30_days": 0.016,
+   "share_filed_in_last_5_days_before_deadline": 0.884
+  },
+  "B": {
+   "managers": 10,
+   "managers_with_filings": 10,
+   "manager_quarters": 560,
+   "of_possible": 720,
+   "median_lag_days": 45.0,
+   "share_on_time": 0.948,
+   "share_filed_within_30_days": 0.084,
+   "share_filed_in_last_5_days_before_deadline": 0.78
+  }
+ },
  "end": 20161231,
  "possible_quarters": 72,
  "first_quarter": 19981231,

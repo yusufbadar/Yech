@@ -44,6 +44,8 @@ def filings_of(cik):
 def main():
     quarters = quarter_ends()
     qset = set(quarters)
+    global ALL
+    ALL = {}
     work, table = {}, []
     for mid, lst, group, name, queries, pat in MANAGERS:
         seen, ciks = set(), []
@@ -66,10 +68,12 @@ def main():
                 if rep in qset:
                     per_q.setdefault(rep, []).append({"cik": c["cik"], "filed": filed, "acc": acc})
         lags, on_time = [], 0
+        ALL.setdefault(lst, [])
         for rep, fl in per_q.items():
             f0 = min(x["filed"] for x in fl)
             lag = (to_date(f0) - to_date(rep)).days
             lags.append(lag)
+            ALL[lst].append((lag, f0 <= ymd(to_date(rep) + dt.timedelta(days=47)), lag <= 30))
             on_time += f0 <= ymd(to_date(rep) + dt.timedelta(days=47))   # 45 days plus a weekend
         work[mid] = {"list": lst, "group": group, "name": name, "filers": [{k: c[k] for k in ("cik", "name", "n")} for c in ciks],
                      "quarters": {str(k): v for k, v in sorted(per_q.items())}}
@@ -82,7 +86,15 @@ def main():
     from common import DATA
     with open(os.path.join(DATA, "filings.json"), "w") as f:
         json.dump(work, f)
-    save("census.json", {"end": END, "possible_quarters": len(quarters), "first_quarter": quarters[0], "last_quarter": quarters[-1], "managers": table})
+    summ = {}
+    for k in ("A", "B"):
+        x = ALL.get(k, [])
+        summ[k] = {"managers": sum(1 for r in table if r["list"] == k), "managers_with_filings": sum(1 for r in table if r["list"] == k and r["quarters"]),
+                   "manager_quarters": len(x), "of_possible": sum(1 for r in table if r["list"] == k) * len(quarters),
+                   "median_lag_days": statistics.median(v[0] for v in x), "share_on_time": round(sum(v[1] for v in x) / len(x), 3),
+                   "share_filed_within_30_days": round(sum(v[2] for v in x) / len(x), 3),
+                   "share_filed_in_last_5_days_before_deadline": round(sum(40 <= v[0] <= 47 for v in x) / len(x), 3)}
+    save("census.json", {"summary": summ, "end": END, "possible_quarters": len(quarters), "first_quarter": quarters[0], "last_quarter": quarters[-1], "managers": table})
     L = [f"# Filing census (filings dated up to {END_ISO})", "",
          f"Source: the regulator's name lookup and filing-list service. Quarters possible: {len(quarters)} ({quarters[0]} to {quarters[-1]}).",
          "Lag = days from quarter end to the filing date. On time = filed within 45 days (plus a weekend).", "",
@@ -90,6 +102,9 @@ def main():
     for r in table:
         ot = "" if r["share_on_time"] is None else f'{100 * r["share_on_time"]:.0f}%'
         L.append(f'| {r["id"]} | {r["name"]} | {r["filers"]} | {r["quarters"]} | {r["first"] or ""} | {r["last"] or ""} | {r["median_lag_days"] if r["median_lag_days"] is not None else ""} | {ot} |')
+    L += ["", "## Totals", "", "| List | Managers with filings | Manager-quarters with a filing (of possible) | Median lag (days) | On time | Filed within 30 days | Filed in the last 5 days before the deadline |", "|---|---|---|---|---|---|---|"]
+    for k, v in summ.items():
+        L.append(f'| {k} | {v["managers_with_filings"]} of {v["managers"]} | {v["manager_quarters"]} of {v["of_possible"]} | {v["median_lag_days"]} | {100 * v["share_on_time"]:.0f}% | {100 * v["share_filed_within_30_days"]:.0f}% | {100 * v["share_filed_in_last_5_days_before_deadline"]:.0f}% |')
     with open(os.path.join(OUT, "census.md"), "w") as f:
         f.write("\n".join(L) + "\n")
     print("\n".join(L))

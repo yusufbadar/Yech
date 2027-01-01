@@ -47,3 +47,10 @@ Lag = days from quarter end to the filing date. On time = filed within 45 days (
 | B10 | Amerindo Investment Advisors | AMERINDO INVESTMENT ADVISORS INC (860655) | 25 | 19990331 | 20050331 | 45 | 88% |
 | R01 | Pilgrim Baxter & Associates | LIBERTY RIDGE CAPITAL, INC. (810717) | 40 | 19990331 | 20090331 | 43.0 | 100% |
 | R02 | Strong Capital Management | STRONG CAPITAL MANAGEMENT INC ET AL (94911) | 24 | 19990331 | 20041231 | 43.5 | 92% |
+
+## Totals
+
+| List | Managers with filings | Manager-quarters with a filing (of possible) | Median lag (days) | On time | Filed within 30 days | Filed in the last 5 days before the deadline |
+|---|---|---|---|---|---|---|
+| A | 30 of 30 | 1839 of 2160 | 45 | 96% | 2% | 88% |
+| B | 10 of 10 | 560 of 720 | 45.0 | 95% | 8% | 78% |
