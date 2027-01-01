@@ -134,6 +134,11 @@ def fee_cents(price_cents, mult=1.0, fees=None, scale=1.0):
 
 
 # ---------------------------------------------------------------- quotes
+def max_age(h):
+    """Oldest bar allowed for a snapshot at h hours. PM_NO_AGE=1 lifts the limit (sensitivity run only, see RESULTS)."""
+    return 1e9 if os.environ.get("PM_NO_AGE") == "1" else MAX_AGE_H.get(h, 24)
+
+
 def quote(rec, h):
     """(bid, ask) in cents at h hours before close, or None if the snapshot is missing, stale or one-sided."""
     s = rec["snaps"].get(str(h))
@@ -142,7 +147,7 @@ def quote(rec, h):
     bid, ask, age = s[0], s[1], s[2]
     if bid is None or ask is None or age is None:
         return None
-    if age > MAX_AGE_H.get(h, 24) or bid < 1 or ask > 99 or ask <= bid:
+    if age > max_age(h) or bid < 1 or ask > 99 or ask <= bid:
         return None
     return bid, ask
 
@@ -151,7 +156,7 @@ def loose_quote(rec, h):
     """Like quote() but a missing bid counts as 0 and a missing ask as 100 (amendment A2). None if the bar is
     missing or stale, or if both sides are missing."""
     s = rec["snaps"].get(str(h))
-    if not s or s[2] is None or s[2] > MAX_AGE_H.get(h, 24):
+    if not s or s[2] is None or s[2] > max_age(h):
         return None
     bid, ask = s[0], s[1]
     if (bid is None or bid < 1) and (ask is None or ask > 99):

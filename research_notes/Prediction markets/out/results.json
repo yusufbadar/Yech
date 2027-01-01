@@ -1,0 +1,9007 @@
+{
+ "order": [
+  "C|fed|1h|L",
+  "C|fed|1h|F",
+  "S1|fed|1h",
+  "C|fed|24h|L",
+  "C|fed|24h|F",
+  "S1|fed|24h",
+  "C|fed|168h|L",
+  "C|fed|168h|F",
+  "S1|fed|168h",
+  "S2|fed|24-1h",
+  "S2|fed|6-1h",
+  "S3|fed",
+  "C|inflation|1h|L",
+  "C|inflation|1h|F",
+  "S1|inflation|1h",
+  "C|inflation|24h|L",
+  "C|inflation|24h|F",
+  "S1|inflation|24h",
+  "C|inflation|168h|L",
+  "C|inflation|168h|F",
+  "S1|inflation|168h",
+  "S2|inflation|24-1h",
+  "S2|inflation|6-1h",
+  "S3|inflation",
+  "C|jobs|1h|L",
+  "C|jobs|1h|F",
+  "S1|jobs|1h",
+  "C|jobs|24h|L",
+  "C|jobs|24h|F",
+  "S1|jobs|24h",
+  "C|jobs|168h|L",
+  "C|jobs|168h|F",
+  "S1|jobs|168h",
+  "S2|jobs|24-1h",
+  "S2|jobs|6-1h",
+  "S3|jobs",
+  "C|index|1h|L",
+  "C|index|1h|F",
+  "S1|index|1h",
+  "C|index|24h|L",
+  "C|index|24h|F",
+  "S1|index|24h",
+  "C|index|168h|L",
+  "C|index|168h|F",
+  "S1|index|168h",
+  "S2|index|24-1h",
+  "S2|index|6-1h",
+  "S3|index",
+  "C|weather|1h|L",
+  "C|weather|1h|F",
+  "S1|weather|1h",
+  "C|weather|24h|L",
+  "C|weather|24h|F",
+  "S1|weather|24h",
+  "C|weather|168h|L",
+  "C|weather|168h|F",
+  "S1|weather|168h",
+  "S2|weather|24-1h",
+  "S2|weather|6-1h",
+  "S3|weather",
+  "C|all|1h|L",
+  "C|all|1h|F",
+  "S1|all|1h",
+  "C|all|24h|L",
+  "C|all|24h|F",
+  "S1|all|24h",
+  "C|all|168h|L",
+  "C|all|168h|F",
+  "S1|all|168h",
+  "S2|all|24-1h",
+  "S2|all|6-1h",
+  "S3|all"
+ ],
+ "discover": {
+  "C|fed|1h|L": {
+   "mean": -4.5,
+   "t": -4.738717711000989,
+   "days": 8,
+   "events": 9,
+   "net": 3.5009750000000004,
+   "net2": 3.25195,
+   "fee": 0.249025,
+   "half_spread": 0.75,
+   "contracts": 9,
+   "neighbours": {
+    "10": -4.5,
+    "20": -4.5
+   }
+  },
+  "C|fed|1h|F": {
+   "mean": 3.0,
+   "t": 4.294068512523282,
+   "days": 7,
+   "events": 7,
+   "net": 2.1313142857142857,
+   "net2": 1.9769142857142856,
+   "fee": 0.1544,
+   "half_spread": 0.7142857142857143,
+   "contracts": 7,
+   "neighbours": {
+    "10": 3.0,
+    "20": 3.0
+   }
+  },
+  "S1|fed|1h": {
+   "flagged_events": 8,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 8,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   }
+  },
+  "C|fed|24h|L": {
+   "mean": -4.722222222222222,
+   "t": -4.1876494321982465,
+   "days": 9,
+   "events": 10,
+   "net": 3.9462666666666673,
+   "net2": 3.6703111111111113,
+   "fee": 0.27595555555555557,
+   "half_spread": 0.5,
+   "contracts": 10,
+   "neighbours": {
+    "10": -4.0,
+    "20": -4.722222222222222
+   },
+   "late": {
+    "mean": -4.611111111111111,
+    "net": 3.8419222222222222
+   }
+  },
+  "C|fed|24h|F": {
+   "mean": 3.2142857142857144,
+   "t": 3.60288346061446,
+   "days": 7,
+   "events": 7,
+   "net": 2.5327857142857146,
+   "net2": 2.3512857142857144,
+   "fee": 0.1815,
+   "half_spread": 0.5,
+   "contracts": 7,
+   "neighbours": {
+    "10": 3.2142857142857144,
+    "20": 3.2142857142857144
+   },
+   "late": {
+    "mean": 3.0,
+    "net": 2.2658714285714283
+   }
+  },
+  "S1|fed|24h": {
+   "flagged_events": 8,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 8,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "C|fed|168h|L": {
+   "mean": -6.4375,
+   "t": -3.2875795510257264,
+   "days": 8,
+   "events": 8,
+   "net": 5.152975,
+   "net2": 4.805949999999999,
+   "fee": 0.34702500000000003,
+   "half_spread": 0.9375,
+   "contracts": 8,
+   "neighbours": {
+    "10": -2.5,
+    "20": -6.4375
+   },
+   "late": {
+    "mean": -6.4375,
+    "net": 5.152975
+   }
+  },
+  "C|fed|168h|F": {
+   "mean": 4.45,
+   "t": 2.0575628638113446,
+   "days": 5,
+   "events": 5,
+   "net": 3.46305,
+   "net2": 3.2260999999999997,
+   "fee": 0.23695000000000005,
+   "half_spread": 0.75,
+   "contracts": 6,
+   "neighbours": {
+    "10": 2.3125,
+    "20": 4.45
+   },
+   "late": {
+    "mean": 4.6,
+    "net": 3.5562600000000004
+   }
+  },
+  "S1|fed|168h": {
+   "flagged_events": 8,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 8,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|fed|24-1h": {
+   "mean": 0.4444444444444444,
+   "t": 1.3462501181173478,
+   "days": 9,
+   "events": 10,
+   "net": -1.2911111111111113,
+   "net2": -1.8044444444444447,
+   "contracts": 17,
+   "dropped_no_end_quote": 0,
+   "neighbours": {
+    "55": 0.4444444444444444,
+    "65": 0.4444444444444444
+   },
+   "late": {
+    "mean": 0.3055555555555556,
+    "net": -1.4470833333333333
+   }
+  },
+  "S2|fed|6-1h": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "contracts": 0,
+   "dropped_no_end_quote": 0,
+   "neighbours": {
+    "55": null,
+    "65": null
+   },
+   "late": {
+    "mean": -0.5,
+    "net": -3.602775
+   }
+  },
+  "S3|fed": {
+   "mean": -2.916584969038792,
+   "t": -0.7488381182438082,
+   "days": 2,
+   "events": 2,
+   "net": -8.439613778990454,
+   "net2": -10.188913778990454,
+   "large_trades": 5,
+   "neighbours": {
+    "100": -2.916584969038792,
+    "400": -2.916584969038792
+   }
+  },
+  "C|inflation|1h|L": {
+   "mean": -6.333333333333334,
+   "t": -3.800000000000001,
+   "days": 2,
+   "events": 2,
+   "net": 4.045633333333334,
+   "net2": 3.7579333333333333,
+   "fee": 0.2877,
+   "half_spread": 2.0,
+   "contracts": 4,
+   "neighbours": {
+    "10": -6.333333333333334,
+    "20": 4.75
+   }
+  },
+  "C|inflation|1h|F": {
+   "mean": 5.25,
+   "t": 4.2,
+   "days": 2,
+   "events": 2,
+   "net": 4.20075,
+   "net2": 3.9015,
+   "fee": 0.29925,
+   "half_spread": 0.75,
+   "contracts": 2,
+   "neighbours": {
+    "10": 5.25,
+    "20": 7.5
+   }
+  },
+  "S1|inflation|1h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   }
+  },
+  "C|inflation|24h|L": {
+   "mean": -6.977678571428571,
+   "t": -9.253007585066225,
+   "days": 14,
+   "events": 19,
+   "net": 4.482274107142858,
+   "net2": 4.1699053571428575,
+   "fee": 0.31236875000000003,
+   "half_spread": 2.1830357142857144,
+   "contracts": 29,
+   "neighbours": {
+    "10": -5.75,
+    "20": -1.998511904761905
+   },
+   "late": {
+    "mean": -7.028846153846154,
+    "net": 4.97927435897436
+   }
+  },
+  "C|inflation|24h|F": {
+   "mean": 5.573888888888889,
+   "t": 2.9445648291968762,
+   "days": 15,
+   "events": 21,
+   "net": 3.3986776666666665,
+   "net2": 3.0495775555555555,
+   "fee": 0.34910011111111117,
+   "half_spread": 1.8261111111111112,
+   "contracts": 36,
+   "neighbours": {
+    "10": 5.901785714285714,
+    "20": 4.573888888888889
+   },
+   "late": {
+    "mean": 3.7645833333333334,
+    "net": 1.8290571875000001
+   }
+  },
+  "S1|inflation|24h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 55,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "C|inflation|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": -17.5
+   },
+   "late": {
+    "mean": 9.944444444444445,
+    "net": -11.525649999999999
+   }
+  },
+  "C|inflation|168h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": 3.17,
+    "net": 0.5837330000000005
+   }
+  },
+  "S1|inflation|168h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|inflation|24-1h": {
+   "mean": 1.0401785714285714,
+   "t": 0.41547412808289896,
+   "days": 4,
+   "events": 4,
+   "net": -10.711289583333334,
+   "net2": -12.735079166666667,
+   "contracts": 15,
+   "dropped_no_end_quote": 95,
+   "neighbours": {
+    "55": 1.0401785714285714,
+    "65": 0.6666666666666666
+   },
+   "late": {
+    "mean": 0.984375,
+    "net": -7.477517708333332
+   }
+  },
+  "S2|inflation|6-1h": {
+   "mean": -3.3333333333333335,
+   "t": -0.5652334189442215,
+   "days": 3,
+   "events": 3,
+   "net": -14.471088888888891,
+   "net2": -16.719955555555558,
+   "contracts": 5,
+   "dropped_no_end_quote": 63,
+   "neighbours": {
+    "55": -3.3333333333333335,
+    "65": -3.3333333333333335
+   },
+   "late": {
+    "mean": -6.277777777777778,
+    "net": -17.561788888888888
+   }
+  },
+  "S3|inflation": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|jobs|1h|L": {
+   "mean": 41.0,
+   "t": null,
+   "days": 1,
+   "events": 2,
+   "net": -42.98405,
+   "net2": -43.46810000000001,
+   "fee": 0.48405000000000004,
+   "half_spread": 1.5,
+   "contracts": 2,
+   "neighbours": {
+    "10": 93.0,
+    "20": 41.0
+   }
+  },
+  "C|jobs|1h|F": {
+   "mean": 3.0,
+   "t": null,
+   "days": 1,
+   "events": 1,
+   "net": 1.8628,
+   "net2": 1.7256,
+   "fee": 0.13720000000000002,
+   "half_spread": 1.0,
+   "contracts": 1,
+   "neighbours": {
+    "10": 3.0,
+    "20": 3.0
+   }
+  },
+  "S1|jobs|1h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 1,
+    "crossed": 0
+   }
+  },
+  "C|jobs|24h|L": {
+   "mean": 6.723214285714286,
+   "t": 0.8491538287566797,
+   "days": 14,
+   "events": 19,
+   "net": -8.856355357142858,
+   "net2": -9.230567857142859,
+   "fee": 0.3742125,
+   "half_spread": 1.7589285714285714,
+   "contracts": 28,
+   "neighbours": {
+    "10": 11.776785714285714,
+    "20": 8.101190476190476
+   },
+   "late": {
+    "mean": 7.169642857142857,
+    "net": -9.025701785714284
+   }
+  },
+  "C|jobs|24h|F": {
+   "mean": 7.916666666666667,
+   "t": 7.298863627273115,
+   "days": 12,
+   "events": 12,
+   "net": 5.706165277777779,
+   "net2": 5.315108333333334,
+   "fee": 0.39105694444444444,
+   "half_spread": 1.8194444444444444,
+   "contracts": 17,
+   "neighbours": {
+    "10": 4.53125,
+    "20": 9.5625
+   },
+   "late": {
+    "mean": 7.269230769230769,
+    "net": 5.554783333333334
+   }
+  },
+  "S1|jobs|24h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 58,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "C|jobs|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": -7.583333333333334,
+    "net": 5.45685
+   }
+  },
+  "C|jobs|168h|F": {
+   "mean": 15.0,
+   "t": null,
+   "days": 1,
+   "events": 1,
+   "net": 7.4848,
+   "net2": 6.9696,
+   "fee": 0.5152,
+   "half_spread": 7.0,
+   "contracts": 1,
+   "neighbours": {
+    "10": null,
+    "20": 15.0
+   },
+   "late": {
+    "mean": 8.0,
+    "net": 4.5184500000000005
+   }
+  },
+  "S1|jobs|168h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|jobs|24-1h": {
+   "mean": -4.319444444444444,
+   "t": -1.4933812176031,
+   "days": 3,
+   "events": 4,
+   "net": -12.07772222222222,
+   "net2": -14.433222222222222,
+   "contracts": 8,
+   "dropped_no_end_quote": 90,
+   "neighbours": {
+    "55": -4.319444444444444,
+    "65": -1.7291666666666665
+   },
+   "late": {
+    "mean": -4.111111111111112,
+    "net": -11.572286111111111
+   }
+  },
+  "S2|jobs|6-1h": {
+   "mean": -7.0,
+   "t": null,
+   "days": 1,
+   "events": 1,
+   "net": -12.392900000000001,
+   "net2": -15.7858,
+   "contracts": 1,
+   "dropped_no_end_quote": 3,
+   "neighbours": {
+    "55": -7.0,
+    "65": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S3|jobs": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|index|1h|L": {
+   "mean": 0.16071428571428573,
+   "t": 0.045145230139180585,
+   "days": 28,
+   "events": 28,
+   "net": -1.4009241071428573,
+   "net2": -1.6738720238095237,
+   "fee": 0.2729479166666667,
+   "half_spread": 0.9672619047619049,
+   "contracts": 51,
+   "neighbours": {
+    "10": 0.09615384615384616,
+    "20": 0.23333333333333334
+   }
+  },
+  "C|index|1h|F": {
+   "mean": -4.722222222222222,
+   "t": -0.4592180057971503,
+   "days": 9,
+   "events": 9,
+   "net": -6.328377777777778,
+   "net2": -6.656755555555555,
+   "fee": 0.3283777777777777,
+   "half_spread": 1.2777777777777777,
+   "contracts": 9,
+   "neighbours": {
+    "10": 4.428571428571429,
+    "20": 2.1923076923076925
+   }
+  },
+  "S1|index|1h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 24,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -5.563475,
+    "t": -3.49018442225361,
+    "days": 8,
+    "events": 8,
+    "n": 8,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -21.594800000000003,
+    "t": -9.324639345762865,
+    "days": 6,
+    "events": 6,
+    "n": 6,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 97.25,
+   "sum_ask_mean": 117.0,
+   "ladder": {
+    "pairs": 9,
+    "crossed": 0
+   }
+  },
+  "C|index|24h|L": {
+   "mean": 3.7058283730158728,
+   "t": 0.9235113320471934,
+   "days": 16,
+   "events": 16,
+   "net": -7.138963110119047,
+   "net2": -7.422321061507937,
+   "fee": 0.2833579513888889,
+   "half_spread": 3.1497767857142858,
+   "contracts": 64,
+   "neighbours": {
+    "10": 2.2309523809523806,
+    "20": 2.8705182072829136
+   },
+   "late": {
+    "mean": 9.182440476190477,
+    "net": -12.6989393802521
+   }
+  },
+  "C|index|24h|F": {
+   "mean": 10.375,
+   "t": 3.32,
+   "days": 2,
+   "events": 2,
+   "net": 6.317575,
+   "net2": 5.885149999999999,
+   "fee": 0.432425,
+   "half_spread": 3.625,
+   "contracts": 3,
+   "neighbours": {
+    "10": 3.0,
+    "20": 10.375
+   },
+   "late": {
+    "mean": -2.5833333333333335,
+    "net": -7.218727777777777
+   }
+  },
+  "S1|index|24h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 24,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -22.186812500000002,
+    "t": -4.751143776522067,
+    "days": 8,
+    "events": 8,
+    "n": 8,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -52.6599875,
+    "t": -2.79552510585927,
+    "days": 8,
+    "events": 8,
+    "n": 8,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 82.375,
+   "sum_ask_mean": 145.375,
+   "ladder": {
+    "pairs": 5,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "C|index|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": -1.5734598734598735,
+    "net": -1.1385917002045571
+   }
+  },
+  "C|index|168h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|index|168h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 32,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "S2|index|24-1h": {
+   "mean": 0.3617063492063492,
+   "t": 0.19956548819353,
+   "days": 18,
+   "events": 18,
+   "net": -6.263381225949975,
+   "net2": -7.430315842953342,
+   "contracts": 100,
+   "dropped_no_end_quote": 7,
+   "neighbours": {
+    "55": -0.3021825396825397,
+    "65": 0.3617063492063492
+   },
+   "late": {
+    "mean": -4.555265056580846,
+    "net": -11.45814508553581
+   }
+  },
+  "S2|index|6-1h": {
+   "mean": -2.26620670995671,
+   "t": -1.3206821855914281,
+   "days": 44,
+   "events": 44,
+   "net": -6.439991612554112,
+   "net2": -7.693944264069264,
+   "contracts": 210,
+   "dropped_no_end_quote": 6,
+   "neighbours": {
+    "55": -2.8991612554112556,
+    "65": -2.03495670995671
+   },
+   "late": {
+    "mean": -1.739664502164502,
+    "net": -5.756267648809524
+   }
+  },
+  "S3|index": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|weather|1h|L": {
+   "mean": -3.5,
+   "t": null,
+   "days": 1,
+   "events": 1,
+   "net": 1.8628,
+   "net2": 1.7256,
+   "fee": 0.13720000000000002,
+   "half_spread": 1.5,
+   "contracts": 1,
+   "neighbours": {
+    "10": -3.5,
+    "20": -3.5
+   }
+  },
+  "C|weather|1h|F": {
+   "mean": 6.0,
+   "t": 2.0000000000000004,
+   "days": 2,
+   "events": 2,
+   "net": 0.9307,
+   "net2": 0.8613999999999999,
+   "fee": 0.0693,
+   "half_spread": 5.0,
+   "contracts": 2,
+   "neighbours": {
+    "10": 6.0,
+    "20": 9.5
+   }
+  },
+  "S1|weather|1h": {
+   "flagged_events": 30,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 29,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -1.0693,
+    "t": null,
+    "days": 1,
+    "events": 1,
+    "n": 1,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": 99.0,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   }
+  },
+  "C|weather|24h|L": {
+   "mean": 1.3789682539682537,
+   "t": 0.24721447398550533,
+   "days": 21,
+   "events": 22,
+   "net": -5.63782142857143,
+   "net2": -6.013738095238095,
+   "fee": 0.3759166666666666,
+   "half_spread": 3.8829365079365084,
+   "contracts": 39,
+   "neighbours": {
+    "10": 1.6025641025641022,
+    "20": 0.4938405797101456
+   },
+   "late": {
+    "mean": 1.7875000000000003,
+    "net": -6.361440416666666
+   }
+  },
+  "C|weather|24h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": 18.5
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|weather|24h": {
+   "flagged_events": 30,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -24.48307068965517,
+    "t": -6.874493806833597,
+    "days": 29,
+    "events": 30,
+    "n": 30,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -98.97939999999998,
+    "t": -5.813876502355027,
+    "days": 23,
+    "events": 24,
+    "n": 24,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 79.56666666666666,
+   "sum_ask_mean": 193.95833333333334,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "C|weather|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "C|weather|168h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|weather|168h": {
+   "flagged_events": 30,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 30,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|weather|24-1h": {
+   "mean": -15.0625,
+   "t": -1.9212927646680167,
+   "days": 20,
+   "events": 21,
+   "net": -26.6828175,
+   "net2": -27.840635,
+   "contracts": 35,
+   "dropped_no_end_quote": 84,
+   "neighbours": {
+    "55": -14.425,
+    "65": -21.67361111111111
+   },
+   "late": {
+    "mean": -11.479166666666666,
+    "net": -21.925609722222223
+   }
+  },
+  "S2|weather|6-1h": {
+   "mean": 1.8625,
+   "t": 0.1873492011388256,
+   "days": 10,
+   "events": 11,
+   "net": -9.4152,
+   "net2": -9.930400000000002,
+   "contracts": 18,
+   "dropped_no_end_quote": 7,
+   "neighbours": {
+    "55": 1.8625,
+    "65": -2.361111111111111
+   },
+   "late": {
+    "mean": 5.523809523809524,
+    "net": -14.063028571428571
+   }
+  },
+  "S3|weather": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|all|1h|L": {
+   "mean": -0.35745614035087725,
+   "t": -0.13044955937473762,
+   "days": 38,
+   "events": 42,
+   "net": -0.914206798245614,
+   "net2": -1.1858697368421054,
+   "fee": 0.2716629385964912,
+   "half_spread": 1.0,
+   "contracts": 67,
+   "neighbours": {
+    "10": 0.0879629629629633,
+    "20": 0.0
+   }
+  },
+  "C|all|1h|F": {
+   "mean": 0.19047619047619047,
+   "t": 0.043496379569806856,
+   "days": 21,
+   "events": 21,
+   "net": -1.4243095238095236,
+   "net2": -1.6581428571428567,
+   "fee": 0.23383333333333337,
+   "half_spread": 1.380952380952381,
+   "contracts": 21,
+   "neighbours": {
+    "10": 4.078947368421052,
+    "20": 3.6923076923076925
+   }
+  },
+  "S1|all|1h": {
+   "flagged_events": 70,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 61,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -5.064122222222222,
+    "t": -3.3945033049340574,
+    "days": 9,
+    "events": 9,
+    "n": 9,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -21.594800000000003,
+    "t": -9.324639345762865,
+    "days": 6,
+    "events": 6,
+    "n": 6,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 97.44444444444444,
+   "sum_ask_mean": 117.0,
+   "ladder": {
+    "pairs": 10,
+    "crossed": 0
+   }
+  },
+  "C|all|24h|L": {
+   "mean": -0.12018499888218205,
+   "t": -0.051386456307024,
+   "days": 71,
+   "events": 86,
+   "net": -2.789491197742007,
+   "net2": -3.1230635490722114,
+   "fee": 0.33357235133020346,
+   "half_spread": 2.5761038452939857,
+   "contracts": 170,
+   "neighbours": {
+    "10": 0.6063559322033899,
+    "20": 0.8006877413127411
+   },
+   "late": {
+    "mean": 3.268503821281599,
+    "net": -6.195123145208699
+   }
+  },
+  "C|all|24h|F": {
+   "mean": 6.162731481481481,
+   "t": 6.598162780990913,
+   "days": 36,
+   "events": 42,
+   "net": 4.161633287037038,
+   "net2": 3.826507314814814,
+   "fee": 0.3351259722222222,
+   "half_spread": 1.6659722222222222,
+   "contracts": 63,
+   "neighbours": {
+    "10": 4.8125,
+    "20": 6.937061403508772
+   },
+   "late": {
+    "mean": 3.1740310077519376,
+    "net": 1.0167703100775194
+   }
+  },
+  "S1|all|24h": {
+   "flagged_events": 70,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 32,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -23.990099999999998,
+    "t": -7.952806399940364,
+    "days": 36,
+    "events": 38,
+    "n": 38,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -87.13788,
+    "t": -6.186825821317794,
+    "days": 30,
+    "events": 32,
+    "n": 32,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 80.15789473684211,
+   "sum_ask_mean": 181.8125,
+   "ladder": {
+    "pairs": 118,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "C|all|168h|L": {
+   "mean": -6.4375,
+   "t": -3.2875795510257264,
+   "days": 8,
+   "events": 8,
+   "net": 5.152975,
+   "net2": 4.805949999999999,
+   "fee": 0.34702500000000003,
+   "half_spread": 0.9375,
+   "contracts": 8,
+   "neighbours": {
+    "10": -2.5,
+    "20": -7.666666666666667
+   },
+   "late": {
+    "mean": -2.3560115323273223,
+    "net": 0.42726602774418576
+   }
+  },
+  "C|all|168h|F": {
+   "mean": 6.208333333333333,
+   "t": 2.4913044188890643,
+   "days": 6,
+   "events": 6,
+   "net": 4.1333416666666665,
+   "net2": 3.8500166666666664,
+   "fee": 0.283325,
+   "half_spread": 1.7916666666666667,
+   "contracts": 7,
+   "neighbours": {
+    "10": 2.3125,
+    "20": 6.208333333333333
+   },
+   "late": {
+    "mean": 4.834615384615384,
+    "net": 2.635024230769231
+   }
+  },
+  "S1|all|168h": {
+   "flagged_events": 70,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 70,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "S2|all|24-1h": {
+   "mean": -6.088655462184874,
+   "t": -1.8870452197876892,
+   "days": 51,
+   "events": 57,
+   "net": -14.127859256217638,
+   "net2": -15.312855003395297,
+   "contracts": 175,
+   "dropped_no_end_quote": 276,
+   "neighbours": {
+    "55": -6.072969187675071,
+    "65": -8.025124007936508
+   },
+   "late": {
+    "mean": -5.345348916655735,
+    "net": -12.608081749885216
+   }
+  },
+  "S2|all|6-1h": {
+   "mean": -1.8970344387755103,
+   "t": -0.8677687137986836,
+   "days": 56,
+   "events": 59,
+   "net": -7.652022278911565,
+   "net2": -8.88108537414966,
+   "contracts": 234,
+   "dropped_no_end_quote": 79,
+   "neighbours": {
+    "55": -2.298150510204082,
+    "65": -2.387665343915344
+   },
+   "late": {
+    "mean": -1.081774891774892,
+    "net": -7.435973642857143
+   }
+  },
+  "S3|all": {
+   "mean": -2.916584969038792,
+   "t": -0.7488381182438082,
+   "days": 2,
+   "events": 2,
+   "net": -8.439613778990454,
+   "net2": -10.188913778990454,
+   "large_trades": 5,
+   "neighbours": {
+    "100": -2.916584969038792,
+    "400": -2.916584969038792
+   }
+  }
+ },
+ "confirm": {
+  "C|fed|1h|L": {
+   "mean": -2.1944444444444446,
+   "t": -12.4909967576651,
+   "days": 9,
+   "events": 12,
+   "net": 1.39675,
+   "net2": 1.2934999999999999,
+   "fee": 0.10325000000000001,
+   "half_spread": 0.6944444444444444,
+   "contracts": 12,
+   "neighbours": {
+    "10": -2.1944444444444446,
+    "20": -2.1944444444444446
+   }
+  },
+  "C|fed|1h|F": {
+   "mean": 2.5833333333333335,
+   "t": 9.521574310926244,
+   "days": 6,
+   "events": 9,
+   "net": 1.940825,
+   "net2": 1.7983166666666666,
+   "fee": 0.14250833333333335,
+   "half_spread": 0.5,
+   "contracts": 9,
+   "neighbours": {
+    "10": 2.5833333333333335,
+    "20": 2.5833333333333335
+   }
+  },
+  "S1|fed|1h": {
+   "flagged_events": 11,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 8,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -2.0066333333333333,
+    "t": -5.988634971681626,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -4.592666666666666,
+    "t": -104.69604863221906,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 98.33333333333333,
+   "sum_ask_mean": 104.0,
+   "ladder": {
+    "pairs": 1,
+    "crossed": 0
+   }
+  },
+  "C|fed|24h|L": {
+   "mean": -2.8333333333333335,
+   "t": -11.461397661875116,
+   "days": 6,
+   "events": 8,
+   "net": 1.9019875,
+   "net2": 1.7623083333333334,
+   "fee": 0.1396791666666667,
+   "half_spread": 0.7916666666666666,
+   "contracts": 9,
+   "neighbours": {
+    "10": -2.8333333333333335,
+    "20": -2.8333333333333335
+   },
+   "late": {
+    "mean": -2.7916666666666665,
+    "net": 1.8241958333333335
+   }
+  },
+  "C|fed|24h|F": {
+   "mean": 2.46875,
+   "t": 9.471344440103532,
+   "days": 8,
+   "events": 14,
+   "net": 1.7466375,
+   "net2": 1.6182750000000001,
+   "fee": 0.12836250000000002,
+   "half_spread": 0.59375,
+   "contracts": 14,
+   "neighbours": {
+    "10": 2.46875,
+    "20": 2.46875
+   },
+   "late": {
+    "mean": 2.46875,
+    "net": 1.80506875
+   }
+  },
+  "S1|fed|24h": {
+   "flagged_events": 11,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 7,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -1.7723,
+    "t": -5.3183804309848055,
+    "days": 4,
+    "events": 4,
+    "n": 4,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -4.903833333333334,
+    "t": -13.812318092197916,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 98.5,
+   "sum_ask_mean": 104.33333333333333,
+   "ladder": {
+    "pairs": 2,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "C|fed|168h|L": {
+   "mean": 1.75,
+   "t": 0.27399111580237395,
+   "days": 8,
+   "events": 11,
+   "net": -2.716221874999999,
+   "net2": -2.96369375,
+   "fee": 0.24747187500000004,
+   "half_spread": 0.71875,
+   "contracts": 16,
+   "neighbours": {
+    "10": 2.6875,
+    "20": 1.75
+   },
+   "late": {
+    "mean": 1.96875,
+    "net": -2.9515218749999996
+   }
+  },
+  "C|fed|168h|F": {
+   "mean": -4.875,
+   "t": -0.48946777495070126,
+   "days": 10,
+   "events": 16,
+   "net": -5.840115,
+   "net2": -6.130229999999999,
+   "fee": 0.290115,
+   "half_spread": 0.675,
+   "contracts": 18,
+   "neighbours": {
+    "10": -7.333333333333333,
+    "20": -4.875
+   },
+   "late": {
+    "mean": -4.875,
+    "net": -5.745295000000001
+   }
+  },
+  "S1|fed|168h": {
+   "flagged_events": 11,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 8,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -1.8444333333333336,
+    "t": -7.285887294642674,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -5.052333333333333,
+    "t": -19.957745599352815,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 99.0,
+   "sum_ask_mean": 104.0,
+   "ladder": {
+    "pairs": 3,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "S2|fed|24-1h": {
+   "mean": 0.4947916666666667,
+   "t": 2.6590429167939327,
+   "days": 8,
+   "events": 15,
+   "net": -1.1748947916666668,
+   "net2": -1.48520625,
+   "contracts": 23,
+   "dropped_no_end_quote": 0,
+   "neighbours": {
+    "55": 0.4947916666666667,
+    "65": 0.4947916666666667
+   },
+   "late": {
+    "mean": 0.4427083333333333,
+    "net": -1.2137614583333334
+   }
+  },
+  "S2|fed|6-1h": {
+   "mean": 0.08333333333333333,
+   "t": 0.3779644730092272,
+   "days": 3,
+   "events": 3,
+   "net": -1.6516000000000002,
+   "net2": -1.9698666666666667,
+   "contracts": 4,
+   "dropped_no_end_quote": 0,
+   "neighbours": {
+    "55": 0.08333333333333333,
+    "65": 0.08333333333333333
+   },
+   "late": {
+    "mean": -0.1875,
+    "net": -1.9400875000000002
+   }
+  },
+  "S3|fed": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|inflation|1h|L": {
+   "mean": -6.0,
+   "t": null,
+   "days": 1,
+   "events": 1,
+   "net": 4.6738,
+   "net2": 4.3476,
+   "fee": 0.3262,
+   "half_spread": 1.0,
+   "contracts": 2,
+   "neighbours": {
+    "10": -6.0,
+    "20": -10.333333333333334
+   }
+  },
+  "C|inflation|1h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   }
+  },
+  "S1|inflation|1h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 2,
+    "crossed": 0
+   }
+  },
+  "C|inflation|24h|L": {
+   "mean": -1.5625,
+   "t": -0.3837322410575241,
+   "days": 12,
+   "events": 19,
+   "net": -0.9070260416666657,
+   "net2": -1.1369687500000003,
+   "fee": 0.22994270833333333,
+   "half_spread": 2.2395833333333335,
+   "contracts": 33,
+   "neighbours": {
+    "10": -0.5434027777777778,
+    "20": -2.65625
+   },
+   "late": {
+    "mean": -1.9072916666666666,
+    "net": -0.5492887499999998
+   }
+  },
+  "C|inflation|24h|F": {
+   "mean": 2.1826923076923075,
+   "t": 0.5426694509449626,
+   "days": 13,
+   "events": 20,
+   "net": -0.5749192307692312,
+   "net2": -0.8036846153846151,
+   "fee": 0.22876538461538465,
+   "half_spread": 2.5288461538461537,
+   "contracts": 25,
+   "neighbours": {
+    "10": 0.59375,
+    "20": 1.8942307692307692
+   },
+   "late": {
+    "mean": 2.157051282051282,
+    "net": -0.34794999999999937
+   }
+  },
+  "S1|inflation|24h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 83,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "C|inflation|168h|L": {
+   "mean": -3.8080357142857144,
+   "t": -31.592592592592624,
+   "days": 2,
+   "events": 3,
+   "net": 2.1238919642857144,
+   "net2": 1.9709982142857143,
+   "fee": 0.15289375,
+   "half_spread": 1.53125,
+   "contracts": 12,
+   "neighbours": {
+    "10": -3.8080357142857144,
+    "20": -3.8080357142857144
+   },
+   "late": {
+    "mean": -1.5148809523809523,
+    "net": -1.027169246031746
+   }
+  },
+  "C|inflation|168h|F": {
+   "mean": 8.5,
+   "t": 17.0,
+   "days": 2,
+   "events": 2,
+   "net": 3.734,
+   "net2": 3.468,
+   "fee": 0.266,
+   "half_spread": 4.5,
+   "contracts": 2,
+   "neighbours": {
+    "10": 8.5,
+    "20": 13.75
+   },
+   "late": {
+    "mean": 0.6510416666666665,
+    "net": -2.45529375
+   }
+  },
+  "S1|inflation|168h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 20,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|inflation|24-1h": {
+   "mean": 1.375,
+   "t": 1.6646297986075504,
+   "days": 4,
+   "events": 4,
+   "net": -6.593233333333333,
+   "net2": -8.686466666666666,
+   "contracts": 6,
+   "dropped_no_end_quote": 99,
+   "neighbours": {
+    "55": 1.8125,
+    "65": 1.3333333333333333
+   },
+   "late": {
+    "mean": 0.9583333333333334,
+    "net": -6.8430583333333335
+   }
+  },
+  "S2|inflation|6-1h": {
+   "mean": -0.375,
+   "t": -0.5222329678670935,
+   "days": 4,
+   "events": 5,
+   "net": -9.784158333333334,
+   "net2": -12.068316666666666,
+   "contracts": 7,
+   "dropped_no_end_quote": 73,
+   "neighbours": {
+    "55": -0.375,
+    "65": -0.6666666666666666
+   },
+   "late": {
+    "mean": 0.4444444444444444,
+    "net": -9.577311111111111
+   }
+  },
+  "S3|inflation": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|jobs|1h|L": {
+   "mean": -6.116666666666667,
+   "t": -4.802825708200675,
+   "days": 5,
+   "events": 5,
+   "net": 3.4253533333333337,
+   "net2": 3.18404,
+   "fee": 0.24131333333333335,
+   "half_spread": 2.45,
+   "contracts": 8,
+   "neighbours": {
+    "10": -5.75,
+    "20": 1.5833333333333328
+   }
+  },
+  "C|jobs|1h|F": {
+   "mean": -12.3,
+   "t": -0.5896092275322667,
+   "days": 5,
+   "events": 5,
+   "net": -15.263173333333333,
+   "net2": -15.593013333333335,
+   "fee": 0.32984,
+   "half_spread": 2.6333333333333337,
+   "contracts": 9,
+   "neighbours": {
+    "10": -20.25,
+    "20": -4.071428571428571
+   }
+  },
+  "S1|jobs|1h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 28,
+    "crossed": 0
+   }
+  },
+  "C|jobs|24h|L": {
+   "mean": 4.035714285714286,
+   "t": 0.6747097377623589,
+   "days": 21,
+   "events": 26,
+   "net": -6.725672619047618,
+   "net2": -7.082297619047618,
+   "fee": 0.3566250000000001,
+   "half_spread": 2.3333333333333335,
+   "contracts": 41,
+   "neighbours": {
+    "10": -0.14473684210526316,
+    "20": 1.7857142857142858
+   },
+   "late": {
+    "mean": 4.0,
+    "net": -6.2940488636363625
+   }
+  },
+  "C|jobs|24h|F": {
+   "mean": 3.3676470588235294,
+   "t": 2.1063708957973875,
+   "days": 17,
+   "events": 25,
+   "net": 1.4532931372549023,
+   "net2": 1.1810960784313727,
+   "fee": 0.27219705882352946,
+   "half_spread": 1.642156862745098,
+   "contracts": 46,
+   "neighbours": {
+    "10": 3.019117647058824,
+    "20": 1.8103070175438603
+   },
+   "late": {
+    "mean": 3.5291666666666663,
+    "net": 1.746029074074074
+   }
+  },
+  "S1|jobs|24h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 146,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "C|jobs|168h|L": {
+   "mean": -6.694444444444444,
+   "t": -5.717067616110608,
+   "days": 3,
+   "events": 4,
+   "net": 3.1645388888888886,
+   "net2": 2.940188888888889,
+   "fee": 0.22434999999999997,
+   "half_spread": 3.3055555555555554,
+   "contracts": 7,
+   "neighbours": {
+    "10": -6.125,
+    "20": -6.694444444444444
+   },
+   "late": {
+    "mean": -8.221153846153847,
+    "net": 5.45060576923077
+   }
+  },
+  "C|jobs|168h|F": {
+   "mean": -20.75,
+   "t": -0.8645833333333335,
+   "days": 2,
+   "events": 3,
+   "net": -22.3587,
+   "net2": -22.55073333333333,
+   "fee": 0.19203333333333333,
+   "half_spread": 1.4166666666666665,
+   "contracts": 6,
+   "neighbours": {
+    "10": -20.75,
+    "20": -5.5
+   },
+   "late": {
+    "mean": -11.2890625,
+    "net": -13.105565625
+   }
+  },
+  "S1|jobs|168h": {
+   "flagged_events": 0,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 19,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|jobs|24-1h": {
+   "mean": -0.7527777777777778,
+   "t": -0.4259235674111041,
+   "days": 9,
+   "events": 10,
+   "net": -11.101487063492064,
+   "net2": -12.837630211640212,
+   "contracts": 36,
+   "dropped_no_end_quote": 148,
+   "neighbours": {
+    "55": -0.6873015873015873,
+    "65": -0.23955026455026454
+   },
+   "late": {
+    "mean": -0.9652777777777778,
+    "net": -10.675883677248677
+   }
+  },
+  "S2|jobs|6-1h": {
+   "mean": -1.4255952380952381,
+   "t": -0.9775897013157037,
+   "days": 4,
+   "events": 4,
+   "net": -8.638295833333334,
+   "net2": -10.339091666666667,
+   "contracts": 21,
+   "dropped_no_end_quote": 97,
+   "neighbours": {
+    "55": -1.4255952380952381,
+    "65": -0.5089285714285715
+   },
+   "late": {
+    "mean": -1.4947916666666667,
+    "net": -8.710840922619047
+   }
+  },
+  "S3|jobs": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|index|1h|L": {
+   "mean": 1.389471726190476,
+   "t": 0.3908946203759719,
+   "days": 32,
+   "events": 34,
+   "net": -2.9117253869047617,
+   "net2": -3.1823793452380964,
+   "fee": 0.27065395833333333,
+   "half_spread": 1.2515997023809524,
+   "contracts": 79,
+   "neighbours": {
+    "10": -0.24583333333333332,
+    "20": 0.423828125
+   }
+  },
+  "C|index|1h|F": {
+   "mean": -21.125,
+   "t": -0.8941715501863684,
+   "days": 4,
+   "events": 4,
+   "net": -22.258981249999998,
+   "net2": -22.455462500000003,
+   "fee": 0.19648125,
+   "half_spread": 0.9375,
+   "contracts": 8,
+   "neighbours": {
+    "10": -21.125,
+    "20": -8.083333333333334
+   }
+  },
+  "S1|index|1h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 15,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -16.492346875,
+    "t": -3.454359403487769,
+    "days": 16,
+    "events": 17,
+    "n": 17,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -59.344274999999996,
+    "t": -19.638507605418205,
+    "days": 14,
+    "events": 15,
+    "n": 15,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 87.0,
+   "sum_ask_mean": 151.33333333333334,
+   "ladder": {
+    "pairs": 11,
+    "crossed": 0
+   }
+  },
+  "C|index|24h|L": {
+   "mean": -3.9219576719576716,
+   "t": -1.3831219427973354,
+   "days": 9,
+   "events": 10,
+   "net": 1.3515832495590834,
+   "net2": 1.0662617372134036,
+   "fee": 0.28532151234567904,
+   "half_spread": 2.28505291005291,
+   "contracts": 113,
+   "neighbours": {
+    "10": 0.1358173076923075,
+    "20": -2.01739417989418
+   },
+   "late": {
+    "mean": 0.9737941458877186,
+    "net": -3.0747443210585015
+   }
+  },
+  "C|index|24h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": -12.15,
+    "net": -14.689896666666666
+   }
+  },
+  "S1|index|24h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 24,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -10.5106,
+    "t": -3.132153666402084,
+    "days": 7,
+    "events": 8,
+    "n": 8,
+    "share_pos": 0.25,
+    "share_pos2": 0.0,
+    "mean_when_pos": 4.431199999999999
+   },
+   "buy": {
+    "mean": -67.58233571428572,
+    "t": -20.42395914030574,
+    "days": 7,
+    "events": 8,
+    "n": 8,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 97.0,
+   "sum_ask_mean": 158.375,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.1,
+    "buy": 0.0
+   }
+  },
+  "C|index|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": -0.010822021116138753,
+    "net": -1.9100133785822024
+   }
+  },
+  "C|index|168h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|index|168h": {
+   "flagged_events": 32,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 32,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "S2|index|24-1h": {
+   "mean": 2.136111111111111,
+   "t": 1.1764910437067446,
+   "days": 9,
+   "events": 10,
+   "net": -4.600801134259259,
+   "net2": -5.556977782921811,
+   "contracts": 124,
+   "dropped_no_end_quote": 19,
+   "neighbours": {
+    "55": 2.7078703703703706,
+    "65": 1.700925925925926
+   },
+   "late": {
+    "mean": -0.8064523068276133,
+    "net": -6.098439710096265
+   }
+  },
+  "S2|index|6-1h": {
+   "mean": -1.2255292775800588,
+   "t": -0.9669587088460047,
+   "days": 32,
+   "events": 35,
+   "net": -7.474348705847104,
+   "net2": -8.541893321686993,
+   "contracts": 281,
+   "dropped_no_end_quote": 5,
+   "neighbours": {
+    "55": -1.7419900592752156,
+    "65": -0.7355181168657731
+   },
+   "late": {
+    "mean": -0.6083516596856519,
+    "net": -4.708201336334303
+   }
+  },
+  "S3|index": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|weather|1h|L": {
+   "mean": -4.0,
+   "t": null,
+   "days": 2,
+   "events": 2,
+   "net": 1.8635,
+   "net2": 1.7269999999999999,
+   "fee": 0.1365,
+   "half_spread": 2.0,
+   "contracts": 2,
+   "neighbours": {
+    "10": -4.0,
+    "20": -4.0
+   }
+  },
+  "C|weather|1h|F": {
+   "mean": 3.3333333333333335,
+   "t": 4.588314677411235,
+   "days": 3,
+   "events": 3,
+   "net": 2.1749,
+   "net2": 2.0164666666666666,
+   "fee": 0.15843333333333331,
+   "half_spread": 1.0,
+   "contracts": 3,
+   "neighbours": {
+    "10": 3.3333333333333335,
+    "20": 3.3333333333333335
+   }
+  },
+  "S1|weather|1h": {
+   "flagged_events": 56,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 41,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -1.1404933333333331,
+    "t": -16.019664762618216,
+    "days": 15,
+    "events": 15,
+    "n": 15,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": 98.93333333333334,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   }
+  },
+  "C|weather|24h|L": {
+   "mean": -1.241185897435897,
+   "t": -0.4902671862878229,
+   "days": 52,
+   "events": 54,
+   "net": -2.24052483974359,
+   "net2": -2.498677884615385,
+   "fee": 0.2581530448717949,
+   "half_spread": 3.223557692307693,
+   "contracts": 128,
+   "neighbours": {
+    "10": -1.3731884057971013,
+    "20": -3.0084876543209873
+   },
+   "late": {
+    "mean": 1.7128267973856215,
+    "net": -5.03295906862745
+   }
+  },
+  "C|weather|24h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|weather|24h": {
+   "flagged_events": 56,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 0,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -16.157426851851852,
+    "t": -7.97588343008742,
+    "days": 54,
+    "events": 56,
+    "n": 56,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -38.45090092592592,
+    "t": -8.476839299053264,
+    "days": 54,
+    "events": 56,
+    "n": 56,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 88.26785714285714,
+   "sum_ask_mean": 131.96428571428572,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.017857142857142856,
+    "buy": 0.0
+   }
+  },
+  "C|weather|168h|L": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "C|weather|168h|F": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "fee": null,
+   "half_spread": null,
+   "contracts": 0,
+   "neighbours": {
+    "10": null,
+    "20": null
+   },
+   "late": {
+    "mean": null,
+    "net": null
+   }
+  },
+  "S1|weather|168h": {
+   "flagged_events": 56,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 56,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "buy": {
+    "mean": null,
+    "t": null,
+    "days": 0,
+    "events": 0,
+    "n": 0,
+    "share_pos": null,
+    "share_pos2": null,
+    "mean_when_pos": null
+   },
+   "sum_bid_mean": null,
+   "sum_ask_mean": null,
+   "ladder": {
+    "pairs": 0,
+    "crossed": 0
+   },
+   "late": {
+    "sell": null,
+    "buy": null
+   }
+  },
+  "S2|weather|24-1h": {
+   "mean": -3.1374183006535947,
+   "t": -0.8839950106192597,
+   "days": 51,
+   "events": 53,
+   "net": -8.878132581699345,
+   "net2": -9.791232483660131,
+   "contracts": 142,
+   "dropped_no_end_quote": 113,
+   "neighbours": {
+    "55": -5.710457516339869,
+    "65": -5.599319727891157
+   },
+   "late": {
+    "mean": -3.6373333333333333,
+    "net": -9.722113933333333
+   }
+  },
+  "S2|weather|6-1h": {
+   "mean": 5.288461538461538,
+   "t": 1.3012719949696578,
+   "days": 26,
+   "events": 26,
+   "net": -8.120458333333334,
+   "net2": -8.555019230769231,
+   "contracts": 45,
+   "dropped_no_end_quote": 0,
+   "neighbours": {
+    "55": 8.174107142857142,
+    "65": 7.19
+   },
+   "late": {
+    "mean": 9.776315789473685,
+    "net": -4.135489473684211
+   }
+  },
+  "S3|weather": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  },
+  "C|all|1h|L": {
+   "mean": -0.4055150631681242,
+   "t": -0.17301354370418767,
+   "days": 49,
+   "events": 54,
+   "net": -1.1240182798833818,
+   "net2": -1.3565885519922254,
+   "fee": 0.23257027210884354,
+   "half_spread": 1.2969630709426627,
+   "contracts": 103,
+   "neighbours": {
+    "10": -1.4867021276595744,
+    "20": -0.338860544217687
+   }
+  },
+  "C|all|1h|F": {
+   "mean": -6.694444444444444,
+   "t": -0.8925212974425255,
+   "days": 18,
+   "events": 21,
+   "net": -8.176785648148147,
+   "net2": -8.385978703703703,
+   "fee": 0.20919305555555556,
+   "half_spread": 1.2731481481481481,
+   "contracts": 29,
+   "neighbours": {
+    "10": -8.235294117647058,
+    "20": -2.3409090909090913
+   }
+  },
+  "S1|all|1h": {
+   "flagged_events": 99,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 64,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -8.600131818181818,
+    "t": -3.24969059738685,
+    "days": 33,
+    "events": 35,
+    "n": 35,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -49.68222647058823,
+    "t": -8.604525951128682,
+    "days": 17,
+    "events": 18,
+    "n": 18,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 93.08571428571429,
+   "sum_ask_mean": 143.44444444444446,
+   "ladder": {
+    "pairs": 42,
+    "crossed": 0
+   }
+  },
+  "C|all|24h|L": {
+   "mean": -0.37718658892128276,
+   "t": -0.19587801162313562,
+   "days": 98,
+   "events": 117,
+   "net": -2.568845458373825,
+   "net2": -2.8403148234531903,
+   "fee": 0.27146936507936503,
+   "half_spread": 2.674562682215744,
+   "contracts": 324,
+   "neighbours": {
+    "10": -0.934455128205128,
+    "20": -1.7811488095238095
+   },
+   "late": {
+    "mean": 1.191121416863847,
+    "net": -3.849512583788799
+   }
+  },
+  "C|all|24h|F": {
+   "mean": 2.777027027027027,
+   "t": 1.782910824410801,
+   "days": 37,
+   "events": 59,
+   "net": 0.8056225225225224,
+   "net2": 0.5752090090090092,
+   "fee": 0.23041351351351355,
+   "half_spread": 1.740990990990991,
+   "contracts": 85,
+   "neighbours": {
+    "10": 2.0993055555555555,
+    "20": 1.952457264957265
+   },
+   "late": {
+    "mean": 1.1197674418604648,
+    "net": -0.7827269767441859
+   }
+  },
+  "S1|all|24h": {
+   "flagged_events": 99,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 31,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -14.664068461538461,
+    "t": -8.255542674315782,
+    "days": 65,
+    "events": 68,
+    "n": 68,
+    "share_pos": 0.029411764705882353,
+    "share_pos2": 0.0,
+    "mean_when_pos": 4.431199999999999
+   },
+   "buy": {
+    "mean": -40.0646328125,
+    "t": -9.720431704490213,
+    "days": 64,
+    "events": 67,
+    "n": 67,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 89.8970588235294,
+   "sum_ask_mean": 133.88059701492537,
+   "ladder": {
+    "pairs": 231,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.037037037037037035,
+    "buy": 0.0
+   }
+  },
+  "C|all|168h|L": {
+   "mean": -1.0538003663003663,
+   "t": -0.2650333134157899,
+   "days": 13,
+   "events": 18,
+   "net": -0.6144903388278382,
+   "net2": -0.8420759157509157,
+   "fee": 0.22758557692307693,
+   "half_spread": 1.440705128205128,
+   "contracts": 35,
+   "neighbours": {
+    "10": -0.34546703296703296,
+    "20": -1.0538003663003663
+   },
+   "late": {
+    "mean": -3.082418136938033,
+    "net": 0.8929742138642787
+   }
+  },
+  "C|all|168h|F": {
+   "mean": -5.232142857142857,
+   "t": -0.6748395268429569,
+   "days": 14,
+   "events": 21,
+   "net": -6.832182142857143,
+   "net2": -7.104840476190476,
+   "fee": 0.27265833333333334,
+   "half_spread": 1.3273809523809526,
+   "contracts": 26,
+   "neighbours": {
+    "10": -6.961538461538462,
+    "20": -1.5
+   },
+   "late": {
+    "mean": -5.148237179487179,
+    "net": -6.997685576923079
+   }
+  },
+  "S1|all|168h": {
+   "flagged_events": 99,
+   "skipped": {
+    "not_all_strikes_on_disk": 0,
+    "stale_or_missing_bar": 96,
+    "not_exactly_one_yes": 0
+   },
+   "sell": {
+    "mean": -1.8444333333333336,
+    "t": -7.285887294642674,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "buy": {
+    "mean": -5.052333333333333,
+    "t": -19.957745599352815,
+    "days": 3,
+    "events": 3,
+    "n": 3,
+    "share_pos": 0.0,
+    "share_pos2": 0.0,
+    "mean_when_pos": 0.0
+   },
+   "sum_bid_mean": 99.0,
+   "sum_ask_mean": 104.0,
+   "ladder": {
+    "pairs": 42,
+    "crossed": 0
+   },
+   "late": {
+    "sell": 0.0,
+    "buy": 0.0
+   }
+  },
+  "S2|all|24-1h": {
+   "mean": -1.9568565400843883,
+   "t": -0.8507525315129231,
+   "days": 79,
+   "events": 92,
+   "net": -7.893719436030741,
+   "net2": -8.89410913862099,
+   "contracts": 331,
+   "dropped_no_end_quote": 379,
+   "neighbours": {
+    "55": -3.555752712477396,
+    "65": -3.4871945488721807
+   },
+   "late": {
+    "mean": -2.404264144035963,
+    "net": -8.183912908092116
+   }
+  },
+  "S2|all|6-1h": {
+   "mean": 1.3629512083096642,
+   "t": 0.8071607254674094,
+   "days": 68,
+   "events": 73,
+   "net": -7.339192381182951,
+   "net2": -8.23278087687231,
+   "contracts": 358,
+   "dropped_no_end_quote": 175,
+   "neighbours": {
+    "55": 2.393270530725888,
+    "65": 2.3299652420391057
+   },
+   "late": {
+    "mean": 2.6180682026404325,
+    "net": -4.490408727787767
+   }
+  },
+  "S3|all": {
+   "mean": null,
+   "t": null,
+   "days": 0,
+   "events": 0,
+   "net": null,
+   "net2": null,
+   "large_trades": 0,
+   "neighbours": {
+    "100": null,
+    "400": null
+   }
+  }
+ },
+ "verdict": {
+  "C|fed|1h|L": "too few to judge",
+  "C|fed|1h|F": "too few to judge",
+  "S1|fed|1h": "too few to judge",
+  "C|fed|24h|L": "too few to judge",
+  "C|fed|24h|F": "too few to judge",
+  "S1|fed|24h": "too few to judge",
+  "C|fed|168h|L": "too few to judge",
+  "C|fed|168h|F": "too few to judge",
+  "S1|fed|168h": "too few to judge",
+  "S2|fed|24-1h": "too few to judge",
+  "S2|fed|6-1h": "too few to judge",
+  "S3|fed": "too few to judge",
+  "C|inflation|1h|L": "too few to judge",
+  "C|inflation|1h|F": "too few to judge",
+  "S1|inflation|1h": "too few to judge",
+  "C|inflation|24h|L": "too few to judge",
+  "C|inflation|24h|F": "too few to judge",
+  "S1|inflation|24h": "too few to judge",
+  "C|inflation|168h|L": "too few to judge",
+  "C|inflation|168h|F": "too few to judge",
+  "S1|inflation|168h": "too few to judge",
+  "S2|inflation|24-1h": "too few to judge",
+  "S2|inflation|6-1h": "too few to judge",
+  "S3|inflation": "too few to judge",
+  "C|jobs|1h|L": "too few to judge",
+  "C|jobs|1h|F": "too few to judge",
+  "S1|jobs|1h": "too few to judge",
+  "C|jobs|24h|L": "too few to judge",
+  "C|jobs|24h|F": "too few to judge",
+  "S1|jobs|24h": "too few to judge",
+  "C|jobs|168h|L": "too few to judge",
+  "C|jobs|168h|F": "too few to judge",
+  "S1|jobs|168h": "too few to judge",
+  "S2|jobs|24-1h": "too few to judge",
+  "S2|jobs|6-1h": "too few to judge",
+  "S3|jobs": "too few to judge",
+  "C|index|1h|L": "too few to judge",
+  "C|index|1h|F": "too few to judge",
+  "S1|index|1h": "too few to judge",
+  "C|index|24h|L": "too few to judge",
+  "C|index|24h|F": "too few to judge",
+  "S1|index|24h": "too few to judge",
+  "C|index|168h|L": "too few to judge",
+  "C|index|168h|F": "too few to judge",
+  "S1|index|168h": "too few to judge",
+  "S2|index|24-1h": "too few to judge",
+  "S2|index|6-1h": "fail",
+  "S3|index": "too few to judge",
+  "C|weather|1h|L": "too few to judge",
+  "C|weather|1h|F": "too few to judge",
+  "S1|weather|1h": "too few to judge",
+  "C|weather|24h|L": "too few to judge",
+  "C|weather|24h|F": "too few to judge",
+  "S1|weather|24h": "fail",
+  "C|weather|168h|L": "too few to judge",
+  "C|weather|168h|F": "too few to judge",
+  "S1|weather|168h": "too few to judge",
+  "S2|weather|24-1h": "too few to judge",
+  "S2|weather|6-1h": "too few to judge",
+  "S3|weather": "too few to judge",
+  "C|all|1h|L": "fail",
+  "C|all|1h|F": "too few to judge",
+  "S1|all|1h": "too few to judge",
+  "C|all|24h|L": "fail",
+  "C|all|24h|F": "fail (not confirmed)",
+  "S1|all|24h": "fail",
+  "C|all|168h|L": "too few to judge",
+  "C|all|168h|F": "too few to judge",
+  "S1|all|168h": "too few to judge",
+  "S2|all|24-1h": "fail",
+  "S2|all|6-1h": "fail",
+  "S3|all": "too few to judge"
+ },
+ "luck": {
+  "runs": 1000,
+  "p": {
+   "C|fed|1h|L": {
+    "discover": 0.974,
+    "confirm": 1.0
+   },
+   "C|fed|1h|F": {
+    "discover": 1.0,
+    "confirm": 1.0
+   },
+   "C|inflation|1h|L": {
+    "discover": 1.0,
+    "confirm": 1.0
+   },
+   "C|inflation|1h|F": {
+    "discover": 1.0,
+    "confirm": 0.0
+   },
+   "C|jobs|1h|L": {
+    "discover": 0.171,
+    "confirm": 0.814
+   },
+   "C|jobs|1h|F": {
+    "discover": 1.0,
+    "confirm": 0.196
+   },
+   "C|index|1h|L": {
+    "discover": 1.0,
+    "confirm": 0.666
+   },
+   "C|index|1h|F": {
+    "discover": 1.0,
+    "confirm": 0.109
+   },
+   "C|weather|1h|L": {
+    "discover": 1.0,
+    "confirm": 1.0
+   },
+   "C|weather|1h|F": {
+    "discover": 1.0,
+    "confirm": 1.0
+   },
+   "C|all|1h|L": {
+    "discover": 0.916,
+    "confirm": 0.877
+   },
+   "C|all|1h|F": {
+    "discover": 1.0,
+    "confirm": 0.074
+   },
+   "C|fed|24h|L": {
+    "discover": 0.988,
+    "confirm": 0.953
+   },
+   "C|fed|24h|F": {
+    "discover": 1.0,
+    "confirm": 1.0
+   },
+   "C|inflation|24h|L": {
+    "discover": 0.284,
+    "confirm": 0.856
+   },
+   "C|inflation|24h|F": {
+    "discover": 0.31,
+    "confirm": 0.766
+   },
+   "C|jobs|24h|L": {
+    "discover": 0.239,
+    "confirm": 0.402
+   },
+   "C|jobs|24h|F": {
+    "discover": 0.423,
+    "confirm": 0.4
+   },
+   "C|index|24h|L": {
+    "discover": 0.301,
+    "confirm": 0.368
+   },
+   "C|index|24h|F": {
+    "discover": 1.0,
+    "confirm": 0.0
+   },
+   "C|weather|24h|L": {
+    "discover": 0.836,
+    "confirm": 0.612
+   },
+   "C|weather|24h|F": {
+    "discover": 0.0,
+    "confirm": 0.0
+   },
+   "C|all|24h|L": {
+    "discover": 0.961,
+    "confirm": 0.836
+   },
+   "C|all|24h|F": {
+    "discover": 0.079,
+    "confirm": 0.33
+   },
+   "C|fed|168h|L": {
+    "discover": 0.678,
+    "confirm": 0.888
+   },
+   "C|fed|168h|F": {
+    "discover": 1.0,
+    "confirm": 0.685
+   },
+   "C|inflation|168h|L": {
+    "discover": 0.0,
+    "confirm": 0.717
+   },
+   "C|inflation|168h|F": {
+    "discover": 0.0,
+    "confirm": 1.0
+   },
+   "C|jobs|168h|L": {
+    "discover": 0.0,
+    "confirm": 0.812
+   },
+   "C|jobs|168h|F": {
+    "discover": 1.0,
+    "confirm": 0.139
+   },
+   "C|index|168h|L": {
+    "discover": 0.0,
+    "confirm": 0.0
+   },
+   "C|index|168h|F": {
+    "discover": 0.0,
+    "confirm": 0.0
+   },
+   "C|weather|168h|L": {
+    "discover": 0.0,
+    "confirm": 0.0
+   },
+   "C|weather|168h|F": {
+    "discover": 0.0,
+    "confirm": 0.0
+   },
+   "C|all|168h|L": {
+    "discover": 0.678,
+    "confirm": 0.866
+   },
+   "C|all|168h|F": {
+    "discover": 0.971,
+    "confirm": 0.475
+   }
+  },
+  "C": {
+   "discovery": {
+    "mean": 0.146,
+    "max": 2
+   },
+   "confirmed": {
+    "mean": 0.019,
+    "max": 1
+   }
+  },
+  "S2S3": {
+   "discovery": {
+    "mean": 0.0,
+    "max": 0
+   },
+   "confirmed": {
+    "mean": 0.0,
+    "max": 0
+   }
+  }
+ },
+ "real_counts": {
+  "C": {
+   "tests": 36,
+   "discovery": 1,
+   "confirmed": 0
+  },
+  "S2S3": {
+   "tests": 18,
+   "discovery": 0,
+   "confirmed": 0
+  }
+ },
+ "luck_ok": {
+  "C": false,
+  "S2S3": false
+ },
+ "calibration": {
+  "discover": {
+   "1": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.4866666666666667,
+      "contracts": 39,
+      "events": 30,
+      "days": 29,
+      "mid": 2.706896551724138,
+      "win": 0.0,
+      "diff": -2.706896551724138,
+      "t": -17.298240808044923,
+      "yes_net": -3.833522413793103,
+      "no_net": 1.6970741379310348
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.5033333333333333,
+      "contracts": 20,
+      "events": 18,
+      "days": 17,
+      "mid": 6.602941176470588,
+      "win": 11.764705882352942,
+      "diff": 5.161764705882353,
+      "t": 0.6470025472992097,
+      "yes_net": 3.469285294117647,
+      "no_net": -6.710229411764705
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 12.642857142857142,
+      "win": 14.285714285714286,
+      "diff": 1.6428571428571428,
+      "t": 0.11748719402928258,
+      "yes_net": -0.40632857142857176,
+      "no_net": -3.5635428571428567
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 17.083333333333332,
+      "win": 16.666666666666668,
+      "diff": -0.4166666666666667,
+      "t": -0.024662881150124025,
+      "yes_net": -2.5386833333333336,
+      "no_net": -1.606300000000001
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.5666666666666667,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 21.8,
+      "win": 40.0,
+      "diff": 18.2,
+      "t": 0.741875217425026,
+      "yes_net": 14.72628,
+      "no_net": -21.4976
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.3233333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 27.5,
+      "win": 0.0,
+      "diff": -27.5,
+      "t": -28.091465515038703,
+      "yes_net": -33.257275,
+      "no_net": 22.031475
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.29,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 33.25,
+      "win": 12.5,
+      "diff": -20.75,
+      "t": -1.6826519307219852,
+      "yes_net": -24.090225,
+      "no_net": 17.49115
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.7533333333333333,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 37.22222222222222,
+      "win": 44.44444444444444,
+      "diff": 7.222222222222222,
+      "t": 0.41392930731504807,
+      "yes_net": 4.345199999999999,
+      "no_net": -10.05537777777778
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 43.375,
+      "win": 50.0,
+      "diff": 6.625,
+      "t": 0.22777008851855646,
+      "yes_net": 3.519774999999999,
+      "no_net": -9.70415
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 48.714285714285715,
+      "win": 42.857142857142854,
+      "diff": -5.857142857142857,
+      "t": -0.2922198492954105,
+      "yes_net": -15.404042857142855,
+      "no_net": -3.648157142857142
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.5433333333333333,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 52.0,
+      "win": 66.66666666666667,
+      "diff": 14.666666666666666,
+      "t": 0.8733012717763512,
+      "yes_net": 11.261122222222221,
+      "no_net": -18.082166666666666
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.38333333333333336,
+      "contracts": 11,
+      "events": 11,
+      "days": 11,
+      "mid": 57.09090909090909,
+      "win": 72.72727272727273,
+      "diff": 15.636363636363637,
+      "t": 1.0912433743831675,
+      "yes_net": 9.583718181818181,
+      "no_net": -21.78102727272727
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 62.5,
+      "win": 50.0,
+      "diff": -12.5,
+      "t": -0.43498548477655546,
+      "yes_net": -15.365425,
+      "no_net": 9.590124999999999
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.5266666666666666,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 66.66666666666667,
+      "win": 33.333333333333336,
+      "diff": -33.333333333333336,
+      "t": -1.0124149271051075,
+      "yes_net": -46.36326666666667,
+      "no_net": 19.79473333333333
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.33666666666666667,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 72.625,
+      "win": 100.0,
+      "diff": 27.375,
+      "t": 29.00725861972446,
+      "yes_net": 20.36845,
+      "no_net": -34.769175000000004
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 77.6,
+      "win": 80.0,
+      "diff": 2.4,
+      "t": 0.12089721300661795,
+      "yes_net": -0.5439400000000013,
+      "no_net": -5.4833799999999995
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.4066666666666667,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 82.83333333333333,
+      "win": 100.0,
+      "diff": 17.166666666666668,
+      "t": 22.265391610106523,
+      "yes_net": 12.70725,
+      "no_net": -21.968616666666666
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.17666666666666667,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 86.75,
+      "win": 50.0,
+      "diff": -36.75,
+      "t": -0.7386934673366835,
+      "yes_net": -38.7392,
+      "no_net": 34.63235
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 92.375,
+      "win": 100.0,
+      "diff": 7.625,
+      "t": 11.597153784597944,
+      "yes_net": 4.436575,
+      "no_net": -11.1461
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 15,
+      "events": 15,
+      "days": 15,
+      "mid": 96.86666666666666,
+      "win": 100.0,
+      "diff": 3.1333333333333333,
+      "t": 10.490802614756385,
+      "yes_net": 1.9881066666666671,
+      "no_net": -4.409319999999999
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 2.8,
+      "win": 0.0,
+      "diff": -2.8,
+      "t": -5.199469468957452,
+      "yes_net": -3.6288999999999993,
+      "no_net": 2.0500599999999998
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 7.333333333333333,
+      "win": 0.0,
+      "diff": -7.333333333333333,
+      "t": -7.23355544143572,
+      "yes_net": -8.866033333333332,
+      "no_net": 5.9191666666666665
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 93.5,
+      "win": 100.0,
+      "diff": 6.5,
+      "t": null,
+      "yes_net": 5.6052,
+      "no_net": -7.4557
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 97.58333333333333,
+      "win": 100.0,
+      "diff": 2.4166666666666665,
+      "t": 5.3123889644930085,
+      "yes_net": 1.5523333333333333,
+      "no_net": -3.3798166666666667
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 1,
+      "days": 1,
+      "mid": 3.0,
+      "win": 0.0,
+      "diff": -3.0,
+      "t": null,
+      "yes_net": -4.2681,
+      "no_net": 1.8635
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 8.0,
+      "win": 0.0,
+      "diff": -8.0,
+      "t": null,
+      "yes_net": -10.6293,
+      "no_net": 5.6059
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.14666666666666667,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 16.0,
+      "win": 100.0,
+      "diff": 84.0,
+      "t": null,
+      "yes_net": 82.0123,
+      "no_net": -85.8925
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 24.5,
+      "win": 0.0,
+      "diff": -24.5,
+      "t": null,
+      "yes_net": -27.3468,
+      "no_net": 21.7603
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 25.0,
+      "win": 0.0,
+      "diff": -25.0,
+      "t": null,
+      "yes_net": -39.6492,
+      "no_net": 11.2608
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.36666666666666664,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 37.5,
+      "win": 100.0,
+      "diff": 62.5,
+      "t": null,
+      "yes_net": 60.3508,
+      "no_net": -64.6317
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.47,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 49.5,
+      "win": 100.0,
+      "diff": 50.5,
+      "t": null,
+      "yes_net": 46.2528,
+      "no_net": -54.7437
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.3933333333333333,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 57.5,
+      "win": 0.0,
+      "diff": -57.5,
+      "t": null,
+      "yes_net": -90.63,
+      "no_net": 23.6875
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 67.5,
+      "win": 100.0,
+      "diff": 32.5,
+      "t": null,
+      "yes_net": 29.5027,
+      "no_net": -35.5708
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 74.0,
+      "win": 100.0,
+      "diff": 26.0,
+      "t": null,
+      "yes_net": 6.5443,
+      "no_net": -46.7325
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 77.75,
+      "win": 100.0,
+      "diff": 22.25,
+      "t": 29.66666666666667,
+      "yes_net": 19.839399999999998,
+      "no_net": -24.75825
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 84.5,
+      "win": 100.0,
+      "diff": 15.5,
+      "t": null,
+      "yes_net": 12.2083,
+      "no_net": -19.0332
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 93.5,
+      "win": 100.0,
+      "diff": 6.5,
+      "t": null,
+      "yes_net": 5.6052,
+      "no_net": -7.4557
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 96.0,
+      "win": 100.0,
+      "diff": 4.0,
+      "t": null,
+      "yes_net": 2.7963,
+      "no_net": -5.3325
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "5-10",
+      "luck_p": 0.06,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 7.0,
+      "win": 100.0,
+      "diff": 93.0,
+      "t": null,
+      "yes_net": 91.4848,
+      "no_net": -94.3948
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 11.0,
+      "win": 0.0,
+      "diff": -11.0,
+      "t": null,
+      "yes_net": -13.7917,
+      "no_net": 8.4267
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.24,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 23.5,
+      "win": 100.0,
+      "diff": 76.5,
+      "t": null,
+      "yes_net": 73.6875,
+      "no_net": -79.2012
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.48333333333333334,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 54.0,
+      "win": 0.0,
+      "diff": -54.0,
+      "t": null,
+      "yes_net": -56.7325,
+      "no_net": 51.2563
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 77.75,
+      "win": 100.0,
+      "diff": 22.25,
+      "t": 89.0,
+      "yes_net": 18.40135,
+      "no_net": -26.3118
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 97.0,
+      "win": 100.0,
+      "diff": 3.0,
+      "t": null,
+      "yes_net": 1.8628,
+      "no_net": -4.2688
+     }
+    ],
+    "index": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.6133333333333333,
+      "contracts": 30,
+      "events": 22,
+      "days": 22,
+      "mid": 2.6363636363636362,
+      "win": 0.0,
+      "diff": -2.6363636363636362,
+      "t": -15.58754711644782,
+      "yes_net": -3.7921386363636356,
+      "no_net": 1.6017522727272726
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.87,
+      "contracts": 14,
+      "events": 12,
+      "days": 12,
+      "mid": 6.166666666666667,
+      "win": 8.333333333333334,
+      "diff": 2.1666666666666665,
+      "t": 0.26516497329725885,
+      "yes_net": 0.5696041666666666,
+      "no_net": -3.6258874999999997
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 12.916666666666666,
+      "win": 16.666666666666668,
+      "diff": 3.75,
+      "t": 0.22926919143487107,
+      "yes_net": 1.8245666666666658,
+      "no_net": -5.561916666666668
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.5733333333333334,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 17.3,
+      "win": 0.0,
+      "diff": -17.3,
+      "t": -23.015577641225782,
+      "yes_net": -19.448880000000003,
+      "no_net": 15.25094
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 20.333333333333332,
+      "win": 33.333333333333336,
+      "diff": 13.0,
+      "t": 0.3880597014925373,
+      "yes_net": 9.0969,
+      "no_net": -16.682366666666663
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.59,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 28.333333333333332,
+      "win": 0.0,
+      "diff": -28.333333333333332,
+      "t": -39.0006747579955,
+      "yes_net": -31.12663333333333,
+      "no_net": 25.6217
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.27,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 33.25,
+      "win": 12.5,
+      "diff": -20.75,
+      "t": -1.6826519307219852,
+      "yes_net": -24.090225000000004,
+      "no_net": 17.49115
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 37.1875,
+      "win": 37.5,
+      "diff": 0.3125,
+      "t": 0.017201875259961367,
+      "yes_net": -2.6555000000000017,
+      "no_net": -3.2333374999999993
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 43.375,
+      "win": 50.0,
+      "diff": 6.625,
+      "t": 0.22777008851855646,
+      "yes_net": 3.519774999999999,
+      "no_net": -9.704149999999998
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 48.7,
+      "win": 40.0,
+      "diff": -8.7,
+      "t": -0.35695330541258,
+      "yes_net": -11.74972,
+      "no_net": 5.655180000000001
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.26,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 51.75,
+      "win": 75.0,
+      "diff": 23.25,
+      "t": 1.4204327579469231,
+      "yes_net": 19.760324999999998,
+      "no_net": -26.749475
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.20666666666666667,
+      "contracts": 10,
+      "events": 10,
+      "days": 10,
+      "mid": 57.05,
+      "win": 80.0,
+      "diff": 22.95,
+      "t": 1.6847279506812673,
+      "yes_net": 19.60509,
+      "no_net": -26.327880000000004
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 62.5,
+      "win": 50.0,
+      "diff": -12.5,
+      "t": -0.43498548477655546,
+      "yes_net": -15.365425,
+      "no_net": 9.590124999999999
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.34,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 67.5,
+      "win": 0.0,
+      "diff": -67.5,
+      "t": null,
+      "yes_net": -69.5232,
+      "no_net": 65.4523
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.59,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 72.16666666666667,
+      "win": 100.0,
+      "diff": 27.833333333333332,
+      "t": 23.857142857142854,
+      "yes_net": 24.976499999999998,
+      "no_net": -30.7814
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.17666666666666667,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 77.0,
+      "win": 0.0,
+      "diff": -77.0,
+      "t": null,
+      "yes_net": -79.2012,
+      "no_net": 74.7232
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.6333333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 82.25,
+      "win": 100.0,
+      "diff": 17.75,
+      "t": 16.89199877579647,
+      "yes_net": 15.776125,
+      "no_net": -19.813825
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.24333333333333335,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 86.75,
+      "win": 50.0,
+      "diff": -36.75,
+      "t": -0.7386934673366835,
+      "yes_net": -38.7392,
+      "no_net": 34.63235
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 91.5,
+      "win": 100.0,
+      "diff": 8.5,
+      "t": null,
+      "yes_net": 5.6052,
+      "no_net": -11.6853
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 96.25,
+      "win": 100.0,
+      "diff": 3.75,
+      "t": 8.134892168199606,
+      "yes_net": 2.4863,
+      "no_net": -5.154516666666667
+     }
+    ],
+    "weather": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 3.5,
+      "win": 0.0,
+      "diff": -3.5,
+      "t": null,
+      "yes_net": -5.3325,
+      "no_net": 1.8628
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 48.0,
+      "win": 0.0,
+      "diff": -48.0,
+      "t": null,
+      "yes_net": -95.3325,
+      "no_net": 0.9307
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.31333333333333335,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 65.0,
+      "win": 0.0,
+      "diff": -65.0,
+      "t": null,
+      "yes_net": -99.0693,
+      "no_net": 29.5027
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 83.5,
+      "win": 100.0,
+      "diff": 16.5,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -33.5232
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 91.0,
+      "win": 100.0,
+      "diff": 9.0,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -17.9877
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 97.0,
+      "win": 100.0,
+      "diff": 3.0,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -5.3325
+     }
+    ]
+   },
+   "24": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.8466666666666667,
+      "contracts": 51,
+      "events": 41,
+      "days": 36,
+      "mid": 2.9652777777777777,
+      "win": 3.4722222222222223,
+      "diff": 0.5069444444444444,
+      "t": 0.18009664672339154,
+      "yes_net": -1.016480555555555,
+      "no_net": -1.8677458333333332
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.8933333333333333,
+      "contracts": 60,
+      "events": 48,
+      "days": 44,
+      "mid": 6.892992424242423,
+      "win": 7.386363636363637,
+      "diff": 0.4933712121212123,
+      "t": 0.13373237642742955,
+      "yes_net": -2.6754649621212128,
+      "no_net": -3.3545428030303026
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.49,
+      "contracts": 50,
+      "events": 39,
+      "days": 38,
+      "mid": 11.94078947368421,
+      "win": 8.552631578947368,
+      "diff": -3.388157894736842,
+      "t": -0.8382504554884795,
+      "yes_net": -8.26290197368421,
+      "no_net": -1.0665401315789471
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.13666666666666666,
+      "contracts": 41,
+      "events": 35,
+      "days": 33,
+      "mid": 16.71969696969697,
+      "win": 25.25252525252525,
+      "diff": 8.532828282828282,
+      "t": 1.1721743276640884,
+      "yes_net": 3.0076272727272717,
+      "no_net": -13.647585353535353
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.47,
+      "contracts": 25,
+      "events": 20,
+      "days": 19,
+      "mid": 22.513157894736842,
+      "win": 15.789473684210526,
+      "diff": -6.723684210526316,
+      "t": -0.8663528240267354,
+      "yes_net": -12.164486842105262,
+      "no_net": 1.5983052631578938
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.72,
+      "contracts": 28,
+      "events": 26,
+      "days": 26,
+      "mid": 27.201923076923077,
+      "win": 30.76923076923077,
+      "diff": 3.5673076923076925,
+      "t": 0.4072299478995262,
+      "yes_net": -2.493826923076922,
+      "no_net": -9.341778846153844
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 1.0,
+      "contracts": 26,
+      "events": 23,
+      "days": 21,
+      "mid": 32.351190476190474,
+      "win": 32.142857142857146,
+      "diff": -0.20833333333333334,
+      "t": -0.022561211917016058,
+      "yes_net": -5.5418345238095235,
+      "no_net": -4.93647619047619
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.13333333333333333,
+      "contracts": 21,
+      "events": 17,
+      "days": 16,
+      "mid": 37.005208333333336,
+      "win": 18.75,
+      "diff": -18.255208333333336,
+      "t": -2.0215196847811296,
+      "yes_net": -27.9525625,
+      "no_net": 8.861559375
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.11333333333333333,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 41.611111111111114,
+      "win": 11.11111111111111,
+      "diff": -30.5,
+      "t": -2.7534367208162016,
+      "yes_net": -36.84104444444444,
+      "no_net": 24.274299999999997
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.6333333333333333,
+      "contracts": 13,
+      "events": 13,
+      "days": 13,
+      "mid": 47.46153846153846,
+      "win": 38.46153846153846,
+      "diff": -9.0,
+      "t": -0.6357698114906222,
+      "yes_net": -16.429953846153843,
+      "no_net": 1.6272307692307706
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.3233333333333333,
+      "contracts": 15,
+      "events": 11,
+      "days": 11,
+      "mid": 51.95454545454545,
+      "win": 36.36363636363637,
+      "diff": -15.590909090909092,
+      "t": -1.1495464990017905,
+      "yes_net": -44.572604545454546,
+      "no_net": -13.49355909090909
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.79,
+      "contracts": 10,
+      "events": 10,
+      "days": 10,
+      "mid": 56.55,
+      "win": 50.0,
+      "diff": -6.55,
+      "t": -0.3956861319860587,
+      "yes_net": -22.79672,
+      "no_net": -9.982109999999999
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.7166666666666667,
+      "contracts": 15,
+      "events": 15,
+      "days": 14,
+      "mid": 62.75,
+      "win": 67.85714285714286,
+      "diff": 5.107142857142857,
+      "t": 0.4076222682318129,
+      "yes_net": -5.2180714285714265,
+      "no_net": -15.758357142857141
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.8766666666666667,
+      "contracts": 8,
+      "events": 8,
+      "days": 7,
+      "mid": 66.60714285714286,
+      "win": 71.42857142857143,
+      "diff": 4.821428571428571,
+      "t": 0.26081434327574426,
+      "yes_net": -2.9401071428571384,
+      "no_net": -12.905214285714285
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 10,
+      "events": 10,
+      "days": 10,
+      "mid": 72.4,
+      "win": 70.0,
+      "diff": -2.4,
+      "t": -0.15572018001513135,
+      "yes_net": -7.366370000000001,
+      "no_net": -2.7958299999999987
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 9,
+      "events": 9,
+      "days": 8,
+      "mid": 76.78125,
+      "win": 75.0,
+      "diff": -1.78125,
+      "t": -0.11143338315652064,
+      "yes_net": -5.80430625,
+      "no_net": -2.4662000000000006
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 81.3125,
+      "win": 87.5,
+      "diff": 6.1875,
+      "t": 0.4909221201312043,
+      "yes_net": 3.6323124999999994,
+      "no_net": -8.878925
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.7566666666666667,
+      "contracts": 15,
+      "events": 15,
+      "days": 15,
+      "mid": 87.36666666666666,
+      "win": 93.33333333333333,
+      "diff": 5.966666666666667,
+      "t": 0.8917858085662717,
+      "yes_net": 2.8332133333333336,
+      "no_net": -9.361780000000003
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.24333333333333335,
+      "contracts": 22,
+      "events": 21,
+      "days": 17,
+      "mid": 92.26470588235294,
+      "win": 100.0,
+      "diff": 7.735294117647059,
+      "t": 20.544680708536532,
+      "yes_net": 5.470061764705882,
+      "no_net": -10.223414705882352
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.62,
+      "contracts": 26,
+      "events": 23,
+      "days": 22,
+      "mid": 97.20454545454545,
+      "win": 100.0,
+      "diff": 2.7954545454545454,
+      "t": 13.801196382297219,
+      "yes_net": 1.7999477272727276,
+      "no_net": -3.9048704545454545
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 6,
+      "mid": 2.6666666666666665,
+      "win": 0.0,
+      "diff": -2.6666666666666665,
+      "t": -4.437601569801832,
+      "yes_net": -3.3800499999999993,
+      "no_net": 2.01955
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 8.0,
+      "win": 0.0,
+      "diff": -8.0,
+      "t": -16.0,
+      "yes_net": -9.04425,
+      "no_net": 7.01455
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 10.5,
+      "win": 0.0,
+      "diff": -10.5,
+      "t": null,
+      "yes_net": -11.6853,
+      "no_net": 9.37
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 93.5,
+      "win": 100.0,
+      "diff": 6.5,
+      "t": 6.5,
+      "yes_net": 5.6059,
+      "no_net": -7.455
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 98.1,
+      "win": 100.0,
+      "diff": 1.9,
+      "t": 7.7567175188133985,
+      "yes_net": 1.30354,
+      "no_net": -2.5637999999999996
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.9666666666666667,
+      "contracts": 10,
+      "events": 8,
+      "days": 6,
+      "mid": 2.7083333333333335,
+      "win": 0.0,
+      "diff": -2.7083333333333335,
+      "t": -7.870841545067845,
+      "yes_net": -4.045620833333333,
+      "no_net": 1.5137291666666666
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.48,
+      "contracts": 14,
+      "events": 14,
+      "days": 11,
+      "mid": 7.0227272727272725,
+      "win": 0.0,
+      "diff": -7.0227272727272725,
+      "t": -17.333311145521613,
+      "yes_net": -9.809577272727273,
+      "no_net": 4.50050909090909
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.6033333333333334,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 12.1,
+      "win": 0.0,
+      "diff": -12.1,
+      "t": -14.894070408499262,
+      "yes_net": -16.93716,
+      "no_net": 7.684659999999999
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.13666666666666666,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 16.625,
+      "win": 50.0,
+      "diff": 33.375,
+      "t": 1.1360056607129894,
+      "yes_net": 28.124225000000003,
+      "no_net": -38.2581
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 22.0,
+      "win": 0.0,
+      "diff": -22.0,
+      "t": null,
+      "yes_net": -24.75825,
+      "no_net": 19.35935
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.37666666666666665,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 26.625,
+      "win": 0.0,
+      "diff": -26.625,
+      "t": -48.03018118938076,
+      "yes_net": -33.49835,
+      "no_net": 20.098675
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.1,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 32.583333333333336,
+      "win": 66.66666666666667,
+      "diff": 34.083333333333336,
+      "t": 1.618087883081229,
+      "yes_net": 30.927916666666672,
+      "no_net": -37.16256666666667
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 35.0,
+      "win": 0.0,
+      "diff": -35.0,
+      "t": null,
+      "yes_net": -40.6653,
+      "no_net": 29.5027
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.5166666666666667,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 42.25,
+      "win": 0.0,
+      "diff": -42.25,
+      "t": -18.77777777777778,
+      "yes_net": -46.22725,
+      "no_net": 38.3263
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.4866666666666667,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 48.5,
+      "win": 100.0,
+      "diff": 51.5,
+      "t": null,
+      "yes_net": 47.2507,
+      "no_net": -55.7388
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.47,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 52.0,
+      "win": 0.0,
+      "diff": -52.0,
+      "t": null,
+      "yes_net": -99.0693,
+      "no_net": 4.6675
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 56.0,
+      "win": 50.0,
+      "diff": -6.0,
+      "t": -0.2691954665572017,
+      "yes_net": -11.021266666666667,
+      "no_net": 0.9232000000000014
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.22666666666666666,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 62.4,
+      "win": 90.0,
+      "diff": 27.6,
+      "t": 2.7875232953830644,
+      "yes_net": 21.12636,
+      "no_net": -34.22974000000001
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 66.5,
+      "win": 66.66666666666667,
+      "diff": 0.16666666666666666,
+      "t": 0.005115039327834378,
+      "yes_net": -3.5050000000000003,
+      "no_net": -3.9389000000000016
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 72.1,
+      "win": 80.0,
+      "diff": 7.9,
+      "t": 0.39527926463081636,
+      "yes_net": 2.3500799999999997,
+      "no_net": -13.71466
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 77.0,
+      "win": 100.0,
+      "diff": 23.0,
+      "t": 11.5,
+      "yes_net": 18.409750000000003,
+      "no_net": -27.86325
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 81.0,
+      "win": 66.66666666666667,
+      "diff": -14.333333333333334,
+      "t": -0.4236299004274302,
+      "yes_net": -17.002399999999998,
+      "no_net": 11.519599999999997
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 86.41666666666667,
+      "win": 83.33333333333333,
+      "diff": -3.0833333333333335,
+      "t": -0.18248933713229304,
+      "yes_net": -5.87705,
+      "no_net": 0.07926666666666489
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.4033333333333333,
+      "contracts": 17,
+      "events": 16,
+      "days": 12,
+      "mid": 92.25,
+      "win": 100.0,
+      "diff": 7.75,
+      "t": 17.05710860985649,
+      "yes_net": 5.2568874999999995,
+      "no_net": -10.4954625
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.8333333333333334,
+      "contracts": 13,
+      "events": 10,
+      "days": 9,
+      "mid": 96.94444444444444,
+      "win": 100.0,
+      "diff": 3.0555555555555554,
+      "t": 8.973987180928045,
+      "yes_net": 1.9155166666666668,
+      "no_net": -4.326727777777778
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.19,
+      "contracts": 8,
+      "events": 8,
+      "days": 7,
+      "mid": 3.142857142857143,
+      "win": 14.285714285714286,
+      "diff": 11.142857142857142,
+      "t": 0.7875741616888494,
+      "yes_net": 9.941735714285716,
+      "no_net": -12.222178571428572
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.10333333333333333,
+      "contracts": 10,
+      "events": 10,
+      "days": 10,
+      "mid": 6.45,
+      "win": 20.0,
+      "diff": 13.55,
+      "t": 1.022670635391914,
+      "yes_net": 11.06968,
+      "no_net": -15.799109999999995
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.6266666666666667,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 11.285714285714286,
+      "win": 0.0,
+      "diff": -11.285714285714286,
+      "t": -17.519544121623376,
+      "yes_net": -13.789299999999999,
+      "no_net": 8.966928571428571
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.24333333333333335,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 15.916666666666666,
+      "win": 33.333333333333336,
+      "diff": 17.416666666666668,
+      "t": 0.8175334808793481,
+      "yes_net": 13.435416666666669,
+      "no_net": -21.11616666666667
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.37666666666666665,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 22.25,
+      "win": 50.0,
+      "diff": 27.75,
+      "t": null,
+      "yes_net": 14.97015,
+      "no_net": -39.628600000000006
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.33666666666666667,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 27.357142857142858,
+      "win": 42.857142857142854,
+      "diff": 15.5,
+      "t": 0.7803483866828543,
+      "yes_net": 9.942171428571426,
+      "no_net": -20.81072857142857
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 32.0,
+      "win": 33.333333333333336,
+      "diff": 1.3333333333333333,
+      "t": 0.03967256485202184,
+      "yes_net": -2.236066666666668,
+      "no_net": -4.797733333333331
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.22666666666666666,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 37.55,
+      "win": 10.0,
+      "diff": -27.55,
+      "t": -2.734028413345282,
+      "yes_net": -32.98021,
+      "no_net": 22.2481
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 40.0,
+      "win": 0.0,
+      "diff": -40.0,
+      "t": null,
+      "yes_net": -44.7157,
+      "no_net": 35.3683
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.11333333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 47.25,
+      "win": 0.0,
+      "diff": -47.25,
+      "t": -40.60371335803584,
+      "yes_net": -61.467549999999996,
+      "no_net": 33.181900000000006
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.8133333333333334,
+      "contracts": 5,
+      "events": 4,
+      "days": 4,
+      "mid": 53.0625,
+      "win": 62.5,
+      "diff": 9.4375,
+      "t": 0.3897750984451008,
+      "yes_net": -2.703900000000001,
+      "no_net": -21.6255375
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.67,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 62.75,
+      "win": 50.0,
+      "diff": -12.75,
+      "t": -0.5635789200898289,
+      "yes_net": -18.992283333333333,
+      "no_net": 6.351266666666665
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.2633333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 66.08333333333333,
+      "win": 100.0,
+      "diff": 33.916666666666664,
+      "t": 58.14285714285713,
+      "yes_net": 29.667849999999998,
+      "no_net": -38.2902
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.15333333333333332,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 73.66666666666667,
+      "win": 33.333333333333336,
+      "diff": -40.333333333333336,
+      "t": -1.2160343421386086,
+      "yes_net": -44.2635,
+      "no_net": 36.225833333333334
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 77.05,
+      "win": 80.0,
+      "diff": 2.95,
+      "t": 0.1513337981798472,
+      "yes_net": -1.1954299999999989,
+      "no_net": -7.33126
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.6366666666666667,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 81.5,
+      "win": 100.0,
+      "diff": 18.5,
+      "t": 18.5,
+      "yes_net": 16.331400000000002,
+      "no_net": -20.769633333333335
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.6033333333333334,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 88.14285714285714,
+      "win": 100.0,
+      "diff": 11.857142857142858,
+      "t": 19.935955148733353,
+      "yes_net": 8.700814285714285,
+      "no_net": -15.290471428571427
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 91.5,
+      "win": 100.0,
+      "diff": 8.5,
+      "t": 9.814954576223638,
+      "yes_net": 6.2322,
+      "no_net": -10.980833333333331
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 96.92857142857143,
+      "win": 100.0,
+      "diff": 3.0714285714285716,
+      "t": 9.696233761236494,
+      "yes_net": 2.130114285714286,
+      "no_net": -4.116442857142856
+     }
+    ],
+    "index": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 20,
+      "events": 12,
+      "days": 12,
+      "mid": 3.1875,
+      "win": 4.166666666666667,
+      "diff": 0.9791666666666666,
+      "t": 0.23623297130863727,
+      "yes_net": -1.1199374999999998,
+      "no_net": -2.8474166666666663
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.8866666666666667,
+      "contracts": 22,
+      "events": 12,
+      "days": 12,
+      "mid": 6.8055555555555545,
+      "win": 8.333333333333334,
+      "diff": 1.5277777777777775,
+      "t": 0.27090772376976785,
+      "yes_net": -1.8365944444444449,
+      "no_net": -4.561536111111111
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.7833333333333333,
+      "contracts": 19,
+      "events": 12,
+      "days": 12,
+      "mid": 12.0625,
+      "win": 14.583333333333334,
+      "diff": 2.5208333333333335,
+      "t": 0.2823303403624075,
+      "yes_net": -2.3928041666666657,
+      "no_net": -7.012516666666666
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 16,
+      "events": 11,
+      "days": 11,
+      "mid": 17.15909090909091,
+      "win": 16.666666666666668,
+      "diff": -0.49242424242424254,
+      "t": -0.049514170805174604,
+      "yes_net": -6.433081818181819,
+      "no_net": -4.998419696969697
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.3333333333333333,
+      "contracts": 13,
+      "events": 9,
+      "days": 9,
+      "mid": 22.416666666666668,
+      "win": 11.11111111111111,
+      "diff": -11.305555555555555,
+      "t": -0.9903614502265661,
+      "yes_net": -15.370661111111112,
+      "no_net": 7.453288888888888
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.8833333333333333,
+      "contracts": 9,
+      "events": 8,
+      "days": 8,
+      "mid": 26.8125,
+      "win": 31.25,
+      "diff": 4.4375,
+      "t": 0.2733569512139547,
+      "yes_net": -1.66681875,
+      "no_net": -10.25726875
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.8633333333333333,
+      "contracts": 4,
+      "events": 3,
+      "days": 3,
+      "mid": 31.333333333333332,
+      "win": 16.666666666666668,
+      "diff": -14.666666666666666,
+      "t": -0.9115867756933826,
+      "yes_net": -23.294399999999996,
+      "no_net": 6.403400000000001
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.29333333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 46.625,
+      "win": 75.0,
+      "diff": 28.375,
+      "t": 1.1143394526971078,
+      "yes_net": 24.753500000000003,
+      "no_net": -31.980225
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 72.0,
+      "win": 100.0,
+      "diff": 28.0,
+      "t": null,
+      "yes_net": 24.6532,
+      "no_net": -31.47
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 87.5,
+      "win": 100.0,
+      "diff": 12.5,
+      "t": 12.5,
+      "yes_net": 8.427399999999999,
+      "no_net": -16.9345
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 97.0,
+      "win": 100.0,
+      "diff": 3.0,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -5.3325
+     }
+    ],
+    "weather": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 3.0,
+      "win": 0.0,
+      "diff": -3.0,
+      "t": -5.636018619766345,
+      "yes_net": -4.7983166666666675,
+      "no_net": 1.3969833333333332
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.89,
+      "contracts": 12,
+      "events": 10,
+      "days": 10,
+      "mid": 7.125,
+      "win": 10.0,
+      "diff": 2.875,
+      "t": 0.2868567874047563,
+      "yes_net": -1.5747300000000006,
+      "no_net": -6.873754999999998
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 18,
+      "events": 14,
+      "days": 14,
+      "mid": 12.142857142857142,
+      "win": 10.714285714285714,
+      "diff": -1.4285714285714286,
+      "t": -0.18262994916451689,
+      "yes_net": -7.788814285714287,
+      "no_net": -4.363671428571427
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.5533333333333333,
+      "contracts": 15,
+      "events": 14,
+      "days": 13,
+      "mid": 16.807692307692307,
+      "win": 23.076923076923077,
+      "diff": 6.269230769230769,
+      "t": 0.5142686220679978,
+      "yes_net": 0.6058307692307685,
+      "no_net": -11.511015384615385
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 8,
+      "events": 7,
+      "days": 7,
+      "mid": 22.821428571428573,
+      "win": 21.428571428571427,
+      "diff": -1.3928571428571428,
+      "t": -0.09424625694897328,
+      "yes_net": -8.320421428571429,
+      "no_net": -5.1145571428571435
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.6633333333333333,
+      "contracts": 8,
+      "events": 7,
+      "days": 7,
+      "mid": 27.821428571428573,
+      "win": 35.714285714285715,
+      "diff": 7.892857142857143,
+      "t": 0.4359488835324614,
+      "yes_net": 1.8418928571428579,
+      "no_net": -13.649671428571429
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.32,
+      "contracts": 13,
+      "events": 11,
+      "days": 10,
+      "mid": 32.5375,
+      "win": 17.5,
+      "diff": -15.0375,
+      "t": -1.4534846320976056,
+      "yes_net": -21.8022725,
+      "no_net": 8.53164
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.43666666666666665,
+      "contracts": 14,
+      "events": 10,
+      "days": 10,
+      "mid": 36.93333333333334,
+      "win": 25.0,
+      "diff": -11.933333333333334,
+      "t": -0.8832401108364057,
+      "yes_net": -24.167465000000004,
+      "no_net": 0.10417500000000005
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.41333333333333333,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 41.666666666666664,
+      "win": 16.666666666666668,
+      "diff": -25.0,
+      "t": -1.505141312812143,
+      "yes_net": -32.39986666666667,
+      "no_net": 17.7413
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.6366666666666667,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 48.25,
+      "win": 25.0,
+      "diff": -23.25,
+      "t": -0.9267773287157047,
+      "yes_net": -28.495974999999998,
+      "no_net": 18.021525000000004
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.16333333333333333,
+      "contracts": 9,
+      "events": 6,
+      "days": 6,
+      "mid": 51.208333333333336,
+      "win": 25.0,
+      "diff": -26.208333333333332,
+      "t": -1.5397762215381268,
+      "yes_net": -63.40229166666666,
+      "no_net": -11.099083333333333
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 57.375,
+      "win": 50.0,
+      "diff": -7.375,
+      "t": -0.25868320266301253,
+      "yes_net": -40.4599,
+      "no_net": -26.340075
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 63.333333333333336,
+      "win": 66.66666666666667,
+      "diff": 3.3333333333333335,
+      "t": 0.09899534534829,
+      "yes_net": -21.577033333333333,
+      "no_net": -29.191966666666662
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.35,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 68.5,
+      "win": 0.0,
+      "diff": -68.5,
+      "t": null,
+      "yes_net": -99.0693,
+      "no_net": 36.3508
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 70.5,
+      "win": 100.0,
+      "diff": 29.5,
+      "t": null,
+      "yes_net": 22.7232,
+      "no_net": -36.5925
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.21666666666666667,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 75.0,
+      "win": 0.0,
+      "diff": -75.0,
+      "t": null,
+      "yes_net": -77.2768,
+      "no_net": 72.6532
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 81.5,
+      "win": 100.0,
+      "diff": 18.5,
+      "t": null,
+      "yes_net": 15.53575,
+      "no_net": -21.64065
+     }
+    ]
+   },
+   "168": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 2.5,
+      "win": 0.0,
+      "diff": -2.5,
+      "t": -5.976143046671969,
+      "yes_net": -3.41644,
+      "no_net": 1.67694
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 13.0,
+      "win": 0.0,
+      "diff": -13.0,
+      "t": -15.011106998930268,
+      "yes_net": -15.191766666666666,
+      "no_net": 10.946366666666664
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 17.5,
+      "win": 0.0,
+      "diff": -17.5,
+      "t": null,
+      "yes_net": -19.0332,
+      "no_net": 16.0123
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 20.5,
+      "win": 0.0,
+      "diff": -20.5,
+      "t": null,
+      "yes_net": -22.1613,
+      "no_net": 18.88
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 29.0,
+      "win": 0.0,
+      "diff": -29.0,
+      "t": null,
+      "yes_net": -32.4973,
+      "no_net": 25.6203
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.34,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 33.0,
+      "win": 100.0,
+      "diff": 67.0,
+      "t": null,
+      "yes_net": 62.3872,
+      "no_net": -71.47
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 48.0,
+      "win": 0.0,
+      "diff": -48.0,
+      "t": null,
+      "yes_net": -51.75,
+      "no_net": 44.2612
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 64.0,
+      "win": 100.0,
+      "diff": 36.0,
+      "t": null,
+      "yes_net": 32.4292,
+      "no_net": -39.6492
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.29,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 72.0,
+      "win": 0.0,
+      "diff": -72.0,
+      "t": null,
+      "yes_net": -75.3468,
+      "no_net": 68.53
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 78.5,
+      "win": 100.0,
+      "diff": 21.5,
+      "t": null,
+      "yes_net": 19.8387,
+      "no_net": -23.2012
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 86.0,
+      "win": 100.0,
+      "diff": 14.0,
+      "t": 14.0,
+      "yes_net": 9.3728,
+      "no_net": -19.022
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 4,
+      "days": 4,
+      "mid": 97.6875,
+      "win": 100.0,
+      "diff": 2.3125,
+      "t": 5.435693386305749,
+      "yes_net": 1.5136124999999998,
+      "no_net": -3.203175
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 2.5,
+      "win": 0.0,
+      "diff": -2.5,
+      "t": -5.976143046671969,
+      "yes_net": -3.41644,
+      "no_net": 1.67694
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 13.0,
+      "win": 0.0,
+      "diff": -13.0,
+      "t": -15.011106998930268,
+      "yes_net": -15.191766666666666,
+      "no_net": 10.946366666666664
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 20.5,
+      "win": 0.0,
+      "diff": -20.5,
+      "t": null,
+      "yes_net": -22.1613,
+      "no_net": 18.88
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 78.5,
+      "win": 100.0,
+      "diff": 21.5,
+      "t": null,
+      "yes_net": 19.8387,
+      "no_net": -23.2012
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 87.0,
+      "win": 100.0,
+      "diff": 13.0,
+      "t": null,
+      "yes_net": 11.2608,
+      "no_net": -14.8428
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 4,
+      "days": 4,
+      "mid": 97.6875,
+      "win": 100.0,
+      "diff": 2.3125,
+      "t": 5.435693386305749,
+      "yes_net": 1.5136124999999998,
+      "no_net": -3.203175
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 17.5,
+      "win": 0.0,
+      "diff": -17.5,
+      "t": null,
+      "yes_net": -19.0332,
+      "no_net": 16.0123
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 64.0,
+      "win": 100.0,
+      "diff": 36.0,
+      "t": null,
+      "yes_net": 32.4292,
+      "no_net": -39.6492
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 29.0,
+      "win": 0.0,
+      "diff": -29.0,
+      "t": null,
+      "yes_net": -32.4973,
+      "no_net": 25.6203
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.3333333333333333,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 33.0,
+      "win": 100.0,
+      "diff": 67.0,
+      "t": null,
+      "yes_net": 62.3872,
+      "no_net": -71.47
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 48.0,
+      "win": 0.0,
+      "diff": -48.0,
+      "t": null,
+      "yes_net": -51.75,
+      "no_net": 44.2612
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.27,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 72.0,
+      "win": 0.0,
+      "diff": -72.0,
+      "t": null,
+      "yes_net": -75.3468,
+      "no_net": 68.53
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 85.0,
+      "win": 100.0,
+      "diff": 15.0,
+      "t": null,
+      "yes_net": 7.4848,
+      "no_net": -23.2012
+     }
+    ],
+    "index": [],
+    "weather": []
+   }
+  },
+  "confirm": {
+   "1": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.30333333333333334,
+      "contracts": 65,
+      "events": 45,
+      "days": 40,
+      "mid": 2.6604166666666664,
+      "win": 0.0,
+      "diff": -2.6604166666666664,
+      "t": -20.142716520914483,
+      "yes_net": -3.988091249999999,
+      "no_net": 1.4746641666666664
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.81,
+      "contracts": 23,
+      "events": 17,
+      "days": 16,
+      "mid": 7.088541666666667,
+      "win": 8.333333333333334,
+      "diff": 1.244791666666667,
+      "t": 0.19156933388912437,
+      "yes_net": -1.0734281249999995,
+      "no_net": -3.3508312499999993
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.43666666666666665,
+      "contracts": 15,
+      "events": 14,
+      "days": 14,
+      "mid": 11.428571428571429,
+      "win": 17.857142857142858,
+      "diff": 6.428571428571429,
+      "t": 0.6441515498244297,
+      "yes_net": 3.9167857142857136,
+      "no_net": -8.755157142857142
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.67,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 18.166666666666668,
+      "win": 11.11111111111111,
+      "diff": -7.055555555555555,
+      "t": -0.6408728713177079,
+      "yes_net": -10.35521111111111,
+      "no_net": 3.948711111111111
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.06,
+      "contracts": 15,
+      "events": 12,
+      "days": 12,
+      "mid": 21.6875,
+      "win": 0.0,
+      "diff": -21.6875,
+      "t": -62.50661321944416,
+      "yes_net": -25.014316666666662,
+      "no_net": 18.525854166666665
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 12,
+      "events": 12,
+      "days": 12,
+      "mid": 26.791666666666668,
+      "win": 25.0,
+      "diff": -1.7916666666666667,
+      "t": -0.1369296084865048,
+      "yes_net": -7.044174999999998,
+      "no_net": -3.2099500000000023
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 1.0,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 32.3125,
+      "win": 37.5,
+      "diff": 5.1875,
+      "t": 0.2790404126426403,
+      "yes_net": -5.216887500000001,
+      "no_net": -15.148699999999998
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.68,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 36.7,
+      "win": 20.0,
+      "diff": -16.7,
+      "t": -0.8378693791982069,
+      "yes_net": -20.055080000000004,
+      "no_net": 13.4089
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.11666666666666667,
+      "contracts": 8,
+      "events": 8,
+      "days": 7,
+      "mid": 42.714285714285715,
+      "win": 71.42857142857143,
+      "diff": 28.714285714285715,
+      "t": 1.5445172811741836,
+      "yes_net": 24.557214285714288,
+      "no_net": -32.825157142857144
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 4,
+      "days": 4,
+      "mid": 47.625,
+      "win": 50.0,
+      "diff": 2.375,
+      "t": 0.11994684973717788,
+      "yes_net": -12.4874625,
+      "no_net": -17.191962500000002
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.9233333333333333,
+      "contracts": 8,
+      "events": 6,
+      "days": 6,
+      "mid": 51.916666666666664,
+      "win": 55.555555555555564,
+      "diff": 3.638888888888888,
+      "t": 0.1763110978955076,
+      "yes_net": -7.238444444444444,
+      "no_net": -14.524272222222223
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.17333333333333334,
+      "contracts": 5,
+      "events": 5,
+      "days": 4,
+      "mid": 57.5625,
+      "win": 25.0,
+      "diff": -32.5625,
+      "t": -1.3276955957694103,
+      "yes_net": -35.938575,
+      "no_net": 29.1497625
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.7166666666666667,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 61.583333333333336,
+      "win": 50.0,
+      "diff": -11.583333333333334,
+      "t": -0.5152100314307245,
+      "yes_net": -15.774449999999996,
+      "no_net": 7.3125333333333336
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.8,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 67.15,
+      "win": 60.0,
+      "diff": -7.15,
+      "t": -0.29498396593886006,
+      "yes_net": -12.622679999999999,
+      "no_net": 1.4833499999999973
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 73.0,
+      "win": 100.0,
+      "diff": 27.0,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -54.7437
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.3466666666666667,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 77.28571428571429,
+      "win": 57.142857142857146,
+      "diff": -20.142857142857142,
+      "t": -0.9872781225122795,
+      "yes_net": -22.88048571428572,
+      "no_net": 17.28582857142857
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.6033333333333334,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 82.75,
+      "win": 100.0,
+      "diff": 17.25,
+      "t": 20.20113151003464,
+      "yes_net": 13.874125,
+      "no_net": -20.858625000000004
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 86.33333333333333,
+      "win": 100.0,
+      "diff": 13.666666666666666,
+      "t": 81.99999999999999,
+      "yes_net": 7.806233333333334,
+      "no_net": -20.06983333333333
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.24666666666666667,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 92.625,
+      "win": 75.0,
+      "diff": -17.625,
+      "t": -0.7108681490823638,
+      "yes_net": -19.863300000000002,
+      "no_net": 15.163575
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.25333333333333335,
+      "contracts": 22,
+      "events": 19,
+      "days": 16,
+      "mid": 97.109375,
+      "win": 93.75,
+      "diff": -3.359375,
+      "t": -0.5465230012357716,
+      "yes_net": -4.3282,
+      "no_net": 2.2818093750000017
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 12,
+      "events": 12,
+      "days": 9,
+      "mid": 2.1944444444444446,
+      "win": 0.0,
+      "diff": -2.1944444444444446,
+      "t": -12.4909967576651,
+      "yes_net": -3.084966666666667,
+      "no_net": 1.39675
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.45,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 43.5,
+      "win": 100.0,
+      "diff": 56.5,
+      "t": null,
+      "yes_net": 54.2752,
+      "no_net": -58.7157
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.22,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 55.75,
+      "win": 0.0,
+      "diff": -55.75,
+      "t": null,
+      "yes_net": -58.7157,
+      "no_net": 52.76435
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 9,
+      "events": 9,
+      "days": 6,
+      "mid": 97.41666666666667,
+      "win": 100.0,
+      "diff": 2.5833333333333335,
+      "t": 9.521574310926244,
+      "yes_net": 1.940825,
+      "no_net": -3.292225
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 3.0,
+      "win": 0.0,
+      "diff": -3.0,
+      "t": null,
+      "yes_net": -4.2688,
+      "no_net": 1.8628
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 9.0,
+      "win": 0.0,
+      "diff": -9.0,
+      "t": null,
+      "yes_net": -10.63,
+      "no_net": 7.4848
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 19.0,
+      "win": 0.0,
+      "diff": -19.0,
+      "t": null,
+      "yes_net": -23.2012,
+      "no_net": 15.0592
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 27.0,
+      "win": 0.0,
+      "diff": -27.0,
+      "t": null,
+      "yes_net": -31.47,
+      "no_net": 22.7232
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 38.5,
+      "win": 0.0,
+      "diff": -38.5,
+      "t": null,
+      "yes_net": -41.68,
+      "no_net": 35.3683
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 60.0,
+      "win": 100.0,
+      "diff": 40.0,
+      "t": null,
+      "yes_net": 32.4292,
+      "no_net": -47.7388
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.38,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 67.0,
+      "win": 0.0,
+      "diff": -67.0,
+      "t": null,
+      "yes_net": -80.1613,
+      "no_net": 53.2675
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 3.5,
+      "win": 0.0,
+      "diff": -3.5,
+      "t": -7.0,
+      "yes_net": -5.686133333333333,
+      "no_net": 1.5521
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 2,
+      "days": 2,
+      "mid": 6.25,
+      "win": 0.0,
+      "diff": -6.25,
+      "t": -25.0,
+      "yes_net": -10.892775,
+      "no_net": 2.097925
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 11.0,
+      "win": 0.0,
+      "diff": -11.0,
+      "t": -11.0,
+      "yes_net": -14.315850000000001,
+      "no_net": 7.95575
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.37333333333333335,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 18.5,
+      "win": 50.0,
+      "diff": 31.5,
+      "t": 0.6363636363636365,
+      "yes_net": 27.31875,
+      "no_net": -35.41525
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.6,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 20.833333333333332,
+      "win": 0.0,
+      "diff": -20.833333333333332,
+      "t": -124.99999999999999,
+      "yes_net": -25.957466666666665,
+      "no_net": 16.02116666666667
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.5833333333333334,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 26.75,
+      "win": 0.0,
+      "diff": -26.75,
+      "t": -35.66666666666667,
+      "yes_net": -41.09565,
+      "no_net": 13.258
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.31666666666666665,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 33.0,
+      "win": 100.0,
+      "diff": 67.0,
+      "t": null,
+      "yes_net": 35.3683,
+      "no_net": -97.2037
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 35.5,
+      "win": 0.0,
+      "diff": -35.5,
+      "t": null,
+      "yes_net": -39.6492,
+      "no_net": 31.4523
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 44.5,
+      "win": 50.0,
+      "diff": 5.5,
+      "t": 0.11,
+      "yes_net": -0.7485999999999997,
+      "no_net": -11.679300000000001
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.49,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 49.0,
+      "win": 100.0,
+      "diff": 51.0,
+      "t": null,
+      "yes_net": 2.7963,
+      "no_net": -99.0693
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 1,
+      "days": 1,
+      "mid": 50.0,
+      "win": 33.333333333333336,
+      "diff": -16.666666666666668,
+      "t": null,
+      "yes_net": -65.73596666666667,
+      "no_net": -32.402633333333334
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.42333333333333334,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 60.5,
+      "win": 0.0,
+      "diff": -60.5,
+      "t": null,
+      "yes_net": -65.6128,
+      "no_net": 55.2843
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 68.5,
+      "win": 100.0,
+      "diff": 31.5,
+      "t": null,
+      "yes_net": 26.5888,
+      "no_net": -36.5925
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 73.0,
+      "win": 100.0,
+      "diff": 27.0,
+      "t": null,
+      "yes_net": 0.9307,
+      "no_net": -54.7437
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.44,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 77.25,
+      "win": 50.0,
+      "diff": -27.25,
+      "t": -0.558974358974359,
+      "yes_net": -30.160600000000002,
+      "no_net": 24.20675
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 83.5,
+      "win": 100.0,
+      "diff": 16.5,
+      "t": 16.5,
+      "yes_net": 12.2111,
+      "no_net": -21.12
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 86.33333333333333,
+      "win": 100.0,
+      "diff": 13.666666666666666,
+      "t": 81.99999999999999,
+      "yes_net": 7.806233333333334,
+      "no_net": -20.06983333333333
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 92.5,
+      "win": 100.0,
+      "diff": 7.5,
+      "t": 15.0,
+      "yes_net": 4.6682,
+      "no_net": -10.63
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.13333333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 96.375,
+      "win": 75.0,
+      "diff": -21.375,
+      "t": -0.8649353451150726,
+      "yes_net": -22.902775,
+      "no_net": 19.6689
+     }
+    ],
+    "index": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.46,
+      "contracts": 47,
+      "events": 27,
+      "days": 25,
+      "mid": 2.6066666666666665,
+      "win": 0.0,
+      "diff": -2.6066666666666665,
+      "t": -16.142021391277375,
+      "yes_net": -3.9057419999999996,
+      "no_net": 1.4467886666666667
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.77,
+      "contracts": 19,
+      "events": 14,
+      "days": 13,
+      "mid": 7.070512820512821,
+      "win": 10.256410256410257,
+      "diff": 3.185897435897436,
+      "t": 0.40059267772100676,
+      "yes_net": 1.1723615384615376,
+      "no_net": -5.022611538461538
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.4033333333333333,
+      "contracts": 13,
+      "events": 12,
+      "days": 12,
+      "mid": 11.5,
+      "win": 20.833333333333332,
+      "diff": 9.333333333333334,
+      "t": 0.8125450635331931,
+      "yes_net": 6.955558333333333,
+      "no_net": -11.54030833333333
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.41,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 17.916666666666668,
+      "win": 0.0,
+      "diff": -17.916666666666668,
+      "t": -59.63027109421212,
+      "yes_net": -20.7722,
+      "no_net": 15.218283333333334
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.11,
+      "contracts": 12,
+      "events": 9,
+      "days": 9,
+      "mid": 21.97222222222222,
+      "win": 0.0,
+      "diff": -21.97222222222222,
+      "t": -52.10039532535782,
+      "yes_net": -24.699933333333334,
+      "no_net": 19.36075
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.7133333333333334,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 26.77777777777778,
+      "win": 33.333333333333336,
+      "diff": 6.555555555555555,
+      "t": 0.39245402222676357,
+      "yes_net": 3.2368000000000015,
+      "no_net": -9.750955555555556
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 32.214285714285715,
+      "win": 28.571428571428573,
+      "diff": -3.642857142857143,
+      "t": -0.1928431679873913,
+      "yes_net": -11.014771428571427,
+      "no_net": -3.426557142857141
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 36.5,
+      "win": 33.333333333333336,
+      "diff": -3.1666666666666665,
+      "t": -0.0957169731755385,
+      "yes_net": -6.315400000000001,
+      "no_net": 0.07463333333333348
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.18666666666666668,
+      "contracts": 5,
+      "events": 5,
+      "days": 4,
+      "mid": 41.625,
+      "win": 75.0,
+      "diff": 33.375,
+      "t": 1.3279638325763234,
+      "yes_net": 29.780625000000004,
+      "no_net": -36.92545
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.9566666666666667,
+      "contracts": 5,
+      "events": 3,
+      "days": 3,
+      "mid": 47.166666666666664,
+      "win": 33.333333333333336,
+      "diff": -13.833333333333334,
+      "t": -0.8600689930598219,
+      "yes_net": -17.58205,
+      "no_net": 10.100483333333331
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 52.3,
+      "win": 60.0,
+      "diff": 7.7,
+      "t": 0.310692318529087,
+      "yes_net": 4.461059999999999,
+      "no_net": -10.948599999999999
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.5966666666666667,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 58.166666666666664,
+      "win": 33.333333333333336,
+      "diff": -24.833333333333332,
+      "t": -0.7544231268754963,
+      "yes_net": -28.3462,
+      "no_net": 21.278233333333333
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 62.25,
+      "win": 50.0,
+      "diff": -12.25,
+      "t": -0.4220636823366471,
+      "yes_net": -15.365775,
+      "no_net": 9.082424999999999
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 66.75,
+      "win": 66.66666666666667,
+      "diff": -0.08333333333333333,
+      "t": -0.0025270822346396007,
+      "yes_net": -3.1803000000000003,
+      "no_net": -3.086083333333337
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.62,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 77.3,
+      "win": 60.0,
+      "diff": -17.3,
+      "t": -0.6895687293162067,
+      "yes_net": -19.96844,
+      "no_net": 14.51746
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 82.0,
+      "win": 100.0,
+      "diff": 18.0,
+      "t": 12.000000000000002,
+      "yes_net": 15.53715,
+      "no_net": -20.597250000000003
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.15,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 92.75,
+      "win": 50.0,
+      "diff": -42.75,
+      "t": -0.8680203045685281,
+      "yes_net": -44.394800000000004,
+      "no_net": 40.95715
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 3,
+      "days": 3,
+      "mid": 97.91666666666667,
+      "win": 100.0,
+      "diff": 2.0833333333333335,
+      "t": 6.933752452815363,
+      "yes_net": 1.39675,
+      "no_net": -2.8482
+     }
+    ],
+    "weather": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 4.0,
+      "win": 0.0,
+      "diff": -4.0,
+      "t": null,
+      "yes_net": -6.3941,
+      "no_net": 1.8635
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 96.66666666666667,
+      "win": 100.0,
+      "diff": 3.3333333333333335,
+      "t": 4.588314677411235,
+      "yes_net": 2.1749,
+      "no_net": -4.6229
+     }
+    ]
+   },
+   "24": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.5366666666666666,
+      "contracts": 167,
+      "events": 69,
+      "days": 61,
+      "mid": 2.862630474380296,
+      "win": 1.639344262295082,
+      "diff": -1.2232862120852142,
+      "t": -0.7498345497554665,
+      "yes_net": -2.873361301061218,
+      "no_net": -0.2473630053456878
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.9766666666666667,
+      "contracts": 93,
+      "events": 72,
+      "days": 68,
+      "mid": 6.977941176470588,
+      "win": 6.617647058823529,
+      "diff": -0.3602941176470588,
+      "t": -0.1309905297861468,
+      "yes_net": -3.769028553921568,
+      "no_net": -2.713147181372549
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.6266666666666667,
+      "contracts": 60,
+      "events": 52,
+      "days": 49,
+      "mid": 12.372448979591837,
+      "win": 10.204081632653061,
+      "diff": -2.1683673469387754,
+      "t": -0.4970369296541782,
+      "yes_net": -6.408331632653062,
+      "no_net": -1.7233255102040803
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.8133333333333334,
+      "contracts": 47,
+      "events": 42,
+      "days": 41,
+      "mid": 17.658536585365855,
+      "win": 15.853658536585366,
+      "diff": -1.8048780487804879,
+      "t": -0.340352969936214,
+      "yes_net": -6.460808536585368,
+      "no_net": -2.533508536585365
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.21,
+      "contracts": 41,
+      "events": 38,
+      "days": 38,
+      "mid": 22.55921052631579,
+      "win": 14.473684210526315,
+      "diff": -8.085526315789474,
+      "t": -1.5188130307474874,
+      "yes_net": -14.19283289473684,
+      "no_net": 2.3372921052631566
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.68,
+      "contracts": 42,
+      "events": 37,
+      "days": 37,
+      "mid": 27.135135135135137,
+      "win": 23.873873873873876,
+      "diff": -3.2612612612612617,
+      "t": -0.49578597027240856,
+      "yes_net": -8.291096396396398,
+      "no_net": -1.5443783783783782
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.7966666666666666,
+      "contracts": 34,
+      "events": 30,
+      "days": 29,
+      "mid": 32.241379310344826,
+      "win": 29.310344827586206,
+      "diff": -2.9310344827586206,
+      "t": -0.3620110123622042,
+      "yes_net": -8.291110344827585,
+      "no_net": -2.2433482758620693
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 36,
+      "events": 31,
+      "days": 30,
+      "mid": 37.34166666666667,
+      "win": 37.5,
+      "diff": 0.15833333333333333,
+      "t": 0.017632617871297593,
+      "yes_net": -7.077948333333334,
+      "no_net": -7.205171666666666
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 27,
+      "events": 25,
+      "days": 24,
+      "mid": 41.947916666666664,
+      "win": 41.666666666666664,
+      "diff": -0.28125,
+      "t": -0.028720940381651853,
+      "yes_net": -10.307239583333335,
+      "no_net": -9.555170833333332
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.5033333333333333,
+      "contracts": 25,
+      "events": 25,
+      "days": 22,
+      "mid": 47.14772727272727,
+      "win": 38.63636363636363,
+      "diff": -8.511363636363637,
+      "t": -0.827069958301663,
+      "yes_net": -13.304388636363637,
+      "no_net": 3.7422181818181817
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.11666666666666667,
+      "contracts": 18,
+      "events": 18,
+      "days": 17,
+      "mid": 52.088235294117645,
+      "win": 32.35294117647059,
+      "diff": -19.735294117647058,
+      "t": -1.750450086705183,
+      "yes_net": -32.3249294117647,
+      "no_net": 7.094188235294119
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.4866666666666667,
+      "contracts": 11,
+      "events": 11,
+      "days": 11,
+      "mid": 57.36363636363637,
+      "win": 45.45454545454545,
+      "diff": -11.909090909090908,
+      "t": -0.7483631376968961,
+      "yes_net": -16.93350909090909,
+      "no_net": 6.8113636363636365
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.5533333333333333,
+      "contracts": 12,
+      "events": 12,
+      "days": 12,
+      "mid": 62.75,
+      "win": 75.0,
+      "diff": 12.25,
+      "t": 0.9431165879113573,
+      "yes_net": 8.001975000000002,
+      "no_net": -16.592875
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.7466666666666667,
+      "contracts": 12,
+      "events": 12,
+      "days": 12,
+      "mid": 66.58333333333333,
+      "win": 58.333333333333336,
+      "diff": -8.25,
+      "t": -0.5546248158423764,
+      "yes_net": -11.83775,
+      "no_net": 4.566
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.13333333333333333,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 72.2,
+      "win": 40.0,
+      "diff": -32.2,
+      "t": -1.309912093589771,
+      "yes_net": -35.92566,
+      "no_net": 28.326500000000003
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.49333333333333335,
+      "contracts": 12,
+      "events": 12,
+      "days": 12,
+      "mid": 77.125,
+      "win": 66.66666666666667,
+      "diff": -10.458333333333334,
+      "t": -0.7408256632992817,
+      "yes_net": -15.484808333333334,
+      "no_net": 5.139783333333335
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.8833333333333333,
+      "contracts": 20,
+      "events": 20,
+      "days": 15,
+      "mid": 82.85,
+      "win": 80.0,
+      "diff": -2.85,
+      "t": -0.2624466542939651,
+      "yes_net": -7.24209,
+      "no_net": -1.8712999999999989
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.5233333333333333,
+      "contracts": 12,
+      "events": 12,
+      "days": 10,
+      "mid": 87.2,
+      "win": 95.0,
+      "diff": 7.8,
+      "t": 1.5637924514833017,
+      "yes_net": 4.7968649999999995,
+      "no_net": -11.047715
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 17,
+      "events": 17,
+      "days": 16,
+      "mid": 92.890625,
+      "win": 93.75,
+      "diff": 0.859375,
+      "t": 0.13565852677624382,
+      "yes_net": -1.8141687500000003,
+      "no_net": -3.816965625
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.7033333333333334,
+      "contracts": 56,
+      "events": 47,
+      "days": 31,
+      "mid": 96.85645161290323,
+      "win": 98.38709677419355,
+      "diff": 1.5306451612903227,
+      "t": 0.9725449174869867,
+      "yes_net": -0.06994080645161331,
+      "no_net": -3.324437903225806
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.9666666666666667,
+      "contracts": 9,
+      "events": 8,
+      "days": 6,
+      "mid": 2.8333333333333335,
+      "win": 0.0,
+      "diff": -2.8333333333333335,
+      "t": -11.461397661875116,
+      "yes_net": -3.8689208333333327,
+      "no_net": 1.9019875
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.5033333333333333,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 46.5,
+      "win": 0.0,
+      "diff": -46.5,
+      "t": null,
+      "yes_net": -48.7437,
+      "no_net": 44.2612
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 53.5,
+      "win": 100.0,
+      "diff": 46.5,
+      "t": null,
+      "yes_net": 44.2612,
+      "no_net": -48.7437
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 14,
+      "events": 14,
+      "days": 8,
+      "mid": 97.53125,
+      "win": 100.0,
+      "diff": 2.46875,
+      "t": 9.471344440103532,
+      "yes_net": 1.7466375,
+      "no_net": -3.26948125
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.7833333333333333,
+      "contracts": 17,
+      "events": 11,
+      "days": 10,
+      "mid": 2.9333333333333336,
+      "win": 0.0,
+      "diff": -2.9333333333333336,
+      "t": -8.583380371663088,
+      "yes_net": -4.532835,
+      "no_net": 1.5059383333333332
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.8533333333333334,
+      "contracts": 11,
+      "events": 10,
+      "days": 9,
+      "mid": 6.666666666666667,
+      "win": 11.11111111111111,
+      "diff": 4.444444444444445,
+      "t": 0.4129506684420186,
+      "yes_net": 1.1298277777777785,
+      "no_net": -7.42975
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.6866666666666666,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 12.1,
+      "win": 0.0,
+      "diff": -12.1,
+      "t": -20.166666666666668,
+      "yes_net": -15.26156,
+      "no_net": 9.18302
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.6866666666666666,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 16.833333333333332,
+      "win": 0.0,
+      "diff": -16.833333333333332,
+      "t": -23.170989120926738,
+      "yes_net": -21.810000000000002,
+      "no_net": 12.208766666666667
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.5466666666666666,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 22.375,
+      "win": 0.0,
+      "diff": -22.375,
+      "t": -29.972417226385385,
+      "yes_net": -31.672575,
+      "no_net": 13.6761
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 28.166666666666668,
+      "win": 33.333333333333336,
+      "diff": 5.166666666666667,
+      "t": 0.15577889447236182,
+      "yes_net": -2.8994666666666666,
+      "no_net": -12.838700000000001
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.49,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 32.25,
+      "win": 0.0,
+      "diff": -32.25,
+      "t": -14.333333333333334,
+      "yes_net": -36.07745,
+      "no_net": 28.5328
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.8233333333333334,
+      "contracts": 5,
+      "events": 5,
+      "days": 4,
+      "mid": 37.5,
+      "win": 25.0,
+      "diff": -12.5,
+      "t": -0.489992036060827,
+      "yes_net": -25.928912500000003,
+      "no_net": -0.5617625000000004
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 41.166666666666664,
+      "win": 33.333333333333336,
+      "diff": -7.833333333333333,
+      "t": -0.369193954619993,
+      "yes_net": -22.26733333333333,
+      "no_net": -6.2968666666666655
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 2,
+      "mid": 48.5,
+      "win": 50.0,
+      "diff": 1.5,
+      "t": 0.03,
+      "yes_net": -5.948375000000002,
+      "no_net": -8.936124999999997
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.23333333333333334,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 51.666666666666664,
+      "win": 16.666666666666668,
+      "diff": -35.0,
+      "t": -2.0255140652632857,
+      "yes_net": -68.3102,
+      "no_net": 1.6373000000000009
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 56.5,
+      "win": 50.0,
+      "diff": -6.5,
+      "t": -0.1262135922330097,
+      "yes_net": -10.19925,
+      "no_net": 2.768550000000001
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.39,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 61.0,
+      "win": 0.0,
+      "diff": -61.0,
+      "t": null,
+      "yes_net": -66.5925,
+      "no_net": 55.2843
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 66.5,
+      "win": 66.66666666666667,
+      "diff": 0.16666666666666666,
+      "t": 0.0048899317025563665,
+      "yes_net": -3.1803000000000003,
+      "no_net": -3.598800000000002
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.6,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 72.0,
+      "win": 100.0,
+      "diff": 28.0,
+      "t": 28.0,
+      "yes_net": 24.17035,
+      "no_net": -31.97945
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.61,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 77.33333333333333,
+      "win": 66.66666666666667,
+      "diff": -10.666666666666666,
+      "t": -0.5042466101086094,
+      "yes_net": -14.770566666666667,
+      "no_net": 6.337366666666668
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.8666666666666667,
+      "contracts": 5,
+      "events": 5,
+      "days": 4,
+      "mid": 83.0,
+      "win": 75.0,
+      "diff": -8.0,
+      "t": -0.31365515378935344,
+      "yes_net": -15.839575,
+      "no_net": -0.5073749999999961
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 87.16666666666667,
+      "win": 100.0,
+      "diff": 12.833333333333334,
+      "t": 13.829608256061666,
+      "yes_net": 9.687233333333333,
+      "no_net": -16.23913333333333
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.9466666666666667,
+      "contracts": 7,
+      "events": 7,
+      "days": 6,
+      "mid": 93.04166666666667,
+      "win": 100.0,
+      "diff": 6.958333333333333,
+      "t": 10.35291921164851,
+      "yes_net": 3.8908666666666663,
+      "no_net": -10.365125
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.96,
+      "contracts": 15,
+      "events": 12,
+      "days": 9,
+      "mid": 96.33333333333333,
+      "win": 94.44444444444444,
+      "diff": -1.8888888888888888,
+      "t": -0.34618600677173533,
+      "yes_net": -4.236286111111111,
+      "no_net": -0.7490861111111103
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.9233333333333333,
+      "contracts": 12,
+      "events": 12,
+      "days": 11,
+      "mid": 2.840909090909091,
+      "win": 0.0,
+      "diff": -2.840909090909091,
+      "t": -10.67947072145951,
+      "yes_net": -4.70235909090909,
+      "no_net": 1.184909090909091
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 15,
+      "events": 15,
+      "days": 14,
+      "mid": 7.107142857142857,
+      "win": 7.142857142857143,
+      "diff": 0.03571428571428571,
+      "t": 0.004906184034344559,
+      "yes_net": -2.9552428571428573,
+      "no_net": -2.740871428571429
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.2733333333333333,
+      "contracts": 14,
+      "events": 14,
+      "days": 13,
+      "mid": 12.634615384615385,
+      "win": 23.076923076923077,
+      "diff": 10.442307692307692,
+      "t": 0.8718039952267062,
+      "yes_net": 6.784353846153845,
+      "no_net": -13.814311538461537
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 8,
+      "events": 8,
+      "days": 7,
+      "mid": 17.857142857142858,
+      "win": 21.428571428571427,
+      "diff": 3.5714285714285716,
+      "t": 0.2394007542418828,
+      "yes_net": -0.21087857142857405,
+      "no_net": -7.115735714285713
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.14666666666666667,
+      "contracts": 9,
+      "events": 9,
+      "days": 9,
+      "mid": 22.61111111111111,
+      "win": 0.0,
+      "diff": -22.61111111111111,
+      "t": -47.392912292801974,
+      "yes_net": -27.230322222222224,
+      "no_net": 18.24413333333333
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.4866666666666667,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 26.5625,
+      "win": 12.5,
+      "diff": -14.0625,
+      "t": -1.1110738557917608,
+      "yes_net": -17.939899999999998,
+      "no_net": 10.3440875
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.35333333333333333,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 31.875,
+      "win": 0.0,
+      "diff": -31.875,
+      "t": -48.47990516512256,
+      "yes_net": -36.846875,
+      "no_net": 27.0755
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.69,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 37.75,
+      "win": 50.0,
+      "diff": 12.25,
+      "t": 0.5378729564031933,
+      "yes_net": 8.658933333333332,
+      "no_net": -15.773983333333335
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 1.0,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 42.214285714285715,
+      "win": 42.857142857142854,
+      "diff": 0.6428571428571429,
+      "t": 0.03195523616129496,
+      "yes_net": -8.831657142857143,
+      "no_net": -9.970271428571428
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.87,
+      "contracts": 9,
+      "events": 9,
+      "days": 8,
+      "mid": 47.40625,
+      "win": 43.75,
+      "diff": -3.65625,
+      "t": -0.21013825179028425,
+      "yes_net": -7.8742125000000005,
+      "no_net": -0.5428562499999998
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.16333333333333333,
+      "contracts": 8,
+      "events": 8,
+      "days": 8,
+      "mid": 51.75,
+      "win": 25.0,
+      "diff": -26.75,
+      "t": -1.6180313998410398,
+      "yes_net": -32.8364125,
+      "no_net": 20.638912500000004
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 57.2,
+      "win": 60.0,
+      "diff": 2.8,
+      "t": 0.11324437129699266,
+      "yes_net": -1.08574,
+      "no_net": -6.72998
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.78,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 63.357142857142854,
+      "win": 71.42857142857143,
+      "diff": 8.071428571428571,
+      "t": 0.4397297732521962,
+      "yes_net": 3.721014285714285,
+      "no_net": -12.527342857142859
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.72,
+      "contracts": 7,
+      "events": 7,
+      "days": 7,
+      "mid": 66.64285714285714,
+      "win": 57.142857142857146,
+      "diff": -9.5,
+      "t": -0.4739151859605593,
+      "yes_net": -13.073928571428569,
+      "no_net": 5.830571428571429
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 0.016666666666666666,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 72.33333333333333,
+      "win": 0.0,
+      "diff": -72.33333333333333,
+      "t": -99.56642849982379,
+      "yes_net": -75.98966666666666,
+      "no_net": 68.53046666666667
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.5733333333333334,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 76.5,
+      "win": 60.0,
+      "diff": -16.5,
+      "t": -0.681899692356233,
+      "yes_net": -23.21486,
+      "no_net": 9.37088
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 15,
+      "events": 15,
+      "days": 11,
+      "mid": 82.79545454545455,
+      "win": 81.81818181818181,
+      "diff": -0.9772727272727273,
+      "t": -0.0790473230262928,
+      "yes_net": -4.115731818181817,
+      "no_net": -2.3672727272727268
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 0.75,
+      "contracts": 9,
+      "events": 9,
+      "days": 7,
+      "mid": 87.21428571428571,
+      "win": 92.85714285714286,
+      "diff": 5.642857142857143,
+      "t": 0.7932457269962115,
+      "yes_net": 2.7009928571428574,
+      "no_net": -8.822821428571428
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 10,
+      "events": 10,
+      "days": 10,
+      "mid": 92.8,
+      "win": 90.0,
+      "diff": -2.8,
+      "t": -0.27603218497580634,
+      "yes_net": -5.237189999999999,
+      "no_net": 0.1119300000000015
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.7266666666666667,
+      "contracts": 27,
+      "events": 21,
+      "days": 15,
+      "mid": 96.845,
+      "win": 100.0,
+      "diff": 3.1550000000000002,
+      "t": 15.983039382119385,
+      "yes_net": 1.5588273333333336,
+      "no_net": -4.943978333333333
+     }
+    ],
+    "index": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.02666666666666667,
+      "contracts": 86,
+      "events": 9,
+      "days": 8,
+      "mid": 2.615751811594203,
+      "win": 12.5,
+      "diff": 9.884248188405797,
+      "t": 0.7987187458230091,
+      "yes_net": 8.515695426630435,
+      "no_net": -11.105235624094204
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.6333333333333333,
+      "contracts": 13,
+      "events": 8,
+      "days": 7,
+      "mid": 7.142857142857143,
+      "win": 0.0,
+      "diff": -7.142857142857143,
+      "t": -19.770672189568103,
+      "yes_net": -9.509234523809523,
+      "no_net": 4.992113095238096
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.31,
+      "contracts": 12,
+      "events": 9,
+      "days": 8,
+      "mid": 12.875,
+      "win": 0.0,
+      "diff": -12.875,
+      "t": -25.08679847304392,
+      "yes_net": -16.474075,
+      "no_net": 9.55089375
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.37666666666666665,
+      "contracts": 10,
+      "events": 8,
+      "days": 8,
+      "mid": 17.71875,
+      "win": 31.25,
+      "diff": 13.53125,
+      "t": 0.8499437185263043,
+      "yes_net": 10.71861875,
+      "no_net": -16.1882625
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 6,
+      "events": 6,
+      "days": 6,
+      "mid": 22.166666666666668,
+      "win": 16.666666666666668,
+      "diff": -5.5,
+      "t": -0.32326851593489425,
+      "yes_net": -11.843416666666668,
+      "no_net": -0.46564999999999895
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.31,
+      "contracts": 7,
+      "events": 6,
+      "days": 6,
+      "mid": 26.416666666666668,
+      "win": 8.333333333333334,
+      "diff": -18.083333333333332,
+      "t": -2.2790647652482345,
+      "yes_net": -21.161841666666664,
+      "no_net": 15.114491666666666
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.11,
+      "contracts": 5,
+      "events": 3,
+      "days": 3,
+      "mid": 30.75,
+      "win": 66.66666666666667,
+      "diff": 35.916666666666664,
+      "t": 2.1384641051424143,
+      "yes_net": 32.631449999999994,
+      "no_net": -39.10773333333333
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.62,
+      "contracts": 4,
+      "events": 1,
+      "days": 1,
+      "mid": 39.25,
+      "win": 25.0,
+      "diff": -14.25,
+      "t": null,
+      "yes_net": -52.7579,
+      "no_net": -23.136499999999998
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.5266666666666666,
+      "contracts": 2,
+      "events": 1,
+      "days": 1,
+      "mid": 40.75,
+      "win": 0.0,
+      "diff": -40.75,
+      "t": null,
+      "yes_net": -79.68125,
+      "no_net": 2.7963
+     }
+    ],
+    "weather": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.4066666666666667,
+      "contracts": 43,
+      "events": 29,
+      "days": 27,
+      "mid": 2.9290123456790127,
+      "win": 0.0,
+      "diff": -2.9290123456790127,
+      "t": -26.071224234259674,
+      "yes_net": -4.746963580246914,
+      "no_net": 1.3105654320987654
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 54,
+      "events": 39,
+      "days": 39,
+      "mid": 6.980769230769231,
+      "win": 6.410256410256411,
+      "diff": -0.5705128205128205,
+      "t": -0.17361972803384215,
+      "yes_net": -4.296523076923077,
+      "no_net": -2.784380769230769
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 0.6466666666666666,
+      "contracts": 29,
+      "events": 24,
+      "days": 23,
+      "mid": 12.108695652173912,
+      "win": 8.695652173913043,
+      "diff": -3.4130434782608696,
+      "t": -0.5592303934155795,
+      "yes_net": -8.439323913043479,
+      "no_net": -1.181702173913043
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 0.43333333333333335,
+      "contracts": 26,
+      "events": 23,
+      "days": 23,
+      "mid": 17.684782608695652,
+      "win": 10.869565217391305,
+      "diff": -6.815217391304348,
+      "t": -1.1053291837176036,
+      "yes_net": -12.336345652173913,
+      "no_net": 1.6876565217391304
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 22,
+      "events": 19,
+      "days": 19,
+      "mid": 22.69736842105263,
+      "win": 23.68421052631579,
+      "diff": 0.9868421052631579,
+      "t": 0.11143737105275837,
+      "yes_net": -5.079155263157894,
+      "no_net": -6.699505263157895
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.71,
+      "contracts": 24,
+      "events": 20,
+      "days": 20,
+      "mid": 27.425,
+      "win": 31.666666666666668,
+      "diff": 4.241666666666665,
+      "t": 0.4322914522713159,
+      "yes_net": -1.3790958333333343,
+      "no_net": -9.603277499999999
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 1.0,
+      "contracts": 23,
+      "events": 21,
+      "days": 20,
+      "mid": 32.5375,
+      "win": 32.5,
+      "diff": -0.0375,
+      "t": -0.003577334431226616,
+      "yes_net": -5.939707500000002,
+      "no_net": -5.655075000000001
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 21,
+      "events": 19,
+      "days": 19,
+      "mid": 37.078947368421055,
+      "win": 36.8421052631579,
+      "diff": -0.23684210526315788,
+      "t": -0.02063565496474017,
+      "yes_net": -5.674657894736842,
+      "no_net": -5.059352631578949
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.6966666666666667,
+      "contracts": 12,
+      "events": 11,
+      "days": 11,
+      "mid": 42.29545454545455,
+      "win": 50.0,
+      "diff": 7.704545454545454,
+      "t": 0.5165523954304599,
+      "yes_net": 2.9558409090909095,
+      "no_net": -12.384045454545452
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.57,
+      "contracts": 11,
+      "events": 11,
+      "days": 11,
+      "mid": 46.77272727272727,
+      "win": 36.36363636363637,
+      "diff": -10.409090909090908,
+      "t": -0.6890442571594545,
+      "yes_net": -15.369309090909088,
+      "no_net": 5.480245454545454
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 0.6633333333333333,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 52.6,
+      "win": 40.0,
+      "diff": -12.6,
+      "t": -0.519997864462639,
+      "yes_net": -25.232619999999997,
+      "no_net": -0.13566000000000003
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.33,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 58.0,
+      "win": 25.0,
+      "diff": -33.0,
+      "t": -1.3283954205568043,
+      "yes_net": -40.11035,
+      "no_net": 25.75945
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.19,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 62.125,
+      "win": 100.0,
+      "diff": 37.875,
+      "t": 60.6,
+      "yes_net": 34.142275,
+      "no_net": -41.67685
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 66.5,
+      "win": 50.0,
+      "diff": -16.5,
+      "t": -0.33,
+      "yes_net": -20.497299999999996,
+      "no_net": 12.3872
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 79.0,
+      "win": 100.0,
+      "diff": 21.0,
+      "t": null,
+      "yes_net": 18.88,
+      "no_net": -23.2012
+     }
+    ]
+   },
+   "168": {
+    "all": [
+     {
+      "bucket": "0-5",
+      "luck_p": 0.7933333333333333,
+      "contracts": 21,
+      "events": 14,
+      "days": 12,
+      "mid": 2.6041666666666665,
+      "win": 0.0,
+      "diff": -2.6041666666666665,
+      "t": -10.010926974667644,
+      "yes_net": -3.8311895833333334,
+      "no_net": 1.5074118055555557
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.7766666666666666,
+      "contracts": 11,
+      "events": 10,
+      "days": 8,
+      "mid": 7.3125,
+      "win": 12.5,
+      "diff": 5.1875,
+      "t": 0.40850179616172955,
+      "yes_net": 2.6676875000000004,
+      "no_net": -7.4778875
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 12.25,
+      "win": 0.0,
+      "diff": -12.25,
+      "t": null,
+      "yes_net": -14.315850000000001,
+      "no_net": 10.3147
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 15.0,
+      "win": 0.0,
+      "diff": -15.0,
+      "t": null,
+      "yes_net": -19.0332,
+      "no_net": 11.2608
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.36666666666666664,
+      "contracts": 5,
+      "events": 5,
+      "days": 5,
+      "mid": 22.3,
+      "win": 0.0,
+      "diff": -22.3,
+      "t": -33.618514920420644,
+      "yes_net": -30.193,
+      "no_net": 14.909180000000001
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.25,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 28.0,
+      "win": 100.0,
+      "diff": 72.0,
+      "t": null,
+      "yes_net": 62.3872,
+      "no_net": -81.12
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.5633333333333334,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 30.75,
+      "win": 0.0,
+      "diff": -30.75,
+      "t": -123.0,
+      "yes_net": -36.081649999999996,
+      "no_net": 25.621
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 38.166666666666664,
+      "win": 33.333333333333336,
+      "diff": -4.833333333333333,
+      "t": -0.14043460036129482,
+      "yes_net": -10.3686,
+      "no_net": -0.5775666666666694
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.5166666666666667,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 41.25,
+      "win": 0.0,
+      "diff": -41.25,
+      "t": null,
+      "yes_net": -74.84225,
+      "no_net": 8.461
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 0.7433333333333333,
+      "contracts": 3,
+      "events": 3,
+      "days": 2,
+      "mid": 47.625,
+      "win": 25.0,
+      "diff": -22.625,
+      "t": -0.8578199052132701,
+      "yes_net": -43.572824999999995,
+      "no_net": 1.8744000000000014
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 53.5,
+      "win": 50.0,
+      "diff": -3.5,
+      "t": -0.07,
+      "yes_net": -9.210449999999998,
+      "no_net": -2.249649999999999
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.31666666666666665,
+      "contracts": 4,
+      "events": 4,
+      "days": 4,
+      "mid": 57.0,
+      "win": 25.0,
+      "diff": -32.0,
+      "t": -1.2627343944438862,
+      "yes_net": -38.64045,
+      "no_net": 25.269949999999998
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.14,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 62.25,
+      "win": 0.0,
+      "diff": -62.25,
+      "t": -249.0,
+      "yes_net": -67.5701,
+      "no_net": 56.80075
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.2966666666666667,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 67.5,
+      "win": 0.0,
+      "diff": -67.5,
+      "t": null,
+      "yes_net": -72.4413,
+      "no_net": 62.3872
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 74.5,
+      "win": 100.0,
+      "diff": 25.5,
+      "t": null,
+      "yes_net": 19.8387,
+      "no_net": -31.47
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.44333333333333336,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 76.25,
+      "win": 50.0,
+      "diff": -26.25,
+      "t": -0.5384615384615384,
+      "yes_net": -30.160600000000002,
+      "no_net": 22.138150000000003
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.49333333333333335,
+      "contracts": 6,
+      "events": 6,
+      "days": 5,
+      "mid": 82.75,
+      "win": 100.0,
+      "diff": 17.25,
+      "t": 27.27464481895227,
+      "yes_net": 9.66475,
+      "no_net": -25.47862
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 2,
+      "mid": 88.75,
+      "win": 100.0,
+      "diff": 11.25,
+      "t": 15.000000000000002,
+      "yes_net": 9.84235,
+      "no_net": -12.7385
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.07666666666666666,
+      "contracts": 7,
+      "events": 7,
+      "days": 6,
+      "mid": 93.0,
+      "win": 66.66666666666667,
+      "diff": -26.333333333333332,
+      "t": -1.234895176495653,
+      "yes_net": -28.976766666666666,
+      "no_net": 23.41503333333333
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 0.8266666666666667,
+      "contracts": 16,
+      "events": 13,
+      "days": 9,
+      "mid": 97.0,
+      "win": 100.0,
+      "diff": 3.0,
+      "t": 8.667781422175382,
+      "yes_net": 2.1920055555555558,
+      "no_net": -3.893005555555555
+     }
+    ],
+    "fed": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 10,
+      "events": 9,
+      "days": 8,
+      "mid": 2.375,
+      "win": 0.0,
+      "diff": -2.375,
+      "t": -6.544502156358135,
+      "yes_net": -3.1361687499999995,
+      "no_net": 1.68890625
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 0.15666666666666668,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 7.333333333333333,
+      "win": 33.333333333333336,
+      "diff": 26.0,
+      "t": 0.7644579366401756,
+      "yes_net": 24.642950000000003,
+      "no_net": -27.256016666666667
+     },
+     {
+      "bucket": "10-15",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 12.25,
+      "win": 0.0,
+      "diff": -12.25,
+      "t": null,
+      "yes_net": -14.315850000000001,
+      "no_net": 10.3147
+     },
+     {
+      "bucket": "85-90",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 2,
+      "mid": 88.75,
+      "win": 100.0,
+      "diff": 11.25,
+      "t": 15.000000000000002,
+      "yes_net": 9.84235,
+      "no_net": -12.7385
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.15666666666666668,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 93.83333333333333,
+      "win": 66.66666666666667,
+      "diff": -27.166666666666668,
+      "t": -0.8128993371905313,
+      "yes_net": -28.353266666666666,
+      "no_net": 25.8781
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 11,
+      "events": 10,
+      "days": 7,
+      "mid": 97.17857142857143,
+      "win": 100.0,
+      "diff": 2.8214285714285716,
+      "t": 6.749425495962412,
+      "yes_net": 2.1304142857142856,
+      "no_net": -3.583292857142857
+     }
+    ],
+    "inflation": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 9,
+      "events": 3,
+      "days": 2,
+      "mid": 2.875,
+      "win": 0.0,
+      "diff": -2.875,
+      "t": -23.0,
+      "yes_net": -4.5788125,
+      "no_net": 1.3581458333333334
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 2,
+      "days": 2,
+      "mid": 8.125,
+      "win": 0.0,
+      "diff": -8.125,
+      "t": -5.90909090909091,
+      "yes_net": -10.891725000000001,
+      "no_net": 5.6073
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 22.0,
+      "win": 0.0,
+      "diff": -22.0,
+      "t": -22.0,
+      "yes_net": -34.98225,
+      "no_net": 9.89275
+     },
+     {
+      "bucket": "25-30",
+      "luck_p": 0.29,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 28.0,
+      "win": 100.0,
+      "diff": 72.0,
+      "t": null,
+      "yes_net": 62.3872,
+      "no_net": -81.12
+     },
+     {
+      "bucket": "30-35",
+      "luck_p": 0.6133333333333333,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 30.75,
+      "win": 0.0,
+      "diff": -30.75,
+      "t": -123.0,
+      "yes_net": -36.081649999999996,
+      "no_net": 25.621
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.33,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 36.0,
+      "win": 100.0,
+      "diff": 64.0,
+      "t": null,
+      "yes_net": 59.3347,
+      "no_net": -68.5477
+     },
+     {
+      "bucket": "40-45",
+      "luck_p": 0.5066666666666667,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 41.25,
+      "win": 0.0,
+      "diff": -41.25,
+      "t": null,
+      "yes_net": -74.84225,
+      "no_net": 8.461
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 1,
+      "mid": 46.25,
+      "win": 50.0,
+      "diff": 3.75,
+      "t": null,
+      "yes_net": -35.395649999999996,
+      "no_net": -42.504
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 57.25,
+      "win": 50.0,
+      "diff": -7.25,
+      "t": -0.14146341463414633,
+      "yes_net": -15.6016,
+      "no_net": -1.22025
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.39,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 62.0,
+      "win": 0.0,
+      "diff": -62.0,
+      "t": null,
+      "yes_net": -66.5925,
+      "no_net": 57.3067
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 0.19333333333333333,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 75.0,
+      "win": 0.0,
+      "diff": -75.0,
+      "t": null,
+      "yes_net": -79.2012,
+      "no_net": 70.5888
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 1.0,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 83.66666666666667,
+      "win": 100.0,
+      "diff": 16.333333333333332,
+      "t": 97.99999999999999,
+      "yes_net": 6.860600000000001,
+      "no_net": -26.654466666666668
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 91.5,
+      "win": 100.0,
+      "diff": 8.5,
+      "t": 17.0,
+      "yes_net": 3.734,
+      "no_net": -13.7854
+     }
+    ],
+    "jobs": [
+     {
+      "bucket": "0-5",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 3.25,
+      "win": 0.0,
+      "diff": -3.25,
+      "t": -13.0,
+      "yes_net": -5.86365,
+      "no_net": 0.9307
+     },
+     {
+      "bucket": "5-10",
+      "luck_p": 1.0,
+      "contracts": 4,
+      "events": 4,
+      "days": 3,
+      "mid": 6.75,
+      "win": 0.0,
+      "diff": -6.75,
+      "t": -7.4884526490405925,
+      "yes_net": -10.267966666666666,
+      "no_net": 3.576783333333333
+     },
+     {
+      "bucket": "15-20",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 15.0,
+      "win": 0.0,
+      "diff": -15.0,
+      "t": null,
+      "yes_net": -19.0332,
+      "no_net": 11.2608
+     },
+     {
+      "bucket": "20-25",
+      "luck_p": 0.5466666666666666,
+      "contracts": 3,
+      "events": 3,
+      "days": 3,
+      "mid": 22.5,
+      "win": 0.0,
+      "diff": -22.5,
+      "t": -21.617300763686764,
+      "yes_net": -27.00016666666667,
+      "no_net": 18.253466666666668
+     },
+     {
+      "bucket": "35-40",
+      "luck_p": 0.5633333333333334,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 39.25,
+      "win": 0.0,
+      "diff": -39.25,
+      "t": -157.0,
+      "yes_net": -45.22025,
+      "no_net": 33.4075
+     },
+     {
+      "bucket": "45-50",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 49.0,
+      "win": 0.0,
+      "diff": -49.0,
+      "t": null,
+      "yes_net": -51.75,
+      "no_net": 46.2528
+     },
+     {
+      "bucket": "50-55",
+      "luck_p": 1.0,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 53.5,
+      "win": 50.0,
+      "diff": -3.5,
+      "t": -0.07,
+      "yes_net": -9.210449999999998,
+      "no_net": -2.249649999999999
+     },
+     {
+      "bucket": "55-60",
+      "luck_p": 0.17333333333333334,
+      "contracts": 2,
+      "events": 2,
+      "days": 2,
+      "mid": 56.75,
+      "win": 0.0,
+      "diff": -56.75,
+      "t": -45.4,
+      "yes_net": -61.6793,
+      "no_net": 51.760149999999996
+     },
+     {
+      "bucket": "60-65",
+      "luck_p": 0.38,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 62.5,
+      "win": 0.0,
+      "diff": -62.5,
+      "t": null,
+      "yes_net": -68.5477,
+      "no_net": 56.2948
+     },
+     {
+      "bucket": "65-70",
+      "luck_p": 0.31,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 67.5,
+      "win": 0.0,
+      "diff": -67.5,
+      "t": null,
+      "yes_net": -72.4413,
+      "no_net": 62.3872
+     },
+     {
+      "bucket": "70-75",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 74.5,
+      "win": 100.0,
+      "diff": 25.5,
+      "t": null,
+      "yes_net": 19.8387,
+      "no_net": -31.47
+     },
+     {
+      "bucket": "75-80",
+      "luck_p": 1.0,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 77.5,
+      "win": 100.0,
+      "diff": 22.5,
+      "t": null,
+      "yes_net": 18.88,
+      "no_net": -26.3125
+     },
+     {
+      "bucket": "80-85",
+      "luck_p": 0.81,
+      "contracts": 3,
+      "events": 3,
+      "days": 2,
+      "mid": 81.375,
+      "win": 100.0,
+      "diff": 18.625,
+      "t": 21.28571428571429,
+      "yes_net": 13.870975,
+      "no_net": -23.71485
+     },
+     {
+      "bucket": "90-95",
+      "luck_p": 0.05333333333333334,
+      "contracts": 1,
+      "events": 1,
+      "days": 1,
+      "mid": 93.5,
+      "win": 0.0,
+      "diff": -93.5,
+      "t": null,
+      "yes_net": -96.2688,
+      "no_net": 90.4267
+     },
+     {
+      "bucket": "95-100",
+      "luck_p": 1.0,
+      "contracts": 5,
+      "events": 3,
+      "days": 2,
+      "mid": 96.375,
+      "win": 100.0,
+      "diff": 3.625,
+      "t": 9.666666666666668,
+      "yes_net": 2.407575,
+      "no_net": -4.977
+     }
+    ],
+    "index": [],
+    "weather": []
+   }
+  }
+ },
+ "counts": {
+  "split": {
+   "t0": 1626130800,
+   "confirm_start": 1712403000,
+   "lock_start": 1755539100,
+   "t1": 1798675200
+  },
+  "contracts_discover": 1338,
+  "contracts_confirm": 4611,
+  "events_discover": 143,
+  "events_confirm": 179,
+  "census": {
+   "KXHIGHNY": {
+    "events_without_date": 0,
+    "discover|events_in_window": 968,
+    "discover|finalized|no": 26,
+    "discover|finalized|yes": 8,
+    "discover|events_sampled": 8,
+    "confirm|events_in_window": 497,
+    "confirm|finalized|no": 40,
+    "confirm|finalized|yes": 8,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHCHI": {
+    "events_without_date": 0,
+    "discover|events_in_window": 956,
+    "discover|finalized|no": 36,
+    "discover|finalized|yes": 8,
+    "discover|events_sampled": 8,
+    "confirm|events_in_window": 497,
+    "confirm|finalized|no": 40,
+    "confirm|finalized|yes": 8,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHMIA": {
+    "events_without_date": 0,
+    "discover|events_in_window": 328,
+    "discover|finalized|no": 40,
+    "discover|finalized|yes": 8,
+    "discover|events_sampled": 8,
+    "confirm|events_in_window": 497,
+    "confirm|finalized|no": 40,
+    "confirm|finalized|yes": 8,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHAUS": {
+    "events_without_date": 0,
+    "discover|events_in_window": 325,
+    "discover|finalized|no": 40,
+    "discover|finalized|yes": 8,
+    "discover|events_sampled": 8,
+    "confirm|events_in_window": 497,
+    "confirm|finalized|no": 40,
+    "confirm|finalized|yes": 8,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHLAX": {
+    "events_without_date": 0,
+    "discover|events_in_window": 0,
+    "confirm|events_in_window": 224,
+    "confirm|finalized|yes": 8,
+    "confirm|finalized|no": 40,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHDEN": {
+    "events_without_date": 0,
+    "discover|events_in_window": 0,
+    "confirm|events_in_window": 270,
+    "confirm|finalized|no": 40,
+    "confirm|finalized|yes": 8,
+    "confirm|events_sampled": 8
+   },
+   "KXHIGHPHIL": {
+    "events_without_date": 0,
+    "discover|events_in_window": 0,
+    "confirm|events_in_window": 270,
+    "confirm|finalized|yes": 8,
+    "confirm|finalized|no": 40,
+    "confirm|events_sampled": 8
+   },
+   "KXINX": {
+    "events_without_date": 0,
+    "discover|events_in_window": 498,
+    "discover|finalized|no": 191,
+    "discover|finalized|yes": 18,
+    "discover|events_sampled": 18,
+    "confirm|events_in_window": 345,
+    "confirm|finalized|no": 487,
+    "confirm|finalized|yes": 18,
+    "confirm|events_sampled": 18
+   },
+   "KXNASDAQ100": {
+    "events_without_date": 0,
+    "discover|events_in_window": 513,
+    "discover|finalized|no": 138,
+    "discover|finalized|yes": 14,
+    "discover|events_sampled": 14,
+    "confirm|events_in_window": 345,
+    "confirm|finalized|no": 331,
+    "confirm|finalized|yes": 14,
+    "confirm|events_sampled": 14
+   },
+   "KXINXU": {
+    "events_without_date": 0,
+    "discover|events_in_window": 198,
+    "discover|finalized|yes": 44,
+    "discover|finalized|no": 26,
+    "discover|events_sampled": 6,
+    "confirm|events_in_window": 1102,
+    "confirm|finalized|yes": 801,
+    "confirm|finalized|no": 690,
+    "confirm|events_sampled": 6
+   },
+   "KXNASDAQ100U": {
+    "events_without_date": 0,
+    "discover|events_in_window": 199,
+    "discover|finalized|yes": 49,
+    "discover|finalized|no": 22,
+    "discover|events_sampled": 6,
+    "confirm|events_in_window": 1101,
+    "confirm|finalized|no": 850,
+    "confirm|events_sampled": 6,
+    "confirm|finalized|yes": 455
+   },
+   "KXCPI": {
+    "events_without_date": 0,
+    "discover|events_in_window": 31,
+    "discover|finalized|yes": 50,
+    "discover|finalized|no": 60,
+    "discover|events_sampled": 12,
+    "confirm|events_in_window": 15,
+    "confirm|finalized|yes": 37,
+    "confirm|finalized|no": 52,
+    "confirm|events_sampled": 12
+   },
+   "KXCPIYOY": {
+    "events_without_date": 0,
+    "discover|events_in_window": 15,
+    "discover|finalized|yes": 113,
+    "discover|finalized|no": 108,
+    "discover|events_sampled": 12,
+    "confirm|events_in_window": 15,
+    "confirm|finalized|yes": 46,
+    "confirm|finalized|no": 82,
+    "confirm|events_sampled": 12
+   },
+   "KXPAYROLLS": {
+    "events_without_date": 0,
+    "discover|events_in_window": 11,
+    "discover|finalized|yes": 37,
+    "discover|finalized|no": 31,
+    "discover|events_sampled": 11,
+    "confirm|events_in_window": 15,
+    "confirm|finalized|yes": 56,
+    "confirm|finalized|no": 39,
+    "confirm|events_sampled": 12
+   },
+   "KXU3": {
+    "events_without_date": 0,
+    "discover|events_in_window": 31,
+    "discover|finalized|no": 85,
+    "discover|events_sampled": 12,
+    "discover|finalized|yes": 25,
+    "confirm|events_in_window": 15,
+    "confirm|finalized|yes": 60,
+    "confirm|finalized|no": 39,
+    "confirm|events_sampled": 12
+   },
+   "KXJOBLESSCLAIMS": {
+    "events_without_date": 0,
+    "discover|events_in_window": 0,
+    "confirm|events_in_window": 9,
+    "confirm|finalized|no": 45,
+    "confirm|events_sampled": 9,
+    "confirm|finalized|yes": 17
+   },
+   "KXFED": {
+    "events_without_date": 0,
+    "discover|events_in_window": 21,
+    "discover|finalized|no": 32,
+    "discover|events_sampled": 12,
+    "discover|finalized|yes": 80,
+    "confirm|events_in_window": 11,
+    "confirm|finalized|yes": 65,
+    "confirm|finalized|no": 37,
+    "confirm|events_sampled": 11
+   },
+   "KXFEDDECISION": {
+    "events_without_date": 0,
+    "discover|events_in_window": 8,
+    "discover|finalized|no": 33,
+    "discover|finalized|yes": 8,
+    "discover|events_sampled": 8,
+    "confirm|events_in_window": 11,
+    "confirm|finalized|no": 43,
+    "confirm|finalized|yes": 11,
+    "confirm|events_sampled": 11
+   },
+   "_run": {
+    "stopped_at_time_limit": false,
+    "passes_started": 3,
+    "requests_ok": 4084,
+    "refused": 2612
+   }
+  }
+ },
+ "fees": {
+  "verified": "partly",
+  "taker_k": 0.07,
+  "order_size": 100,
+  "rounding_dollars": 0.0001,
+  "note": "The fee schedule PDF (kalshi.com/docs/kalshi-fee-schedule.pdf) could not be read: the site put a browser check in front of it. What WAS read, in the API manual: (1) series data carries fee_type ('quadratic' = the schedule's General Trading Fees Table; 'quadratic_with_maker_fees'; 'flat') and fee_multiplier, 'a floating point multiplier applied to the fee calculations'; (2) the fee-rounding page's worked example: a buy at $0.055 has a 'model fee of $0.00363825', which equals 0.07 x 0.055 x (1 - 0.055) exactly. So the coefficient 0.07 for one contract under the quadratic fee is confirmed by one published example, not by the schedule itself. Rounding: the trade fee is rounded up to $0.000001 and a direct member's balance to $0.0001 per fill. Maker fees and any series-specific table in the PDF were not read; all after-fee figures here assume a TAKER order under the quadratic formula times the series' fee_multiplier, at today's rules (past fee levels may have differed).",
+  "source_url": "https://docs.kalshi.com/getting_started/fee_rounding.md ; https://docs.kalshi.com/api-reference/market/get-series.md",
+  "source_date": "2026-12-31"
+ }
+}

@@ -230,3 +230,15 @@ reach. Changes, all fixed now:
   try the live path, which answered HTTP 400, and five of those in a row tripped the stop. HTTP 400 on that path is now
   treated as "no data". Restarted at 04:39 UTC with the time remaining to the unchanged limit (07:18 UTC).
 
+**A9, 2027-01-01 06:20 UTC, AFTER the first results were seen. Nothing here changes a pass mark or a verdict.**
+- **Luck p added to the tables.** The first tables showed large t-values on a handful of days where every cheap contract
+  lost or every dear contract won. Such a group has almost no spread of outcomes, so its t-value is inflated even when
+  prices are exactly fair. The luck check of section 8 already guards the verdicts; its per-test form is now printed too:
+  the share of re-runs (results redrawn from fair prices) whose mean is at least as far from zero as the real one.
+- **Set-price table (S1).** The "sum of mids" column counted a strike with no ask as if its ask were 100, which inflated
+  it; it is replaced by the sum of bids and the sum of asks, which are the tradable totals the test uses anyway.
+- **Bar check.** `check_bars.py` re-read 40 contracts: after a gap in the hourly bars the opening bid and ask equal the
+  closing bid and ask before the gap in 269 of 269 cases, so a missing hour means the quote stood unchanged. The plan's
+  age limit on snapshots is therefore stricter than it needs to be. It is kept for every verdict; a run without the age
+  limit is reported for the pooled tests only, as a sensitivity check and labelled as added afterwards.
+\n
