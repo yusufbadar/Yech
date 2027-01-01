@@ -1,0 +1,9 @@
+{
+ "verified": "partly",
+ "taker_k": 0.07,
+ "order_size": 100,
+ "rounding_dollars": 0.0001,
+ "note": "The fee schedule PDF (kalshi.com/docs/kalshi-fee-schedule.pdf) could not be read: the site put a browser check in front of it. What WAS read, in the API manual: (1) series data carries fee_type ('quadratic' = the schedule's General Trading Fees Table; 'quadratic_with_maker_fees'; 'flat') and fee_multiplier, 'a floating point multiplier applied to the fee calculations'; (2) the fee-rounding page's worked example: a buy at $0.055 has a 'model fee of $0.00363825', which equals 0.07 x 0.055 x (1 - 0.055) exactly. So the coefficient 0.07 for one contract under the quadratic fee is confirmed by one published example, not by the schedule itself. Rounding: the trade fee is rounded up to $0.000001 and a direct member's balance to $0.0001 per fill. Maker fees and any series-specific table in the PDF were not read; all after-fee figures here assume a TAKER order under the quadratic formula times the series' fee_multiplier, at today's rules (past fee levels may have differed).",
+ "source_url": "https://docs.kalshi.com/getting_started/fee_rounding.md ; https://docs.kalshi.com/api-reference/market/get-series.md",
+ "source_date": "2026-12-31"
+}
