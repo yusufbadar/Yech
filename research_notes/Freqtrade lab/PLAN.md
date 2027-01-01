@@ -204,3 +204,9 @@ BCH from November 2018).
 
 Everything run on set H or on hourly candles is rerun from scratch. Set N and the Bitfinex check are not touched.
 Pass marks, rules, settings and the judged data set (H) stay as fixed in section 7 and amendment 2.
+
+## 12. Note, 2027-01-01 (UTC): two control strategies for the tool review
+
+To see whether `lookahead-analysis` catches cheating, two deliberately wrong strategies are added: `PeekControl` (buys
+when TOMORROW's close is higher, via `shift(-1)`) and `WholeSampleControl` (buys when the close is below the average of
+the WHOLE file, past and future). They are tests of the tool. Their returns are not results and are not in the scoreboard.
