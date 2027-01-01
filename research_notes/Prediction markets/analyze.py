@@ -70,6 +70,8 @@ class Frame:
         self.n_ev, self.n_cd = len(ev_id), len(cd_id)
         self.ev_cd = np.array(ev_cd, int)
         self.cd_day = np.array(self.cd_day, int)
+        days, self.ev_day = np.unique(self.cd_day[self.ev_cd], return_inverse=True) if n else (np.zeros(0, int), np.zeros(0, int))
+        self.n_day = len(days)
         # within-event cumulative mids, for drawing one winner per mutually exclusive event (PLAN 8, A3)
         if n:
             cs = np.cumsum(self.mid)
@@ -83,18 +85,20 @@ class Frame:
             self.lo = self.hi = np.zeros(0)
             self.one_winner = np.zeros(0, bool)
 
-    def cluster(self, val, mask):
-        """One number per event, then one per (category, day); returns the day numbers and how many events."""
+    def cluster(self, val, mask, pooled=False):
+        """One number per event, then one per (category, day), or per calendar day across categories when pooled;
+        returns the day numbers and how many events."""
         if not mask.any():
             return np.zeros(0), 0, np.zeros(0, int)
         s = np.bincount(self.ev[mask], weights=val[mask], minlength=self.n_ev)
         c = np.bincount(self.ev[mask], minlength=self.n_ev)
         ok = c > 0
         em = s[ok] / c[ok]
-        ds = np.bincount(self.ev_cd[ok], weights=em, minlength=self.n_cd)
-        dc = np.bincount(self.ev_cd[ok], minlength=self.n_cd)
+        key, nk = (self.ev_day, self.n_day) if pooled else (self.ev_cd, self.n_cd)
+        ds = np.bincount(key[ok], weights=em, minlength=nk)
+        dc = np.bincount(key[ok], minlength=nk)
         dok = dc > 0
-        return ds[dok] / dc[dok], int(ok.sum()), self.cd_day[dok]
+        return ds[dok] / dc[dok], int(ok.sum()), (np.zeros(0, int) if pooled else self.cd_day[dok])
 
     def redraw(self, rng):
         """Results redrawn from the mids: the world where every price is exactly fair."""
@@ -121,8 +125,9 @@ def stat(vals, events=None):
 def c_test(F, cat, leg, cut, res=None, light=False):
     """Favourite-longshot leg. L: YES mid <= cut. F: YES mid >= 100 - cut. Number = 100 x result - mid."""
     res = F.res if res is None else res
-    m = (F.cat == cat) & ((F.mid <= cut) if leg == "L" else (F.mid >= 100 - cut))
-    dv, ne, _ = F.cluster(100 * res - F.mid, m)
+    pooled = cat is None                      # cat None = all categories pooled (amendment A7)
+    m = (np.ones(F.n, bool) if pooled else (F.cat == cat)) & ((F.mid <= cut) if leg == "L" else (F.mid >= 100 - cut))
+    dv, ne, _ = F.cluster(100 * res - F.mid, m, pooled)
     out = stat(dv, ne)
     if light:
         return out
@@ -131,14 +136,14 @@ def c_test(F, cat, leg, cut, res=None, light=False):
     else:               # tradable form: buy YES at the ask
         gross, fee = 100 * res - F.ask, F.fee_yes
     for name, v in (("net", gross - fee), ("net2", gross - 2 * fee), ("fee", fee), ("half_spread", (F.ask - F.bid) / 2)):
-        d, _, _ = F.cluster(v, m)
+        d, _, _ = F.cluster(v, m, pooled)
         out[name] = float(d.mean()) if len(d) else None
     out["contracts"] = int(m.sum())
     return out
 
 
-def calibration_table(F, cat):
-    """5-cent buckets of YES mid. cat None = all categories (day numbers of the categories averaged by day)."""
+def calibration_table(F, cat, rng=None, runs=300):
+    """5-cent buckets of YES mid. cat None = all categories pooled (one number per event, then per calendar day)."""
     rows = []
     base = np.ones(F.n, bool) if cat is None else (F.cat == cat)
     for b in range(20):
@@ -149,12 +154,16 @@ def calibration_table(F, cat):
         for name, v in (("diff", 100 * F.res - F.mid), ("mid", F.mid), ("win", 100 * F.res),
                         ("yes_net", 100 * F.res - F.ask - F.fee_yes),
                         ("no_net", 100 * (1 - F.res) - (100 - F.bid) - F.fee_no)):
-            dv, ne, days = F.cluster(v, m)
-            if cat is None and len(dv):          # average the categories' day numbers by calendar day
-                u, inv = np.unique(days, return_inverse=True)
-                dv = np.bincount(inv, weights=dv) / np.bincount(inv)
+            dv, ne, _ = F.cluster(v, m, cat is None)
             cols[name] = stat(dv, ne)
-        rows.append({"bucket": "%d-%d" % (5 * b, 5 * b + 5), "contracts": int(m.sum()), "events": cols["diff"]["events"],
+        p = None
+        if rng is not None and cols["diff"]["mean"] is not None:
+            hits = 0
+            for _ in range(runs):
+                dv, _, _ = F.cluster(100 * F.redraw(rng) - F.mid, m, cat is None)
+                hits += abs(dv.mean()) >= abs(cols["diff"]["mean"]) - 1e-12
+            p = hits / runs
+        rows.append({"bucket": "%d-%d" % (5 * b, 5 * b + 5), "luck_p": p, "contracts": int(m.sum()), "events": cols["diff"]["events"],
                      "days": cols["diff"]["days"], "mid": cols["mid"]["mean"], "win": cols["win"]["mean"],
                      "diff": cols["diff"]["mean"], "t": cols["diff"]["t"],
                      "yes_net": cols["yes_net"]["mean"], "no_net": cols["no_net"]["mean"]})
@@ -170,12 +179,12 @@ def by_event(recs):
 
 
 def s1_test(recs, cat, h, fees):
-    sell, buy, sell2, buy2, mids = [], [], [], [], []
+    sell, buy, sell2, buy2, bids, asks = [], [], [], [], [], []
     skipped = {"not_all_strikes_on_disk": 0, "stale_or_missing_bar": 0, "not_exactly_one_yes": 0}
     n_events = 0
     for event, rs in by_event(recs).items():
         r0 = rs[0]
-        if r0["cat"] != cat or not r0.get("mx") or r0["n_event"] < 3:
+        if (cat != "all" and r0["cat"] != cat) or not r0.get("mx") or r0["n_event"] < 3:
             continue
         n_events += 1
         if len(rs) != r0["n_event"]:
@@ -185,7 +194,7 @@ def s1_test(recs, cat, h, fees):
             skipped["not_exactly_one_yes"] += 1
             continue
         snaps = [r["snaps"].get(str(h)) for r in rs]
-        if any(s is None or s[2] is None or s[2] > pm.MAX_AGE_H.get(h, 24) for s in snaps):
+        if any(s is None or s[2] is None or s[2] > pm.max_age(h) for s in snaps):
             skipped["stale_or_missing_bar"] += 1
             continue
         day = r0["close_ts"] // 86400
@@ -203,13 +212,13 @@ def s1_test(recs, cat, h, fees):
             else:
                 b_gross += ask
                 b_fee += pm.fee_cents(ask, mult, fees)
-            msum += (bid + (ask if ask is not None else 100.0)) / 2
         sell.append((day, event, s_gross - 100 - s_fee))
         sell2.append(s_gross - 100 - 2 * s_fee)
-        mids.append(msum)
+        bids.append(s_gross)
         if can_buy:
             buy.append((day, event, 100 - b_gross - b_fee))
             buy2.append(100 - b_gross - 2 * b_fee)
+            asks.append(b_gross)
 
     def side(rows, rows2):
         v = [x[2] for x in rows]
@@ -219,14 +228,15 @@ def s1_test(recs, cat, h, fees):
                    "mean_when_pos": (sum(x for x in v if x > 0) / max(1, sum(1 for x in v if x > 0))) if v else None})
         return st
     return {"flagged_events": n_events, "skipped": skipped, "sell": side(sell, sell2), "buy": side(buy, buy2),
-            "sum_mid_mean": (sum(mids) / len(mids)) if mids else None}
+            "sum_bid_mean": (sum(bids) / len(bids)) if bids else None,
+            "sum_ask_mean": (sum(asks) / len(asks)) if asks else None}
 
 
 def ladder_count(recs, cat, h):
     """Threshold ladders: adjacent strikes where the one that must be cheaper is bid above the other's ask."""
     pairs = crossed = 0
     for event, rs in by_event(recs).items():
-        if rs[0]["cat"] != cat or rs[0].get("mx") or len(rs) < 2:
+        if (cat != "all" and rs[0]["cat"] != cat) or rs[0].get("mx") or len(rs) < 2:
             continue
         kinds = {r.get("stype") for r in rs}
         if len(kinds) != 1 or next(iter(kinds)) not in ("greater", "greater_or_equal", "less", "less_or_equal"):
@@ -248,7 +258,7 @@ def s2_rows(recs, cat, h0, h1, cut, fees):
     stat_rows, net_rows, net2_rows = [], [], []
     dropped = 0
     for r in recs:
-        if r["cat"] != cat:
+        if cat != "all" and r["cat"] != cat:
             continue
         q0 = pm.quote(r, h0)
         if q0 is None:
@@ -285,7 +295,7 @@ def s3_test(tapes, cat, size_min, fees):
     rows, net_rows, net2_rows = [], [], []
     n_large = 0
     for tp in tapes:
-        if tp["cat"] != cat:
+        if cat != "all" and tp["cat"] != cat:
             continue
         prints = sorted(tp["prints"])                 # [ts, yes price in cents, contracts, +1 taker bought YES / -1 NO]
         if len(prints) < 3:
@@ -334,7 +344,7 @@ def evaluate(recs, tapes, fees, frames=None):
     """All tests of the plan on one period's contracts. Returns {test id: numbers}."""
     frames = frames or {h: Frame(recs, h, fees) for h in HORIZONS + list(LATE.values())}
     res = {}
-    for ci, cat in enumerate(pm.CATS):
+    for ci, cat in [(i, c) for i, c in enumerate(pm.CATS)] + [(None, "all")]:
         for h in HORIZONS:
             for leg in "LF":
                 tid = "C|%s|%dh|%s" % (cat, h, leg)
@@ -405,15 +415,22 @@ def verdict(tid, d, c, luck_ok):
 def luck_check(frames_d, frames_c, res_d, res_c, runs, seed=20261231):
     rng = np.random.default_rng(seed)
     c_disc, c_both, s_disc, s_both = [], [], [], []
+    extreme = {}                                   # per C test: re-runs whose mean is at least as far from zero as the real one
     s_ids = [t for t in res_d if t.startswith(("S2", "S3"))]
     for _ in range(runs):
         nd = nb = 0
         for h in HORIZONS:
             rd, rc = frames_d[h].redraw(rng), frames_c[h].redraw(rng)
-            for ci in range(len(pm.CATS)):
+            for ci in list(range(len(pm.CATS))) + [None]:
                 for leg in "LF":
-                    a, b = reaches(c_test(frames_d[h], ci, leg, C_CUTS[0], rd, True), c_test(frames_c[h], ci, leg, C_CUTS[0], rc, True))
+                    sd, sc = c_test(frames_d[h], ci, leg, C_CUTS[0], rd, True), c_test(frames_c[h], ci, leg, C_CUTS[0], rc, True)
+                    a, b = reaches(sd, sc)
                     nd, nb = nd + a, nb + b
+                    tid = "C|%s|%dh|%s" % ("all" if ci is None else pm.CATS[ci], h, leg)
+                    e = extreme.setdefault(tid, [0, 0])
+                    for k, (sim, real) in enumerate(((sd, res_d[tid]), (sc, res_c[tid]))):
+                        if real["mean"] is not None and sim["mean"] is not None and abs(sim["mean"]) >= abs(real["mean"]) - 1e-12:
+                            e[k] += 1
         c_disc.append(nd)
         c_both.append(nb)
         nd = nb = 0
@@ -424,7 +441,8 @@ def luck_check(frames_d, frames_c, res_d, res_c, runs, seed=20261231):
         s_disc.append(nd)
         s_both.append(nb)
     summ = lambda v: {"mean": float(np.mean(v)), "max": int(np.max(v))} if v else {"mean": None, "max": None}
-    return {"runs": runs, "C": {"discovery": summ(c_disc), "confirmed": summ(c_both)},
+    return {"runs": runs, "p": {t: {"discover": e[0] / runs, "confirm": e[1] / runs} for t, e in extreme.items()},
+            "C": {"discovery": summ(c_disc), "confirmed": summ(c_both)},
             "S2S3": {"discovery": summ(s_disc), "confirmed": summ(s_both)}}
 
 
@@ -438,23 +456,42 @@ def write_outputs(R, out_dir, banner):
     with open(os.path.join(out_dir, "results.json"), "w") as fh:
         json.dump(R, fh, indent=1, default=float)
     L = [banner, "", "# Scoreboard", "",
-         "Mean = cents per contract, one number per event then per day. t = day-clustered. After fee = tradable form "
-         "(buy at the ask, pay the taker fee), cents per contract; x2 = at double fee.", "",
-         "| Test | Discover mean | t | days | Confirm mean | t | days | After fee D / C | x2 fee D / C | Verdict |",
-         "|---|---|---|---|---|---|---|---|---|---|"]
+         "Test names: C = calibration leg (L: YES quoted at 15 cents or less; F: YES quoted at 85 or more), by category and "
+         "time before close. S2 = drift of the favourite between two times before close. S3 = price coming back after a "
+         "large trade. Mean = cents per contract, one number per event, then one per day. t = day-clustered. "
+         "After fee = the tradable form (buy at the ask, pay the taker fee), cents per contract; x2 = at double fee. "
+         "Cost = average fee plus half the quoted spread for that leg in DISCOVER.", "",
+         "Luck p = for calibration legs only, the share of re-runs with results redrawn from exactly fair prices whose "
+         "mean was at least as far from zero as the real one (D / C). A t-value is not trustworthy when nearly every "
+         "contract in a leg ended the same way (cheap ones all losing, dear ones all winning); the luck p is.", "",
+         "| Test | Discover mean | t | days | Confirm mean | t | days | Luck p D / C | After fee D / C | x2 fee D / C | Cost | Verdict |",
+         "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for tid in R["order"]:
         d, c = R["discover"][tid], R["confirm"][tid]
         if tid.startswith("S1"):
-            L.append("| %s | sell-set > 0 in %s of %d events, buy-set in %s of %d | | | sell %s of %d, buy %s of %d | | | "
-                     "sum of mids %s / %s | x2: sell %s / %s | %s |" % (
-                         tid, pct(d["sell"]["share_pos"]), d["sell"]["n"], pct(d["buy"]["share_pos"]), d["buy"]["n"],
-                         pct(c["sell"]["share_pos"]), c["sell"]["n"], pct(c["buy"]["share_pos"]), c["buy"]["n"],
-                         f(d["sum_mid_mean"], 1), f(c["sum_mid_mean"], 1),
-                         pct(d["sell"]["share_pos2"]), pct(c["sell"]["share_pos2"]), R["verdict"][tid]))
-        else:
-            L.append("| %s | %s | %s | %d | %s | %s | %d | %s / %s | %s / %s | %s |" % (
-                tid, f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"],
-                f(d.get("net")), f(c.get("net")), f(d.get("net2")), f(c.get("net2")), R["verdict"][tid]))
+            continue
+        cost = None if d.get("fee") is None or d.get("half_spread") is None else d["fee"] + d["half_spread"]
+        lp = R["luck"].get("p", {}).get(tid)
+        lps = "n/a" if not lp or d["mean"] is None else "%s / %s" % (f(lp["discover"]), f(lp["confirm"]) if c["mean"] is not None else "n/a")
+        L.append("| %s | %s | %s | %d | %s | %s | %d | %s | %s / %s | %s / %s | %s | %s |" % (
+            tid.replace("|", "\\|"), f(d["mean"]), f(d["t"]), d["days"], f(c["mean"]), f(c["t"]), c["days"], lps,
+            f(d.get("net")), f(c.get("net")), f(d.get("net2")), f(c.get("net2")), f(cost), R["verdict"][tid]))
+    L += ["", "## S1: does the whole set of an event's strikes cost more (or less) than a sure thing?", "",
+          "Events = mutually exclusive events with 3 or more strikes, every strike with a fresh bar, exactly one winner. "
+          "Sum of bids = what selling one of every strike would bring in (a sure thing pays out 100). Sum of asks = what buying "
+          "one of every strike would cost (only events where every strike has an ask). Sell-set = sum of bids - 100 - fees; "
+          "buy-set = 100 - sum of asks - fees. '> 0' = share of events where that locked-in number is above zero.", "",
+          "| Test | Events D / C | Sum of bids D / C | Sell-set > 0, D / C | same at x2 fee | Events with all asks D / C | Sum of asks D / C | Buy-set > 0, D / C | Verdict |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for tid in R["order"]:
+        if not tid.startswith("S1"):
+            continue
+        d, c = R["discover"][tid], R["confirm"][tid]
+        L.append("| %s | %d / %d | %s / %s | %s / %s | %s / %s | %d / %d | %s / %s | %s / %s | %s |" % (
+            tid.replace("|", "\\|"), d["sell"]["n"], c["sell"]["n"], f(d["sum_bid_mean"], 1), f(c["sum_bid_mean"], 1),
+            pct(d["sell"]["share_pos"]), pct(c["sell"]["share_pos"]), pct(d["sell"]["share_pos2"]), pct(c["sell"]["share_pos2"]),
+            d["buy"]["n"], c["buy"]["n"], f(d["sum_ask_mean"], 1), f(c["sum_ask_mean"], 1),
+            pct(d["buy"]["share_pos"]), pct(c["buy"]["share_pos"]), R["verdict"][tid]))
     lk = R["luck"]
     L += ["", "## Luck check (%d re-runs)" % lk["runs"], "",
           "| Family | Tests | Real: reach discovery mark | Real: also confirmed | Luck: discovery, average (worst) | Luck: confirmed, average (worst) |",
@@ -469,6 +506,8 @@ def write_outputs(R, out_dir, banner):
 
     L = [banner, "", "# Calibration tables (5-cent buckets of the YES mid quote)", "",
          "Win % should equal the mid if prices are fair. Diff = win % minus mid, in cents, with its day-clustered t. "
+         "Luck p = share of re-runs, with results redrawn from exactly fair prices, whose Diff was at least as large; "
+         "a t-value means little when every contract in a bucket ended the same way. "
          "The last two columns are what a small order made per contract, in cents, after the fee: "
          "buying YES at the ask, and buying NO at 100 minus the bid."]
     for period in ("discover", "confirm"):
@@ -478,12 +517,12 @@ def write_outputs(R, out_dir, banner):
                 if not rows:
                     continue
                 L += ["", "## %s, %s before close, %s" % (period.upper(), {1: "1 hour", 24: "1 day", 168: "1 week"}[h], cat), "",
-                      "| Mid bucket | Contracts | Events | Days | Mean mid | Win % | Diff | t | Buy YES after fee | Buy NO after fee |",
-                      "|---|---|---|---|---|---|---|---|---|---|"]
+                      "| Mid bucket | Contracts | Events | Days | Mean mid | Win % | Diff | t | Luck p | Buy YES after fee | Buy NO after fee |",
+                      "|---|---|---|---|---|---|---|---|---|---|---|"]
                 for r in rows:
-                    L.append("| %s | %d | %d | %d | %s | %s | %s | %s | %s | %s |" % (
+                    L.append("| %s | %d | %d | %d | %s | %s | %s | %s | %s | %s | %s |" % (
                         r["bucket"], r["contracts"], r["events"], r["days"], f(r["mid"], 1), f(r["win"], 1), f(r["diff"]),
-                        f(r["t"]), f(r["yes_net"]), f(r["no_net"])))
+                        f(r["t"]), f(r.get("luck_p")), f(r["yes_net"]), f(r["no_net"])))
     with open(os.path.join(out_dir, "calibration.md"), "w") as fh:
         fh.write("\n".join(L) + "\n")
 
@@ -505,8 +544,9 @@ def run(disc, conf, tapes_d, tapes_c, fees, runs=200, counts=None):
         real[fam] = {"tests": len(ids), "discovery": sum(a for a, _ in flags), "confirmed": sum(b for _, b in flags)}
     luck_ok = {fam: real[fam]["confirmed"] > luck[fam]["confirmed"]["max"] for fam in real}
     verd = {t: verdict(t, rd[t], rc[t], luck_ok["C" if t.startswith("C") else "S2S3"]) for t in rd}
-    cal = {p: {str(h): dict([("all", calibration_table(fr[h], None))] +
-                            [(cat, calibration_table(fr[h], ci)) for ci, cat in enumerate(pm.CATS)]) for h in HORIZONS}
+    crng = np.random.default_rng(7)
+    cal = {p: {str(h): dict([("all", calibration_table(fr[h], None, crng))] +
+                            [(cat, calibration_table(fr[h], ci, crng)) for ci, cat in enumerate(pm.CATS)]) for h in HORIZONS}
            for p, fr in (("discover", fd), ("confirm", fc))}
     for r in (rd, rc):
         for t in r:

@@ -3,13 +3,15 @@
   "cat": "fed",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 52
  },
  "KXFEDDECISION": {
   "cat": "fed",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 39
  },
  "FED": {
   "cat": "fed",
@@ -27,13 +29,15 @@
   "cat": "inflation",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 78
  },
  "KXCPIYOY": {
   "cat": "inflation",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 60
  },
  "KXCPICORE": {
   "cat": "inflation",
@@ -81,19 +85,22 @@
   "cat": "jobs",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 46
  },
  "KXU3": {
   "cat": "jobs",
   "exists": true,
   "fee_type": "quadratic_with_maker_fees",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 66
  },
  "KXJOBLESSCLAIMS": {
   "cat": "jobs",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 73
  },
  "PAYROLLS": {
   "cat": "jobs",
@@ -117,25 +124,29 @@
   "cat": "index",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1191
  },
  "KXINXU": {
   "cat": "index",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 3713
  },
  "KXNASDAQ100": {
   "cat": "index",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1206
  },
  "KXNASDAQ100U": {
   "cat": "index",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 3713
  },
  "INX": {
   "cat": "index",
@@ -185,43 +196,50 @@
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1971
  },
  "KXHIGHCHI": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1959
  },
  "KXHIGHMIA": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1331
  },
  "KXHIGHAUS": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 1328
  },
  "KXHIGHLAX": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 727
  },
  "KXHIGHDEN": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 773
  },
  "KXHIGHPHIL": {
   "cat": "weather",
   "exists": true,
   "fee_type": "quadratic",
-  "fee_mult": 1
+  "fee_mult": 1,
+  "events_listed": 773
  },
  "HIGHNY": {
   "cat": "weather",

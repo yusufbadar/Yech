@@ -1,5 +1,24 @@
 {
-  "frozen_on": null,
-  "note": "No rule is frozen: the data source was blocked, so no test has been run. run_locked.py still prints every planned test for the range it is given.",
-  "rules": []
+ "frozen_on": "2027-01-01",
+ "note": "No test passed. Rules 1 and 3 are STAY OUT statements; rule 2 is the one candidate, which failed confirmation here and is expected to fail again. None can be coded as a TradingView order signal: these contracts are not chart symbols.",
+ "rules": [
+  {
+   "id": "C|all|24h|L",
+   "kind": "stay_out",
+   "expected_sign": -1,
+   "signal": "STAY OUT: selling cheap contracts (YES mid 15 or less, 24h before close; buy NO at 100 - bid, hold to settlement) pays nothing after the fee"
+  },
+  {
+   "id": "C|all|24h|F",
+   "kind": "edge",
+   "expected_sign": 1,
+   "signal": "BUY candidate (failed confirmation): YES mid 85 or more, 24h before close; buy YES at the ask, hold to settlement"
+  },
+  {
+   "id": "S1|all|24h",
+   "kind": "stay_out",
+   "side": "sell",
+   "signal": "STAY OUT: selling one of every strike of a mutually exclusive event at the bid, 24h before close, does not lock in a profit after fees"
+  }
+ ]
 }

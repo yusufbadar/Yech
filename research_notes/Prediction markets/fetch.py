@@ -81,7 +81,7 @@ def get(path, params=None):
                     time.sleep(1.0)                      # the bucket is nearly empty: let it refill
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
-            if e.code == 404:
+            if e.code in (400, 404):                     # 400: e.g. the live price-history path asked about an archived contract
                 raise NotFound(path)
             if e.code in (401, 403):
                 raise SystemExit("HTTP %d on %s: reading needs a login or is not allowed. Stopping, as the plan says." % (e.code, path))
@@ -90,10 +90,12 @@ def get(path, params=None):
                 # behind the same address can keep it empty, so wait for the refill and try again, patiently.
                 _limited[0] += 1
                 waits += 1
-                if waits > 120:
-                    raise SystemExit("Rate-limited 120 times in a row on %s. Stopping." % path)
-                reset = e.headers.get("Retry-After") or e.headers.get("x-ratelimit-reset") or 3
-                time.sleep(min(10.0, float(reset)) * (0.5 + random.random()))
+                if waits > 400:
+                    raise SystemExit("Rate-limited 400 times in a row on %s. Stopping." % path)
+                if e.headers.get("Retry-After"):
+                    time.sleep(float(e.headers["Retry-After"]))
+                else:
+                    time.sleep(0.7 + 0.6 * random.random())    # about one attempt a second while refused (A7)
                 continue
             err = "HTTP %d" % e.code
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:

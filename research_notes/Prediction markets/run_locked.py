@@ -48,15 +48,21 @@ def main():
         x = res[rule["id"]]
         if rule["id"].startswith("S1"):
             side = x[rule["side"]]
-            print("%-22s %s: above zero after fee in %s of %d events (needs %.0f%%)" % (
-                rule["id"], rule["signal"], analyze.pct(side["share_pos"]), side["n"], 100 * analyze.S1_MIN_SHARE))
+            share = side["share_pos"]
+            print("%-22s %s: above zero after fee in %s of %d events -> %s" % (
+                rule["id"], rule["signal"], analyze.pct(share), side["n"],
+                "STAY OUT HOLDS (under %.0f%%)" % (100 * analyze.S1_MIN_SHARE) if share is None or share < analyze.S1_MIN_SHARE
+                else "STAY OUT CONTRADICTED (%.0f%% or more)" % (100 * analyze.S1_MIN_SHARE)))
             continue
         same = analyze.sign(x["mean"]) == rule["expected_sign"]
+        edge = bool(same and (x.get("net") or -1) > 0 and x["t"] is not None and abs(x["t"]) >= 2)
+        if rule.get("kind") == "stay_out":       # the frozen statement is "there is no edge here"
+            word = "STAY OUT CONTRADICTED (an edge shows up)" if edge else "STAY OUT HOLDS (no edge)"
+        else:
+            word = "HOLDS" if edge else "DOES NOT HOLD"
         print("%-22s %s: mean %s cents, t %s, %d days, after fee %s, at double fee %s -> %s" % (
             rule["id"], rule["signal"], analyze.f(x["mean"]), analyze.f(x["t"]), x["days"], analyze.f(x.get("net")),
-            analyze.f(x.get("net2")),
-            "HOLDS" if same and (x.get("net") or -1) > 0 and x["t"] is not None and abs(x["t"]) >= 2 else "DOES NOT HOLD"))
-
+            analyze.f(x.get("net2")), word))
 
 if __name__ == "__main__":
     main()

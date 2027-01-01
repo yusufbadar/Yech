@@ -1,0 +1,9 @@
+{
+ "contracts": 40,
+ "bars": 1650,
+ "adjacent_pairs": 1341,
+ "adjacent_same": 1341,
+ "gap_pairs": 269,
+ "gap_same": 269,
+ "gap_hours_total": 2099
+}

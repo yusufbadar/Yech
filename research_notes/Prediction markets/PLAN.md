@@ -210,3 +210,42 @@ reach. Changes, all fixed now:
 - Known consequence, stated before looking: fed, inflation and jobs have fewer than 30 release days in CONFIRM whatever
   is downloaded, so their tests can only end as "too few to judge"; they are collected for the calibration tables.
 
+**A7, 2027-01-01 03:45 UTC, while the download was running and before any result was computed or looked at.**
+- **Pooled tests added (12).** The reduced sample of A6 will leave most single categories short of 30 days per period.
+  Every test family is therefore also run once on all five categories pooled ("all"): C 3 horizons x 2 legs = 6, S1 3,
+  S2 2, S3 1. One number per event, then one number per calendar day across categories (events weighted equally within
+  the day). Same pass marks. The total is now 72 tests; the luck check covers the 36 C tests and the 18 S2 and S3 tests.
+- **Pacing.** After a refused request the downloader now waits 0.7 to 1.3 seconds (it waited about 3) before trying
+  again: still one connection and about one attempt a second while refused, well inside the 4-a-second cap. The 4-hour
+  limit of A6 is unchanged and counts from the first start (03:18 UTC); the restart at 03:45 was given the time remaining.
+- **Noted from record structure only (no outcome was compared with any price):** hourly bars exist only for hours in
+  which something changed, and a daily weather contract lives about 38 hours and closes hours after the day's high is
+  known. So weather has no 1-week horizon, and its 1-hour snapshots are mostly one-sided or stale. That is how the plan's
+  quote rules treat them; nothing is changed.
+
+**A8, 2027-01-01 04:45 UTC, still before any result was computed or looked at (housekeeping, no change to any test).**
+- Correction: A7's heading and its pacing note give the restart time as 03:45 UTC. The commit log shows A7 was committed
+  at 03:25 UTC and the restart happened just before that; 03:45 was a mistake. The first start (03:18 UTC) is right.
+- The download stopped by itself at about 04:34 UTC: a strike with no price history in its last week made the downloader
+  try the live path, which answered HTTP 400, and five of those in a row tripped the stop. HTTP 400 on that path is now
+  treated as "no data". Restarted at 04:39 UTC with the time remaining to the unchanged limit (07:18 UTC).
+
+**A9, 2027-01-01 06:20 UTC, AFTER the first results were seen. Nothing here changes a pass mark or a verdict.**
+- **Luck p added to the tables.** The first tables showed large t-values on a handful of days where every cheap contract
+  lost or every dear contract won. Such a group has almost no spread of outcomes, so its t-value is inflated even when
+  prices are exactly fair. The luck check of section 8 already guards the verdicts; its per-test form is now printed too:
+  the share of re-runs (results redrawn from fair prices) whose mean is at least as far from zero as the real one.
+- **Set-price table (S1).** The "sum of mids" column counted a strike with no ask as if its ask were 100, which inflated
+  it; it is replaced by the sum of bids and the sum of asks, which are the tradable totals the test uses anyway.
+- **Bar check.** `check_bars.py` re-read 40 contracts: after a gap in the hourly bars the opening bid and ask equal the
+  closing bid and ask before the gap in 269 of 269 cases, so a missing hour means the quote stood unchanged. The plan's
+  age limit on snapshots is therefore stricter than it needs to be. It is kept for every verdict; a run without the age
+  limit is reported for the pooled tests only, as a sensitivity check and labelled as added afterwards.
+\n
+
+**A10, 2027-01-01 07:00 UTC.** The trade download (S3) finished at 06:57 UTC; the final run is `analyze.py --luck 1000`
+(1,000 luck re-runs instead of 200; more re-runs only make the luck figures steadier) plus the A9 sensitivity run into
+`out_noage/`. No test passed, so `frozen_rules.json` freezes three statements for the locked quarter instead of three trade
+rules: two STAY OUT statements (`C|all|24h|L`, `S1|all|24h`) and the one candidate that failed confirmation
+(`C|all|24h|F`). They were chosen after seeing DISCOVER and CONFIRM, as START_HERE's rule-freezing step intends.
+`RESULTS.md` is written by `make_results.py` from the files in `out/` so that no figure is typed by hand.
