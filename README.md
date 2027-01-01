@@ -9,15 +9,17 @@ Nothing in this repository is financial advice, and no rule here is promised to 
 
 | Folder | What is in it |
 |---|---|
-| `scripts/` | The Pine scripts you paste into TradingView: `Yech_v3.pine` (stocks and ETFs), `Yech_NQ.pine` (Nasdaq futures), `Yech_Gann.pine` (Gann angles) |
+| `scripts/` | The Pine scripts you paste into TradingView: `Yech_Quant.pine` (sell-off day rule, start here), `Yech_v3.pine` (stocks and ETFs), `Yech_NQ.pine` (Nasdaq futures), `Yech_Gann.pine` (Gann angles) |
 | `HOW_TO_USE.md` | Step-by-step guide, settings, and what each script scored in testing |
 | `reports/` | Written research reports |
+| `paper/` | Paper-money test of the sell-off rule on an Alpaca paper account (dry run by default) |
 | `research_notes/` | One folder per research topic, with code and results. Start with `research_notes/README.md` |
 
 ## Honest scoreboard
 
 | Script | What testing showed |
 |---|---|
+| **Yech Quant** (sell-off day rule) | Found on data to 2016, then run once on 2017-2026: SPY 11.6% a year against 14.2% for holding, worst drop -14.5% against -34%, in the market 19% of the time. Beat holding on IWM. The only rule here that held up on unseen years |
 | Yech NQ | About 27% a year on NQ 5-minute data since 2011 against 17% for holding, but behind holding since 2024 |
 | Yech v3 | NVDA daily: 119 trades, 60% won, $1.72 won per $1 lost. Tested on stocks that survived, so treat as optimistic |
 | Yech Gann | Missed its own pass mark on 2017-2026 |

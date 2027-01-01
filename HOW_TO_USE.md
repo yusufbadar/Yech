@@ -1,14 +1,97 @@
 # Yech: how to use it
 
-There are three scripts:
+There are four scripts:
 
 | Script | Use it on |
 |---|---|
+| `scripts/Yech_Quant.pine` | **Start here.** The "sell-off day" rule on SPY, QQQ or IWM, 1D chart. The only rule that held up on years it had never seen |
 | `scripts/Yech_v3.pine` | Stocks and ETFs (NVDA, SPY, AAPL...), best on 1D |
 | `scripts/Yech_NQ.pine` | Nasdaq futures: NQ1! or MNQ1!, on 5m, 15m or 30m |
 | `scripts/Yech_Gann.pine` | Gann angles on any symbol, best on 1D |
 
-This page covers Yech v3 first. **Jump to "Yech NQ" further down for Nasdaq futures.** **"Yech Gann" is at the end.**
+This page covers Yech Quant first, then Yech v3, Yech NQ and Yech Gann.
+
+# Yech Quant (the sell-off day rule)
+
+## The rule in one breath
+
+After the close, look at the 9 big US sector funds. If **7 or more closed near the bottom of their day's range**, that was a broad sell-off day.
+**Buy at the next open. Hold 3 trading days. Sell at the open.** If another sell-off day comes while you hold, the 3 days start again. Otherwise stay in cash.
+
+You are in the market about one day in five.
+
+## Put it on your chart (2 minutes)
+
+1. Open a chart of **SPY**, **QQQ** or **IWM** and set it to **1D**.
+2. Open the Pine Editor, paste `scripts/Yech_Quant.pine`, press **Add to chart**. (It is already saved in your account as "Yech Quant".)
+3. Look at the box in the top right.
+
+## Read it in 5 seconds
+
+| The box says | What it means | What to do |
+|---|---|---|
+| **BUY** | Today was a sell-off day | The rule buys at tomorrow's open |
+| **IN TRADE** | Day 1, 2 or 3 of a hold | Nothing. The rule sells at the open after day 3 |
+| **WAIT** | No sell-off day | Nothing |
+| **USE 1D** | Weekly or monthly chart | Switch to 1D |
+
+The row "Sectors near low today: 4 of 9, needs 7" shows how close today is. On the chart: a blue arrow is a buy, a pink arrow is a sell,
+the thin green line is your entry price and the small tag at its end is what that trade made.
+On single stocks a tiny grey **DON'T CHASE** tag marks a stock that lagged the market for a month and then jumped for a day. Those did a little worse than normal the next day.
+
+Tip: the numbers under the arrows ("+647") are TradingView's share counts. To hide them: Settings (gear on the script) > Style > untick **Quantity**.
+
+## Alerts
+
+Right-click the chart > Add alert > Condition: **Yech Quant** > **alert() function calls only** > Once per bar close.
+You get a message for BUY, HOLD (clock restarted), SELL and DON'T CHASE. The BUY message arrives at the close of the sell-off day, before the rule buys.
+
+## Results
+
+How it was tested: the rule was found using prices up to 2016 only. Then it was frozen and run **once** on 2017-2026, years it had never seen.
+
+My own test engine, 2017-2026, cash earns T-bill interest while waiting, costs included:
+
+| Market | Rule, per year | Holding, per year | Rule's worst drop | Holding's worst drop | Time in market |
+|---|---|---|---|---|---|
+| SPY | 11.6% | 14.2% | -14.5% | -34.0% | 19% |
+| QQQ | 15.6% | 19.6% | -11.6% | about -35% | 19% |
+| IWM | 16.8% | 8.1% | -16.4% | about -40% | 19% |
+
+TradingView's Strategy Tester, same rule, 2017-2026, no interest on idle cash (checked trade by trade against my engine: 428 of 432 entries on the same day):
+
+| Market | Trades | Won | Total | Per year |
+|---|---|---|---|---|
+| SPY | 139 | 67% | +137% | 9.0% |
+| QQQ | 139 | 62% | +234% | 12.8% |
+| IWM | 139 | 67% | +262% | 13.7% |
+
+In plain words: **it made less than holding SPY and QQQ, but with less than half the worst drop and while sitting in cash four days out of five.**
+On IWM it beat holding. The statistical test says the bounce is unlikely to be luck on QQQ and IWM (t 2.3 and 3.7) and borderline on SPY (t 1.95).
+
+## Settings
+
+Leave them alone. I tried 125 nearby settings on the old years (5 to 9 sectors, 10% to 30% of the range, 1 to 8 days):
+113 of 125 made money in both halves on all three markets, and the tested setting sits in the middle of the pack (rank 42).
+That is good news. It means the rule is not a lucky corner. Slightly looser settings (7 sectors, 25% to 30%) looked a little better on old years,
+but the difference is small, and only 7 / 20% / 3 days has been checked on unseen years. That check can only be done once.
+
+The test period inputs ("Start test on", "End test on") work as in the other scripts: tick the box, pick the date, the box and the Strategy Tester both follow.
+
+## Paper test (fake money)
+
+`paper/selloff_paper.js` runs this rule on your Alpaca **paper** account. It only talks to Alpaca's paper and data addresses and cannot touch real money.
+By default it only prints what it would do. Read `paper/README.md`. Its sell-off days for 2026 match TradingView's trades one for one.
+
+## Please read this part
+
+- It lost in some years and will again. From 1999 to 2016 it made about 8% a year on SPY with a worst drop of 20%.
+- 2017-2026 is now used up. Nobody can re-test this rule on fresh years until new years happen. The paper account is the fresh test.
+- On 5-minute or hourly charts the script buys on the first bar of the next day, a few minutes after the open. The tested rule buys at the open. Use 1D for numbers.
+- Futures: one NQ contract costs more than the test account, so NQ1! shows no trades. Use MNQ1! or raise the starting capital in Properties.
+- Two bugs were found by testing on charts and fixed before you got this: a settings trap that made TradingView skip a fifth of the buys, and a look-ahead on small timeframes. A second, independent review then found no remaining look-ahead.
+- I am not a licensed advisor and this is not advice. It is a tested rule with its test results.
+- TradingView cannot send orders to Robinhood. TradingView connects to Alpaca, Tradier, Interactive Brokers and TradeStation. I do not place real orders for you.
 
 # Yech v3 (stocks and ETFs)
 

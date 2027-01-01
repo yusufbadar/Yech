@@ -66,3 +66,14 @@ Washout (my idea N4, frozen long before): CONFIRMED on unseen years.
 
 Miner signals: AVOID "lagging stock pops" passes at 1 day (t -2.7, -9bp) and fades by 3 to 5 days (t -1.9, -1.7). "Jumpy laggard" 1 day t -2.0 (bare pass).
  All four mined BUY signals FAILED (t 0.5 to 0.8 at their frozen holds). The two-check dip alone: 8.5%/yr, alpha t 0.41: faded.
+
+## After the lock: TradingView check and settings neighbourhood (2026-12-31)
+
+`scripts/Yech_Quant.pine` was compared with this engine trade by trade on SPY 1D: 434 TradingView entries against 432 here, 428 on the same day.
+2017-2026 on TradingView (no interest on idle cash): SPY 139 trades, 67% won, +137%; engine without interest: 140 trades, 67%, +142%.
+Two script bugs were found by this comparison and fixed: (1) without `margin_long = 50` TradingView dropped every buy whose next open was above the
+signal close (93 of 432 entries missing); (2) the day offset was chosen inside `request.security`, where the timeframe is always "D", so intraday charts read
+the unfinished day. An independent review then asked for the day clock to follow the sector funds, a fair holding comparison and clearer alerts; all applied.
+
+Settings neighbourhood, dev years only (`tune_washout.js`, output in `TUNE_washout.txt`): 125 settings, 113 positive in both halves on SPY, QQQ and IWM;
+the frozen 7 / 20% / 3 days ranks 42 of 125. Not a lucky corner. Nothing was re-tuned: the locked years are used up, so a tuned version could not be checked.
