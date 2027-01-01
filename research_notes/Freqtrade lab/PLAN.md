@@ -121,3 +121,33 @@ reproduced by hand from its trade list, what its checks catch, and what its docu
   section 2 exists because of this.
 - A `list-pairs` call tried to fetch live tickers and failed with a network error. It is not used again: live tickers are
   today's prices, which are locked.
+
+## 9. Amendment 1, 2027-01-01 (UTC), after the download, still before any backtest
+
+What the download showed (dates and volumes only; no return, no backtest, no chart was looked at):
+
+- OKX's public candle archive starts 2018-01-11 for BTC/USDT and ETH/USDT only. OKB starts 2018-03-23, DOGE 2019-07-18,
+  and about 35 other pairs start on 2020-01-01. So the rule in section 3 ("candles from 2018-03-31 or earlier") gives
+  3 pairs, not 12. KuCoin is no better (5 pairs by 2018-01, with missing days). Bitfinex rate-limited the bulk download
+  and returned 18 of its USD pairs, 4 of them older than 2018.
+- `download-data` kept no candle dated 2023-12-31 for OKX: the page ended where planned and freqtrade drops the last
+  candle of a download as possibly unfinished. CONFIRM therefore ends 2023-12-30. The guard dropped 0 rows for OKX.
+- Bitfinex serves 10,000 candles per page counted from the start date, so its daily download cannot be stopped at a date.
+  It was held in memory only; the guard dropped 21,743 locked rows unseen before anything was written to disk.
+
+Changes, each forced by the above:
+
+1. Markets (replaces section 3): BTC/USDT and ETH/USDT, plus the 10 other OKX spot USDT pairs with the largest traded
+   value (close x volume) summed over 2020-01-01 to 2020-03-31, among pairs that have daily candles from 2020-01-01 or
+   earlier and through 2023-12-30 and are not stablecoins. Still survivors: judged against holding the same pairs only.
+2. Consequence, stated up front: DISCOVER is thin. BTC and ETH cover 2018-2020; the other ten have one year (2020).
+   A t of 3 there is hard to reach. That is the honest state of the data, not a reason to lower the bar.
+3. Warm-up: (a), (c) and their benchmark keep 200 candles (they need the 200-day average). (b) and (d) need only a few
+   days, so they and their own benchmark (`HoldAll` with `FTLAB_STARTUP=30`) use 30 candles. Otherwise the ten 2020 pairs
+   would have 165 days of discovery instead of 335. Each rule is compared with holding over its own window.
+4. Washout (d): "at least 70% of the pairs that have a candle that day", and at least 5 such pairs. On OKX that means
+   washout days can only exist from 2020-01-01.
+5. Section 5 item 7 (Bitfinex BTC/USD and LTC/USD from 2013) stays as planned, secondary.
+6. Hourly candles (for e1, e2 and their benchmark): OKX, same 12 pairs, as far back as each goes.
+
+Everything else in sections 4 to 7 stands.
