@@ -240,3 +240,8 @@ rather than just dismissed.
 4. Neighbours of the three STOCK soft passes (other holds, other contexts, size thresholds x 0.8 and x 1.25), for
    the record. They stay fails.
 5. `run_locked.js` gets the 3 nearest misses on STOCK (plan section 4), and the 3 INDEX strict C-passes, all labelled FAIL.
+
+Addendum 2, item 1a (2027-01-01, added after seeing the item-1 counts for tN and tC, before running this): the same
+two counts for tM (against the same context, the same day AND the same size of move), real against slid, and the
+textbook tally on tM. Reason: STOCK shows more medium t-values than luck on tN and tC; this tells whether that excess
+is the candle's shape or only the size of the recent move. Descriptive; no pass mark changes.
