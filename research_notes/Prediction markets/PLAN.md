@@ -223,3 +223,10 @@ reach. Changes, all fixed now:
   known. So weather has no 1-week horizon, and its 1-hour snapshots are mostly one-sided or stale. That is how the plan's
   quote rules treat them; nothing is changed.
 
+**A8, 2027-01-01 04:45 UTC, still before any result was computed or looked at (housekeeping, no change to any test).**
+- Correction: A7's heading and its pacing note give the restart time as 03:45 UTC. The commit log shows A7 was committed
+  at 03:25 UTC and the restart happened just before that; 03:45 was a mistake. The first start (03:18 UTC) is right.
+- The download stopped by itself at about 04:34 UTC: a strike with no price history in its last week made the downloader
+  try the live path, which answered HTTP 400, and five of those in a row tripped the stop. HTTP 400 on that path is now
+  treated as "no data". Restarted at 04:39 UTC with the time remaining to the unchanged limit (07:18 UTC).
+
