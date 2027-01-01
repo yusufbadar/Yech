@@ -165,3 +165,16 @@ equally and against SPY. Peek test: positions rebuilt with all prices and volume
 Count of tests so far: 64 planned. Robustness reruns of the same 64 (one bar late, list B, 6 neighbouring settings, 5 slid
 runs, proxy) are not new ideas. Addition 2 adds no new ideas either: item 1 is two of the planned E tests at another cost,
 item 3 is description.
+
+### 2027-01-01, addition 3: one more test, written before it is run (test 65)
+
+Reason: TradingView's manual (read today) documents `request.earnings()` and the `earnings.future_*` variables but does not
+say whether a report released after the close appears on the report day's bar or on the next bar. Rule 1 as tested needs
+the reaction bar. So one variant that needs no timing knowledge is added:
+
+**V1, "two-bar" version of the big-up rule.** Report bar `E` = the first trading day on or after the New York calendar date
+of the 8-K (this imitates a calendar that only knows the report date). Own volatility = standard deviation of daily returns
+over the 60 bars before `E`. At the close of `E+1`, take whichever of the two days `E`, `E+1` moved more (in absolute
+close-to-close terms). If that move is +2 volatilities or more: buy at the open of `E+2`, sell at the close of `E+4`
+(three days held). Mirror for -2 or less is reported as description. Same pass marks as the other tests; lists A and B.
+Total ideas tested: 65.
