@@ -1,0 +1,28 @@
+Night and day: frozen rules on 20070101 to 20161231   (data set: dev, calendar ends 20161230)
+
+FROZEN RULE 1 (BUY timing). Three lower closes in a row with the close above the 200-day average, on the chart symbol itself.
+  Claim: the first night after the signal (close of signal day -> next open) is clearly positive, so the entry belongs AT THE CLOSE, not at the next open.
+  market        signal days   first night raw bp (t)   excess over a normal night bp (t)   first daytime raw bp (t) | verdict on the claim
+  SPY                   128             17.7 ( 3.2)                   15.7 ( 2.9)                  3.6 ( 0.5) | HOLDS (same sign, t >= 2)
+  QQQ                   142             21.3 ( 3.4)                   17.6 ( 2.8)                  2.6 ( 0.3) | HOLDS (same sign, t >= 2)
+  IWM                   130             16.7 ( 2.5)                   13.7 ( 2.1)                  6.1 ( 0.7) | HOLDS (same sign, t >= 2)
+  EQETF panel           900              9.4 ( 3.3)                    5.7 ( 2.0)                 -1.5 (-0.4) | HOLDS (same sign, t >= 2)
+  The same thing as a trade (exit at the close 3 days after the signal, 3 bp a side; 2x = 6 bp): net per trade in bp
+  SPY   | 1x: close entry   47.1 (80 trades,  4.29%/yr, alpha t  1.84)  open entry   34.6 ( 3.28%/yr)  difference  0.98%/yr t  2.05 | 2x: close entry   41.1 (80 trades,  3.79%/yr, alpha t  1.56)  open entry   28.6 ( 2.79%/yr)  difference  0.98%/yr t  2.05
+  QQQ   | 1x: close entry   54.8 (86 trades,  5.16%/yr, alpha t  1.52)  open entry   42.7 ( 4.12%/yr)  difference  1.02%/yr t  1.70 | 2x: close entry   48.8 (86 trades,  4.62%/yr, alpha t  1.28)  open entry   36.7 ( 3.59%/yr)  difference  1.02%/yr t  1.70
+  IWM   | 1x: close entry   66.6 (82 trades,  6.00%/yr, alpha t  2.36)  open entry   58.6 ( 5.34%/yr)  difference  0.64%/yr t  1.12 | 2x: close entry   60.6 (82 trades,  5.48%/yr, alpha t  2.12)  open entry   52.6 ( 4.83%/yr)  difference  0.64%/yr t  1.12
+
+FROZEN RULE 2 (STAY OUT of the open). A stock whose 20-day return minus SPY's is in the bottom 20% of its own last 250 days AND whose day return / 60-day volatility is in the top 20% of its own last 250 days.
+  Claim: against the stock's own normal, the next night is higher and the next daytime is lower, so night minus day ("gap") is positive: do not buy such a stock at the next open.
+  days 1525 | gap   19.9 bp (t   3.4) | next night    9.2 bp (t   2.5) | next daytime  -10.7 bp (t  -2.4) | verdict on the claim: HOLDS (same sign, t >= 2)
+
+NOT FROZEN, printed for reference only
+  Washout -> SPY: days 242 | first night raw    2.4 bp (t   0.4) | first daytime raw   20.2 bp (t   2.4)   (found: the night is about zero, so close and next open are equal)
+  EQETF "close near low" -> next night against normal:    5.0 bp (t   2.1, days 1720)
+  EQETF "close near high" -> next night against normal:   -4.8 bp (t  -2.3, days 1902)
+  STOCK "close near low" -> next night against normal:    8.1 bp (t   3.3, days 2320)
+  STOCK "close near high" -> next night against normal:   -4.3 bp (t  -2.2, days 2286)
+  Overnight only / daytime only against holding (3 bp a side; found: both lose badly after costs)
+  SPY  hold   6.88%/yr Sharpe  0.39 | overnight only: free   4.84%/yr, after cost  -9.87%/yr, break-even -0.38 bp a side | daytime only: free   2.60%/yr, after cost -11.80%/yr
+  QQQ  hold  11.65%/yr Sharpe  0.59 | overnight only: free   9.37%/yr, after cost  -5.97%/yr, break-even -0.41 bp a side | daytime only: free   2.74%/yr, after cost -11.68%/yr
+  IWM  hold   7.13%/yr Sharpe  0.37 | overnight only: free   7.15%/yr, after cost  -7.88%/yr, break-even  0.00 bp a side | daytime only: free   0.63%/yr, after cost -13.50%/yr

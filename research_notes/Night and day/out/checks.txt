@@ -1,0 +1,12 @@
+=== Peek test (signals rebuilt on shortened data; mismatches must be 0) ===
+washout signal             {"checked":2408,"mismatches":0}
+3 down days, uptrend SPY   {"checked":2408,"mismatches":0}
+3 down days, uptrend QQQ   {"checked":2408,"mismatches":0}
+3 down days, uptrend IWM   {"checked":2408,"mismatches":0}
+23 states, panel EQETF     {"checked":719992,"mismatches":0}
+3 down days, panel EQETF   {"checked":31304,"mismatches":0}
+23 states, panel OTHER     {"checked":470764,"mismatches":0}
+23 states, panel STOCK     {"checked":2132284,"mismatches":0}
+3 down days, panel STOCK   {"checked":92708,"mismatches":0}
+cheating signal (must be >0) {"checked":2408,"mismatches":3}
+PEEK TEST PASSED

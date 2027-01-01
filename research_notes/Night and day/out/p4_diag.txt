@@ -1,0 +1,25 @@
+=== Diagnostics on opening prices (Amendment 1) ===
+1. Stale opens that slipped through: share of days with open = previous close, in the stock-years the rule KEPT
+   era        | all days: n   share | mornings when SPY gapped 1% or more: n   share   <- an honest open is almost never unchanged on such a morning
+   1993-1999 kept    |    71991   15.1% |     4790    4.5%
+   1993-1999 dropped |    32541   39.4% |      789   29.7%
+   2000-2001 kept    |    29500   10.3% |     3245    6.8%
+   2000-2001 dropped |     2000   56.1% |      220   55.5%
+   2002-2016 kept    |   263711    5.1% |    24268    1.2%
+   2002-2016 dropped |      756   28.0% |       33   15.2%
+
+2. Noisy opens: correlation between a day's night and the same day's daytime move (average over markets with 250+ used days). Strongly negative = opening prices carry errors.
+   class                        to 1999   2000-2007   2008-2016
+   ETF (28)                     -0.112      -0.041      -0.002
+   Sector ETF (15)              -0.071      -0.103      -0.063
+   Stock (85)                   -0.032      -0.039      -0.034
+   SPY                          -0.090      -0.042       0.057
+   QQQ                             n/a      -0.041      -0.004
+   IWM                             n/a      -0.072      -0.008
+   XLK                          -0.213      -0.082      -0.083
+
+3. Sector-ETF ex-dividend days against other markets on the same mornings (excess night = night minus that market's ordinary night in the period, bp, one number per day)
+   period      distinct days | sector ETFs going ex (adjusted)  t | stocks NOT going ex   t | GLD     TLT
+   2000-2007             32  |                   11.1          0.7 |           -3.0     -0.2 |   26.0    -4.7
+   2008-2016             36  |                   51.5          1.7 |           39.2      2.0 |   12.2     6.6
+   2000-2016             68  |                   32.6          1.9 |           19.4      1.5 |   15.9     2.3
