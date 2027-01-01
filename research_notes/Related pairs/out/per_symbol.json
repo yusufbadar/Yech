@@ -1,0 +1,1484 @@
+{
+ "reference rule Z60 k2 LAGGARD": [
+  {
+   "pair": "KO/PEP",
+   "alphaYr": 1.52,
+   "t": 0.95,
+   "beta": 0.14
+  },
+  {
+   "pair": "DE/CAT",
+   "alphaYr": -3.46,
+   "t": -1.51,
+   "beta": 0.12
+  },
+  {
+   "pair": "CL/PG",
+   "alphaYr": -0.01,
+   "t": 0,
+   "beta": 0.11
+  },
+  {
+   "pair": "MRK/PFE",
+   "alphaYr": 1.19,
+   "t": 0.66,
+   "beta": 0.11
+  },
+  {
+   "pair": "PFE/MRK",
+   "alphaYr": 2.33,
+   "t": 1.36,
+   "beta": 0.1
+  },
+  {
+   "pair": "HON/MMM",
+   "alphaYr": 0.88,
+   "t": 0.34,
+   "beta": 0.18
+  },
+  {
+   "pair": "JPM/BAC",
+   "alphaYr": -1.31,
+   "t": -0.55,
+   "beta": 0.09
+  },
+  {
+   "pair": "BMY/LLY",
+   "alphaYr": -0.97,
+   "t": -0.48,
+   "beta": 0.14
+  },
+  {
+   "pair": "QCOM/TXN",
+   "alphaYr": 2.45,
+   "t": 0.75,
+   "beta": 0.11
+  },
+  {
+   "pair": "WFC/C",
+   "alphaYr": 0.64,
+   "t": 0.4,
+   "beta": 0.04
+  },
+  {
+   "pair": "HAL/SLB",
+   "alphaYr": -3.26,
+   "t": -0.89,
+   "beta": 0.2
+  },
+  {
+   "pair": "HD/LOW",
+   "alphaYr": -0.54,
+   "t": -0.26,
+   "beta": 0.11
+  },
+  {
+   "pair": "CVX/XOM",
+   "alphaYr": -3.86,
+   "t": -1.9,
+   "beta": 0.18
+  },
+  {
+   "pair": "C/WFC",
+   "alphaYr": -0.87,
+   "t": -0.19,
+   "beta": 0.3
+  },
+  {
+   "pair": "AMD/INTC",
+   "alphaYr": -8.79,
+   "t": -2.05,
+   "beta": 0.11
+  },
+  {
+   "pair": "MMM/HON",
+   "alphaYr": -1.03,
+   "t": -0.77,
+   "beta": 0.08
+  },
+  {
+   "pair": "VZ/T",
+   "alphaYr": 4.38,
+   "t": 2.41,
+   "beta": 0.13
+  },
+  {
+   "pair": "WMT/TGT",
+   "alphaYr": 0.52,
+   "t": 0.3,
+   "beta": 0.1
+  },
+  {
+   "pair": "KSS/M",
+   "alphaYr": 0.7,
+   "t": 0.35,
+   "beta": 0.08
+  },
+  {
+   "pair": "CAT/DE",
+   "alphaYr": -2.19,
+   "t": -1.26,
+   "beta": 0.07
+  },
+  {
+   "pair": "INTC/AMD",
+   "alphaYr": 0.03,
+   "t": 0.01,
+   "beta": 0.1
+  },
+  {
+   "pair": "PG/CL",
+   "alphaYr": -0.4,
+   "t": -0.27,
+   "beta": 0.11
+  },
+  {
+   "pair": "PEP/KO",
+   "alphaYr": 1.57,
+   "t": 0.93,
+   "beta": 0.14
+  },
+  {
+   "pair": "LLY/BMY",
+   "alphaYr": 0.69,
+   "t": 0.34,
+   "beta": 0.13
+  },
+  {
+   "pair": "XOM/CVX",
+   "alphaYr": 0.65,
+   "t": 0.4,
+   "beta": 0.12
+  },
+  {
+   "pair": "M/KSS",
+   "alphaYr": 4.01,
+   "t": 1.42,
+   "beta": 0.14
+  },
+  {
+   "pair": "LOW/HD",
+   "alphaYr": 1.77,
+   "t": 0.75,
+   "beta": 0.12
+  },
+  {
+   "pair": "SLB/HAL",
+   "alphaYr": 2.98,
+   "t": 1.36,
+   "beta": 0.09
+  },
+  {
+   "pair": "T/VZ",
+   "alphaYr": 2.06,
+   "t": 1.22,
+   "beta": 0.11
+  },
+  {
+   "pair": "TXN/QCOM",
+   "alphaYr": 1.43,
+   "t": 0.46,
+   "beta": 0.14
+  },
+  {
+   "pair": "TGT/WMT",
+   "alphaYr": 0.89,
+   "t": 0.33,
+   "beta": 0.19
+  },
+  {
+   "pair": "BAC/JPM",
+   "alphaYr": -3.47,
+   "t": -0.95,
+   "beta": 0.18
+  },
+  {
+   "pair": "SPY/MDY",
+   "alphaYr": -1.81,
+   "t": -1.43,
+   "beta": 0.11
+  },
+  {
+   "pair": "MDY/SPY",
+   "alphaYr": -1.33,
+   "t": -0.75,
+   "beta": 0.17
+  },
+  {
+   "pair": "DIA/SPY",
+   "alphaYr": 0.33,
+   "t": 0.28,
+   "beta": 0.07
+  },
+  {
+   "pair": "SPY/DIA",
+   "alphaYr": -0.28,
+   "t": -0.18,
+   "beta": 0.22
+  },
+  {
+   "pair": "XLU/SPY",
+   "alphaYr": 0.32,
+   "t": 0.22,
+   "beta": 0.11
+  },
+  {
+   "pair": "XLP/SPY",
+   "alphaYr": -0.81,
+   "t": -0.71,
+   "beta": 0.11
+  },
+  {
+   "pair": "SPY/XLV",
+   "alphaYr": -1.35,
+   "t": -0.89,
+   "beta": 0.18
+  },
+  {
+   "pair": "SPY/XLI",
+   "alphaYr": -0.58,
+   "t": -0.52,
+   "beta": 0.09
+  },
+  {
+   "pair": "SPY/XLB",
+   "alphaYr": -0.2,
+   "t": -0.18,
+   "beta": 0.08
+  },
+  {
+   "pair": "SPY/XLE",
+   "alphaYr": -1.44,
+   "t": -1.27,
+   "beta": 0.09
+  },
+  {
+   "pair": "XLK/SPY",
+   "alphaYr": -1.14,
+   "t": -0.49,
+   "beta": 0.17
+  },
+  {
+   "pair": "XLY/SPY",
+   "alphaYr": 1.79,
+   "t": 0.94,
+   "beta": 0.15
+  },
+  {
+   "pair": "XLF/SPY",
+   "alphaYr": 4.68,
+   "t": 1.45,
+   "beta": 0.24
+  },
+  {
+   "pair": "SPY/XLU",
+   "alphaYr": -1.11,
+   "t": -0.75,
+   "beta": 0.16
+  },
+  {
+   "pair": "SPY/QQQ",
+   "alphaYr": -1.08,
+   "t": -1,
+   "beta": 0.08
+  },
+  {
+   "pair": "SPY/XLK",
+   "alphaYr": -1.45,
+   "t": -1.31,
+   "beta": 0.09
+  },
+  {
+   "pair": "XLV/SPY",
+   "alphaYr": 1.19,
+   "t": 1.02,
+   "beta": 0.08
+  },
+  {
+   "pair": "XLB/SPY",
+   "alphaYr": -0.27,
+   "t": -0.12,
+   "beta": 0.17
+  },
+  {
+   "pair": "XLK/QQQ",
+   "alphaYr": -2.84,
+   "t": -1.45,
+   "beta": 0.11
+  },
+  {
+   "pair": "GS/MS",
+   "alphaYr": -0.53,
+   "t": -0.21,
+   "beta": 0.08
+  },
+  {
+   "pair": "XLE/SPY",
+   "alphaYr": 2.95,
+   "t": 1.21,
+   "beta": 0.16
+  },
+  {
+   "pair": "SPY/XLY",
+   "alphaYr": 1.03,
+   "t": 0.88,
+   "beta": 0.1
+  },
+  {
+   "pair": "XLI/SPY",
+   "alphaYr": -3.79,
+   "t": -2.01,
+   "beta": 0.15
+  },
+  {
+   "pair": "SPY/XLP",
+   "alphaYr": 0.72,
+   "t": 0.45,
+   "beta": 0.21
+  },
+  {
+   "pair": "SPY/XLF",
+   "alphaYr": -1.9,
+   "t": -1.87,
+   "beta": 0.07
+  },
+  {
+   "pair": "MS/GS",
+   "alphaYr": 1.93,
+   "t": 0.49,
+   "beta": 0.21
+  },
+  {
+   "pair": "QQQ/XLK",
+   "alphaYr": 2.21,
+   "t": 1.05,
+   "beta": 0.1
+  },
+  {
+   "pair": "QQQ/SPY",
+   "alphaYr": -3.24,
+   "t": -1.15,
+   "beta": 0.21
+  },
+  {
+   "pair": "FDX/UPS",
+   "alphaYr": -0.31,
+   "t": -0.17,
+   "beta": 0.09
+  },
+  {
+   "pair": "UPS/FDX",
+   "alphaYr": 0.94,
+   "t": 0.7,
+   "beta": 0.07
+  },
+  {
+   "pair": "SMH/QQQ",
+   "alphaYr": 2.05,
+   "t": 0.68,
+   "beta": 0.15
+  },
+  {
+   "pair": "IWM/SPY",
+   "alphaYr": 3.33,
+   "t": 1.38,
+   "beta": 0.19
+  },
+  {
+   "pair": "QQQ/SMH",
+   "alphaYr": -0.32,
+   "t": -0.14,
+   "beta": 0.12
+  },
+  {
+   "pair": "SPY/IWM",
+   "alphaYr": -1.29,
+   "t": -1.48,
+   "beta": 0.05
+  },
+  {
+   "pair": "EFA/SPY",
+   "alphaYr": 1.93,
+   "t": 0.9,
+   "beta": 0.15
+  },
+  {
+   "pair": "SPY/EFA",
+   "alphaYr": -0.11,
+   "t": -0.13,
+   "beta": 0.05
+  },
+  {
+   "pair": "IEF/TLT",
+   "alphaYr": -0.03,
+   "t": -0.05,
+   "beta": 0.16
+  },
+  {
+   "pair": "TLT/IEF",
+   "alphaYr": -0.65,
+   "t": -0.62,
+   "beta": 0.09
+  },
+  {
+   "pair": "EFA/EEM",
+   "alphaYr": -0.18,
+   "t": -0.12,
+   "beta": 0.07
+  },
+  {
+   "pair": "EEM/EFA",
+   "alphaYr": -2.82,
+   "t": -0.85,
+   "beta": 0.2
+  },
+  {
+   "pair": "GLD/GDX",
+   "alphaYr": -0.51,
+   "t": -0.42,
+   "beta": 0.05
+  },
+  {
+   "pair": "GLD/SLV",
+   "alphaYr": 1.22,
+   "t": 0.89,
+   "beta": 0.06
+  },
+  {
+   "pair": "GDX/GLD",
+   "alphaYr": -0.57,
+   "t": -0.1,
+   "beta": 0.2
+  },
+  {
+   "pair": "SLV/GLD",
+   "alphaYr": -2.61,
+   "t": -0.64,
+   "beta": 0.19
+  },
+  {
+   "pair": "HYG/LQD",
+   "alphaYr": 0.75,
+   "t": 0.38,
+   "beta": 0.31
+  },
+  {
+   "pair": "LQD/HYG",
+   "alphaYr": -0.16,
+   "t": -0.18,
+   "beta": 0.22
+  },
+  {
+   "pair": "MA/V",
+   "alphaYr": 1.58,
+   "t": 0.43,
+   "beta": 0.11
+  },
+  {
+   "pair": "V/MA",
+   "alphaYr": 0.46,
+   "t": 0.16,
+   "beta": 0.09
+  },
+  {
+   "pair": "F/GM",
+   "alphaYr": -0.08,
+   "t": -0.07,
+   "beta": 0.02
+  },
+  {
+   "pair": "GM/F",
+   "alphaYr": 4.66,
+   "t": 1.49,
+   "beta": 0.07
+  }
+ ],
+ "near miss Z20 k1.5 LAGGARD": [
+  {
+   "pair": "PEP/KO",
+   "alphaYr": -0.15,
+   "t": -0.07,
+   "beta": 0.21
+  },
+  {
+   "pair": "WMT/TGT",
+   "alphaYr": 0.03,
+   "t": 0.02,
+   "beta": 0.19
+  },
+  {
+   "pair": "INTC/AMD",
+   "alphaYr": -3.23,
+   "t": -1.04,
+   "beta": 0.19
+  },
+  {
+   "pair": "C/WFC",
+   "alphaYr": 2.84,
+   "t": 0.59,
+   "beta": 0.37
+  },
+  {
+   "pair": "DE/CAT",
+   "alphaYr": 3.2,
+   "t": 1.06,
+   "beta": 0.24
+  },
+  {
+   "pair": "JPM/BAC",
+   "alphaYr": -0.93,
+   "t": -0.28,
+   "beta": 0.2
+  },
+  {
+   "pair": "CVX/XOM",
+   "alphaYr": -4.12,
+   "t": -1.78,
+   "beta": 0.26
+  },
+  {
+   "pair": "CL/PG",
+   "alphaYr": -0.58,
+   "t": -0.29,
+   "beta": 0.2
+  },
+  {
+   "pair": "TGT/WMT",
+   "alphaYr": 5.01,
+   "t": 1.66,
+   "beta": 0.25
+  },
+  {
+   "pair": "WFC/C",
+   "alphaYr": 1.21,
+   "t": 0.52,
+   "beta": 0.1
+  },
+  {
+   "pair": "KO/PEP",
+   "alphaYr": -0.6,
+   "t": -0.3,
+   "beta": 0.25
+  },
+  {
+   "pair": "HON/MMM",
+   "alphaYr": 3.02,
+   "t": 1.01,
+   "beta": 0.29
+  },
+  {
+   "pair": "BMY/LLY",
+   "alphaYr": -1.29,
+   "t": -0.51,
+   "beta": 0.24
+  },
+  {
+   "pair": "KSS/M",
+   "alphaYr": 2.54,
+   "t": 0.9,
+   "beta": 0.17
+  },
+  {
+   "pair": "LOW/HD",
+   "alphaYr": 0.5,
+   "t": 0.17,
+   "beta": 0.19
+  },
+  {
+   "pair": "MRK/PFE",
+   "alphaYr": 1.49,
+   "t": 0.62,
+   "beta": 0.22
+  },
+  {
+   "pair": "QCOM/TXN",
+   "alphaYr": -0.68,
+   "t": -0.15,
+   "beta": 0.26
+  },
+  {
+   "pair": "SLB/HAL",
+   "alphaYr": 0.61,
+   "t": 0.2,
+   "beta": 0.2
+  },
+  {
+   "pair": "VZ/T",
+   "alphaYr": 3.29,
+   "t": 1.55,
+   "beta": 0.2
+  },
+  {
+   "pair": "PFE/MRK",
+   "alphaYr": 0.96,
+   "t": 0.42,
+   "beta": 0.2
+  },
+  {
+   "pair": "HD/LOW",
+   "alphaYr": -1.32,
+   "t": -0.52,
+   "beta": 0.18
+  },
+  {
+   "pair": "AMD/INTC",
+   "alphaYr": -6.24,
+   "t": -1.08,
+   "beta": 0.26
+  },
+  {
+   "pair": "CAT/DE",
+   "alphaYr": -4.53,
+   "t": -1.63,
+   "beta": 0.21
+  },
+  {
+   "pair": "HAL/SLB",
+   "alphaYr": -0.19,
+   "t": -0.05,
+   "beta": 0.3
+  },
+  {
+   "pair": "MMM/HON",
+   "alphaYr": 1.09,
+   "t": 0.59,
+   "beta": 0.17
+  },
+  {
+   "pair": "M/KSS",
+   "alphaYr": 2.21,
+   "t": 0.61,
+   "beta": 0.27
+  },
+  {
+   "pair": "PG/CL",
+   "alphaYr": 0.71,
+   "t": 0.38,
+   "beta": 0.2
+  },
+  {
+   "pair": "TXN/QCOM",
+   "alphaYr": -0.98,
+   "t": -0.25,
+   "beta": 0.25
+  },
+  {
+   "pair": "BAC/JPM",
+   "alphaYr": 1.14,
+   "t": 0.26,
+   "beta": 0.32
+  },
+  {
+   "pair": "T/VZ",
+   "alphaYr": 2.39,
+   "t": 1.06,
+   "beta": 0.21
+  },
+  {
+   "pair": "XOM/CVX",
+   "alphaYr": 0.92,
+   "t": 0.46,
+   "beta": 0.19
+  },
+  {
+   "pair": "LLY/BMY",
+   "alphaYr": -0.48,
+   "t": -0.2,
+   "beta": 0.22
+  },
+  {
+   "pair": "SPY/MDY",
+   "alphaYr": -1.73,
+   "t": -1.1,
+   "beta": 0.19
+  },
+  {
+   "pair": "MDY/SPY",
+   "alphaYr": 0.5,
+   "t": 0.24,
+   "beta": 0.26
+  },
+  {
+   "pair": "DIA/SPY",
+   "alphaYr": -2.38,
+   "t": -1.47,
+   "beta": 0.16
+  },
+  {
+   "pair": "SPY/DIA",
+   "alphaYr": 1.31,
+   "t": 0.77,
+   "beta": 0.24
+  },
+  {
+   "pair": "XLI/SPY",
+   "alphaYr": -0.76,
+   "t": -0.35,
+   "beta": 0.22
+  },
+  {
+   "pair": "SPY/XLU",
+   "alphaYr": -4.13,
+   "t": -2.32,
+   "beta": 0.27
+  },
+  {
+   "pair": "XLP/SPY",
+   "alphaYr": -3.61,
+   "t": -2.57,
+   "beta": 0.18
+  },
+  {
+   "pair": "XLF/SPY",
+   "alphaYr": 5.12,
+   "t": 1.52,
+   "beta": 0.27
+  },
+  {
+   "pair": "SPY/XLK",
+   "alphaYr": -1.25,
+   "t": -0.81,
+   "beta": 0.19
+  },
+  {
+   "pair": "XLE/SPY",
+   "alphaYr": 7.72,
+   "t": 2.65,
+   "beta": 0.25
+  },
+  {
+   "pair": "XLB/SPY",
+   "alphaYr": -0.68,
+   "t": -0.26,
+   "beta": 0.24
+  },
+  {
+   "pair": "SPY/XLY",
+   "alphaYr": -0.12,
+   "t": -0.08,
+   "beta": 0.19
+  },
+  {
+   "pair": "XLU/SPY",
+   "alphaYr": 1.19,
+   "t": 0.66,
+   "beta": 0.19
+  },
+  {
+   "pair": "SPY/XLI",
+   "alphaYr": -0.61,
+   "t": -0.43,
+   "beta": 0.15
+  },
+  {
+   "pair": "SPY/XLF",
+   "alphaYr": -2.72,
+   "t": -2.07,
+   "beta": 0.13
+  },
+  {
+   "pair": "SPY/XLV",
+   "alphaYr": -0.59,
+   "t": -0.34,
+   "beta": 0.25
+  },
+  {
+   "pair": "SPY/XLP",
+   "alphaYr": 1.22,
+   "t": 0.66,
+   "beta": 0.3
+  },
+  {
+   "pair": "XLK/SPY",
+   "alphaYr": -2.41,
+   "t": -0.83,
+   "beta": 0.27
+  },
+  {
+   "pair": "SPY/XLE",
+   "alphaYr": -2.61,
+   "t": -1.73,
+   "beta": 0.19
+  },
+  {
+   "pair": "XLV/SPY",
+   "alphaYr": 0.91,
+   "t": 0.53,
+   "beta": 0.18
+  },
+  {
+   "pair": "SPY/XLB",
+   "alphaYr": -0.26,
+   "t": -0.19,
+   "beta": 0.15
+  },
+  {
+   "pair": "XLY/SPY",
+   "alphaYr": -5.09,
+   "t": -2.05,
+   "beta": 0.25
+  },
+  {
+   "pair": "QQQ/SPY",
+   "alphaYr": 1.5,
+   "t": 0.48,
+   "beta": 0.28
+  },
+  {
+   "pair": "XLK/QQQ",
+   "alphaYr": -5.26,
+   "t": -2.12,
+   "beta": 0.17
+  },
+  {
+   "pair": "QQQ/XLK",
+   "alphaYr": 2.23,
+   "t": 0.77,
+   "beta": 0.22
+  },
+  {
+   "pair": "MS/GS",
+   "alphaYr": 0.12,
+   "t": 0.02,
+   "beta": 0.31
+  },
+  {
+   "pair": "SPY/QQQ",
+   "alphaYr": -1.4,
+   "t": -0.97,
+   "beta": 0.17
+  },
+  {
+   "pair": "GS/MS",
+   "alphaYr": -2.83,
+   "t": -0.82,
+   "beta": 0.17
+  },
+  {
+   "pair": "UPS/FDX",
+   "alphaYr": 0.21,
+   "t": 0.11,
+   "beta": 0.17
+  },
+  {
+   "pair": "FDX/UPS",
+   "alphaYr": 0,
+   "t": 0,
+   "beta": 0.17
+  },
+  {
+   "pair": "SPY/IWM",
+   "alphaYr": -0.65,
+   "t": -0.52,
+   "beta": 0.11
+  },
+  {
+   "pair": "SMH/QQQ",
+   "alphaYr": 1.34,
+   "t": 0.38,
+   "beta": 0.21
+  },
+  {
+   "pair": "IWM/SPY",
+   "alphaYr": 1.14,
+   "t": 0.42,
+   "beta": 0.27
+  },
+  {
+   "pair": "QQQ/SMH",
+   "alphaYr": -1.65,
+   "t": -0.64,
+   "beta": 0.16
+  },
+  {
+   "pair": "EFA/SPY",
+   "alphaYr": 2.3,
+   "t": 0.94,
+   "beta": 0.23
+  },
+  {
+   "pair": "SPY/EFA",
+   "alphaYr": -0.37,
+   "t": -0.29,
+   "beta": 0.12
+  },
+  {
+   "pair": "IEF/TLT",
+   "alphaYr": -1.26,
+   "t": -1.61,
+   "beta": 0.23
+  },
+  {
+   "pair": "TLT/IEF",
+   "alphaYr": 0.63,
+   "t": 0.44,
+   "beta": 0.19
+  },
+  {
+   "pair": "EEM/EFA",
+   "alphaYr": -3.29,
+   "t": -0.94,
+   "beta": 0.23
+  },
+  {
+   "pair": "EFA/EEM",
+   "alphaYr": -0.34,
+   "t": -0.16,
+   "beta": 0.16
+  },
+  {
+   "pair": "SLV/GLD",
+   "alphaYr": -0.79,
+   "t": -0.17,
+   "beta": 0.3
+  },
+  {
+   "pair": "GLD/GDX",
+   "alphaYr": 0.19,
+   "t": 0.1,
+   "beta": 0.12
+  },
+  {
+   "pair": "GDX/GLD",
+   "alphaYr": -3.34,
+   "t": -0.53,
+   "beta": 0.27
+  },
+  {
+   "pair": "GLD/SLV",
+   "alphaYr": -0.73,
+   "t": -0.35,
+   "beta": 0.15
+  },
+  {
+   "pair": "LQD/HYG",
+   "alphaYr": 0.9,
+   "t": 1.17,
+   "beta": 0.19
+  },
+  {
+   "pair": "HYG/LQD",
+   "alphaYr": -2.39,
+   "t": -1.17,
+   "beta": 0.36
+  },
+  {
+   "pair": "MA/V",
+   "alphaYr": 3.43,
+   "t": 0.79,
+   "beta": 0.18
+  },
+  {
+   "pair": "V/MA",
+   "alphaYr": 7.19,
+   "t": 1.76,
+   "beta": 0.19
+  },
+  {
+   "pair": "GM/F",
+   "alphaYr": 4,
+   "t": 0.76,
+   "beta": 0.22
+  },
+  {
+   "pair": "F/GM",
+   "alphaYr": -0.69,
+   "t": -0.54,
+   "beta": 0.02
+  }
+ ],
+ "mirror Z20 k1.5 LEADER": [
+  {
+   "pair": "KO/PEP",
+   "alphaYr": -2.3,
+   "t": -1.31,
+   "beta": 0.17
+  },
+  {
+   "pair": "TGT/WMT",
+   "alphaYr": -4.8,
+   "t": -1.84,
+   "beta": 0.18
+  },
+  {
+   "pair": "AMD/INTC",
+   "alphaYr": 1.95,
+   "t": 0.36,
+   "beta": 0.21
+  },
+  {
+   "pair": "WFC/C",
+   "alphaYr": -0.69,
+   "t": -0.19,
+   "beta": 0.29
+  },
+  {
+   "pair": "CAT/DE",
+   "alphaYr": -2.03,
+   "t": -0.72,
+   "beta": 0.22
+  },
+  {
+   "pair": "BAC/JPM",
+   "alphaYr": -0.98,
+   "t": -0.27,
+   "beta": 0.17
+  },
+  {
+   "pair": "XOM/CVX",
+   "alphaYr": -6.51,
+   "t": -2.96,
+   "beta": 0.26
+  },
+  {
+   "pair": "PG/CL",
+   "alphaYr": -2.1,
+   "t": -1.1,
+   "beta": 0.21
+  },
+  {
+   "pair": "WMT/TGT",
+   "alphaYr": 0.14,
+   "t": 0.06,
+   "beta": 0.22
+  },
+  {
+   "pair": "C/WFC",
+   "alphaYr": -0.98,
+   "t": -0.34,
+   "beta": 0.09
+  },
+  {
+   "pair": "PEP/KO",
+   "alphaYr": -5.87,
+   "t": -2.93,
+   "beta": 0.2
+  },
+  {
+   "pair": "MMM/HON",
+   "alphaYr": -4.1,
+   "t": -1.98,
+   "beta": 0.23
+  },
+  {
+   "pair": "LLY/BMY",
+   "alphaYr": 2.01,
+   "t": 0.86,
+   "beta": 0.19
+  },
+  {
+   "pair": "M/KSS",
+   "alphaYr": -1.61,
+   "t": -0.53,
+   "beta": 0.16
+  },
+  {
+   "pair": "HD/LOW",
+   "alphaYr": -5.6,
+   "t": -2.22,
+   "beta": 0.18
+  },
+  {
+   "pair": "PFE/MRK",
+   "alphaYr": -3.3,
+   "t": -1.35,
+   "beta": 0.24
+  },
+  {
+   "pair": "TXN/QCOM",
+   "alphaYr": -3.72,
+   "t": -1.05,
+   "beta": 0.19
+  },
+  {
+   "pair": "HAL/SLB",
+   "alphaYr": -0.58,
+   "t": -0.17,
+   "beta": 0.17
+  },
+  {
+   "pair": "T/VZ",
+   "alphaYr": -3.95,
+   "t": -1.78,
+   "beta": 0.19
+  },
+  {
+   "pair": "MRK/PFE",
+   "alphaYr": -3.8,
+   "t": -1.58,
+   "beta": 0.22
+  },
+  {
+   "pair": "LOW/HD",
+   "alphaYr": -3.34,
+   "t": -1.19,
+   "beta": 0.19
+  },
+  {
+   "pair": "INTC/AMD",
+   "alphaYr": 1.06,
+   "t": 0.32,
+   "beta": 0.22
+  },
+  {
+   "pair": "DE/CAT",
+   "alphaYr": -3.45,
+   "t": -1.22,
+   "beta": 0.2
+  },
+  {
+   "pair": "SLB/HAL",
+   "alphaYr": 1.18,
+   "t": 0.36,
+   "beta": 0.27
+  },
+  {
+   "pair": "HON/MMM",
+   "alphaYr": -4.12,
+   "t": -1.7,
+   "beta": 0.15
+  },
+  {
+   "pair": "KSS/M",
+   "alphaYr": -5.22,
+   "t": -1.68,
+   "beta": 0.24
+  },
+  {
+   "pair": "CL/PG",
+   "alphaYr": -4.56,
+   "t": -2.26,
+   "beta": 0.22
+  },
+  {
+   "pair": "QCOM/TXN",
+   "alphaYr": -5.88,
+   "t": -1.4,
+   "beta": 0.2
+  },
+  {
+   "pair": "JPM/BAC",
+   "alphaYr": 0.38,
+   "t": 0.11,
+   "beta": 0.27
+  },
+  {
+   "pair": "VZ/T",
+   "alphaYr": -1.68,
+   "t": -0.81,
+   "beta": 0.19
+  },
+  {
+   "pair": "CVX/XOM",
+   "alphaYr": -2.98,
+   "t": -1.43,
+   "beta": 0.19
+  },
+  {
+   "pair": "BMY/LLY",
+   "alphaYr": -1.88,
+   "t": -0.78,
+   "beta": 0.21
+  },
+  {
+   "pair": "MDY/SPY",
+   "alphaYr": -2.4,
+   "t": -1.31,
+   "beta": 0.18
+  },
+  {
+   "pair": "SPY/MDY",
+   "alphaYr": -0.36,
+   "t": -0.21,
+   "beta": 0.26
+  },
+  {
+   "pair": "SPY/DIA",
+   "alphaYr": -1.8,
+   "t": -1.32,
+   "beta": 0.14
+  },
+  {
+   "pair": "DIA/SPY",
+   "alphaYr": 1.26,
+   "t": 0.64,
+   "beta": 0.26
+  },
+  {
+   "pair": "SPY/XLI",
+   "alphaYr": -0.51,
+   "t": -0.35,
+   "beta": 0.16
+  },
+  {
+   "pair": "XLU/SPY",
+   "alphaYr": -1.12,
+   "t": -0.54,
+   "beta": 0.26
+  },
+  {
+   "pair": "SPY/XLP",
+   "alphaYr": -3.08,
+   "t": -2.44,
+   "beta": 0.12
+  },
+  {
+   "pair": "SPY/XLF",
+   "alphaYr": 1.08,
+   "t": 0.67,
+   "beta": 0.21
+  },
+  {
+   "pair": "XLK/SPY",
+   "alphaYr": -0.11,
+   "t": -0.05,
+   "beta": 0.17
+  },
+  {
+   "pair": "SPY/XLE",
+   "alphaYr": 0.92,
+   "t": 0.58,
+   "beta": 0.19
+  },
+  {
+   "pair": "SPY/XLB",
+   "alphaYr": -2.05,
+   "t": -1.28,
+   "beta": 0.21
+  },
+  {
+   "pair": "XLY/SPY",
+   "alphaYr": 0.31,
+   "t": 0.14,
+   "beta": 0.21
+  },
+  {
+   "pair": "SPY/XLU",
+   "alphaYr": 0.39,
+   "t": 0.32,
+   "beta": 0.11
+  },
+  {
+   "pair": "XLI/SPY",
+   "alphaYr": -1.25,
+   "t": -0.63,
+   "beta": 0.18
+  },
+  {
+   "pair": "XLF/SPY",
+   "alphaYr": -6.04,
+   "t": -2.24,
+   "beta": 0.15
+  },
+  {
+   "pair": "XLV/SPY",
+   "alphaYr": -0.06,
+   "t": -0.03,
+   "beta": 0.26
+  },
+  {
+   "pair": "XLP/SPY",
+   "alphaYr": 1.97,
+   "t": 1.12,
+   "beta": 0.28
+  },
+  {
+   "pair": "SPY/XLK",
+   "alphaYr": -2.37,
+   "t": -1.6,
+   "beta": 0.16
+  },
+  {
+   "pair": "XLE/SPY",
+   "alphaYr": -5.08,
+   "t": -2,
+   "beta": 0.18
+  },
+  {
+   "pair": "SPY/XLV",
+   "alphaYr": -0.29,
+   "t": -0.23,
+   "beta": 0.12
+  },
+  {
+   "pair": "XLB/SPY",
+   "alphaYr": -3.3,
+   "t": -1.48,
+   "beta": 0.17
+  },
+  {
+   "pair": "SPY/XLY",
+   "alphaYr": -4.88,
+   "t": -2.94,
+   "beta": 0.22
+  },
+  {
+   "pair": "SPY/QQQ",
+   "alphaYr": -1.81,
+   "t": -1.18,
+   "beta": 0.19
+  },
+  {
+   "pair": "QQQ/XLK",
+   "alphaYr": -7.62,
+   "t": -2.84,
+   "beta": 0.18
+  },
+  {
+   "pair": "XLK/QQQ",
+   "alphaYr": 1.57,
+   "t": 0.61,
+   "beta": 0.21
+  },
+  {
+   "pair": "GS/MS",
+   "alphaYr": -2.66,
+   "t": -0.62,
+   "beta": 0.29
+  },
+  {
+   "pair": "QQQ/SPY",
+   "alphaYr": -0.96,
+   "t": -0.38,
+   "beta": 0.16
+  },
+  {
+   "pair": "MS/GS",
+   "alphaYr": -4.27,
+   "t": -1.33,
+   "beta": 0.11
+  },
+  {
+   "pair": "FDX/UPS",
+   "alphaYr": -2.14,
+   "t": -0.98,
+   "beta": 0.12
+  },
+  {
+   "pair": "UPS/FDX",
+   "alphaYr": -3.87,
+   "t": -1.65,
+   "beta": 0.27
+  },
+  {
+   "pair": "IWM/SPY",
+   "alphaYr": -0.6,
+   "t": -0.27,
+   "beta": 0.16
+  },
+  {
+   "pair": "QQQ/SMH",
+   "alphaYr": -2.28,
+   "t": -0.87,
+   "beta": 0.17
+  },
+  {
+   "pair": "SPY/IWM",
+   "alphaYr": 0.13,
+   "t": 0.08,
+   "beta": 0.22
+  },
+  {
+   "pair": "SMH/QQQ",
+   "alphaYr": -5.01,
+   "t": -1.56,
+   "beta": 0.17
+  },
+  {
+   "pair": "SPY/EFA",
+   "alphaYr": -0.53,
+   "t": -0.38,
+   "beta": 0.14
+  },
+  {
+   "pair": "EFA/SPY",
+   "alphaYr": -2.64,
+   "t": -1.2,
+   "beta": 0.17
+  },
+  {
+   "pair": "TLT/IEF",
+   "alphaYr": -1.65,
+   "t": -1.04,
+   "beta": 0.24
+  },
+  {
+   "pair": "IEF/TLT",
+   "alphaYr": -0.47,
+   "t": -0.64,
+   "beta": 0.21
+  },
+  {
+   "pair": "EFA/EEM",
+   "alphaYr": -4.67,
+   "t": -2.01,
+   "beta": 0.2
+  },
+  {
+   "pair": "EEM/EFA",
+   "alphaYr": -2.57,
+   "t": -0.86,
+   "beta": 0.15
+  },
+  {
+   "pair": "GLD/SLV",
+   "alphaYr": -2.66,
+   "t": -1.05,
+   "beta": 0.26
+  },
+  {
+   "pair": "GDX/GLD",
+   "alphaYr": -1.57,
+   "t": -0.31,
+   "beta": 0.15
+  },
+  {
+   "pair": "GLD/GDX",
+   "alphaYr": -2.93,
+   "t": -1.15,
+   "beta": 0.26
+  },
+  {
+   "pair": "SLV/GLD",
+   "alphaYr": 7.19,
+   "t": 1.74,
+   "beta": 0.18
+  },
+  {
+   "pair": "HYG/LQD",
+   "alphaYr": -0.77,
+   "t": -0.51,
+   "beta": 0.16
+  },
+  {
+   "pair": "LQD/HYG",
+   "alphaYr": -2.09,
+   "t": -2.36,
+   "beta": 0.21
+  },
+  {
+   "pair": "V/MA",
+   "alphaYr": -1.49,
+   "t": -0.34,
+   "beta": 0.2
+  },
+  {
+   "pair": "MA/V",
+   "alphaYr": -2.65,
+   "t": -0.66,
+   "beta": 0.16
+  },
+  {
+   "pair": "F/GM",
+   "alphaYr": 0.19,
+   "t": 0.15,
+   "beta": 0.02
+  },
+  {
+   "pair": "GM/F",
+   "alphaYr": -7.61,
+   "t": -1.49,
+   "beta": 0.2
+  }
+ ]
+}
