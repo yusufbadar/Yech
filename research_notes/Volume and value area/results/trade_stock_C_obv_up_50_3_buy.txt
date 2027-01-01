@@ -1,0 +1,15 @@
+C_obv_up_50 on the stock panel, hold 3 bars, mode buy. Data set: dev, last bar 20161230
+
+Period 19940101 to 20061231
+  holding the panel equally : 23.02%/yr vol 17.98 Sharpe 1.028 maxDD -32% t 3.7 (13y)
+  volume rule               : 12.44%/yr vol 10.41 Sharpe 0.808 maxDD -23.4% t 2.91 (13y) | invested 63% of the time, turnover 10.9x a year | alpha -1.22%/yr t -0.97 beta 0.52 | at holding's volatility (x1.73): 18.25%/yr, worst drop -42.4%
+  volume rule, double cost  : 11.83%/yr vol 10.41 Sharpe 0.756 maxDD -24.6% t 2.72 (13y) | invested 63% of the time, turnover 10.9x a year | alpha -1.76%/yr t -1.4 beta 0.52 | at holding's volatility (x1.73): 17.15%/yr, worst drop -44.1%
+  volume rule, one bar late : 12.69%/yr vol 10.52 Sharpe 0.821 maxDD -24.2% t 2.96 (13y) | invested 63% of the time, turnover 10.9x a year | alpha -1.11%/yr t -0.88 beta 0.53 | at holding's volatility (x1.71): 18.54%/yr, worst drop -42.3%
+  price-only twin           : 9.71%/yr vol 9.8 Sharpe 0.6 maxDD -27.8% t 2.16 (13y) | invested 60% of the time, turnover 12.7x a year | alpha -3%/yr t -2.33 beta 0.48 | at holding's volatility (x1.83): 13.93%/yr, worst drop -50.6%
+
+Period 20070101 to 20161231
+  holding the panel equally : 13.92%/yr vol 21.99 Sharpe 0.673 maxDD -49.5% t 2.13 (10y)
+  volume rule               : 7.44%/yr vol 11.27 Sharpe 0.635 maxDD -30.4% t 2.01 (10y) | invested 62% of the time, turnover 10.9x a year | alpha 0.71%/yr t 0.38 beta 0.44 | at holding's volatility (x1.95): 12.97%/yr, worst drop -53.1%
+  volume rule, double cost  : 6.85%/yr vol 11.27 Sharpe 0.587 maxDD -31% t 1.86 (10y) | invested 62% of the time, turnover 10.9x a year | alpha 0.17%/yr t 0.09 beta 0.44 | at holding's volatility (x1.95): 11.78%/yr, worst drop -53.8%
+  volume rule, one bar late : 8.06%/yr vol 11.36 Sharpe 0.682 maxDD -30.2% t 2.16 (10y) | invested 62% of the time, turnover 10.9x a year | alpha 1.2%/yr t 0.65 beta 0.44 | at holding's volatility (x1.94): 14.13%/yr, worst drop -52.5%
+  price-only twin           : 6.92%/yr vol 11.39 Sharpe 0.588 maxDD -31.6% t 1.86 (10y) | invested 65% of the time, turnover 12.1x a year | alpha 0.25%/yr t 0.13 beta 0.44 | at holding's volatility (x1.93): 11.8%/yr, worst drop -54.1%

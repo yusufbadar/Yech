@@ -1,0 +1,2 @@
+Peek test: 90 rules, 52372628 signal values compared, mismatches 0
+Control (a rule that reads tomorrow's close): 269962 compared, mismatches 481 (must be above 0)

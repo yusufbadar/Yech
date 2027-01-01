@@ -1,0 +1,15 @@
+A_lo_dn_50 on the stock panel, hold 20 bars, mode buy. Data set: dev, last bar 20161230
+
+Period 19940101 to 20061231
+  holding the panel equally : 23.02%/yr vol 17.98 Sharpe 1.028 maxDD -32% t 3.7 (13y)
+  volume rule               : 11.57%/yr vol 7.62 Sharpe 0.969 maxDD -20.1% t 3.49 (13y) | invested 37% of the time, turnover 5.8x a year | alpha 0.87%/yr t 0.74 beta 0.35 | at holding's volatility (x2.36): 21.71%/yr, worst drop -45.1%
+  volume rule, double cost  : 11.25%/yr vol 7.62 Sharpe 0.931 maxDD -20.5% t 3.36 (13y) | invested 37% of the time, turnover 5.8x a year | alpha 0.58%/yr t 0.49 beta 0.35 | at holding's volatility (x2.36): 20.89%/yr, worst drop -45.6%
+  volume rule, one bar late : 11.82%/yr vol 7.58 Sharpe 1.003 maxDD -19% t 3.61 (13y) | invested 37% of the time, turnover 5.8x a year | alpha 1.11%/yr t 0.95 beta 0.35 | at holding's volatility (x2.37): 22.47%/yr, worst drop -43.4%
+  price-only twin           : 23.02%/yr vol 17.98 Sharpe 1.028 maxDD -32% t 3.7 (13y) | invested 100% of the time, turnover 0.0x a year | alpha 0%/yr t 0.3 beta 1 | at holding's volatility (x1.00): 23.02%/yr, worst drop -32%
+
+Period 20070101 to 20161231
+  holding the panel equally : 13.92%/yr vol 21.99 Sharpe 0.673 maxDD -49.5% t 2.13 (10y)
+  volume rule               : 4.24%/yr vol 6.85 Sharpe 0.547 maxDD -18.2% t 1.73 (10y) | invested 23% of the time, turnover 4.4x a year | alpha 0.32%/yr t 0.22 beta 0.23 | at holding's volatility (x3.21): 10.78%/yr, worst drop -53.7%
+  volume rule, double cost  : 4.01%/yr vol 6.84 Sharpe 0.515 maxDD -18.4% t 1.63 (10y) | invested 23% of the time, turnover 4.4x a year | alpha 0.1%/yr t 0.07 beta 0.23 | at holding's volatility (x3.21): 10.01%/yr, worst drop -54.1%
+  volume rule, one bar late : 4.61%/yr vol 6.83 Sharpe 0.599 maxDD -16.3% t 1.89 (10y) | invested 23% of the time, turnover 4.4x a year | alpha 0.66%/yr t 0.46 beta 0.23 | at holding's volatility (x3.22): 12.05%/yr, worst drop -50.2%
+  price-only twin           : 13.92%/yr vol 21.98 Sharpe 0.674 maxDD -49.5% t 2.13 (10y) | invested 100% of the time, turnover 0.0x a year | alpha 0%/yr t 0.71 beta 1 | at holding's volatility (x1.00): 13.93%/yr, worst drop -49.5%
