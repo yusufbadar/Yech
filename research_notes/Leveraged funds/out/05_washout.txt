@@ -1,0 +1,174 @@
+# 05 Washout add-on: hold the 1x fund, switch to the 2x or 3x fund for 3 days after a washout day
+
+Washout days 1998-12-22 to 2016-12-30: 417 (176 in 1999-2006, 241 in 2007-2016). Funds built from: SPY from 1998-12-22, QQQ from 1999-03-10, IWM from 2000-05-26, SOXX from 2001-07-13.
+PRIMARY timing: decided at the close of the washout day, switched at the next open, back to 1x at the open 3 days later. Switching costs 2 sides of 0.03%.
+
+## A. Like with like: 1x ETF return from the open after a washout day to the close 3 days later, against the same window on every day
+
+| ETF  | Period    | Events | After washout | Normal 3 days | Difference | t   |
+|------|-----------|--------|---------------|---------------|------------|-----|
+| SPY  | 1999-2006 | 146    | 0.35%         | 0.02%         | 0.33%      | 1.8 |
+| SPY  | 2007-2016 | 206    | 0.54%         | 0.08%         | 0.46%      | 2.5 |
+| QQQ  | 1999-2006 | 143    | 0.58%         | -0.03%        | 0.61%      | 2.3 |
+| QQQ  | 2007-2016 | 206    | 0.48%         | 0.12%         | 0.36%      | 1.9 |
+| IWM  | 1999-2006 | 127    | 0.22%         | 0.06%         | 0.16%      | 0.8 |
+| IWM  | 2007-2016 | 206    | 0.66%         | 0.09%         | 0.57%      | 2.5 |
+| SOXX | 1999-2006 | 121    | 0.39%         | -0.04%        | 0.43%      | 1.1 |
+| SOXX | 2007-2016 | 206    | 0.51%         | 0.11%         | 0.40%      | 1.7 |
+
+## B. Headline: POOL over the four ETF-built fund families (one number per day)
+
+| Rule | Against      | DISC diff/yr | DISC t | CONF diff/yr | CONF t | DISC t without 2000-02 | CONF t without 2008 |
+|------|--------------|--------------|--------|--------------|--------|------------------------|---------------------|
+| W2   | same-risk 1x | 4.8%         | 1.16   | 3.5%         | 0.98   | 0.18                   | 0.38                |
+| W2   | plain 1x     | 5.9%         | 1.25   | 7.7%         | 1.71   | 1.56                   | 2.32                |
+| W3   | same-risk 1x | 11.3%        | 1.34   | 8.4%         | 1.17   | 0.26                   | 0.50                |
+| W3   | plain 1x     | 13.9%        | 1.47   | 17.6%        | 1.96   | 1.82                   | 2.60                |
+
+## C. Per ETF and period
+
+### SPY DISCOVERY: 1998-12-28 to 2006-12-29. Holding 1x: 3.3% a year, volatility 18.3%, Sharpe 0.10, worst drop -47.5%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 5.7%      | 25.0% | 0.22   | -57.3%     | 23%            | 2.3%         | 3.1% (1.1)   | 1.37        | 2.0%                | 3.5%                | 1.19 |
+| W3   | 9.3%      | 33.3% | 0.34   | -65.8%     | 23%            | 5.9%         | 8.4% (1.4)   | 1.82        | -0.3%               | 9.1%                | 1.51 |
+
+### SPY CONFIRMATION: 2007-01-03 to 2016-12-30. Holding 1x: 6.9% a year, volatility 20.8%, Sharpe 0.39, worst drop -55.2%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 11.5%     | 31.5% | 0.48   | -62.0%     | 26%            | 4.6%         | 3.4% (1.1)   | 1.51        | 7.6%                | 3.5%                | 1.09 |
+| W3   | 16.7%     | 43.7% | 0.56   | -70.7%     | 26%            | 9.9%         | 9.1% (1.4)   | 2.10        | 6.9%                | 8.6%                | 1.32 |
+
+### QQQ DISCOVERY: 1999-03-15 to 2006-12-29. Holding 1x: -1.7% a year, volatility 36.1%, Sharpe 0.05, worst drop -83.0%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 2.6%      | 46.3% | 0.21   | -85.1%     | 24%            | 4.2%         | 7.9% (1.5)   | 1.28        | -5.7%               | 8.2%                | 1.53 |
+| W3   | 6.4%      | 59.6% | 0.34   | -88.1%     | 24%            | 8.0%         | 18.0% (1.7)  | 1.65        | -12.0%              | 18.6%               | 1.69 |
+
+### QQQ CONFIRMATION: 2007-01-03 to 2016-12-30. Holding 1x: 11.6% a year, volatility 21.6%, Sharpe 0.59, worst drop -53.4%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 15.9%     | 32.0% | 0.60   | -60.0%     | 26%            | 4.3%         | 1.4% (0.4)   | 1.48        | 14.6%               | 1.1%                | 0.34 |
+| W3   | 20.9%     | 44.1% | 0.63   | -66.7%     | 26%            | 9.3%         | 5.1% (0.8)   | 2.04        | 16.6%               | 3.5%                | 0.52 |
+
+### IWM DISCOVERY: 2000-06-01 to 2006-12-29. Holding 1x: 9.1% a year, volatility 21.3%, Sharpe 0.38, worst drop -38.7%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq  |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|-------|
+| W2   | 9.2%      | 29.3% | 0.35   | -53.2%     | 25%            | 0.1%         | -0.4% (-0.1) | 1.38        | 9.6%                | -0.4%               | -0.11 |
+| W3   | 10.1%     | 39.1% | 0.37   | -64.4%     | 25%            | 1.0%         | 1.5% (0.2)   | 1.83        | 9.3%                | 0.7%                | 0.09  |
+
+### IWM CONFIRMATION: 2007-01-03 to 2016-12-30. Holding 1x: 7.1% a year, volatility 25.9%, Sharpe 0.37, worst drop -58.6%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 13.8%     | 37.9% | 0.51   | -65.0%     | 26%            | 6.6%         | 6.2% (1.6)   | 1.47        | 7.0%                | 6.1%                | 1.51 |
+| W3   | 20.4%     | 52.2% | 0.61   | -75.5%     | 26%            | 13.2%        | 14.6% (1.8)  | 2.02        | 4.9%                | 13.7%               | 1.67 |
+
+### SOXX DISCOVERY: 2001-07-18 to 2006-12-29. Holding 1x: -2.8% a year, volatility 39.5%, Sharpe 0.07, worst drop -67.3%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | -3.6%     | 55.4% | 0.17   | -71.3%     | 29%            | -0.8%        | 5.7% (0.7)   | 1.40        | -9.4%               | 6.1%                | 0.77 |
+| W3   | -6.8%     | 74.7% | 0.24   | -77.7%     | 29%            | -4.0%        | 13.9% (0.9)  | 1.89        | -19.6%              | 14.6%               | 0.90 |
+
+### SOXX CONFIRMATION: 2007-01-03 to 2016-12-30. Holding 1x: 8.4% a year, volatility 28.1%, Sharpe 0.40, worst drop -66.8%
+
+| Rule | Return/yr | Vol   | Sharpe | Worst drop | Days leveraged | Minus 1x /yr | Alpha/yr (t) | Same-risk k | Same-risk return/yr | Minus same-risk /yr | t_eq |
+|------|-----------|-------|--------|------------|----------------|--------------|--------------|-------------|---------------------|---------------------|------|
+| W2   | 11.9%     | 40.2% | 0.47   | -74.8%     | 26%            | 3.6%         | 3.4% (0.8)   | 1.43        | 8.5%                | 3.1%                | 0.71 |
+| W3   | 15.0%     | 54.7% | 0.52   | -82.0%     | 26%            | 6.6%         | 9.2% (1.1)   | 1.95        | 6.5%                | 7.7%                | 0.86 |
+
+## D. Timing, cost and neighbours: POOL t against same-risk 1x (DISC / CONF), then alpha t against plain 1x per ETF is in C
+
+| Variant                                      | W2 vs same-risk | W3 vs same-risk | W2 vs plain 1x | W3 vs plain 1x | Washout days |
+|----------------------------------------------|-----------------|-----------------|----------------|----------------|--------------|
+| PRIMARY: next open, 7 sectors, 3 days        | 1.2 / 1.0       | 1.3 / 1.2       | 1.2 / 1.7      | 1.5 / 2.0      | 417          |
+| same close (as the event was first measured) | 0.6 / 1.1       | 0.8 / 1.3       | 0.8 / 1.8      | 1.0 / 2.1      | 417          |
+| one bar late: open of t+2                    | 1.2 / 0.7       | 1.4 / 0.9       | 1.3 / 1.5      | 1.5 / 1.8      | 417          |
+| next close                                   | 1.7 / -0.1      | 1.9 / 0.1       | 1.7 / 0.9      | 1.9 / 1.1      | 417          |
+| cost x2                                      | 0.7 / 0.4       | 1.1 / 0.9       | 0.9 / 1.3      | 1.3 / 1.7      | 417          |
+| cost x5                                      | -0.6 / -1.3     | 0.5 / 0.0       | -0.3 / -0.1    | 0.7 / 1.1      | 417          |
+| hold 2 days                                  | 1.2 / 1.4       | 1.5 / 1.6       | 1.3 / 2.0      | 1.6 / 2.3      | 417          |
+| hold 4 days                                  | 1.7 / 0.8       | 1.8 / 1.0       | 1.6 / 1.6      | 1.8 / 1.8      | 417          |
+| hold 5 days                                  | 2.0 / 0.7       | 2.1 / 0.8       | 1.9 / 1.5      | 2.1 / 1.7      | 417          |
+| 6 sectors                                    | 1.9 / 1.2       | 2.2 / 1.4       | 1.8 / 1.9      | 2.1 / 2.2      | 585          |
+| 8 sectors                                    | 2.2 / 0.1       | 2.3 / 0.2       | 2.2 / 0.9      | 2.4 / 1.1      | 275          |
+
+## E. Luck check: the washout-day series slid in time, 20 runs (primary timing)
+
+### W2
+
+| Run        | DISC t vs same-risk | CONF t vs same-risk | DISC t vs plain 1x | CONF t vs plain 1x |
+|------------|---------------------|---------------------|--------------------|--------------------|
+| REAL       | 1.16                | 0.98                | 1.25               | 1.71               |
+| slid +250  | -1.42               | 0.35                | -1.09              | 1.09               |
+| slid -250  | 0.18                | -2.09               | 0.39               | -0.95              |
+| slid +500  | 0.61                | -1.76               | 0.74               | -0.86              |
+| slid -500  | -0.41               | 0.00                | -0.12              | 0.74               |
+| slid +750  | 0.19                | -2.08               | 0.39               | -0.84              |
+| slid -750  | -1.85               | -0.33               | -1.33              | 0.58               |
+| slid +1000 | -1.52               | -1.90               | -1.11              | -0.65              |
+| slid -1000 | -0.83               | -1.92               | -0.47              | -0.79              |
+| slid +1250 | -2.63               | -0.15               | -2.08              | 0.66               |
+| slid -1250 | 0.81                | -2.25               | 0.91               | -1.22              |
+| slid +1500 | 1.01                | -0.18               | 1.12               | 0.74               |
+| slid -1500 | -1.03               | 1.53                | -0.70              | 2.16               |
+| slid +1750 | 0.31                | 0.73                | 0.51               | 1.43               |
+| slid -1750 | 0.56                | -0.76               | 0.72               | 0.09               |
+| slid +2000 | -1.60               | 0.56                | -1.11              | 1.20               |
+| slid -2000 | -0.65               | -0.77               | -0.34              | 0.13               |
+| slid +2500 | 0.88                | -0.36               | 0.99               | 0.41               |
+| slid -2500 | -1.53               | -0.06               | -1.06              | 0.61               |
+| slid +3000 | -0.13               | -2.23               | 0.10               | -1.21              |
+| slid -3000 | -0.60               | -0.90               | -0.31              | 0.15               |
+
+Slid runs at or above the real value: DISC vs same-risk 0 of 20, CONF vs same-risk 1 of 20, DISC vs 1x 0 of 20, CONF vs 1x 1 of 20.
+Slid runs passing the soft mark (2.0 and 1.0) against same-risk: 0 of 20.
+
+### W3
+
+| Run        | DISC t vs same-risk | CONF t vs same-risk | DISC t vs plain 1x | CONF t vs plain 1x |
+|------------|---------------------|---------------------|--------------------|--------------------|
+| REAL       | 1.34                | 1.17                | 1.47               | 1.96               |
+| slid +250  | -1.15               | 0.58                | -0.83              | 1.42               |
+| slid -250  | 0.39                | -1.82               | 0.62               | -0.64              |
+| slid +500  | 0.83                | -1.48               | 0.99               | -0.51              |
+| slid -500  | -0.16               | 0.23                | 0.12               | 1.06               |
+| slid +750  | 0.39                | -1.83               | 0.60               | -0.56              |
+| slid -750  | -1.56               | -0.14               | -1.09              | 0.84               |
+| slid +1000 | -1.29               | -1.64               | -0.90              | -0.37              |
+| slid -1000 | -0.58               | -1.65               | -0.24              | -0.50              |
+| slid +1250 | -2.39               | 0.12                | -1.88              | 1.02               |
+| slid -1250 | 1.03                | -2.01               | 1.15               | -0.93              |
+| slid +1500 | 1.19                | 0.05                | 1.34               | 1.03               |
+| slid -1500 | -0.77               | 1.70                | -0.45              | 2.45               |
+| slid +1750 | 0.53                | 0.93                | 0.73               | 1.74               |
+| slid -1750 | 0.78                | -0.52               | 0.96               | 0.41               |
+| slid +2000 | -1.34               | 0.81                | -0.89              | 1.57               |
+| slid -2000 | -0.40               | -0.53               | -0.09              | 0.44               |
+| slid +2500 | 1.09                | -0.13               | 1.23               | 0.73               |
+| slid -2500 | -1.27               | 0.21                | -0.83              | 0.99               |
+| slid +3000 | 0.12                | -1.97               | 0.35               | -0.91              |
+| slid -3000 | -0.39               | -0.67               | -0.10              | 0.43               |
+
+Slid runs at or above the real value: DISC vs same-risk 0 of 20, CONF vs same-risk 1 of 20, DISC vs 1x 0 of 20, CONF vs 1x 1 of 20.
+Slid runs passing the soft mark (2.0 and 1.0) against same-risk: 0 of 20.
+
+
+## F. Peek test (yq.leak on the wanted-position series)
+
+Checked 4816 values, mismatches 0.
+
+## G. Scoreboard (POOL against the same-risk benchmark; same pass mark as file 04)
+
+| Rule | What                                      | Discovery t | Confirmation t | Confirmation t without 2008 | Luck: slid runs at or above real, of 20 (disc / conf) | After costs, minus same-risk per year (disc / conf) | Double cost t (disc / conf) | One bar late t (disc / conf) | Against plain 1x t (disc / conf) | Result |
+|------|-------------------------------------------|-------------|----------------|-----------------------------|-------------------------------------------------------|-----------------------------------------------------|-----------------------------|------------------------------|----------------------------------|--------|
+| W2   | 1x, but 2x for 3 days after a washout day | 1.16        | 0.98           | 0.38                        | 0 / 1                                                 | 4.8% / 3.5%                                         | 0.7 / 0.4                   | 1.2 / 0.7                    | 1.2 / 1.7                        | FAIL   |
+| W3   | 1x, but 3x for 3 days after a washout day | 1.34        | 1.17           | 0.50                        | 0 / 1                                                 | 11.3% / 8.4%                                        | 1.1 / 0.9                   | 1.4 / 0.9                    | 1.5 / 2.0                        | FAIL   |
+
+Rule variants evaluated in this file: 22. t-values computed, luck runs included: 3480.
