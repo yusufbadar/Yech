@@ -31,3 +31,12 @@ Cells whose weaker pooled |t| (of N and B) is at least:
 | 3.5 | 11 | 0.0 | 0 |
 | 4 | 7 | 0.0 | 0 |
 | 5 | 1 | 0.0 | 0 |
+
+The same count split by part and by the sign of the effect (real / slid average):
+
+| level | Part A positive | Part A negative | Part B positive | Part B negative |
+|---|---|---|---|---|
+| 2 | 6 / 0.6 | 33 / 1.9 | 30 / 1.8 | 41 / 1.9 |
+| 3 | 2 / 0.0 | 1 / 0.4 | 8 / 0.0 | 12 / 0.0 |
+| 3.5 | 1 / 0.0 | 0 / 0.0 | 4 / 0.0 | 6 / 0.0 |
+| 4 | 0 / 0.0 | 0 / 0.0 | 4 / 0.0 | 3 / 0.0 |

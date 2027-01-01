@@ -5,7 +5,7 @@ const LOOK=[20,55,100,250],HA=[1,3,5,10,20,60],HB=[1,2,3,5,10];
 const NEAR=[['within2',.98,9],['2to10',.90,.98],['10to25',.75,.90],['over25',0,.75]];
 const GBIN=[['0.5-1',.5,1],['1-2',1,2],['2-3',2,3],['3+',3,1e9]];
 // prm lets the neighbour checks change one setting at a time; defaults are the planned settings
-const DEF={volMult:1.5,tight:.35,failDays:3,gapVolWin:20,trendWin:20,lookMult:1};
+const DEF={volMult:1.5,tight:.35,failDays:3,gapVolWin:20,trendWin:20,lookMult:1,gbin:GBIN};
 // build(G, prm) -> {name: [Uint8Array per symbol]}
 function build(G,prm={}){const P={...DEF,...prm},mk=G.mkt,out={};const put=(name,i,arr)=>{(out[name]||(out[name]=new Array(G.S.length)))[i]=arr;};
  G.S.forEach((r,i)=>{const n=r.n,x=r.x,z=()=>new Uint8Array(n);
@@ -31,12 +31,12 @@ function build(G,prm={}){const P={...DEF,...prm},mk=G.mkt,out={};const put=(name
   for(const L0 of LOOK)for(const f in F){const on=z(),off=z(),b=fresh['C'+L0];for(let j=0;j<n;j++)if(b[j]){if(F[f][j])on[j]=1;else off[j]=1;}put(`A4.C${L0}.${f}.on`,i,on);put(`A4.C${L0}.${f}.off`,i,off);}
   // A5 failed and held breakouts
   for(const L0 of LOOK){const fail=z(),held=z(),b=fresh['C'+L0],hc=level[L0],K=P.failDays;
-   for(let j=0;j+K<n;j++){if(!b[j])continue;const lev=hc[j-1];let f=-1;for(let k=1;k<=K;k++)if(x[j+k]<lev){f=j+k;break;}if(f>=0)fail[f]=1;else held[j+K]=1;}
+   for(let j=0;j<n;j++){if(!b[j])continue;const lev=hc[j-1];let f=-1;for(let k=1;k<=K&&j+k<n;k++)if(x[j+k]<lev){f=j+k;break;}if(f>=0)fail[f]=1;else if(j+K<n)held[j+K]=1;}
    put(`A5.C${L0}.FAIL`,i,fail);put(`A5.C${L0}.HELD`,i,held);}
   // B gaps, sized by the stock's own daily volatility
-  const sd=rstd(r.cc,P.gapVolWin),W=P.trendWin;const G0={};for(const dir of ['up','dn'])for(const [nm] of GBIN)for(const c of ['all','with','against','hivol','normvol'])G0[`${dir}.${nm}.${c}`]=z();
+  const sd=rstd(r.cc,P.gapVolWin),W=P.trendWin;const G0={};for(const dir of ['up','dn'])for(const [nm] of P.gbin)for(const c of ['all','with','against','hivol','normvol'])G0[`${dir}.${nm}.${c}`]=z();
   for(let j=Math.max(52,W+2);j<n;j++){if(!r.openOK[j]||!(sd[j-1]>0))continue;const zs=r.gap[j]/sd[j-1],a=Math.abs(zs);if(a<.5)continue;const dir=zs>0?'up':'dn';
-   let nm=null;for(const [q,lo,hi] of GBIN)if(a>=lo&&a<hi)nm=q;const trendUp=x[j-1]>x[j-1-W],withT=(dir==='up')===trendUp,hv=r.v[j]>=P.volMult*v50[j-1];
+   let nm=null;for(const [q,lo,hi] of P.gbin)if(a>=lo&&a<hi)nm=q;if(nm===null)continue;const trendUp=x[j-1]>x[j-1-W],withT=(dir==='up')===trendUp,hv=r.v[j]>=P.volMult*v50[j-1];
    G0[`${dir}.${nm}.all`][j]=1;G0[`${dir}.${nm}.${withT?'with':'against'}`][j]=1;G0[`${dir}.${nm}.${hv?'hivol':'normvol'}`][j]=1;}
   for(const k in G0)put('B.'+k,i,G0[k]);
  });
