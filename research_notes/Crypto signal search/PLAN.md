@@ -160,3 +160,18 @@ impossible trend figures (alpha above +200% a year with t near 1). Cause, nothin
    the day after the old ticker's last bar. BCH files were deleted and downloaded again (same end date, 2023-12-31).
 No idea, setting or pass mark was changed. Every number from the first run was discarded; `results/` holds only the rerun.
 What I saw of the invalid run: the trend and volatility tables. Nothing was chosen from them.
+
+**2027-01-01, note 3: how the WEAK mark and the freezing rule are applied (written before `robust.js` was run).**
+First full results: 0 of 102 hand-written tests clear the t bars; the machine search is not above luck. So the only open
+question is which rules, if any, are WEAK and get frozen as "not proven". Section 6 says WEAK = "same sign in both periods and
+positive after-cost alpha in both, but below a t bar or failing one named robustness check". Applied mechanically by `robust.js`:
+- Prerequisite: panel alpha after 0.5% a side positive in DISCOVER and in CONFIRM (for an event: its traded form).
+- Eight named checks, each pass/fail on sign only: (a) positive at 1.0% a side in both periods; (b) positive in DISCOVER without 2017;
+  (c) positive in CONFIRM without 2021; (d) the neighbour settings on both sides positive in both periods (for an event: the other
+  holding periods); (e) one day late positive in both; (f) 08:00 and 16:00 UTC closes positive in both; (g) beats holding at
+  equal volatility in both; (h) BTC alone and ETH alone positive in both (for the BTC-filter rules, which hold no BTC: ETH alone).
+- WEAK = prerequisite met and at most ONE of the eight checks failed. Two or more failed = FAIL, whatever the t-values.
+- Freeze: among WEAK rules, the highest DISCOVER t + CONFIRM t of the traded form, at most one per family (trend T, sizing V,
+  dips D, calendar C, BTC leading L, washout W), at most 3 in total.
+These are reruns of planned settings on other closes, costs and coins: robustness checks, not new ideas.
+I had already seen the first-run tables when writing this note, so this is a stricter reading of a rule fixed earlier, not a blind one.
