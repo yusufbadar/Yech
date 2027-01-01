@@ -114,3 +114,22 @@ c. Locked-years tightening: the first committed version of `paper_table_arith.py
    TradingAgents rows stay, as the claims under audit.
 d. Vibe-Trading's backtest engine will be exercised only on made-up price series with answers known by hand
    (`vibe_engine_check/`), to test its arithmetic and its handling of a signal that peeks at the future.
+
+### 2027-01-01, amendment 3 (written after the fact; nothing further is run after this note)
+
+a. Deviation from amendment 2d. The engine check gained a fourth case that is not a made-up series: SPY bought
+   and held, 2003-01-02 to 2016-12-30, using bars fetched by this repository's own `fetch.js` with
+   `YQ_END=20161231` (kept outside git). It compares the engine's return, Sharpe and worst drop with by-hand
+   arithmetic on the same bars. It is an arithmetic check of the engine, not a test of any trading idea. The
+   helper session added and ran it before I reviewed the script, so this note comes after the run. Latest bar
+   on disk: 2016-12-31 (checked). Our own strategy-test count is still 0.
+b. Correction to amendment 2c, which said "No price was downloaded at any point": true for prices after
+   2016-12-31; the pre-2017 bars in item a were downloaded.
+c. The helper session that ran Vibe-Trading's tests was cut off by a usage limit before writing notes. Its
+   output is not used. I reviewed `vibe_engine_check/engine_check.py`, changed one printed comparison line,
+   and reran the whole Vibe-Trading part myself through `run_all.sh`.
+d. `summarize_junit.py` added: prints pass, fail and skip counts from a test report and groups failures by
+   cause. No market data.
+e. The first full run of `run_all.sh` exported a sync setting that made the TradingAgents 1.0.4 smoke script
+   fail. The script was fixed and that one step rerun by itself; it passed. The full script was not rerun a
+   second time end to end.
