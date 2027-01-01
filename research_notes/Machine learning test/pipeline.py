@@ -3,6 +3,7 @@
   validate            all 144 settings on 2002-2008 predictions, choose winners -> results/validation.json, results/frozen.json
   confirm             the frozen winners on 2009-2016, ONCE -> results/confirmation.json (refuses to run twice)
   luck <name>         the whole thing again on broken inputs: slide311 slide733 slide1249 slide1877 slide2609 shuffle1 shuffle2 shuffle3
+  lucktree <name>     the small-tree step on a luck run's panel winner (PLAN.md addition) -> results/lucktree_<name>.json
   peek                peek test for the panel winners -> results/peek.json
 """
 import json
@@ -300,6 +301,27 @@ def stage_luck(name):
     jdump(out, "luck_%s.json" % name)
 
 
+def stage_lucktree(name):
+    """PLAN.md addition of 2027-01-01: the tree step of section 12 on a luck run's panel winner"""
+    tf = LUCK[name]
+    lk = jload("luck_%s.json" % name)
+    cfrm, cto = ml.ymd(ml.CONF[0]), ml.ymd(ml.CONF[1], True)
+    out = dict(run=name)
+    for panel in PANELS:
+        pan = build(panel)
+        rows = ml.make_rows(pan, tf)
+        w = [x for x in lk[panel]["winners"].values() if x["panel_winner"]][0]
+        _, te, extra = ml.fit_year(pan, rows, w["h"], ml.CONF[0], [w["setting"]], keep=True)
+        kept = {(w["setting"], w["h"], ml.CONF[0]): extra[w["setting"]]}
+        trees = distill(pan, rows, kept, w["setting"], w["h"], cfrm, cto)
+        out[panel] = dict(setting=w["setting"], h=w["h"], trees=[dict(depth=t["depth"], buy_leaf_cover=t["buy_leaf_cover"],
+                          alpha_t=t["result"]["alpha_t"] if t["result"] else None, alpha_yr=t["result"]["alpha_yr"] if t["result"] else None,
+                          invested_days=t["result"]["invested_days"] if t["result"] else 0.0, rules=[r["when"] for r in t["rules"]]) for t in trees])
+        log("lucktree %s %s (%s h%d):" % (name, panel, w["setting"], w["h"]), [(t["depth"], t["alpha_t"]) for t in out[panel]["trees"]])
+    jdump(out, "lucktree_%s.json" % name)
+
+
+
 # ------------------------------------------------------------------ stage: peek
 def same(a, b):
     a = np.asarray(a, dtype=np.float64); b = np.asarray(b, dtype=np.float64)
@@ -372,6 +394,8 @@ if __name__ == "__main__":
         stage_confirm()
     elif stage == "luck":
         stage_luck(sys.argv[2])
+    elif stage == "lucktree":
+        stage_lucktree(sys.argv[2])
     elif stage == "peek":
         stage_peek()
     else:

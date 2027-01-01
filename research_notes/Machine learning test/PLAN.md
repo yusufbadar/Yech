@@ -146,3 +146,15 @@ after-cost alpha in 2009-2016 is at least half the model's, with t >= 2. Reporte
 
 Differences from `START_HERE.md`, on purpose, from the session brief: discovery is 2002-2008 predictions (models trained from
 1994) and confirmation is 2009-2016, instead of 1994-2006 / 2007-2016.
+
+## Added 2027-01-01, after the confirmation run, before running what it describes
+
+What the confirmation run showed (already committed): no model rule passes. One of the 6 tree tests of section 12 (ETF panel,
+depth 3) shows an after-cost alpha t of 2.7, which is more than the model it was copied from (t 0.76).
+Section 9 has no luck check for the tree step, so that 2.7 has nothing to be compared with. Added, with no setting changed:
+
+- `pipeline.py lucktree <name>` for each of the 8 luck runs: the same tree step (depth 1, 2 and 3 trees fitted to that luck
+  run's panel winner's pre-2009 predictions, frozen, traded 2009-2016) for both panels. That gives 48 luck trees.
+  Reported: how many of them reach the real tree's alpha t, per panel and depth, and the largest.
+- The tree's verdict is still set by section 8: below t 3.0 it is "suggestive, not passed" at best, and a tree has no 2002-2008
+  test of its own (it was fitted on those years), so it cannot meet the two-period rule whatever this check shows.
