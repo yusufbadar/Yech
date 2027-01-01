@@ -110,7 +110,7 @@ function positions(sig,entry,exit,k,late=0){const H=new Uint8Array(2*T+4);for(le
 const holdPos=()=>({pn:new Float64Array(T).fill(1),pd:new Float64Array(T).fill(1)});
 function summary(res,bench){const st=Q.stats(res.r,res.d);if(!st)return null;const al=bench?Q.alpha(res,bench):null;return{...st,exposure:+res.exposure.toFixed(3),trades:res.trades,alphaYr:al&&al.alphaYr,alphaT:al&&al.t,beta:al&&al.beta};}
 // ---------- output helpers
-const OUT=path.join(__dirname,process.env.ND_OUT||'out');if(!fs.existsSync(OUT))fs.mkdirSync(OUT,{recursive:true});
+const OUT=path.resolve(__dirname,process.env.ND_OUT||'out');if(!fs.existsSync(OUT))fs.mkdirSync(OUT,{recursive:true});
 function writer(file){const L=[];const p=(...a)=>{const s=a.join(' ');L.push(s);console.log(s);};p.save=()=>fs.writeFileSync(path.join(OUT,file),L.join('\n')+'\n');return p;}
 const bp=(z,w=7,dp=1)=>(z===z?(z*1e4).toFixed(dp):'n/a').padStart(w);const f2=(z,w=6,dp=1)=>(z===z&&z!==null&&z!==undefined?(+z).toFixed(dp):'n/a').padStart(w);
 module.exports={Q,C,T,U,PANELS,EQETF,OTHER,SECT9,DESC,stages,setStages,SHIFTS,nan,IDX,ti,stageOf,market,reset,REASON,ts,legMean,normals,feats,lohi,dow,sectorCount,washout,down3,states,slide,gapTest,pass,eventSplit,SEG,runHalf,positions,holdPos,summary,writer,bp,f2,OUT};

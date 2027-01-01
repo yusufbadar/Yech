@@ -14,4 +14,5 @@ node p4_diag.js     > /dev/null # data diagnostics -> out/p4_diag.txt
 node p6_followup.js > /dev/null # follow-ups      -> out/p6_followup.txt, out/p6b_stability.txt
 node run_locked.js 19940103 20061231 > out/frozen_discover.txt
 node run_locked.js 20070101 20161231 > out/frozen_confirm.txt
+node make_scoreboard.js > /dev/null  # scoreboard tables -> out/scoreboard.md
 echo "done: see out/"

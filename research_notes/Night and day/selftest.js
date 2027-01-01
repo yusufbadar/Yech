@@ -2,7 +2,7 @@
 // Planted: night drift 4 bp, day drift 0 bp, quarterly dividends, stale opens (open = previous close) for stocks before 1996,
 // missing opens (open = close) for one stock in 1997. Nothing here is a research result.
 const fs=require('fs'),os=require('os'),path=require('path');
-const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nd-selftest-'));process.env.YQ_DATA=dir;process.env.ND_OUT=path.join(os.tmpdir(),'nd-selftest-out');
+const dir=fs.mkdtempSync(path.join(os.tmpdir(),'nd-selftest-'));process.env.YQ_DATA=dir;process.env.ND_OUT=path.join(dir,'out');
 const U=require(path.join(__dirname,'..','Quant ideas backtest','universe.js'));
 let seed=12345;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296;},gauss=()=>{let u=0;for(let i=0;i<12;i++)u+=rnd();return u-6;};
 const days=[];for(let d=new Date(Date.UTC(1988,0,4));d<new Date(Date.UTC(2017,0,1));d=new Date(+d+864e5)){const w=d.getUTCDay();if(w>0&&w<6)days.push(d.getUTCFullYear()*10000+(d.getUTCMonth()+1)*100+d.getUTCDate());}
