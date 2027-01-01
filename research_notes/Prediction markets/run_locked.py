@@ -27,7 +27,7 @@ def main():
     import analyze
     import fetch
     fetch.gate()
-    fetch.download(windows=[("range", start, end)], out_dir=pm.DATA)
+    fetch.download(windows=[("range", start, end)], out_dir=pm.DATA, hours=12.0)
     recs = [r for r in pm._records("markets_*.jsonl") if start <= r["close_ts"] < end]
     fetch.trades(out_dir=pm.DATA, groups={"range": recs})
     tapes = [t for t in pm._records("trades_*.jsonl") if start <= t["close_ts"] < end]

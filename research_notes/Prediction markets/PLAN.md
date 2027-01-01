@@ -191,3 +191,22 @@ that the 6 h -> 1 h drift window has a one-bar-late form (5 h -> 1 h). The 24 h 
   events whose latest conceivable close is before the LOCK start; (2) the multi-contract price-history endpoint does not
   serve this data, so the sample cap drops as section 4 said. The cap is set in A6 after counting events, before download.
 
+**A6, 2027-01-01, before any market price or result was read (only event names and dates had been listed).**
+The exchange's request budget is per network address, and other clients behind this session's outgoing address keep it
+nearly empty: measured on event listings, about 3 of 4 requests were refused and roughly one request every 3 to 7 seconds
+got through, on both documented read hosts. The planned sample (tens of thousands of single-contract requests) is out of
+reach. Changes, all fixed now:
+- **Dropped without any request:** crypto and sports. Five categories remain (fed, inflation, jobs, index, weather), so
+  the test count falls from 84 to 60: C 30, S1 15, S2 10, S3 5. The pass mark |t| >= 3.5 stays.
+- **Events per series and period** (hash order, all strikes of each event): weather KXHIGHNY, KXHIGHCHI, KXHIGHMIA,
+  KXHIGHAUS, KXHIGHLAX, KXHIGHDEN, KXHIGHPHIL 8 each; index KXINX 18, KXNASDAQ100 14, KXINXU 6, KXNASDAQ100U 6;
+  inflation KXCPI 12, KXCPIYOY 12 (the core and PCE series share their release days and are dropped); jobs KXPAYROLLS 12,
+  KXU3 12, KXJOBLESSCLAIMS 12; fed KXFED 12, KXFEDDECISION 12.
+- **Order and stopping rule:** three passes, each taking a third of every series' target, so an early stop leaves a
+  balanced sample. The download stops at a wall-clock limit of 4 hours whatever has been collected; the limit is fixed
+  now and does not depend on any result. Every event is written whole or not at all.
+- **T0** is taken from the series in this list only.
+- **S3:** first 8 hash-sorted events per category and period, newest 1,000 prints per contract. **Peek test:** 30 contracts.
+- Known consequence, stated before looking: fed, inflation and jobs have fewer than 30 release days in CONFIRM whatever
+  is downloaded, so their tests can only end as "too few to judge"; they are collected for the calibration tables.
+

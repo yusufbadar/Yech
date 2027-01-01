@@ -55,6 +55,8 @@ _last = [0.0]
 _ctx = ssl.create_default_context()
 _fails = [0]
 _count = [0]
+_limited = [0]
+_t0 = time.time()
 
 
 class NotFound(Exception):
@@ -63,7 +65,8 @@ class NotFound(Exception):
 
 def get(path, params=None):
     url = BASE + path + ("?" + urllib.parse.urlencode({k: v for k, v in (params or {}).items() if v is not None}) if params else "")
-    for attempt in range(6):
+    attempt = waits = 0
+    while True:
         wait = MIN_GAP - (time.time() - _last[0])
         if wait > 0:
             time.sleep(wait)
@@ -83,7 +86,14 @@ def get(path, params=None):
             if e.code in (401, 403):
                 raise SystemExit("HTTP %d on %s: reading needs a login or is not allowed. Stopping, as the plan says." % (e.code, path))
             if e.code == 429:
-                time.sleep(float(e.headers.get("Retry-After") or 10 * 2 ** attempt))
+                # The budget is per network address and refills within about 3 seconds (x-ratelimit-reset). Other clients
+                # behind the same address can keep it empty, so wait for the refill and try again, patiently.
+                _limited[0] += 1
+                waits += 1
+                if waits > 120:
+                    raise SystemExit("Rate-limited 120 times in a row on %s. Stopping." % path)
+                reset = e.headers.get("Retry-After") or e.headers.get("x-ratelimit-reset") or 3
+                time.sleep(min(10.0, float(reset)) * (0.5 + random.random()))
                 continue
             err = "HTTP %d" % e.code
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
@@ -91,10 +101,10 @@ def get(path, params=None):
             if "403" in err:
                 raise SystemExit("The network refused the exchange's host (%s). Nothing was read." % err)
         _fails[0] += 1
+        attempt += 1
         if _fails[0] >= 5:
             raise SystemExit("5 failures in a row (%s). Stopping." % err)
         time.sleep(2 * 2 ** attempt)
-    raise SystemExit("Gave up on " + path)
 
 
 def paged(path, params, key):
@@ -297,7 +307,7 @@ def span():
         raise SystemExit("split.json already exists. The three periods are fixed once; delete nothing.")
     info, t0, first = series_info(), None, {}
     for s, v in info.items():
-        if not v["exists"]:
+        if not v["exists"] or s not in pm.TARGETS:
             continue
         ev = sorted((e for e in events_of(s) if e["date"]), key=lambda e: e["date"])
         v["events_listed"] = len(ev)
@@ -307,9 +317,10 @@ def span():
                 first[s] = min(first.get(s, min(closes)), min(closes))
         if s in first:
             t0 = first[s] if t0 is None else min(t0, first[s])
-            print("%-14s %6d events, first settled contract closes %s" % (s, len(ev), time.strftime("%Y-%m-%d", time.gmtime(first[s]))))
+            print("%-14s %6d events, first settled contract closes %s   [%d requests ok, %d refused so far, %.0f s]" % (
+                s, len(ev), time.strftime("%Y-%m-%d", time.gmtime(first[s])), _count[0], _limited[0], time.time() - _t0), flush=True)
         else:
-            print("%-14s %6d events, no settled contract in its earliest events" % (s, len(ev)))
+            print("%-14s %6d events, no settled contract in its earliest events" % (s, len(ev)), flush=True)
     if t0 is None:
         raise SystemExit("No settled contract found in any candidate series. Nothing written.")
     split = pm.make_split(t0)
@@ -321,54 +332,84 @@ def span():
     print("missing series:", [s for s, v in info.items() if not v["exists"]])
 
 
-def download(windows=None, out_dir=None, cap=None):
+def download(windows=None, out_dir=None, hours=4.0):
     """windows: list of (name, lo, hi). Default: DISCOVER and CONFIRM. Never reaches the LOCK start unless run_locked.py
-    passes its own window."""
+    passes its own window.
+
+    Takes pm.TARGETS[series] hash-sorted events per series and window, in three passes (a third of each target per pass)
+    so that stopping at the time limit leaves a balanced sample. Each event is written whole or not at all; a rerun
+    skips events already on disk."""
     split = pm.load_split()
     out_dir = out_dir or pm.DATA
     os.makedirs(out_dir, exist_ok=True)
     if windows is None:
         windows = [("discover", split["t0"], split["confirm_start"]), ("confirm", split["confirm_start"], split["lock_start"])]
-    cap = cap or pm.EVENT_CAP
-    info, cut = series_info(), cutoff_ts()
+    info, cut, deadline = series_info(), cutoff_ts(), time.time() + hours * 3600
     census_path = os.path.join(out_dir, "census.json")
     census = json.load(open(census_path)) if os.path.exists(census_path) else {}
-    for s, v in info.items():
-        out = os.path.join(out_dir, "markets_%s.jsonl" % s)
-        if not v["exists"] or os.path.exists(out):
-            continue
-        events = events_of(s)
-        lines, cs = [], {"events_without_date": sum(1 for e in events if not e["date"])}
-        for name, lo, hi in windows:
-            # an event is asked for only if even its latest conceivable close is before the window's end
-            pool = [e for e in events if e["date"] and lo <= e["date"] and e["latest"] < hi]
-            chosen = sorted(pool, key=lambda e: hkey(e["event"]))[:cap]
-            cs["%s|events_in_window" % name], cs["%s|events_sampled" % name] = len(pool), len(chosen)
-            for e in chosen:
-                ms = event_markets(e["event"], historical_first=e["date"] < cut)
-                for m in ms:
-                    k = "%s|%s|%s" % (name, m["status"], m["raw_result"])
-                    cs[k] = cs.get(k, 0) + 1
-                group = sorted(ms, key=lambda m: m["_key"])
-                for rank, m in enumerate(group):
-                    if not (lo <= m["close_ts"] < hi):
-                        cs["%s|dropped_outside_window" % name] = cs.get("%s|dropped_outside_window" % name, 0) + 1
-                        continue                       # belt and braces: nothing from the lock is ever written
-                    bars = candles(s, m["ticker"], m["close_ts"] - 170 * 3600, m["close_ts"], historical_first=m["close_ts"] < cut)
-                    lines.append(json.dumps({
-                        "series": s, "cat": v["cat"], "event": e["event"], "ticker": m["ticker"], "rank": rank,
-                        "n_event": len(group), "mx": e["mx"], "stype": m["stype"], "open_ts": m["open_ts"],
-                        "close_ts": m["close_ts"], "result": m["result"], "status": m["status"], "vol": m["vol"],
-                        "fee_type": e["fee_type"] or v.get("fee_type"),
-                        "fee_mult": e["fee_mult"] if e["fee_mult"] is not None else v.get("fee_mult"),
-                        "snaps": snapshots(bars, m["close_ts"])}))
-        with open(out + ".tmp", "w") as f:
-            f.write("\n".join(lines) + ("\n" if lines else ""))
-        os.replace(out + ".tmp", out)
-        census[s] = cs
-        with open(census_path, "w") as f:
-            json.dump(census, f, indent=1)
-        print("%-14s %6d contracts written, %d requests so far   %s" % (s, len(lines), _count[0], cs), flush=True)
+    done = {}
+    for s in pm.TARGETS:
+        path = os.path.join(out_dir, "markets_%s.jsonl" % s)
+        done[s] = set()
+        if os.path.exists(path):
+            with open(path) as f:
+                done[s] = {json.loads(line)["event"] for line in f if line.strip()}
+    stopped = False
+    for p in range(3):
+        for s, n in pm.TARGETS.items():
+            v = info.get(s) or {}
+            if not v.get("exists"):
+                continue
+            events = events_of(s)
+            cs = census.setdefault(s, {})
+            cs["events_without_date"] = sum(1 for e in events if not e["date"])
+            for name, lo, hi in windows:
+                # an event is asked for only if even its latest conceivable close is before the window's end
+                pool = sorted((e for e in events if e["date"] and lo <= e["date"] and e["latest"] < hi), key=lambda e: hkey(e["event"]))
+                cs["%s|events_in_window" % name] = len(pool)
+                for e in pool[:n][p * n // 3:(p + 1) * n // 3]:
+                    if e["event"] in done[s] or e["event"] in cs.get("%s|empty_events" % name, []):
+                        continue
+                    if time.time() > deadline:
+                        stopped = True
+                        break
+                    ms = event_markets(e["event"], historical_first=e["date"] < cut)
+                    group, lines = sorted(ms, key=lambda m: m["_key"]), []
+                    for rank, m in enumerate(group):
+                        k = "%s|%s|%s" % (name, m["status"], m["raw_result"])
+                        cs[k] = cs.get(k, 0) + 1
+                        if not (lo <= m["close_ts"] < hi):
+                            cs["%s|dropped_outside_window" % name] = cs.get("%s|dropped_outside_window" % name, 0) + 1
+                            continue                   # belt and braces: nothing from the lock is ever written
+                        bars = candles(s, m["ticker"], m["close_ts"] - 170 * 3600, m["close_ts"], historical_first=m["close_ts"] < cut)
+                        lines.append(json.dumps({
+                            "series": s, "cat": v["cat"], "event": e["event"], "ticker": m["ticker"], "rank": rank,
+                            "n_event": len(group), "mx": e["mx"], "stype": m["stype"], "open_ts": m["open_ts"],
+                            "close_ts": m["close_ts"], "result": m["result"], "status": m["status"], "vol": m["vol"],
+                            "fee_type": e["fee_type"] or v.get("fee_type"),
+                            "fee_mult": e["fee_mult"] if e["fee_mult"] is not None else v.get("fee_mult"),
+                            "snaps": snapshots(bars, m["close_ts"])}))
+                    if lines:
+                        with open(os.path.join(out_dir, "markets_%s.jsonl" % s), "a") as f:
+                            f.write("\n".join(lines) + "\n")
+                        done[s].add(e["event"])
+                        cs["%s|events_sampled" % name] = cs.get("%s|events_sampled" % name, 0) + 1
+                    else:
+                        cs.setdefault("%s|empty_events" % name, []).append(e["event"])
+                    with open(census_path, "w") as f:
+                        json.dump(census, f, indent=1)
+                if stopped:
+                    break
+            print("pass %d %-14s %4d events on disk   [%d requests ok, %d refused, %.0f min]" % (
+                p + 1, s, len(done[s]), _count[0], _limited[0], (time.time() - _t0) / 60), flush=True)
+            if stopped:
+                break
+        if stopped:
+            break
+    census["_run"] = {"stopped_at_time_limit": stopped, "passes_started": p + 1, "requests_ok": _count[0], "refused": _limited[0]}
+    with open(census_path, "w") as f:
+        json.dump(census, f, indent=1)
+    print("download finished; stopped at the time limit:", stopped, flush=True)
 
 
 def trades(out_dir=None, groups=None):
@@ -399,7 +440,7 @@ def trades(out_dir=None, groups=None):
                                     continue             # negotiated off-book prints are not order-book trades
                                 prints.append([pm.ts(t["created_time"]), cents(t, "yes_price"), count(t, "count"),
                                                1 if side == "yes" else -1])
-                                if i + 1 >= 5 * TRADES_PAGE:
+                                if i + 1 >= TRADES_PAGE:      # newest 1,000 prints only (A6)
                                     break
                         except NotFound:
                             pass
@@ -425,7 +466,7 @@ def peek():
     recs = pm.load("discover", split) + pm.load("confirm", split)
     random.Random(7).shuffle(recs)
     checked = bad = 0
-    for r in recs[:200]:
+    for r in recs[:30]:                                   # 30 contracts (A6)
         for h in (1, 24, 168):
             s = r["snaps"].get(str(h))
             if not s:
@@ -445,4 +486,7 @@ if __name__ == "__main__":
     if cmd not in ("probe", "span", "download", "trades", "peek"):
         raise SystemExit(__doc__)
     gate()
-    {"probe": probe, "span": span, "download": download, "trades": trades, "peek": peek}[cmd]()
+    if cmd == "download" and "--hours" in sys.argv:
+        download(hours=float(sys.argv[sys.argv.index("--hours") + 1]))
+    else:
+        {"probe": probe, "span": span, "download": download, "trades": trades, "peek": peek}[cmd]()

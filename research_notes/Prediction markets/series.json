@@ -1,0 +1,322 @@
+{
+ "KXFED": {
+  "cat": "fed",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXFEDDECISION": {
+  "cat": "fed",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "FED": {
+  "cat": "fed",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "FEDDECISION": {
+  "cat": "fed",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXCPI": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXCPIYOY": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXCPICORE": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXCPICOREYOY": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "CPI": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "CPIYOY": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "CPICORE": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "CPICOREYOY": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXPCECORE": {
+  "cat": "inflation",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXPAYROLLS": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXU3": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXJOBLESSCLAIMS": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "PAYROLLS": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "U3": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "JOBLESS": {
+  "cat": "jobs",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXINX": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXINXU": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXNASDAQ100": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXNASDAQ100U": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "INX": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "INXD": {
+  "cat": "index",
+  "exists": false
+ },
+ "INXW": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "INXU": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "NASDAQ100": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "NASDAQ100D": {
+  "cat": "index",
+  "exists": false
+ },
+ "NASDAQ100W": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "NASDAQ100U": {
+  "cat": "index",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHNY": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHCHI": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHMIA": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHAUS": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHLAX": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHDEN": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXHIGHPHIL": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "HIGHNY": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "HIGHCHI": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "HIGHMIA": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "HIGHAUS": {
+  "cat": "weather",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXBTC": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXBTCD": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXETH": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXETHD": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "BTC": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "BTCD": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "ETH": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "ETHD": {
+  "cat": "crypto",
+  "exists": true,
+  "fee_type": "quadratic",
+  "fee_mult": 1
+ },
+ "KXNFLGAME": {
+  "cat": "sports",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXNBAGAME": {
+  "cat": "sports",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXMLBGAME": {
+  "cat": "sports",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ },
+ "KXNHLGAME": {
+  "cat": "sports",
+  "exists": true,
+  "fee_type": "quadratic_with_maker_fees",
+  "fee_mult": 1
+ }
+}

@@ -27,14 +27,21 @@ SERIES = {
               "NASDAQ100", "NASDAQ100D", "NASDAQ100W", "NASDAQ100U"],
     "weather": ["KXHIGHNY", "KXHIGHCHI", "KXHIGHMIA", "KXHIGHAUS", "KXHIGHLAX", "KXHIGHDEN", "KXHIGHPHIL",
                 "HIGHNY", "HIGHCHI", "HIGHMIA", "HIGHAUS"],
-    "crypto": ["KXBTC", "KXBTCD", "KXETH", "KXETHD", "BTC", "BTCD", "ETH", "ETHD"],
-    "sports": ["KXNFLGAME", "KXNBAGAME", "KXMLBGAME", "KXNHLGAME"],
+}
+# Dropped by plan amendment A6 (rate limit): crypto (KXBTC, KXBTCD, KXETH, KXETHD, ...) and sports game series.
+# Events per series per period actually requested (A6), in hash order; anything not listed is not requested.
+TARGETS = {
+    "KXHIGHNY": 8, "KXHIGHCHI": 8, "KXHIGHMIA": 8, "KXHIGHAUS": 8, "KXHIGHLAX": 8, "KXHIGHDEN": 8, "KXHIGHPHIL": 8,
+    "KXINX": 18, "KXNASDAQ100": 14, "KXINXU": 6, "KXNASDAQ100U": 6,
+    "KXCPI": 12, "KXCPIYOY": 12,
+    "KXPAYROLLS": 12, "KXU3": 12, "KXJOBLESSCLAIMS": 12,
+    "KXFED": 12, "KXFEDDECISION": 12,
 }
 CATS = list(SERIES)
 SNAP_HOURS = [1, 2, 5, 6, 23, 24, 25, 167, 168]     # hours before close at which a quote snapshot is kept
 MAX_AGE_H = {1: 3, 2: 3, 5: 3, 6: 3}                   # oldest bar allowed for a snapshot; 24 h for the rest
 EVENT_CAP = 200                                   # events per series per period (PLAN.md section 4)
-TRADE_EVENTS = 60                                 # events per category per period whose trades are read
+TRADE_EVENTS = 8                                  # events per category per period whose trades are read
 
 
 class LockError(RuntimeError):
