@@ -1,0 +1,20 @@
+D: markets 155, values checked 27900000, MISMATCHES 0 
+W: markets 155, values checked 4910400, MISMATCHES 0 
+cheating pivot low (used on its own bar): values checked 149400, mismatches 135  <- the test catches it
+the same pivot low used when it is really known (3 bars later): mismatches 0
+FAKE edge of the cheat, stocks, hold 5: A 32.2 bp/day t 72.8, B 32.1 bp/day t 70.1
+honest version, stocks, hold 5:        A 0.1 bp/day t 0.3, B 0.2 bp/day t 0.5
+D stock    markets 83 split 20070101 days 5795  (7s)
+D eqETF    markets 26 split 20070101 days 5795  (10s)
+D otherETF markets 15 split 20070101 days 5795  (11s)
+D index    markets 8 split 20070101 days 5795  (12s)
+D future   markets 15 split 20090101 days 4119  (13s)
+D forex    markets 8 split 20100101 days 4541  (14s)
+W stock    markets 83 split 20070101 days 1199  (15s)
+W eqETF    markets 26 split 20070101 days 1199  (16s)
+W otherETF markets 15 split 20070101 days 1199  (16s)
+W index    markets 8 split 20070101 days 1199  (16s)
+W future   markets 15 split 20090101 days 852  (16s)
+W forex    markets 8 split 20100101 days 939  (16s)
+tests 3120  strict 0  soft 0  | luck strict 0 0 0 0 0  luck soft 0 0 0 0 0
+on noise: t-values in A have mean 0.01 and spread 0.92 over 2772 cells (a fair test gives 0 and 1); largest |t| 3.32
