@@ -437,3 +437,10 @@ Rows in the plan tables above (8 plans, 271 rows; some digest lines were split i
 | NOT ON PAGE | 14 |
 | NOT REACHABLE | 2 |
 | NEW | 35 |
+
+## Addendum (2027-01-01): full wording of the Elite Trader Funding funded deadline
+
+The row "payout_first_eligibility (deadline)" above shortens the quote. The full text on
+https://elitetraderfunding.app/1-step-evaluation reads: "Is there a deadline to reach the safety net? Yes. You have 45
+calendar days from paying your funded account fee, or 25 days plus a one-time 3-day grace period if you paid a one-time
+fee or bought Direct to Funded. After that, the account can't earn payouts and we can close it."

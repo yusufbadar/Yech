@@ -14,8 +14,8 @@
 | MFFU Rapid 50K | promotional price on the homepage | $125 once | $0 | +0.10 | $177 | $2,969 | 0.05 / 0.10 | $3,930 |
 | MFFU Builder 50K | list price | $153 once | $0 | +0.00 | $571 | -$19 | 1.00 / 0.20 | $84 |
 | MFFU Builder 50K | list price | $153 once | $0 | +0.10 | $216 | $1,191 | 0.05 / 0.10 | $1,606 |
-| MFFU Builder 50K | 30% off price on the plan page | $107 once | $0 | +0.00 | $399 | $27 | 1.00 / 0.20 | $130 |
-| MFFU Builder 50K | 30% off price on the plan page | $107 once | $0 | +0.10 | $151 | $1,237 | 0.05 / 0.10 | $1,652 |
+| MFFU Builder 50K | 40% off price shown on the plan page (two uses only) | $92 once | $0 | +0.00 | $343 | $42 | 1.00 / 0.20 | $145 |
+| MFFU Builder 50K | 40% off price shown on the plan page (two uses only) | $92 once | $0 | +0.10 | $130 | $1,252 | 0.05 / 0.10 | $1,667 |
 | Take Profit Trader Intraday 50K | list price | $150/month | $130 | +0.00 | $1,436 | -$210 | 1.00 / 1.00 | $79 |
 | Take Profit Trader Intraday 50K | list price | $150/month | $130 | +0.10 | $675 | $2,056 | 0.05 / 0.10 | $2,297 |
 | Take Profit Trader Intraday 50K | code NOFEE40 | $90/month | $0 | +0.00 | $893 | -$76 | 1.00 / 1.00 | $130 |
@@ -45,9 +45,9 @@
 | Elite Trader Funding 1 Step 50K | with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size) | $21/month | $177 | +0.00 | $394 | -$60 | 1.00 / 0.33 | $123 |
 | Elite Trader Funding 1 Step 50K | with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size) | $21/month | $177 | +0.10 | $259 | $659 | 0.05 / 0.20 | $2,658 |
 | TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.00 | $506 | $77 | 0.10 / 0.10 | $77 |
-| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.10 | $186 | $2,388 | 0.05 / 0.10 | $3,318 |
+| TradeDay Quick Pay intraday 50K | list price | $124 once | $0 | +0.10 | $186 | $2,314 | 0.05 / 0.10 | $3,216 |
 | TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.00 | $200 | $152 | 0.10 / 0.10 | $152 |
-| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.10 | $73 | $2,463 | 0.05 / 0.10 | $3,393 |
+| TradeDay Quick Pay intraday 50K | sale price, code SALE60 | $49 once | $0 | +0.10 | $73 | $2,389 | 0.05 / 0.10 | $3,291 |
 | TradeDay Fast Pass 50K | list price | $248 once | $0 | +0.00 | $931 | -$123 | 0.33 / 0.20 | -$66 |
 | TradeDay Fast Pass 50K | list price | $248 once | $0 | +0.10 | $350 | $911 | 0.05 / 0.10 | $1,266 |
 | TradeDay Fast Pass 50K | sale price, code SALE60 | $99 once | $0 | +0.00 | $372 | $26 | 0.33 / 0.20 | $83 |

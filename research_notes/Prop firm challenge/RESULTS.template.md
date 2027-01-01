@@ -23,7 +23,7 @@ Read dates for firm facts: 2026-12-31 (search summaries) and 2027-01-01 (the pag
    challenges clearly positive (median {{v:ev_e10_r10_med}} per attempt).
 
 How sure: the barrier arithmetic is certain (the simulator matches the known formulas, see Part B). The firm-by-firm
-dollar figures are less sure: they depend on prices that change monthly, on a simplified model of each firm's rules
+dollar figures are less sure: they depend on prices that change often, on a simplified model of each firm's rules
 (every simplification is listed in `rules.json`), on two firms whose pages could not be read, and on the assumption
 that a firm pays every payout its written rules allow.
 
@@ -84,7 +84,8 @@ Notes on the rankings:
 - **Cost.** The list price is what one attempt costs. The next two columns are what a no-edge trader pays on average
   before holding a funded account, and before seeing a first payout, counting failed attempts and monthly renewals.
   Monthly-billed plans look cheap on the price list and are not: slow, careful trading means paying the fee again and again.
-  Almost every firm runs permanent discounts, so list prices overstate the fee; the discounted prices seen are in the cost table above.
+  Most firms were showing a discount code or a sale price on the day their pages were read, so list prices overstate
+  the fee; the discounted prices seen are in the cost table above and in `out/T3b_fee_variants.md`.
 - **Time.** The minimum is what the rules allow, not what happens. The last column is the simulated average for accounts
   that do get paid.
 - **Forgiveness.** Measured, not judged: the chance that a no-edge trader passes. Plans with a 30 or 60 day limit come
@@ -151,7 +152,8 @@ contradicted by the firm's other pages (section E above). They are still worth r
 
 {{T:T13_claims}}
 
-The published pass rates per challenge (9% to 20% at five of the six firms) fall between what the simulator gives a
+The published pass rates per challenge (9% to 20% at five of the six firms with a figure; one of the five, Take Profit
+Trader's, is third-party and unverified) fall between what the simulator gives a
 trader with no edge after costs (about 10%) and a trader with no edge and no costs (about 25%) at ordinary sizes.
 That is what you would see if the typical customer had little or no edge. TradeDay's 36% is the exception and cannot
 be explained by the simulator without an edge.
@@ -353,7 +355,7 @@ make the gamble better; it means a lucky streak passes challenges, which is how 
 
 The three weakest points, worst first:
 
-1. **The firm facts are one day's reading of pages that change monthly, and two firms could not be read at all.**
+1. **The firm facts are one day's reading of pages that change often, and two firms could not be read at all.**
    Apex Trader Funding and Take Profit Trader refuse automated reading, so their rows rest on search summaries; the
    Apex 50K price ($890 list, from one summary of a selector page) is the weakest number here and drives Apex's last
    place on cost. Lucid's prices are search summaries too. Where the pages were read, 36 of about 770 checked fields

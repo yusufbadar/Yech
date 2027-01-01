@@ -77,11 +77,11 @@
 | Elite Trader Funding 1 Step 50K | 3 | 19.5% | 9 | 5.2 | $592 | 9.1% | 7.1% | 14.5% | $507 | -$16 |
 | Elite Trader Funding 1 Step 50K | 5 | 19.3% | 6 | 5.2 | $581 | 7.1% | 5.7% | 11.2% | $421 | -$31 |
 | Elite Trader Funding 1 Step 50K | 10 | 15.6% | 5 | 6.4 | $638 | 5.3% | 4.4% | 8.0% | $319 | -$50 |
-| TradeDay Quick Pay intraday 50K | 1 | 31.1% | 74 | 3.2 | $399 | 15.0% | 2.2% | 27.1% | $852 | $141 |
-| TradeDay Quick Pay intraday 50K | 2 | 17.6% | 52 | 5.7 | $703 | 0.2% | 0.1% | 21.2% | $875 | $30 |
-| TradeDay Quick Pay intraday 50K | 3 | 12.9% | 49 | 7.7 | $959 | 0.1% | 0.1% | 19.9% | $809 | -$19 |
-| TradeDay Quick Pay intraday 50K | 5 | 9.3% | 49 | 10.7 | $1,333 | 0.0% | 0.0% | 20.9% | $868 | -$43 |
-| TradeDay Quick Pay intraday 50K | 10 | 6.4% | 49 | 15.7 | $1,952 | 0.0% | 0.0% | 20.8% | $967 | -$63 |
+| TradeDay Quick Pay intraday 50K | 1 | 31.1% | 74 | 3.2 | $399 | 14.7% | 1.1% | 26.9% | $882 | $150 |
+| TradeDay Quick Pay intraday 50K | 2 | 17.6% | 52 | 5.7 | $703 | 0.0% | 0.0% | 21.3% | $871 | $30 |
+| TradeDay Quick Pay intraday 50K | 3 | 12.9% | 49 | 7.7 | $959 | 0.0% | 0.0% | 19.9% | $809 | -$19 |
+| TradeDay Quick Pay intraday 50K | 5 | 9.3% | 49 | 10.7 | $1,333 | 0.0% | 0.0% | 20.6% | $865 | -$44 |
+| TradeDay Quick Pay intraday 50K | 10 | 6.4% | 49 | 15.7 | $1,952 | 0.0% | 0.0% | 20.8% | $1,035 | -$58 |
 | TradeDay Fast Pass 50K | 1 | 37.5% | 64 | 2.7 | $662 | 28.4% | 11.5% | 48.5% | $891 | $86 |
 | TradeDay Fast Pass 50K | 2 | 28.4% | 28 | 3.5 | $873 | 12.8% | 5.6% | 28.7% | $664 | -$59 |
 | TradeDay Fast Pass 50K | 3 | 22.9% | 22 | 4.4 | $1,083 | 10.3% | 5.0% | 21.4% | $529 | -$127 |

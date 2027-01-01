@@ -23,15 +23,15 @@ Read dates for firm facts: 2026-12-31 (search summaries) and 2027-01-01 (the pag
    challenges clearly positive (median $1,849 per attempt).
 
 How sure: the barrier arithmetic is certain (the simulator matches the known formulas, see Part B). The firm-by-firm
-dollar figures are less sure: they depend on prices that change monthly, on a simplified model of each firm's rules
+dollar figures are less sure: they depend on prices that change often, on a simplified model of each firm's rules
 (every simplification is listed in `rules.json`), on two firms whose pages could not be read, and on the assumption
 that a firm pays every payout its written rules allow.
 
 The repository's own Nasdaq rule, fed in at the smallest size (1 MNQ) with the figures documented in `HOW_TO_USE.md`,
 passes 40% to 51% of challenges at the plans with no time limit, takes about 46 to 70 trading days to do
-it, and is worth -$369 to $952 per attempt. With half that edge it is worth -$399 to $324. That is the best case in
+it, and is worth -$369 to $952 per attempt (median $655, positive at 16 of 21 plans). With half that edge it is worth -$399 to $324. That is the best case in
 this report, and it rests on a backtest edge that has lagged simply holding since January 2024. Several firms also
-forbid automated trading (see the last column of the scoreboard).
+forbid automated trading (see the "Automated trading" column of the scoreboard).
 
 ## Scoreboard
 
@@ -42,7 +42,7 @@ slippage on a trade that risks $200). Each trade risks one tenth of the loss lim
 
 | Plan (50K size) | One attempt at list price (fee + activation) | Chance of passing, no edge | Chance of passing, no edge after costs | Expected value per attempt, no edge | Expected value per attempt, no edge after costs | Expected value per attempt with a real edge of +0.10 | Average trade needed to break even | Repository's Nasdaq rule at 1 MNQ: chance of passing / expected value per attempt | Automated trading | How the firm's rules were checked |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TradeDay Quick Pay intraday | $124 | 25% | 10% | $77 | -$72 | $2,388 | -0.01 | 43% / $589 | own system allowed on supported platforms; third-party bots prohibited | read directly |
+| TradeDay Quick Pay intraday | $124 | 25% | 10% | $77 | -$72 | $2,314 | -0.01 | 43% / $615 | own system allowed on supported platforms; third-party bots prohibited | read directly |
 | LucidFlex | $130 | 27% | 11% | $43 | -$50 | $1,164 | -0.01 | 50% / $829 | allowed with conditions | read directly (rules); price from a search summary |
 | Tradeify Growth Gauntlet | $136 | 25% | 10% | $34 | -$116 | $2,176 | +0.00 | 47% / $674 | allowed with conditions (own bot, used only at this firm) | read directly |
 | FundedNext Futures Flex | $142 | 24% | 9% | $12 | -$68 | $1,351 | +0.00 | 42% / $496 | allowed on the Futures help pages; general Terms forbid unauthorised automation | read directly |
@@ -97,36 +97,40 @@ for every single field are in the `sources/verify_group*.md` files; the earlier 
 
 | Firm and plan | Challenge fee (list) | Billing | Discounts seen on the firm's own pages | Reset | Activation after passing | Main page |
 |---|---|---|---|---|---|---|
-| Topstep Trading Combine | $49, or $95 on the "No Activation Fee" path ($10 less with a daily loss limit added) | monthly | routine: referral code 15% off (50% until 2026-12-31), affiliate codes 20% off | same as one month ($49 / $95) | $149, or $0 on the $95 path | [pricing](https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions) |
+| Topstep Trading Combine | $49, or $95 on the "No Activation Fee" path ($10 a month less on that path with a daily loss limit added at purchase) | monthly | referral code 15% off (50% from 2026-11-16 to 2026-12-31), affiliate codes 20% off, one discount per purchase; no page calls discounts routine | same as one month ($49 / $95) | $149, or $0 on the $95 path | [pricing](https://help.topstep.com/en/articles/14289835-topstep-pricing-and-payment-questions) |
 | Apex Intraday Trail *(not verified)* | **uncertain**: a selector page was reported as "$890.00 / $89.00 (with Coupon Code), One Pack" | one-time, 30 days of access | routine: a coupon price beside every list price ("up to 90% off") | none: buy a new one | free on the no-activation-fee option; $79 on the standard option | [selector](https://apextraderfunding.com/?picker_balance=50k&picker_fee=nofee&picker_type=intraday-trail&picker_vendor=Tradovate), [fees](https://apextraderfunding.com/help-center/billing/evaluation-plan-fees-and-access-explained/) |
 | Apex EOD Trail *(not verified)* | not found | one-time, 30 days | as above | none | free or $79 | [EOD evaluations](https://apextraderfunding.com/help-center/eod-trailing-drawdown-accounts/eod-evaluations/) |
-| MFFU Rapid | $209 | one-time | routine: "Save 40% On Any Plan With Code CLUB" | $209 (plan data) | $0 | [guide](https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look), [how it works](https://myfundedfutures.com/how-it-works) |
-| MFFU Builder | $153 ($125 with a $1,500 loss limit) | one-time | same 40% code | $153 (plan data) | $0 | [plan](https://myfundedfutures.com/plans/builder), [guide](https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide) |
+| MFFU Rapid | $209 | one-time | routine: "$125 Based on current promotions" shown beside the $209; "Save 40% On Any Plan With Code CLUB" | $209 (plan data) | $0 | [guide](https://help.myfundedfutures.com/en/articles/13134709-rapid-plan-50k-a-comprehensive-look), [how it works](https://myfundedfutures.com/how-it-works) |
+| MFFU Builder | $153 ($125 with a $1,500 loss limit) | one-time | same 40% code: $92 shown as the current price (40% off, two uses only; $107 with 30% off) | $153, or $125 for the $1,500 version (plan data) | $0 | [plan](https://myfundedfutures.com/plans/builder), [guide](https://help.myfundedfutures.com/en/articles/14290805-builder-plan-50k-a-comprehensive-guide) |
 | MFFU Pro | $265 | one-time | same 40% code | $265 (plan data) | $0 | [plan](https://myfundedfutures.com/plans/pro) |
 | Take Profit Trader Intraday *(not verified)* | $150 | monthly | routine: code NOFEE40 gives $90 and waives activation | $89 | $130 | [plan](https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866422052125-Intraday-Plan-Overview-Specifications) |
-| Take Profit Trader Classic *(not verified)* | $170 | monthly | $102 with NOFEE40 | $99 \| $100 | $130 | [plan](https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications) |
+| Take Profit Trader Classic *(not verified)* | $170 | monthly | $102 with NOFEE40 | $99 \| $100 in a firm comparison post | $130 | [plan](https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438124957-Classic-Plan-Overview-Specifications) |
 | Take Profit Trader EOD *(not verified)* | $209 | monthly | about $125 with NOFEE40 | $109 | $130 | [plan](https://takeprofittraderhelp.zendesk.com/hc/en-us/articles/40866438043037-EOD-Plan-Overview-Specifications) |
-| Tradeify Select | $174 with the 40% best-day rule ($145 with 30%, $216 with 50%) \| an older own page still shows $165 | one-time | routine: $122 with a 30% code shown until 2026-12-31 | $119 ($99 / $149 for the other two variants) | none | [homepage](https://tradeify.co/), [plan](https://tradeify.co/plan-select-v2) |
+| Tradeify Select | $174 with the 40% best-day rule ($145 with 30%, $216 with 50%) \| $165 on the older select-plan page | one-time | $122 with the 30% code DEC, shown until 2026-12-31; routine by the firm's own words in a help article (search summary) | $119 ($99 with the 30% rule, $149 with the 50% rule); up to 10 a month | none | [homepage](https://tradeify.co/), [plan](https://tradeify.co/plan-select-v2) |
 | Tradeify Growth Gauntlet | **$136** (the $95 recorded in the first pass is the price after a 30% code) | one-time | $95 with the 30% code | none: buy a new one | none | [plan](https://tradeify.co/plan-growth-gauntlet-v1) |
-| Bulenox Qualification | $175 | one-time, 30 days \| an older Russian own page describes an auto-renewing subscription | an "always-on coupon" is mentioned; no discounted price on the pricing page | $78 | $148 | [pricing](https://bulenox.com/accounts-pricing), [Master account](https://bulenox.com/help-center/master) |
+| Bulenox Qualification | $175 | one-time, 30 days of access, no renewal (the older Russian page that described a subscription now answers 404) | an "always-on coupon" is mentioned; no discounted price on the pricing page | $78 | $148 | [pricing](https://bulenox.com/accounts-pricing), [Master account](https://bulenox.com/help-center/master) |
 | Earn2Trade Gauntlet Mini | $170 | one-time, 60 days \| an old help article still says monthly | the year-end sale did not cover the 50K size | $165 | $139, taken from the first withdrawal (the "no activation fee" offer excluded the 50K) | [plan](https://www.earn2trade.com/gauntlet-mini) |
-| Earn2Trade Trader Career Path | $190 | one-time, 60 days (since 2026-12-22) | $95 with a 50% code until 2026-12-31, activation waived under that offer | $5 less than the price paid ($185 at list) | $139 | [plan](https://www.earn2trade.com/trader-career-path) |
-| Elite Trader Funding 1 Step | $207 \| $197 on a page that could not be read | monthly | routine: a 90% code was live until 2027-01-04 (about $21 by arithmetic; the page prints the cut price only for the 10K size) | $47; a failed evaluation also resets free at renewal | $177 once, or $87 a month | [plan](https://elitetraderfunding.app/1-step-evaluation) |
-| Elite Trader Funding End of Day | $347 | monthly | same code | see verify file | from $177 | [plan](https://elitetraderfunding.app/end-of-day-evaluation) |
-| Elite Trader Funding Static | $497 \| $449 | monthly | same code | see verify file | from $177 | [plan](https://elitetraderfunding.app/static-drawdown) |
-| TradeDay Quick Pay intraday | $124 regular; the site was showing $49 ("60% off") | one-time | routine: the rules page lists the sale price as the "current price" | none: buy a new one | none | [rules and fees](https://www.tradeday.com/rules-and-fees) |
+| Earn2Trade Trader Career Path | $190 | one-time, 60 days (since 2026-12-22) \| an old help article still says $190 a month | $95 with a 50% code until 2026-12-31, activation waived under that offer | $5 less than the price paid ($185 at list) | $139, taken from the first withdrawal | [plan](https://www.earn2trade.com/trader-career-path) |
+| Elite Trader Funding 1 Step | $207 \| $197 in the search summary of a page that could not be read | monthly | a 90% code (JINGLE90) was live until 2027-01-04 ($20.70 by arithmetic; the page prints the cut price only for the 10K size); the other codes that made discounts look routine in the first pass are not on the pages read | $47; a failed evaluation also resets free at renewal | $177 once, or $87 a month | [plan](https://elitetraderfunding.app/1-step-evaluation) |
+| Elite Trader Funding End of Day | $347 | monthly | same code ($34.70 by arithmetic) | $47 | $177 once, or $87 a month | [plan](https://elitetraderfunding.app/end-of-day-evaluation) |
+| Elite Trader Funding Static | $497 \| $449 seen in a checkout cart in the first pass (cart not opened) | monthly | same code ($49.70 by arithmetic) | $47 | $177 once, or $87 a month | [plan](https://elitetraderfunding.app/static-drawdown) |
+| TradeDay Quick Pay intraday | $124 regular; the site was showing $49 ("60% off") | one-time | routine: the rules page lists the sale price (code SALE60, sale "extended") as the "current price" | none: buy a new one | none | [rules and fees](https://www.tradeday.com/rules-and-fees) |
 | TradeDay Fast Pass | $248 regular; $99 shown | one-time | as above | none | none | [rules and fees](https://www.tradeday.com/rules-and-fees) |
-| Alpha Futures Zero | $169 \| $139 | monthly | none active in December 2026 | $149 | none | [plan](https://help.alpha-futures.com/en/articles/11771813-zero-account-overview) |
-| Alpha Futures Standard | $149 | monthly | none active | $129 | none | [plan](https://help.alpha-futures.com/en/articles/11632512-standard-account-overview) |
-| LucidPro *(price not verified)* | $181.43 | one-time | $127 "with a coupon at checkout" | $127 | none | [homepage](https://lucidtrading.com/), [evaluation](https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account) |
+| Alpha Futures Zero | $169 \| $139 only in the hidden page data of the product page | monthly | none active (the firm's codes page, last updated 2026-12-16) | $149 \| the Terms say a reset costs the same as the monthly fee | none | [plan](https://help.alpha-futures.com/en/articles/11771813-zero-account-overview) |
+| Alpha Futures Standard | $149 | monthly | none active (a 50% launch code, ALPHA50, is in an article from July 2026) | $129 | none | [plan](https://help.alpha-futures.com/en/articles/11632512-standard-account-overview) |
+| LucidPro *(price not verified)* | $181.43 (the price differs with the daily loss limit option) | one-time | $127 "with a coupon at checkout" | $127 \| $90 ($54 promo) on a reset category listing, plan unclear | none | [homepage](https://lucidtrading.com/), [evaluation](https://support.lucidtrading.com/en/articles/12890029-lucidpro-evaluation-account) |
 | LucidFlex *(price not verified)* | $130 (category listing) | one-time | not found | $80.75 (not confirmed) | none | [plan](https://support.lucidtrading.com/en/articles/12945790-lucidflex-evaluation-account) |
-| FundedNext Futures Flex | $141.99 | one-time | built in: $74.99 on the first two purchases \| $69.99 on older pages | $82.99 | none | [prices](https://helpfutures.fundednext.com/en/articles/17228899-what-are-the-available-account-sizes-and-their-prices-in-fundednext-futures) |
-| FundedNext Futures Rapid Pro | $299.99 | one-time | $149.99 on a first purchase | $172.99 | none | same page |
-| Top One Futures Elite ACCESS Intraday | $39 (the same for every size) | one-time, 30 days | see verify file | $35 | **$123** ($189 belongs to another version of the plan) | [plan](https://help.toponefutures.com/en/articles/17059267-elite-access-intraday-accounts-overview), [activation fees](https://help.toponefutures.com/en/articles/17059911-elite-access-intraday-activation-fees-explained) |
+| FundedNext Futures Flex | $141.99 | one-time | $74.99 on the first two purchases with the firm's coupon, $84.99 from the third (the $69.99 of the first pass is not on the page) | $82.99 | none | [prices](https://helpfutures.fundednext.com/en/articles/17228899-what-are-the-available-account-sizes-and-their-prices-in-fundednext-futures) |
+| FundedNext Futures Rapid Pro | $299.99 | one-time | $149.99 on the first-ever purchase (47% off, code FN), $174.99 on later ones | $172.99 | none | same page |
+| Top One Futures Elite ACCESS Intraday | $39 (the same for every size) | one-time, 30 days | "Buy 1, Get 1 FREE" with code XMAS on the homepage 50K Elite Access card; whether it covers the Intraday version is not spelled out | $35 | **$123** ($189 is the fee of the regular end-of-day Elite ACCESS) | [plan](https://help.toponefutures.com/en/articles/17059267-elite-access-intraday-accounts-overview), [activation fees](https://help.toponefutures.com/en/articles/17059911-elite-access-intraday-activation-fees-explained) |
 
 No firm was found charging a monthly fee on the simulated funded account, except Elite Trader Funding ($87 a month if the
-one-time activation is not chosen) and Bulenox ($100 a month only for a third-party API connection). Live accounts at
-Earn2Trade and TradeDay pay exchange data fees of about $140 to $156 a month.
+one-time activation is not chosen, plus a $45 monthly connection fee on accounts that use Rithmic) and Bulenox ($100 a
+month only when connecting to Rithmic through a third-party API or composite software; traders with professional data
+status also pay $116 a month for data per the pricing page, $133 per the help centre). For Top One no page read mentions
+a monthly fee either way. Topstep sells optional extras (depth-of-market data $44 a month, API access $29 a month). Live
+accounts at Earn2Trade and TradeDay pay exchange data fees of $140 to $156 a month per exchange (at Earn2Trade so do
+simulated accounts of traders with professional status).
 
 ### B. What you have to do to pass
 
@@ -134,28 +138,28 @@ All plans below: starting balance $50,000, micro contracts allowed (10 micros co
 
 | Firm and plan | Profit target | Maximum loss, and how it moves | Daily loss limit | Best-day ("consistency") rule | Minimum days | Time limit | Contracts (minis) |
 |---|---|---|---|---|---|---|---|
-| Topstep Trading Combine | $3,000 | $2,000, trails the end-of-day balance, stops at the starting balance | optional $1,000 (chosen at checkout), pauses the day \| "automatic" on one page | best day at most 55% of the target, or the target rises | 2 | none | 5 |
-| Apex Intraday Trail *(not verified)* | $3,000 | $2,000, trails intraday **including open profit** | none | none | none | 30 calendar days | 6 |
-| Apex EOD Trail *(not verified)* | $3,000 | $2,000, trails end of day | $1,000, pauses | none | none | 30 calendar days | 6 |
-| MFFU Rapid | $3,000 | $2,000, end of day, stops at start + $100 (plan data) | none | best day at most 50% | 2 | none (7-day inactivity rule) | 4 |
-| MFFU Builder | $3,000 | $2,000, end of day, stops at start + $100 (plan data) | $1,000, pauses | none | 1 | none | see verify file |
-| Take Profit Trader Intraday *(not verified)* | $3,000 | $2,000, intraday including open profit, stops at the starting balance | none | best day under 50% of profit, or the goal rises | 3 \| 5 (older page) | none | 6 |
-| Take Profit Trader EOD *(not verified)* | $3,000 | $2,000, end of day, stops at the starting balance | $1,000; fails the account if hit below the starting balance | same | 3 | none | 6 |
-| Tradeify Select | $3,000 | $2,000, end of day. The homepage says it "follows you up" in the test and stops at $50,100 only once funded \| a help-article summary has it stop in the evaluation too | none | best day at most 40% (30% and 50% variants) | 3 | none (one trade a week) | 4 |
-| Tradeify Growth Gauntlet | $3,000 | $2,000, end of day; the stop is stated only for the funded stage | $1,250, pauses | none | 1 | none | 4 |
-| Bulenox Qualification (trailing) | $3,000 | $2,500, trails in real time including open positions | none | none | none | 30 days | 7 |
+| Topstep Trading Combine | $3,000 | $2,000, trails the end-of-day balance, stops at the starting balance | optional $1,000 (chosen at checkout), pauses the day; automatic only for traders the firm has placed in its Responsible Trading Program | best day at most 55% of the target, or the target rises | 2 | none | 5 |
+| Apex Intraday Trail *(not verified)* | $3,000 | $2,000, trails intraday **including open profit**; stops at $53,000 on Rithmic and WealthCharts, keeps trailing on Tradovate | none | none | none | 30 calendar days | 6 (from the EOD and position sizing pages, not confirmed separately for this plan) |
+| Apex EOD Trail *(not verified)* | $3,000 | $2,000, trails end of day; stops at $53,000 on Rithmic and WealthCharts, not found for Tradovate | $1,000, pauses | none | none | 30 calendar days | 6 |
+| MFFU Rapid | $3,000 | $2,000, end of day, stops at start + $100 (plan data) | none | best day at most 50% of total test profit (going over does not fail the account) | 2 | none (7-day inactivity rule) | 4 for purchases from 2026-12-08 (5 before) |
+| MFFU Builder | $3,000 | $2,000, end of day, stops at start + $100 (written in the plan guide) | $1,000, pauses | none | 1 | none (7-day inactivity rule) | 4 |
+| Take Profit Trader Intraday *(not verified)* | $3,000 | $2,000, intraday including open profit, stops at the starting balance | none | best day under 50% of total profit, or the goal rises \| "50% of the profit target" on a landing page | 3 \| 5 (older page) | none | 6 |
+| Take Profit Trader EOD *(not verified)* | $3,000 | $2,000, end of day, stops at the starting balance | $1,000; pauses the day if hit at or above the starting balance, fails the account if hit below it; unclear whether it applies in the test or only once funded | same | 3 \| 5 (older page) | none | 6 |
+| Tradeify Select | $3,000 | $2,000, end of day. The homepage says it "follows you up" in the test and stops at $50,100 only once funded \| a help-article summary has it stop in the evaluation too | none | best day at most 40% of total profit (30% and 50% variants) | 3 (4 with the 30% rule, 2 with the 50% rule) | none (one trade a week) | 4 |
+| Tradeify Growth Gauntlet | $3,000 | $2,000, end of day; the stop is stated only for the funded stage | $1,250, pauses | none | none (can pass in 1 day) | none (one trade a week) | 4 |
+| Bulenox Qualification (trailing) | $3,000 | $2,500, trails in real time including open positions; a stop is stated only for the Master account | none | none listed (the rules name no such rule and do not say "none") | none | 30 days | 7 |
 | Earn2Trade Gauntlet Mini | $3,000 | $2,000, end of day, stops at the starting balance; open losses count | $1,100, **fails** the account | best day at most 30% of profit (does not fail the account, delays the pass) | none (at least 4 profitable days are needed) | 60 days | 4 |
-| Elite Trader Funding 1 Step | $3,000 | $2,000, intraday including open profit, **never stops during the evaluation** | none | none | 5 (1 with a paid add-on) | none | 8 |
-| Elite Trader Funding Static | $4,000 | $2,000, never moves | none | none | 5 | none | 4 |
+| Elite Trader Funding 1 Step | $3,000 | $2,000, intraday including open profit, **never stops during the evaluation** | none | none | 5 (1 with an add-on) | none | 8 |
+| Elite Trader Funding Static | $4,000 | $2,000, never moves | none | none | 5 (1 with an add-on) | none | 4 |
 | TradeDay Quick Pay intraday | $3,000 | $2,000, intraday including open profit, stops at the starting balance | none | best day at most 30% of profit, or the target rises | 5 | none | 5 |
-| TradeDay Fast Pass | $3,000 | $2,000, end of day, stops at the starting balance | none | 45% | 3 \| "no minimum" on the homepage | none | 5 |
+| TradeDay Fast Pass | $3,000 | $2,000, end of day, stops at the starting balance | none | best day at most 45% of profit, or the target rises | 3 \| "no minimum" on the homepage | none | 5 |
 | Alpha Futures Zero | $3,000 | $2,000, end of day, stops at the starting balance | $1,000, pauses | none | 1 | none | 3 |
-| Alpha Futures Standard | $3,000 | $2,000, end of day | none | 50% | 2 | none | 5 |
+| Alpha Futures Standard | $3,000 | $2,000, end of day, stops at the starting balance | none | best day at most 50% of net profit | 2 | none | 5 |
 | LucidPro | $3,000 | $2,000, end of day, locks at start + $100 | optional $1,200, pauses | none | none | none | 4 |
-| LucidFlex | $3,000 | $2,000, end of day, locks at start + $100 | optional | 40% | none (the 40% rule forces 3) | none | 4 |
+| LucidFlex | $3,000 | $2,000, end of day, locks at start + $100 | optional, pauses; amount not stated | best day at most 40% of profit (50% with an add-on); going over does not fail | none (the 40% rule forces 3) | none | 4 |
 | FundedNext Futures Flex | $2,500 | $1,500, end of day, locks at start + $100 | none | best day at most 40% of the target, or the target rises | not stated | none | 3 |
 | FundedNext Futures Rapid Pro | $3,000 | $2,000, end of day, locks at start + $100 | none (optional $1,000) | none | none | none | 4 |
-| Top One Futures Elite ACCESS Intraday | $3,000 | $2,000, end of day in the challenge | none | none | 1 | 30 days | 3 |
+| Top One Futures Elite ACCESS Intraday | $3,000 | $2,000, end of day in the challenge, stops at start + $100 once the end-of-day balance reaches $52,100 | none | none | 1 profitable day | 30 days | 3 |
 
 Topstep also sells a one-time "50K Static Combine" ($149, $4,000 target, $2,000 loss limit that never moves, no resets):
 [Topstep Labs](https://help.topstep.com/en/articles/15520357-topstep-labs). Its funded-stage rules were not found, so it is not simulated.
@@ -164,18 +168,18 @@ Topstep also sells a one-time "50K Static Combine" ($149, $4,000 target, $2,000 
 
 | Firm | Overnight | News | Automated trading |
 |---|---|---|---|
-| Topstep | no; flat by 3:10 PM CT | restrictions around top-tier releases (see verify file) | allowed "with conditions" (no support, no high-frequency) |
-| Apex *(not verified)* | no; flat before the close | not found for current plans | **full automation prohibited** on funded accounts; not found for the challenge |
+| Topstep | no; flat by 3:10 PM CT | no new opening trades in mini contracts from 5 minutes before to 5 minutes after CPI, FOMC, payrolls (NFP) and PPI; the same page's table lists "$50K Standard ... Capped at 3 micros"; trading the full position size into major news on purpose is prohibited ([page](https://help.topstep.com/en/articles/13613539-risk-adjustments-high-risk-high-volatility)) | allowed "with conditions" (no support, no high-frequency) |
+| Apex *(not verified)* | no; flat before the close | not found for current plans | **full automation prohibited** on funded accounts \| an older page allows monitored semi-automated software; not found for the challenge |
 | MFFU | no; flat before session end | challenge free; funded Rapid and Pro flat 2 minutes either side of top-tier releases | allowed (own parameters, no high-frequency) |
-| Take Profit Trader *(not verified)* | no; auto-close 4:55 PM ET | funded: flat 1 minute either side of FOMC, payrolls, CPI | **not allowed** ("no automated or bot trading of any kind") |
-| Tradeify | no; flat by 4:45 PM ET | allowed | allowed with conditions: the trader must own the bot, at least half of the profit must come from trades held over 10 seconds, and **the bot may not be used at other firms** |
+| Take Profit Trader *(not verified)* | no; auto-close 4:55 PM ET | funded: flat 1 minute either side of FOMC, payrolls, CPI | **not allowed** ("We do not allow any automated or bot trading of any kind") |
+| Tradeify | no; flat by 4:45 PM ET | allowed | allowed with conditions: the trader must be able to prove sole ownership of the bot, no high-frequency bots, "50% or more" of the account's profit must come from trades held longer than 10 seconds (agreement) \| the homepage says over half of trades and of profit, once funded; and **the bot may not be used at other firms** |
 | Bulenox | no; flat by 3:59 PM CT | allowed | own-built tools allowed per the FAQ \| the Terms require approval for third-party algorithms |
 | Earn2Trade | no; flat by 3:50 PM CT | allowed | not stated for a trader's own system; trade copiers banned |
-| Elite Trader Funding | no; flat one minute before the close | allowed \| older Terms restrict | **prohibited** unless authorised in writing |
+| Elite Trader Funding | no; flat one minute before the close | allowed (the current Terms and the help article agree; the restriction recorded in the first pass is not on them) | **prohibited** unless authorised in writing |
 | TradeDay | no; flat 10 minutes before the close | blocked 2 minutes either side of top-tier releases | own system allowed on the supported platforms; bots bought from a third party forbidden; over 200 trades a day forbidden |
 | Alpha Futures | no; flat before 4:20 PM ET | funded: no orders 2 minutes either side | **not allowed** ("AI, bots, and other automated trading mechanisms ... strictly prohibited") |
-| Lucid Trading | no | allowed (LucidDaily: not allowed) | allowed if rule-compliant; no high-frequency |
-| FundedNext Futures | no; flat by 3:10 PM CT | not restricted | allowed on the Futures help pages \| general Terms forbid unauthorised automation |
+| Lucid Trading | no; flat by 4:45 PM ET | allowed (LucidDaily: not allowed) | allowed if rule-compliant; no high-frequency |
+| FundedNext Futures | no; flat by 3:10 PM CT | not restricted | allowed with conditions on the Futures help pages \| the general Terms forbid automation "not expressly authorised" (search summary; fundednext.com was not read) |
 | Top One Futures | no; flat by 4:10 PM ET | funded: no trading 2 minutes either side | **not allowed** |
 
 No firm found allows holding a position overnight in a 50K challenge or simulated funded account. That rules out the
@@ -183,59 +187,63 @@ repository's "Stay long + day trade" style at every firm listed.
 
 ### D. After passing: the funded account and payouts
 
-Every funded account below is **simulated** at the start (Bulenox does not say either way). "Live" comes later, usually
-at the firm's discretion.
+Every funded account below is **simulated** at the start (Bulenox does not say either way; Earn2Trade also lets a trader
+start with a live account directly). "Live" comes later, usually at the firm's discretion.
 
 | Firm and plan | Funded loss rule | Profit split | First payout needs | Minimum | Maximum per request | Limit on number | Move to live |
 |---|---|---|---|---|---|---|---|
 | Topstep (Express Funded Account) | $2,000 end of day, locks at $0 balance (account starts at $0); set to $0 after each payout | 90% | 5 winning days of $150+ | $125 | $2,000, and never more than 50% of the balance | none found | firm's call, no fixed trigger |
-| Apex Intraday (Performance Account) *(not verified)* | $2,000 intraday incl. open profit, stops at start + $100 | 100% | 5 days of $200+, no day 50% or more of the profit, balance $52,600 | $500 | $1,500 first, $2,000 second, later not found | **6, then the account is closed** | separate program, path not found |
-| MFFU Rapid | **intraday** trailing $2,000 (stricter than the challenge), locks at start + $100 | 90% | $2,100 buffer, 24 hours after the first trade | $500 | none | not found | at $10,000 in one session, or firm's call |
-| MFFU Builder | end of day, locks at start + $100; $1,000 daily limit | 80% | 2 days, buffer $2,100 plus $500, 50% best-day rule | $500 | $2,000 | 5, then live | after 5 payouts |
-| Take Profit Trader (PRO) *(not verified)* | Intraday plan: intraday incl. open profit; EOD plan: end of day; Classic plan: end of day in the test, intraday when funded; stops at the starting balance | 80% (90% live) | from day one, only above a $2,000 buffer | none ($50 fee under $250, per a firm blog) | none | not found | invitation only |
-| Tradeify Select, Flex | end of day, stops at $50,100 | 90% | 5 winning days of $150+ | not found | 50% of profit, up to $2,500 | none stated | after 3 payouts, firm's call |
-| Tradeify Select, Daily | same, plus $1,000 daily limit | 90% | balance above a $2,100 buffer | $250 | $1,250 | none stated | same |
-| Tradeify Growth Gauntlet | end of day, stops at $50,100 or at the first payout request; daily limit $1,250, rising to $2,000 at $3,000 of profit | 90% | balance $53,000, no day over 40% of profit, one request every 3 days | $500 | $1,500 | **5, then the account closes ($7,500 in total)** | never |
-| Bulenox (Master) | $2,500 trailing in real time, fixed at $50,100 once the account reaches $52,600 | 90% | 10 trading days, $2,600 reserve kept, best day at most 40% | $1,000 | $1,500 for each of the first three; later under 50% of total profit | none found | after 3 payouts, firm's call |
-| Earn2Trade (LiveSim) | end of day, stops at the starting balance; $1,100 daily limit | **50% under $2,250, 80% from $2,250** | 5 winning days of $150+; the first withdrawal must also cover the $139 fee | $100 | none per request | simulated stage ends at $5,000 withdrawn (Gauntlet Mini 50K) | automatic at that point |
-| Elite Trader Funding (Elite), 1 Step | same type as the challenge, locks at $50,100 at the $2,100 safety net; the safety net must be reached within 45 days (28 if the one-time fee was paid) | 100% (80% live) | $2,100 safety net plus 8 active days of $250+ (later cycles 10) | $250 | $1,000, then $1,250, $1,500, $1,750 | $25,000 per round across all accounts | the firm may move a trader to a small live account after 1 payout, 5 active days or $1,000 paid, and "at any time" |
-| TradeDay Quick Pay intraday | intraday trailing, stops at the starting balance; payouts do not move it | 50% on profit up to $4,000 in the account, 80% above | day one, any profit | $250 | none | each account reviewed at $10,000 | after that review |
-| TradeDay Fast Pass | end of day; moves to the starting balance at the first payout | 80% | 5 winning days of $150+, 45% best-day rule | $250 | 50% of profit, up to $1,500 | 4, then live | at the 5th request |
-| Alpha Futures Zero (Qualified) | end of day, $1,000 daily limit; a payout does not move it | 90% | 5 winning days of $200+, no day 40% or more of profit | $200 | $1,500, and at most 50% of profit | 4 a month | firm's review (see verify file) |
+| Apex Intraday (Performance Account) *(not verified)* | $2,000 intraday incl. open profit, stops at start + $100; a daily limit that pauses the session, amount not found | 100% | 5 days of $200+, no day 50% or more of the profit, balance $52,600 | $500 | $1,500 first, $2,000 second, later not found | **6, then the account is closed** | separate program, path not found |
+| MFFU Rapid | **intraday** trailing $2,000 (stricter than the challenge), locks at start + $100 | 90% | $2,100 buffer, 24 hours after the first trade | $500 | none (plan data; no cap in the wording) | not found | automatic at $10,000 net profit in one trading day (profit above that is forfeited), or after a risk team review of payout performance |
+| MFFU Builder | end of day, locks at start + $100; $1,000 daily limit | 80% | 2 days, buffer $2,100 plus $500, 50% best-day rule | $500 | $2,000 | 5, then live | eligible after the 5th payout |
+| Take Profit Trader (PRO) *(not verified)* | Intraday plan: intraday incl. open profit; EOD plan: end of day; Classic plan: end of day in the test, intraday when funded; stops at the starting balance; the EOD plan also has a $1,000 daily limit | 80% (90% live) | from day one, only above a $2,000 buffer | none ($50 fee under $250, per a firm blog) | none | not found | invitation only |
+| Tradeify Select, Flex | end of day, stops at $50,100 | 90% | 5 winning days of $150+ | not found | 50% of profit, up to $2,500 ($2,000 with the 50% rule variant) | none stated | firm's sole discretion; its internal guideline is 3 payouts on one account or 10 in total, which gives no right to it |
+| Tradeify Select, Daily | same, plus $1,000 daily limit | 90% | balance above a $2,100 buffer | $250 | $1,250, and at most twice the profit since the last payout | none stated | same |
+| Tradeify Growth Gauntlet | end of day, stops at $50,100 or at the first payout request; daily limit $1,250, rising to $2,000 at $3,000 of profit | 90% | balance $53,000, no day over 40% of the profit since the last payout; one request every 3 days (search summary, help article not readable) | $500 | $1,500 | **5, then the account closes ($7,500 in total)** | never |
+| Bulenox (Master) | $2,500 trailing in real time, fixed at $50,100 once the account reaches $52,600 | 90% | 10 trading days, $2,600 reserve kept, best day at most 40% | $1,000 | $1,500 for each of the first three; later under 50% of total profit | none found | may be considered after 3 payouts, not automatic |
+| Earn2Trade (LiveSim) | end of day, stops at the starting balance; $1,100 daily limit | **50% under $2,250, 80% from $2,250** | 5 winning days of $150+; the first withdrawal must also cover the $139 fee and the withdrawal fee | $100 | none per request | simulated stage ends at $5,000 withdrawn (Gauntlet Mini 50K; $3,000 on Trader Career Path 50K) | automatic at that point |
+| Elite Trader Funding (Elite), 1 Step | same type as the challenge, locks at $50,100 at the $2,100 safety net; payout deadline: 45 calendar days from paying the funded account fee, or 25 days plus a one-time 3-day grace period if the one-time fee was paid, after which the account cannot earn payouts | 100% (80% live) | $2,100 safety net plus 8 active days (each $250+ and at least 30% of the best day; later cycles 10) | $250 | $1,000, then $1,250, $1,500, $1,750 | $25,000 per round across all accounts, $150,000 lifetime | considered after 1 payout, 5 active days or $1,000 paid, whichever comes first, and the firm can move a trader "at any time"; the live account starts with a fixed $1,250 to $2,500 |
+| TradeDay Quick Pay intraday | intraday trailing, stops at the starting balance; a payout does not reset it (it keeps trailing on gross profit) | 50% while the current profit in the account is up to $4,000, 80% above (90% live) | day one, any profit | $250 | none | each account reviewed at $10,000 gross profit; profit above that is forfeited | after that review |
+| TradeDay Fast Pass | end of day, stops at the starting balance; moves there at the first payout request | 80% (90% live) | 5 winning days of $150+, 45% best-day rule | $250 | 50% of profit, up to $1,500 | 4, then live | at the 5th request |
+| Alpha Futures Zero (Qualified) | $2,000 end of day, stops at the starting balance; $1,000 daily limit, pauses; a payout does not move the loss limit | 90% | 5 winning days of $200+, no day 40% or more of the profit since the last request | $200 | $1,500, and at most 50% of profit | 4 a month | firm's review after 5 payout cycles or at $40,000 of payable balance; for selected traders only |
 | Alpha Futures Standard | same | 90% | same | $500 | $3,000, at most 50% of profit | 4 a month | same |
-| LucidPro | $2,000 end of day, locks at start + $100 | 90% | $500 cycle profit, 40% best-day rule, balance above $52,100 | $500 | $2,000 first, $2,500 later | 5, then live review | after payout 5 |
-| LucidFlex | end of day; locks at start + $100 at the first payout request | 90% | 5 days of $150+ | $500 | 50% of profit, up to $2,000 | 5 | after 5 |
-| FundedNext Futures Flex | $1,500 end of day; set to start + $100 after the first withdrawal | 95% | 5 days of $200+, $500 cycle profit | $250 | 50% of profit, up to $1,500 | **5, then the account is concluded** | review, not guaranteed |
-| FundedNext Futures Rapid Pro | $2,000 end of day; start + $100 after the first withdrawal | 90% | 40% best-day rule, $500 cycle profit, every 3 days | $250 | $1,000 for the first three, $1,250 for the next two | **5, then concluded** | review after 15 rewards |
-| Top One Futures Elite ACCESS Intraday | **intraday** $2,000 incl. open trades, no stop until the first payout request, then fixed at start + $100; $1,000 daily limit | 90% | 5 days of $250+, $2,500 of profit, 40% best-day rule | $500 | $1,500 | 3, then live review | after 3 |
+| LucidPro | $2,000 end of day, locks at start + $100; the optional daily limit is $1,200 until the account closes above $52,100, then 60% of the best end-of-day profit | 90% | $500 cycle profit, 40% best-day rule, balance above $52,100 | $500 | $2,000 first, $2,500 later | 5, then live review (6 on accounts bought or reset by 2026-02-27) | after payout 5 |
+| LucidFlex | $2,000 end of day; locks at start + $100 above $52,100 or at the first payout request; optional daily limit, amount not stated | 90% | 5 days of $150+ | $500 | 50% of profit, up to $2,000 | 5 | after 5 |
+| FundedNext Futures Flex | $1,500 end of day; set to start + $100 after the first withdrawal | 95% | 5 days of $200+, $500 cycle profit | $250 | 50% of profit, up to $1,500 | **5, then the account is concluded** | review pool after 15 rewards across all accounts, not guaranteed |
+| FundedNext Futures Rapid Pro | $2,000 end of day; start + $100 after the first withdrawal | 90% | 40% best-day rule, $500 cycle profit, every 3 days | $250 | $1,000 for the first three, $1,250 for the next two | **5, then concluded** | review pool after 15 rewards, not guaranteed |
+| Top One Futures Elite ACCESS Intraday | **intraday** $2,000 incl. open trades, no stop until the first payout request, then fixed at start + $100; $1,000 daily limit | 90% | 5 days of $250+, $2,500 of profit (the $2,000 buffer plus $500), 40% best-day rule | $500 | $1,500 | 3, then live review | eligible after 3 payouts |
 
 Three patterns to notice:
 
 1. **The funded account is often stricter than the challenge.** MFFU Rapid, Top One and Take Profit Trader's Classic plan
    switch from an end-of-day limit in the challenge to an intraday one when funded.
 2. **Most simulated funded accounts are capped.** Apex closes the account after 6 payouts, Tradeify's Gauntlet after 5 ($7,500
-   in total), FundedNext after 5, Earn2Trade ends the simulated stage at $5,000, and first payouts are capped at $1,000 to $2,500 almost everywhere.
+   in total), FundedNext after 5, Earn2Trade ends the simulated stage at $5,000 (Gauntlet Mini 50K), and the first payout is
+   capped at $1,000 to $3,000 in 16 of the 20 rows above (no cap per request at MFFU Rapid, Take Profit Trader, Earn2Trade
+   and TradeDay Quick Pay).
 3. **"Up to 90% of profits" is the headline; the first dollars often pay less.** Earn2Trade pays 50% on withdrawals under $2,250
-   and TradeDay 50% on profit up to $4,000.
+   and TradeDay Quick Pay 50% while the profit in the account is up to $4,000.
 
 ### E. What the firms publish about results (claims, not audited)
 
 | Firm | Claim | Address | How read |
 |---|---|---|---|
 | Topstep | 2025: 16.8% of Combines started were passed; 51.8% of individuals got funded at least once; 33.3% of funded individuals received a payout; 0.71% moved to a live account | https://www.topstep.com/risk-disclosure | directly |
-| Tradeify | 17.2% of evaluation accounts passed; 28.5% of funded participants got a payout; 3.0% called up to live | https://tradeify.co/select-plan | directly |
-| My Funded Futures | 19.97% completed the evaluation; 39.2% of funded traders earned a payout; 4.2% promoted to live | https://myfundedfutures.com/ | directly |
-| Earn2Trade | "In 2025, 8.89% of candidates passed the Trader Career Path / Gauntlet Mini examinations"; "In 2025, 18.04% of Live accounts and 18.20% of LiveSim accounts had at least one withdrawal" | https://www.earn2trade.com/gauntlet-mini ; https://www.earn2trade.com/trader-career-path | directly |
+| Tradeify | August 2025 to July 2026: 17.2% of evaluation accounts passed; 28.5% of funded participants got a payout; 3.0% called up to live | https://tradeify.co/select-plan | directly |
+| My Funded Futures | 19.97% completed the evaluation; 39.2% of funded traders earned a payout; 4.2% promoted to live (period not stated) | https://myfundedfutures.com/ | directly |
+| Earn2Trade | "In 2025, 8.89% of candidates passed the Trader Career Path® / Gauntlet Mini™ examinations"; "In 2025, 18.04% of Live accounts and 18.20% of LiveSim® accounts had at least one withdrawal from them" | https://www.earn2trade.com/gauntlet-mini ; https://www.earn2trade.com/trader-career-path | directly |
 | TradeDay | "36% of evaluations were passed from January to September 2026" (the same page's footer says January to June) | https://www.tradeday.com/rules-and-fees | directly |
-| Take Profit Trader | 16.86% pass rate in 2024 (attributed to the firm by third-party pages) | https://traderssecondbrain.com/guides/prop-firm-statistics (3p) | search summary |
-| Elite Trader Funding | $13 million paid since February 2022; 13,000 traders "have reached a sim-funded account"; no pass rate | https://elitetraderfunding.app/payouts | directly |
-| Topstep | "$2B+ paid to traders"; "99.26% approval rate for payout requests" | https://www.topstep.com/blog/does-topstep-payout | search summary |
-| Apex | "$828M+ total compensation since 2022"; "NO payout denials" (homepage) | https://apextraderfunding.com/ | search summary |
-| Alpha Futures | "does not publish a universal pass rate"; "$120M approved payouts" \| "$50M" on another own page | https://alpha-futures.com/posts/how-to-pass-a-futures-prop-evaluation-2026 | see verify file |
-| Lucid Trading | "$1B+ earned by traders" \| "$850M" \| "$500,000,000" on other own pages | https://lucidtrading.com/ | search summary |
+| Take Profit Trader | 16.86% pass rate in 2024, attributed to the firm by third-party pages; not in the field-by-field records, only in `sources/raw_regulatory_and_disputes.md` | https://traderssecondbrain.com/guides/prop-firm-statistics (3p) | search summary, not verified |
+| Elite Trader Funding | over $13 million paid since February 2022; more than 13,000 traders "have reached a sim-funded account"; no pass rate | https://elitetraderfunding.app/payouts | directly |
+| Topstep | "Over $2B Paid Out All Time"; "99.26% Payout Approval" | https://www.topstep.com/ | directly |
+| Apex | "$828M+ Total Compensation Since 2022"; "NO Payout Denials"; an older page gave a 43.13% evaluation pass rate for January to September 2023 | https://apextraderfunding.com/payouts/ | search summary |
+| Alpha Futures | "does not publish a universal pass rate"; "$120M Approved Payouts" (the "$50M" and "$70M+" of the first pass were not found on any page read) | https://alpha-futures.com/posts/how-to-pass-a-futures-prop-evaluation-2026 ; https://alpha-futures.com/ | directly |
+| Lucid Trading | "$1B+ earned by traders" \| "$850M" and "over $800 million" on two of its other pages (the "$500,000,000" of the first pass was not found on the help pages read) | https://lucidtrading.com/ | search summary |
 
-The payout totals cannot be checked and several firms contradict themselves. The pass rates are more useful, because they
-are small: 9% to 20% per challenge at five of the six firms that publish one.
+The payout totals cannot be checked, and Lucid's own pages gave different totals in the search summaries. The pass rates
+are more useful, because they are small: 9% to 20% per challenge at four of the five firms whose own page was read
+(Earn2Trade 8.89%, Topstep 16.8%, Tradeify 17.2%, My Funded Futures 19.97%); TradeDay says 36%. The only other figure in
+the records is the unverified 43.13% from an older Apex page.
 
 ## The three rankings
 
@@ -324,7 +332,8 @@ Notes on the rankings:
 - **Cost.** The list price is what one attempt costs. The next two columns are what a no-edge trader pays on average
   before holding a funded account, and before seeing a first payout, counting failed attempts and monthly renewals.
   Monthly-billed plans look cheap on the price list and are not: slow, careful trading means paying the fee again and again.
-  Almost every firm runs permanent discounts, so list prices overstate the fee; the discounted prices seen are in the cost table above.
+  Most firms were showing a discount code or a sale price on the day their pages were read, so list prices overstate
+  the fee; the discounted prices seen are in the cost table above and in `out/T3b_fee_variants.md`.
 - **Time.** The minimum is what the rules allow, not what happens. The last column is the simulated average for accounts
   that do get paid.
 - **Forgiveness.** Measured, not judged: the chance that a no-edge trader passes. Plans with a 30 or 60 day limit come
@@ -398,7 +407,8 @@ contradicted by the firm's other pages (section E above). They are still worth r
 | Earn2Trade Gauntlet Mini 50K | 8.89% of candidates in 2025, subscriptions passed against new subscriptions (earn2trade.com/gauntlet-mini, read directly) | 4.4% | 10.0% | 24.0% | 29.2% | 18.20% of simulated funded accounts had at least one withdrawal in 2025 (earn2trade.com/trader-career-path, read directly) | 14.2% | 30.8% |
 | TradeDay Quick Pay intraday 50K | 36% of evaluations, January to September 2026 (tradeday.com/rules-and-fees, read directly) | 10.2% | 24.5% | 20.4% | 24.5% | none found | 72.9% | 81.8% |
 
-The published pass rates per challenge (9% to 20% at five of the six firms) fall between what the simulator gives a
+The published pass rates per challenge (9% to 20% at five of the six firms with a figure; one of the five, Take Profit
+Trader's, is third-party and unverified) fall between what the simulator gives a
 trader with no edge after costs (about 10%) and a trader with no edge and no costs (about 25%) at ordinary sizes.
 That is what you would see if the typical customer had little or no edge. TradeDay's 36% is the exception and cannot
 be explained by the simulator without an edge.
@@ -430,7 +440,7 @@ The simulated trader:
 
 These choices favour the trader. Real traders do worse than this robot, not better.
 
-The simulator is checked against four things with known answers before any table is made (`validate.py`; the run stops
+The simulator is checked against five things with known answers before any table is made (`validate.py`; the run stops
 if a check fails):
 
 | Check | Simulated | Known answer | Allowed gap | Result | Formula |
@@ -450,6 +460,10 @@ if a check fails):
 | V4 funded, no edge, eod, keep=1.0: mean(withdrawn + final balance - start) | 2.0780 | 0.0000 | 16.5926 | PASS | dollars; must be 0 |
 | V4 funded, no edge, intraday, keep=0.0: mean(withdrawn + final balance - start) | -3.0278 | 0.0000 | 10.8385 | PASS | dollars; must be 0 |
 | V4 funded, no edge, eod, keep=0.0: mean(withdrawn + final balance - start) | 3.2300 | 0.0000 | 12.3617 | PASS | dollars; must be 0 |
+| V5 profit-band split with one band of 80%: largest gap between paid and 0.8 x withdrawn | 0.0000 | 0.0000 | 0.0000 | PASS | dollars; must be 0 |
+| V5 profit-band split 50% up to $4,000 then 80%: overall share paid lies between the two rates | 0.5001 | 0.6500 | 0.1500 | PASS | between 0.50 and 0.80 |
+| V5 funded deadline that is always met changes nothing: gap in total withdrawn | 0.0000 | 0.0000 | 0.0000 | PASS | dollars; must be 0 |
+| V5 funded deadline that cannot be met: longest account life in days | 5.0000 | 5.0000 | 0.0000 | PASS | must be 5 |
 
 ## 4a. No edge: it is a barrier problem
 
@@ -602,7 +616,7 @@ Counting the plans:
 | No edge (0) | 2 of 21 (-$1,712 to $49, median -$103) | 8 of 21 (-$878 to $77, median -$44) | 19 of 21 (-$679 to $267, median $85) |
 | +0.05 | 12 of 21 (-$1,772 to $833, median $297) | 18 of 21 (-$831 to $739, median $440) | 20 of 21 (-$385 to $1,167, median $661) |
 | +0.10 | 15 of 21 (-$1,537 to $2,479, median $1,462) | 20 of 21 (-$690 to $2,885, median $1,849) | 21 of 21 ($144 to $3,846, median $2,297) |
-| +0.20 | 17 of 21 (-$1,010 to $7,467, median $2,864) | 20 of 21 (-$1 to $12,633, median $5,281) | 21 of 21 ($1,710 to $13,472, median $7,106) |
+| +0.20 | 17 of 21 (-$1,010 to $7,467, median $2,864) | 20 of 21 (-$1 to $12,633, median $5,281) | 21 of 21 ($1,710 to $13,472, median $6,076) |
 
 With no edge after costs, **no plan** has a positive expected value at ordinary trade sizes.
 
@@ -645,8 +659,8 @@ ticket, and with big enough bets the ticket is worth slightly more than some fir
 | Earn2Trade Gauntlet Mini 50K | -0.05 | 24.0% | 7 | $832 | 19.0% | 4.6% | 0.0% | $587 | -$59 | -$129 |
 | Elite Trader Funding 1 Step 50K | +0.00 | 30.6% | 5 | $491 | 8.8% | 2.7% | 6.8% | $430 | -$18 | -$111 |
 | Elite Trader Funding 1 Step 50K | -0.05 | 27.5% | 5 | $508 | 6.6% | 1.8% | 4.7% | $191 | -$87 | -$130 |
-| TradeDay Quick Pay intraday 50K | +0.00 | 24.4% | 6 | $508 | 25.1% | 6.1% | 0.0% | $502 | $36 | $76 |
-| TradeDay Quick Pay intraday 50K | -0.05 | 20.4% | 6 | $609 | 22.7% | 4.6% | 0.0% | $454 | -$20 | -$20 |
+| TradeDay Quick Pay intraday 50K | +0.00 | 24.4% | 6 | $508 | 25.1% | 6.1% | 0.0% | $502 | $38 | $76 |
+| TradeDay Quick Pay intraday 50K | -0.05 | 20.4% | 6 | $609 | 22.7% | 4.6% | 0.0% | $454 | -$18 | -$20 |
 | TradeDay Fast Pass 50K | +0.00 | 31.6% | 4 | $786 | 11.6% | 3.7% | 6.0% | $269 | -$162 | -$100 |
 | TradeDay Fast Pass 50K | -0.05 | 27.5% | 4 | $901 | 9.4% | 2.6% | 4.1% | $182 | -$198 | -$170 |
 | Alpha Futures Zero 50K | +0.00 | 37.6% | 2 | $416 | 22.0% | 8.3% | 8.9% | $515 | $37 | $193 |
@@ -884,7 +898,7 @@ three days. Best position size per plan (of 1, 2, 3, 5, 10 MNQ), for the documen
 | Bulenox Qualification 50K, trailing | 10 | 22.5% | 3 | $689 | 10 | 20.5% | 3 | $194 | 1 | 33.5% | 11 | $812 |
 | Earn2Trade Gauntlet Mini 50K | 1 | 11.6% | 30 | -$60 | 1 | 7.8% | 30 | -$116 | 1 | 12.7% | 17 | -$90 |
 | Elite Trader Funding 1 Step 50K | 2 | 26.8% | 15 | $81 | 3 | 19.5% | 9 | -$16 | 1 | 28.1% | 11 | $380 |
-| TradeDay Quick Pay intraday 50K | 1 | 43.4% | 70 | $589 | 1 | 31.1% | 74 | $141 | 1 | 25.9% | 35 | $228 |
+| TradeDay Quick Pay intraday 50K | 1 | 43.4% | 70 | $615 | 1 | 31.1% | 74 | $150 | 1 | 25.9% | 35 | $212 |
 | TradeDay Fast Pass 50K | 1 | 50.3% | 61 | $429 | 1 | 37.5% | 64 | $86 | 1 | 36.7% | 19 | $131 |
 | Alpha Futures Zero 50K | 1 | 51.1% | 61 | $325 | 2 | 34.1% | 22 | $26 | 1 | 40.2% | 14 | $427 |
 | Alpha Futures Standard 50K | 1 | 50.2% | 61 | $655 | 2 | 29.9% | 25 | $175 | 1 | 37.7% | 18 | $729 |
@@ -948,7 +962,7 @@ make the gamble better; it means a lucky streak passes challenges, which is how 
 
 The three weakest points, worst first:
 
-1. **The firm facts are one day's reading of pages that change monthly, and two firms could not be read at all.**
+1. **The firm facts are one day's reading of pages that change often, and two firms could not be read at all.**
    Apex Trader Funding and Take Profit Trader refuse automated reading, so their rows rest on search summaries; the
    Apex 50K price ($890 list, from one summary of a selector page) is the weakest number here and drives Apex's last
    place on cost. Lucid's prices are search summaries too. Where the pages were read, 36 of about 770 checked fields

@@ -62,6 +62,28 @@ def _cap_at(seq_or_val, k):
     return arr[np.minimum(k, len(arr) - 1)]
 
 
+def _paid_share(po, a, eq, cum):
+    """trader's share of a withdrawal `a` taken from an account with profit `eq` after `cum` withdrawn so far"""
+    sp_ = po.get("split_by_profit", None)  # [[upper bound of profit in the account, share], ...]
+    sm = po.get("split_marginal", None)    # [[upper bound of cumulative gross, share], ...]
+    share, lo_b = np.zeros(len(a)), 0.0
+    if sp_:
+        # the withdrawal comes off the top of the account's profit: each slice is paid at the rate of the profit
+        # band it is taken from
+        for hi_b, rate in sp_:
+            hi_b = np.inf if hi_b is None else hi_b
+            share += rate * np.clip(np.minimum(eq, hi_b) - np.maximum(eq - a, lo_b), 0.0, None)
+            lo_b = hi_b
+        return share
+    if sm:
+        for hi_b, rate in sm:
+            hi_b = np.inf if hi_b is None else hi_b
+            share += rate * np.clip(np.minimum(cum + a, hi_b) - np.maximum(cum, lo_b), 0.0, None)
+            lo_b = hi_b
+        return share
+    return a * po.get("split", 1.0)
+
+
 def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_cushion=1.0, cap_to_target=True):
     """
     Returns a dict of per-path arrays.
@@ -256,26 +278,7 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 a = np.where(ok, amt, 0.0)
                 o = orig[ok]
                 res["gross"][o] += a[ok]
-                sm = po.get("split_marginal", None)   # [[upper bound of cumulative gross, share], ...]
-                sp_ = po.get("split_by_profit", None)  # [[upper bound of profit in the account, share], ...]
-                if sp_:
-                    # the withdrawal comes off the top of the account's profit: each slice is paid at the rate of
-                    # the profit band it is taken from
-                    share, lo_b = np.zeros(m), 0.0
-                    for hi_b, rate in sp_:
-                        hi_b = np.inf if hi_b is None else hi_b
-                        share += rate * np.clip(np.minimum(eq, hi_b) - np.maximum(eq - a, lo_b), 0.0, None)
-                        lo_b = hi_b
-                    res["paid"][o] += share[ok]
-                elif sm:
-                    share, lo_b = np.zeros(m), 0.0
-                    for hi_b, rate in sm:
-                        hi_b = np.inf if hi_b is None else hi_b
-                        share += rate * np.clip(np.minimum(cum + a, hi_b) - np.maximum(cum, lo_b), 0.0, None)
-                        lo_b = hi_b
-                    res["paid"][o] += share[ok]
-                else:
-                    res["paid"][o] += a[ok] * po.get("split", 1.0)
+                res["paid"][o] += _paid_share(po, a, eq, cum)[ok]
                 cum = cum + a
                 first = res["first_pay_day"][o] < 0
                 res["first_pay_day"][o[first]] = day
@@ -300,6 +303,20 @@ def run_phase(ph, model, n, rng, mode="eval", r=0.1, tpd=2, horizon=None, keep_c
                 conc |= ~dead & (npay_s >= mp)
             if tc is not None:
                 conc |= ~dead & (cum >= tc - EPS)
+            gc = po.get("gross_cap", None)  # the firm reviews the account once profit in it plus payouts reach this
+            if gc is not None:
+                hit = ~dead & ~conc & (eq + cum >= gc - EPS)
+                if hit.any():
+                    # profit above the cap is forfeited; what is left in the account up to the cap is paid out
+                    a = np.where(hit, np.clip(np.minimum(eq, gc - cum), 0.0, None), 0.0)
+                    res["gross"][orig[hit]] += a[hit]
+                    res["paid"][orig[hit]] += _paid_share(po, a, np.minimum(eq, gc - cum), cum)[hit]
+                    first = hit & (res["first_pay_day"][orig] < 0) & (a > 0)
+                    res["first_pay_day"][orig[first]] = day
+                    res["npay"][orig[hit & (a > 0)]] += 1
+                    cum = cum + a
+                    eq = eq - np.where(hit, eq, 0.0)
+                    conc |= hit
             res["concluded"][orig[conc]] = True
             fin = dead | conc
             res["life"][orig[fin]] = day

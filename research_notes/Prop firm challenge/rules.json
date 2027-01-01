@@ -220,7 +220,7 @@
      "label": "promotional price on the homepage",
      "type": "once",
      "price": 125,
-     "reset": null,
+     "reset": 209,
      "activation": 0
     }
    ],
@@ -267,10 +267,10 @@
    },
    "fees_alt": [
     {
-     "label": "30% off price on the plan page",
+     "label": "40% off price shown on the plan page (two uses only)",
      "type": "once",
-     "price": 107,
-     "reset": null,
+     "price": 92,
+     "reset": 153,
      "activation": 0
     }
    ],
@@ -506,7 +506,8 @@
    "assumptions": [
     "Evaluation loss limit: no stop modelled in the evaluation (see the Flex set).",
     "The 'up to 2x the profit since the last payout' limit is not modelled.",
-    "List price $174 confirmed on the homepage; another live own page still shows an older $165 list price."
+    "List price $174 confirmed on the homepage; another live own page still shows an older $165 list price.",
+    "'Net positive for the cycle' before a payout comes from a search summary of a help article that could not be read."
    ],
    "bots": "allowed with conditions (own bot, used only at this firm)",
    "source": "sources/digest_group2.md",
@@ -562,7 +563,8 @@
     "Evaluation loss limit: no stop modelled in the evaluation (stated only for the funded stage).",
     "Whether the $53,000 balance must remain after a payout is not found: not required here.",
     "The funded daily loss limit rises from $1,250 to $2,000 once profit reaches $3,000: the rise is not modelled.",
-    "One request every 3 days is applied to the first payout as well (no minimum days is stated for the first)."
+    "One request every 3 days is applied to the first payout as well (no minimum days is stated for the first).",
+    "'One payout request every 3 days' comes from a search summary of a help article that could not be read; the plan page itself states no minimum days."
    ],
    "bots": "allowed with conditions (own bot, used only at this firm)",
    "source": "sources/digest_group2.md",
@@ -690,7 +692,7 @@
      "label": "with the 90% code shown on the site until 4 January (computed from the list price; the page prints the cut price only for the 10K size)",
      "type": "monthly",
      "price": 20.7,
-     "reset": 20.7,
+     "reset": 47,
      "activation": 177
     }
    ],
@@ -769,7 +771,6 @@
      "min_days": 1,
      "min": 250,
      "keep": 0,
-     "total_cap": 10000,
      "split_by_profit": [
       [
        4000,
@@ -779,12 +780,13 @@
        null,
        0.8
       ]
-     ]
+     ],
+     "gross_cap": 10000
     }
    },
    "assumptions": [
     "Split follows the profit in the account at the time of the request: the part of a withdrawal taken from profit above $4,000 pays 80%, the part below pays 50% (confirmed). A fourth withdrawal policy that keeps $4,000 in the account is tried for this plan.",
-    "The simulated account ends at $10,000 withdrawn (the firm reviews each account at $10,000 for a live account).",
+    "The simulated account ends when profit in the account plus payouts reaches $10,000 (the firm reviews it for a live account and removes profit above that level). What is still in the account at that point is assumed to be paid at the same split; the firm's pages do not say.",
     "Regular price $124; the site was showing $49 (60% off)."
    ],
    "bots": "own system allowed on supported platforms; third-party bots prohibited",
@@ -888,7 +890,7 @@
     }
    },
    "assumptions": [
-    "Price $169 confirmed ($139 was an October snapshot).",
+    "Price $169 confirmed ($139 survives only in hidden data of the product page).",
     "A payout does not move the loss limit: confirmed.",
     "Funded contract scaling (1 mini below $1,500 profit, 2 to $2,000, 3 above) not modelled.",
     "Up to 4 payout requests a month not modelled (5 winning days per request already limit it)."

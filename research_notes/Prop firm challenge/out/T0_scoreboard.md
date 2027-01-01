@@ -1,6 +1,6 @@
 | Plan (50K size) | One attempt at list price (fee + activation) | Chance of passing, no edge | Chance of passing, no edge after costs | Expected value per attempt, no edge | Expected value per attempt, no edge after costs | Expected value per attempt with a real edge of +0.10 | Average trade needed to break even | Repository's Nasdaq rule at 1 MNQ: chance of passing / expected value per attempt | Automated trading | How the firm's rules were checked |
 |---|---|---|---|---|---|---|---|---|---|---|
-| TradeDay Quick Pay intraday | $124 | 25% | 10% | $77 | -$72 | $2,388 | -0.01 | 43% / $589 | own system allowed on supported platforms; third-party bots prohibited | read directly |
+| TradeDay Quick Pay intraday | $124 | 25% | 10% | $77 | -$72 | $2,314 | -0.01 | 43% / $615 | own system allowed on supported platforms; third-party bots prohibited | read directly |
 | LucidFlex | $130 | 27% | 11% | $43 | -$50 | $1,164 | -0.01 | 50% / $829 | allowed with conditions | read directly (rules); price from a search summary |
 | Tradeify Growth Gauntlet | $136 | 25% | 10% | $34 | -$116 | $2,176 | +0.00 | 47% / $674 | allowed with conditions (own bot, used only at this firm) | read directly |
 | FundedNext Futures Flex | $142 | 24% | 9% | $12 | -$68 | $1,351 | +0.00 | 42% / $496 | allowed on the Futures help pages; general Terms forbid unauthorised automation | read directly |
