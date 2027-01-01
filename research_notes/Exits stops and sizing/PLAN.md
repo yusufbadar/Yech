@@ -163,3 +163,11 @@ damage looks built into the mechanics of a stop rather than into the market. Thr
   after seeing the first run and is labelled as such in the results.
 
 Total tests now about 400; the bar stays |t| 3.5.
+
+### Appended 2027-01-01 (second note), before running it
+
+- A4. THE CANDIDATE DEFAULT (3 more tests). Built from what the runs above showed (wide beats tight, a stop checked at the close
+  beats the same stop resting intraday, a far target does no harm): a 10% stop checked at the close and sold at the next open, a
+  limit target 30% above entry (3R), no trailing stop, no time exit. Id `DEF_c10_G3R`. It is tested on the three entries against
+  the base exit, against the same bracket with an intraday stop, and against the textbook bracket (2-ATR stop, 2R target).
+  Because it was picked after looking, its open-year numbers are flattered by the picking; only the locked years can judge it.
